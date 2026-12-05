@@ -1,0 +1,935 @@
+{
+  "split": "valid_unseen",
+  "official_archive_sha256": "d376c4bbb097c068528a2a9805e358e4cd14bc75c4d68a24e5141aebd234ef67",
+  "task_count": 92,
+  "family_counts": {
+    "Clean": 31,
+    "Cool": 21,
+    "Heat": 23,
+    "PickTwo": 17
+  },
+  "task_ids": [
+    "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+    "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530",
+    "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061232_368489",
+    "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+    "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022436_073995",
+    "pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_100632_546757",
+    "pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467",
+    "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709",
+    "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120632_691361",
+    "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120712_273910",
+    "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110347_624008",
+    "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110445_675754",
+    "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110531_148235",
+    "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221208_560499",
+    "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221300_362511",
+    "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221355_558505",
+    "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032434_013084",
+    "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032518_891433",
+    "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058",
+    "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213356_017769",
+    "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213420_728917",
+    "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213533_897289",
+    "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906",
+    "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+    "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873",
+    "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+    "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074106_050405",
+    "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074124_966890",
+    "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080730_211959",
+    "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080800_275989",
+    "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080825_222432",
+    "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951",
+    "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091811_414150",
+    "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091835_825830",
+    "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972",
+    "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433",
+    "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174840_771703",
+    "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121559_082363",
+    "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+    "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121710_650938",
+    "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183715_299073",
+    "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183807_477267",
+    "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183853_958104",
+    "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114545_244903",
+    "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+    "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114656_768805",
+    "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033157_424297",
+    "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033228_194678",
+    "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033306_962974",
+    "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102608_318800",
+    "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+    "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102710_795182",
+    "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320",
+    "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182353_418140",
+    "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538",
+    "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567",
+    "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145143_820541",
+    "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528",
+    "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823",
+    "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083429_887065",
+    "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083507_594820",
+    "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307",
+    "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113523_123938",
+    "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113610_425142",
+    "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021100_341887",
+    "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+    "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021247_306737",
+    "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171806_406231",
+    "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171850_960211",
+    "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171933_349922",
+    "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161745_664033",
+    "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161853_945788",
+    "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225046_020282",
+    "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900",
+    "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225453_272533",
+    "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_050942_897916",
+    "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051013_060265",
+    "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051056_585414",
+    "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_011803_423115",
+    "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483",
+    "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190908_010306_215435",
+    "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221016_460197",
+    "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221141_608117",
+    "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163240_345855",
+    "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163327_486300",
+    "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163408_914117",
+    "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081720_491733",
+    "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+    "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817",
+    "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064221_368939",
+    "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168",
+    "pick_two_obj_and_place-ToiletPaper-None-Cabinet-424/trial_T20190906_202926_527010"
+  ],
+  "task_ids_sha256": "77896e7c57386a18e65a6716824c9a5f738d01c4a87bac15ab5c87a35492675c",
+  "task_ids_hash_encoding": "sorted IDs, newline joined with terminal newline, UTF-8",
+  "raw_four_family_entries": 110,
+  "qualification_audit": [
+    {
+      "task_id": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061130_844814",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "538a60b9d37c030ee312c7910f8b7e85e7e50edd6d0a64bb496fe4e1b83c106a"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061158_110530",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "5e290d4375204a121bff415a2fa104b7ea4b75866654de2228bfebb7225f2eb4"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Bowl-None-Cabinet-10/trial_T20190909_061232_368489",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "0e00e7299fe0a558873bc11456759f123f20979bfbde5e84beb997faa1f66c7c"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022321_380927",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "2efc8499558779fa5fd47c66e131a4973c1a5327cf18cfe174a92e587cf97d28"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022345_347148",
+      "family": "Clean",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "2129e8fe0be3f7f8aa322b07a631b5f3bab0d8a34afa36d02aaa3f30e4c05cc0"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-Cabinet-424/trial_T20190908_022436_073995",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "d5db191219244034774c2affc16d1da77c20f458261efea602373e527fdc3b13"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_100512_362932",
+      "family": "Clean",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "1550d92b8c1d784b0e1c4c14e1671ea8e0de4d1889cd777006f8249b57c47648"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_100632_546757",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "6486d56103b14c94d58ce266b06fdee3069334cf371fcb0da84581750bc7909e"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Cloth-None-CounterTop-424/trial_T20190908_114340_674467",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "f67024e36dc59b95108a44c1556d7226cb4d40fc41afab05aed67044d3c3d337"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120554_888709",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "5ce39480bff0c34cd8842529b9507ca6be721d4d5f3ef58f1c7cdf9f086d20bb"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120632_691361",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "de43e6d7457e97fd7b0c644dcd8b663b982db5fa43ef1df6bfd504842f09d43e"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Egg-None-Microwave-10/trial_T20190909_120712_273910",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "a2452779cc26d53ccc03e444bb36590cc3be6739c5c614c092ba0424fd66d94c"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110347_624008",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "b8bb5d3e7b705fe402483dd75fa9146cfe790dfd6496d4da378f587088da3675"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110445_675754",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "908bac03d071794249cfa00876df403bc63a7de6716be7d250badb2ee2295abc"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Knife-None-CounterTop-10/trial_T20190909_110531_148235",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "851d4efd9b672cd223ec666c0fb66f7288ee6100ab9a48ae2968b67ce0f0fcf0"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221208_560499",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "c0664bb339f2475335acd628049a7351b1fe6d2825c40ec91ed889c21a6d0e28"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221300_362511",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "8949f81ec8b68c1764ea7d1715234371bb6fd7d4c02e7a703acb17cc598a525d"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_221355_558505",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "1c0975d9e620d32ebe4885e9afbcb9b154f73fab8aa9a052ebf6f9299d59c22c"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032434_013084",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "cf28e79a8989602ed57105a214111985f7cb759315c3115d33673797976b75b9"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032518_891433",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "65bd4a5f09f2b4c1386273e60e18f692ebbd9a13c980fc7b4852734ee7d0f7a3"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_032543_712058",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "f54237e16511b3ac90f96a0cdb3d0cf46f53a08e18d7a259d34c653e73282c0c"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213356_017769",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "68cca98dfc429eff39f784ab948fa968ca030e9adda4f6f07502f607f5445448"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213420_728917",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "51ad3d0dba1791090b3a4f53b6c6e33a7a71dc3a869ed4deb2ff18a5ea5823a3"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Plate-None-CounterTop-10/trial_T20190908_213533_897289",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "1db41076a21e38bda7d8ed0458d30aa63c6c024bc7f1eee06a06b3af8658d29e"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214926_337906",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "32140c9364f978d65dcca6279691a0dd62f04188383cad985b9b196ef57faafc"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_214946_567644",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "5c91af03b2df32cd122acc53245a3beb096d8055e7ce986b8cbdf6491889d3a5"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-Cabinet-424/trial_T20190908_215019_162873",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "bf34abc74008b4b4183d134bb25eeb4bc7cda0d65af09327d89dc8d1fa3970ea"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074045_109439",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "fa574ee8aa90d096a4ffbced20594fde2317386cc23941feafb8a47f4b377a45"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074106_050405",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "17981b26608c21a4e0612dc3d9bbbe7c46c095d83654b534412ef3d1cc5e3118"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-SoapBar-None-CounterTop-424/trial_T20190907_074124_966890",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "bd907559637c579f53943499ed2eca2265d02782b75ec4814ff7f1aa3164f255"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080730_211959",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "123d61c6dd49489505f555397c70079c5cc7ac48b9f6cf3dd0a59b8d14282a41"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080800_275989",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "99b8356cc9650296c00c7890af6d464b303bce4bb2510823c36900ac2fa2c70a"
+    },
+    {
+      "task_id": "pick_clean_then_place_in_recep-Spatula-None-Drawer-10/trial_T20190907_080825_222432",
+      "family": "Clean",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "0325d8b98f3ca45a32f6162d7cf3be2676137b300e8b884dfaab5cddae232875"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091747_866951",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "ea6a8fed6f0e5056c35a572c54687bd9e2f4d55cf6f50a910ba3ffd9047d131e"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091811_414150",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "88b1f45814a98d7e7082f4c47dc99f53d06a041cfb25e61b4e4ae0c7cac4636e"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Bread-None-CounterTop-10/trial_T20190908_091835_825830",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "4afbee58e24ed49b5339c637af6d7696b765ff0d363461cd1f72691fa7a753a9"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-BreadSliced-None-Microwave-10/trial_T20190906_224631_058932",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "sliced",
+      "sha256": "acf787fc606e195d2ace7b170ba5811c6bb230aa5596a02e0654d357341e07f1"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-BreadSliced-None-Microwave-10/trial_T20190906_224718_745017",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "sliced",
+      "sha256": "432156265383bfdeb652531546b86ff28f0cac47564c5c1320d1b8278cf47bef"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Egg-None-SinkBasin-10/trial_T20190907_173120_648218",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "47239bc85a0097d43dfc03e657c0a7777df2d77cc6c1570602e5d72171fbdddf"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Egg-None-SinkBasin-10/trial_T20190907_173149_648833",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "b0359238871946376b9892aa85b0674a269051a58c8a18ba955172cca35e494e"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Egg-None-SinkBasin-10/trial_T20190907_173215_875825",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "9a9455db368226767367d4bd4fefbc14cb1e219dbbc9ff83744c5a1e92273873"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_123133_763972",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "85168e08d93e2c01d57fc721ea7b3ba2c20492eedc07f7a7b855094492e761ae"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174807_646433",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "0930a4ebaa0152d19a1465022cd3a8def650cebb7d46fdc85b34295cdb6cc209"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-CounterTop-10/trial_T20190909_174840_771703",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "d1838084117bbedbcfb7a7257e745fb3a5c9702e3db8d77157b6959642a50e81"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-SinkBasin-10/trial_T20190907_040233_171346",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "5078a81bc6ea1e1f960b00a0e158782c5f780c29004ce9fdc44b844f85ed5aef"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-SinkBasin-10/trial_T20190907_040303_217739",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "0a67ba364806c72d6a8e7a9f2fcd4af670fd792ac1132651c7c6961f89591ea2"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Lettuce-None-SinkBasin-10/trial_T20190907_040327_147149",
+      "family": "Cool",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "587e4d4d3166fc9647acde5a579e70dd966974233ec479c1137bec8d872af0da"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121559_082363",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "4c27a58aa148da362c725327d17a4e17a0d198cb5ff0250e1c94a5566d63cec7"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121635_622676",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "5062dc3ae9326213af2d2b867f0e25efda3455e3ca7b9b856a3d95b6938915c5"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_121710_650938",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "3b53dbae7338efd563f80311d815665674e67d4bb671dd00fc47f79bdae0fcf3"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183715_299073",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "9b640fb15792c2db4a4677a8465e11edb412d2f0c60fa21a5625b5c0a96ef963"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183807_477267",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "72191b17370c31286dca479f9cad39cf05d7b824a24310895b123864754d7349"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_183853_958104",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "8ffe47ac566241497674845c1a7ef5d8da9a1259e67b798ef0e3739eba2e34b8"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114545_244903",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "f91c2c30361b1c75a45bf25ade8b1bf04c98b85df065d6b8263cade353785fa9"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114622_738670",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "72dfd75e166a4815d93b0835d49934c0622c878d2882058ffd7385077ae4387d"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Pan-None-CounterTop-10/trial_T20190908_114656_768805",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "1ac401ea81d82037c039544ee0628e31cac2fe65ca7ec02e1249adde8241fc8d"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033157_424297",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "3f0a755c3a70cf7c9fc3c1c315d3ed23f8003ad65825b11b23bb7e9c68fcc6d7"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033228_194678",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "4c04c04d376d237ee86e6bf98fee55f033bf16d5f58751a9f674b2e1fe1b8d93"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Potato-None-Microwave-10/trial_T20190907_033306_962974",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "82b7470d0c652653cced5230a328bf7c8d861e03a26ca32496ab360d84b12574"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102608_318800",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "8a88f87c593cc24d82aa3893f05fe72ab12edf192fa83d41214b5917567956e1"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102644_926781",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "45c4db9280166eeef2304960e87ee4e758bf5a6f6cc5572af07e77dcddc0094d"
+    },
+    {
+      "task_id": "pick_cool_then_place_in_recep-Tomato-None-Microwave-10/trial_T20190909_102710_795182",
+      "family": "Cool",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "a7e94440647025098ceb588cf00b781b73cd1a5a55984f72f5660c612cba3d4b"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182259_116320",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "cf1fd52822a6f56a985c7b739591ea3de82565092a9359130e0ee7e1263bbd2d"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182353_418140",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "e01a28a78d77ba65e74249bab40479d86d2c1c3d32412c1af014e692da04a3eb"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-Fridge-10/trial_T20190906_182435_622538",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "f1c79b49618480b329b1313750c3947720afcf707035b7cada7a44e1833a36ac"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145050_918567",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "9026e815565551b4e9dae29d428cffe462702619dd8558ae776cd00fb8d4e600"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145143_820541",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "69e5470d2ffbdc461889db2da49c2ae5a80d24d93e95b36c067b8f378b588980"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-GarbageCan-10/trial_T20190908_145356_918528",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "43e97676435fa63d22b56b665d4443c39491825079367a25d996e8db176ceb46"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-SinkBasin-10/trial_T20190907_020258_749030",
+      "family": "Heat",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "3dc08fe0313e1eaeb493fa94c75772fdca8e73f175992728a2d8865ac3629a46"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-SinkBasin-10/trial_T20190907_020329_050110",
+      "family": "Heat",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "f23eabd8fdfbc10e9f8ff7410394b9b3c5a3bf449c9696546384a1d8635b696c"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Apple-None-SinkBasin-10/trial_T20190907_020403_745438",
+      "family": "Heat",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "fc7c1bab6f5f27ac1ec321a449380126794a336eff14454023e4d311a036a308"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083346_800823",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "a4c58be4026590fae4047ad7049c753f0b764d3368294fe079d5417407764a2b"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083429_887065",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "61d6a400ccb993578a828a2b7667b5360dd6b9ab4ecb905b87cbb441b5420b3c"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Cup-None-Cabinet-10/trial_T20190907_083507_594820",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "37bca3bd9941a8e8d4cf7859dc3b45016161c9b3dd49eeefd6349402f472a1f7"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113432_673307",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "c7347238cc6d28f11a76382370985c711df1bd6c62f53d7a5373ac5f87b41f7b"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113523_123938",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "af1291cddb2e269ec333ddf0b9515c61983057436c059d32f4805f5d01b529d3"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Egg-None-GarbageCan-10/trial_T20190908_113610_425142",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "8c1610a8ee72212b9d60c644bf7ad4d0231d62f237f2e4ff426005c1a02f96fb"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021100_341887",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "b6bc7a72107315035c74880901b241979fb385d1b9495c699eae5290331264f0"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021200_669381",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "228e0bbf33f2b5f0417fc37cdec54b08c06dd73dfef14d0e219abf8502538591"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-Cabinet-10/trial_T20190909_021247_306737",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "26e452681bf7e515999523b2f6f4a9de0039ace78ee731c44327919c8ea39fd5"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171806_406231",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "fde74f7d3d38f77117e9942aa0860c3175160d94332ce928fade74fb6da4359a"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171850_960211",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "625d2644ee755ec53104236b7b7665a0b8b7a243a6178042067ebfc6b47b3620"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Mug-None-CoffeeMachine-10/trial_T20190907_171933_349922",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "6160f53828a2b481f54c26b5c42f5f0c0c313fbd7b96a8cc3fcf4cf4ba5cb36f"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161745_664033",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "b015816a7ace75b68327608d7750de7e069fc18870b38c4922b0ae981a3aee2e"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161817_163233",
+      "family": "Heat",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "3d375c5a64e0c31934bbc568dc3d728f9e659eda276525795c9f648285e89d9e"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Potato-None-GarbageCan-10/trial_T20190907_161853_945788",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "a0f0a37244862f25352b53cd4afaf532a1407716b489a4c93ac71edecf7fed6a"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225046_020282",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "f218fe350753be27f20aae6565349c0c4ad00528eea9139ffec80a6dbd06534c"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225359_617900",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "d98d881271563b8b4a36e6879601f45ac945b2f0b62b81c44041492660e6dbc5"
+    },
+    {
+      "task_id": "pick_heat_then_place_in_recep-Tomato-None-GarbageCan-10/trial_T20190908_225453_272533",
+      "family": "Heat",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "ddc5e45e4e15351b7de97a07107cec4c7959ccb9c9795f73adc4234225eddd30"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_050942_897916",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "cbc92660c21ea0116b68eba5bb03caa9c23494273374d6ad5772b7b3e03c2900"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051013_060265",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "525dbb59b565ce5ef60a995a77074c0a2ec252cb239492a2c0d01b4e73b4b1d5"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_051056_585414",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "a448e1adb7b0938fa5b06324e83c3d31a26f79a8a9c44b20dca56c0428254eda"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_011803_423115",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "04760d34b82300e4fc3b2151e0b1987001c34cf5832d64e6d02c5c7d22819e2f"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_011850_153676",
+      "family": "PickTwo",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "9eb188dfb11fe4b35d98d4f53d52288b3f2a0832ea68c98b3c1dbc96702b10a3"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-KeyChain-None-Safe-219/trial_T20190909_012027_782483",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "3faf33cfd3bafdf58320c7535beafa27bd29e23058210baec8dffc75e487937d"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190908_010306_215435",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "eaf8f48cb190a9c1161125390689566aa03a514aa9fba17ff377c0fc05a2695f"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221016_460197",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "fa23331eb29f6e8a95af9df17df5e3936badd7375fba0ab5d1e7c553d97ab585"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-PepperShaker-None-Drawer-10/trial_T20190912_221141_608117",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "49a097b9db429a21d5e51ec532b677a37225128b21c9021c2de7c508bc9993ab"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163240_345855",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "8a753cf3e9f941b3bd7cceb2ae92b4bd4adff08800ca6008d325e051d2a8cc4d"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163327_486300",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "1203627a67c9a7c260a15f78c9b01c86a9e4abff793df7204aa661c5e2ee5b23"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-Pillow-None-Sofa-219/trial_T20190907_163408_914117",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "c6dcc987f459acf85dd801ffcd6b2abf91befed0a4e075b95b5b57e37ce71982"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081720_491733",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "84bf6e427a0dee56e0f21fd80484824a7306fcd40720c7c45adf59d60ccd5f7c"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081746_857594",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "bba28d9ab0906ade501e543aae01eda7054ab6c94749401107e132a8b5c590b3"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-Cabinet-424/trial_T20190909_081814_796540",
+      "family": "PickTwo",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "b8f7a1b83f94bd8b9e457ad59d0041c89908fd23fe4833a793be19ee4faff998"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064053_839817",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "33f3a7259de806a07c255f5aaa3ceaa27c1da246367312277a5bb05abf5c17f0"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064221_368939",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "53efe04a1c9cbc31859d06ad3d6703dbad2e6456f239a53e2acaa99046e39f30"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-SoapBar-None-GarbageCan-424/trial_T20190909_064309_357168",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "407f74bd789d1eedc09aed00eb428efc55d1f9b7d80c05a6cb5823ea790684f3"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-ToiletPaper-None-Cabinet-424/trial_T20190906_202903_584090",
+      "family": "PickTwo",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "9e4eca674c65210eb0af1aef0f3168a9e52abba630ffe835a7ae44d5fa4a35a8"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-ToiletPaper-None-Cabinet-424/trial_T20190906_202926_527010",
+      "family": "PickTwo",
+      "eligible": true,
+      "reason": "eligible",
+      "sha256": "38154bce4ba7aa600abb863bbd80cd7176184d07a63043dc67e0fff0e1bb1a8e"
+    },
+    {
+      "task_id": "pick_two_obj_and_place-ToiletPaper-None-Cabinet-424/trial_T20190906_203003_627271",
+      "family": "PickTwo",
+      "eligible": false,
+      "reason": "unsolvable",
+      "sha256": "bda0e085f3db60752f90a3a2f6ea531c21d6a4a5adb75257beb5b20b6b81c859"
+    }
+  ],
+  "train_overlap": [],
+  "valid_seen_overlap": [],
+  "eligibility_rule": "Official TextWorld loader: no Sliced, solvable is true",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "model_manifest_sha256": "8c584a788a66fbff606c8a992319deffabdf1903b79f495b1c7cdd6d462c1f5d",
+  "dependencies_sha256": "e5bb47db833f5eff6c8c11031ded7e49a97728460374124face7cb583c9b4548",
+  "checkpoint_sha256": {
+    "bare": null,
+    "unanchored": "560020c2c49498448df9c0782afb4225cfb2b10fae95c0cc4668844e7c74c5e4",
+    "m1": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+    "lora": "d8dbe983a74a2535023fc0a237de1264f4a07eaf0b661ff513dcf97ad80c652c",
+    "pooled": "d6cd7f33960f2d9bfba088a00f1d7c6c12ccd3e22aa7f3bde999946fc2094aec",
+    "m2": "3c6155aa817fcd065655a86be547ee78f55659c94222f184eb59ddda3d60203b"
+  },
+  "seed": 101,
+  "mode": "no-think",
+  "temperature": 0,
+  "max_new_tokens": 96,
+  "max_steps": 50,
+  "environment_feedback": true,
+  "shards_per_group": 46,
+  "data_zip_sha256": "7bdafc95b570e7bfea00a2192bd715a4694470e07f0aa3a89ebf5725807b4074",
+  "predeclared_pairs": [
+    [
+      "m1",
+      "unanchored"
+    ],
+    [
+      "m1",
+      "bare"
+    ],
+    [
+      "m2",
+      "bare"
+    ],
+    [
+      "m2",
+      "m1"
+    ],
+    [
+      "m2",
+      "pooled"
+    ],
+    [
+      "m1",
+      "lora"
+    ],
+    [
+      "m2",
+      "lora"
+    ]
+  ],
+  "bootstrap_seed": 17,
+  "bootstrap_resamples": 20000,
+  "holm_families": "Seven overall primary tests; all 35 overall and family tests additionally adjusted together"
+}

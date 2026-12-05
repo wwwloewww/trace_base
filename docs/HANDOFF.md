@@ -1,3 +1,5 @@
+> 当前状态（2026-12-05）：ALFWorld valid_unseen 已按用户授权完成一次性六组盲测。Retail 独立测试继续封存。最新结果见文末盲测账本。
+
 # 实验接手说明
 
 ## 当前研究问题
@@ -96,3 +98,22 @@ Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**�
 ## 快照范围
 
 快照以给另一模型阅读和接手为目标，包含工作区最新代码和小型研究资料。权重、训练轨迹、原始日志、缓存、私有连接配置、人员权限及独立测试资料均留在原环境。平台脚本保留工作流程，示例化的地址、队列和存储对象需要使用获准环境的配置。GitHub 快照独立成历史，源仓库的未提交工作仍在原工作区。
+
+### ALFWorld valid_unseen 一次性盲测
+
+六组冻结模型完成同一官方有效四族队列 92 局盲测，模型 revision、推理配置和初始环境逐任务匹配。仅解封 ALFWorld valid_unseen，Retail 独立测试继续封存。
+
+| 模型 | 成功 |
+| --- | --- |
+| Bare | 15/92 |
+| Unanchored-KV-46 | 14/92 |
+| M¹ | 35/92 |
+| Dormant-LoRA | 50/92 |
+| Pooled-280 | 39/92 |
+| M²-54step | 46/92 |
+
+七项预设比较使用任务级 Bootstrap 20,000 次、seed 17 和精确 McNemar，并附 Holm 校正。M¹ 相对无锚点组提高 22.83 pp，Holm 总体校正 p=0.0001166，锚定收益在未见任务上成立。M² 相对 M¹ 提高 11.96 pp，原始 p=0.02660，Holm p=0.07981；相对 Pooled-280 提高 7.61 pp，Holm p=0.33414。M¹ 低于 LoRA 16.30 pp，Holm p=0.01040。M² 低于 LoRA 4.35 pp，Holm p=0.52347。M¹、M² 相对裸模型分别退化 6 局、5 局，未复现零配对退化。完整报告列出队列资格审计、配对回退数、行为变化及训练预算差异。当前停在盲测汇总，Stage 4 尚未启动。
+
+实现对应 GitLab 提交 `5cc50f9ad9125f2bd7e4078eaeb56241f8588f4f`。分区选择默认仍为 valid_seen，本轮显式传 valid_unseen。复算脚本为 `scripts/nebula/run_alfworld_unseen_blind.py` 与 `scripts/nebula/score_alfworld_unseen_blind.py`。
+
+[盲测报告](../reports/alfworld_valid_unseen_blind_results.md) · [配对汇总](../evidence/alfworld/valid_unseen_blind_eval/paired-summary.json)

@@ -1,0 +1,10 @@
+{
+  "source": "all task IDs in official archive, including ineligible entries",
+  "counts": {
+    "train": 4652,
+    "valid_seen": 187,
+    "valid_unseen": 195
+  },
+  "train_overlap": [],
+  "valid_seen_overlap": []
+}
