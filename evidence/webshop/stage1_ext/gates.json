@@ -1,0 +1,11 @@
+{
+  "all_1400_train_tasks_valid": true,
+  "native_deterministic_replay": true,
+  "strict_wake_at_least_100": true,
+  "equal_stratified_dorm": true,
+  "wake_dorm_state_overlap": 0,
+  "dev_test_overlap": 0,
+  "w2_data_eligible": true,
+  "w2_training_started": false,
+  "next_action": "pause_and_report"
+}

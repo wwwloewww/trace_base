@@ -1,0 +1,18 @@
+{
+  "expected_sha256": {
+    "manifest": "e6ac8fb3b90330875efa7ac6eca67e59cd3dd6556d2dafd703308f0a489b014a",
+    "environment": "2dbbceddd94bdd7f3fb5dd6a90ccde6f1aa58dd22db500cd3dab2dc5c18e9887",
+    "dependencies": "f916b10fa2eaeb2b79dbe83b573721014c00a8aa313826724d81b96d9d086dc0",
+    "wake": "05281abff07b3a6bb3270bc4ca0b88704c45dc77f21d95e2e03fbdd46db055e5",
+    "dorm": "5b6e1532b4c72df71e7862678748669f44ae116ba6c4ca4890fda4616bc4c9ab",
+    "test_ids": "90665ea613cd0fbe228814e0eb5e94c0c3446c41b67652cd86fe66d261e77cb1"
+  },
+  "local_full_hashes_verified": true,
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "model_assets": 12,
+  "model_shards_checked_by_each_worker_before_loading": true,
+  "donor_bundle_files_verified": true,
+  "dev_rerun": false,
+  "test_sessions_opened": 0,
+  "training_started": false
+}

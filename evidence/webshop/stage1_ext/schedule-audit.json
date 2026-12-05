@@ -1,0 +1,15 @@
+{
+  "gpu_actors": 280,
+  "jobs": 36,
+  "tasks_per_actor_histogram": {
+    "5": 80,
+    "4": 200
+  },
+  "unique_new_train_tasks": 1200,
+  "allowed_job_gpu_sizes": [
+    4,
+    8
+  ],
+  "generation_source": "verified W1 byte-frozen bundle",
+  "dev_tasks": 0
+}

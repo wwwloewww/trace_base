@@ -1,0 +1,42 @@
+{
+  "stage": "WebShop W1-ext completed; W2 data eligible, training not started",
+  "source_gitlab_commit": "9b0cafc80adc205ffc931bcc0ece55df23f19879",
+  "runtime_generation_source": "byte-frozen W1 donor; same model/environment/dependencies as W1",
+  "source_commit_role": "post-run archive of operators, results and handoff",
+  "public_repository": "https://github.com/wwwloewww/trace_base",
+  "public_files_sha256": {
+    "reports/webshop_stage1_ext_results.md": "36a9399af0b0f17f692412cf7550d8882d8bddb41d690a7585c744412316e066",
+    "scripts/nebula/prepare_webshop_ext.py": "6550531f48b0badaa9cb46d324d4c5b5ec7d10eaf11e8bd156c5cbf41629da54",
+    "scripts/nebula/submit_webshop_ext.py": "ba2bddfa883dd59f4108d2e61bd197473169a093d90f821e03257ac323ba1e7d",
+    "scripts/collect_webshop_ext.py": "6568b566c32fb51359dd2849002c628e6be8405cac3e3600fd238758d7b55ab6",
+    "scripts/assemble_webshop_ext.py": "a9cd04bf87b8cdd49165eb4f8c6590979dda86f6052650306ea87eca53346e89",
+    "scripts/finalize_webshop_ext.py": "b37192b825265e6902023820313a2873af51247eca8fa4dda929ff34809d2c79",
+    "evidence/webshop/stage1_ext/asset-verification.json": "8f656b9cb1de4be259d1f5118503d79cfba5136a15a698aedbd80b4482c03de7",
+    "evidence/webshop/stage1_ext/cohort-results.json": "43b7904cfc48ab282ae396acfa5ebb9cab2f0d06abd627e590ea10e8e9e9be73",
+    "evidence/webshop/stage1_ext/cohort.json": "097dc0abeb1fa6950de605cda766b080691439d3cda36b3e98d635b399f22123",
+    "evidence/webshop/stage1_ext/execution-summary.json": "7062df418ee329ec0af67774e2dac2c74466e4a97e359d932c9652b66acd268b",
+    "evidence/webshop/stage1_ext/gates.json": "49ea41c005377611c2e19291dcf874eab9b61bdd7544119bee9b8776ccdf6d4d",
+    "evidence/webshop/stage1_ext/local-checks.json": "2c07bdd85bba86425ad09110bd9222ed5bb6d59a018c496498dd0808cc538d8b",
+    "evidence/webshop/stage1_ext/old-pool-immutability.json": "fe383d3bd94631e5acd4d6f4098039b4d878218064d1909d9e47b623fea854be",
+    "evidence/webshop/stage1_ext/peak-concurrency.json": "432a1234cda418048a7c070ac597d1429a491312a45e584f565d06e87ed172eb",
+    "evidence/webshop/stage1_ext/pool-summary.json": "7d70e707c6efbbd0b6663b265a5079149b8bb78e865aa538c15bd27a8d40642b",
+    "evidence/webshop/stage1_ext/progress.json": "635b3fd5a0e384aad95eb261c133ff3fa73e19f341766cdebee62c8138aa1074",
+    "evidence/webshop/stage1_ext/queue-audit.json": "04b68190f66948bbe7049f7bfa9d12d4fee907f31948184b47bd206ba4683e69",
+    "evidence/webshop/stage1_ext/schedule-audit.json": "d2ceef063c222cc3ff2f5ee014be8eb2423225d0a2f06038f0f5fefc9dc48a74",
+    "evidence/webshop/stage1_ext/submission-summary.json": "55b06dd4f1f176f9d7352cb1ae23e5c966edea4e4e736ea449775b39b2bfa957",
+    "README.md": "869eaf572ac10a195e0f2c81501077b9b5d1c18309d36de96bbfae3b3fc6b683",
+    "docs/HANDOFF.md": "3b9d90341ce7d6f6e227edb51778dba2d27de329368ef16704ae6a7669d0f616",
+    "evidence/webshop/stage1_ext/frozen-pool-files.json": "1c82891524278ee555e2a45181c5e1c999fe13fd943721ffbf4d3328d0c8373b"
+  },
+  "private_scope_omitted": [
+    "raw trajectories",
+    "training pools",
+    "private storage connection records",
+    "sealed test data",
+    "credentials",
+    "weights"
+  ],
+  "dev_rerun": false,
+  "training_started": false,
+  "remote_jobs_terminal": true
+}

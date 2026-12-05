@@ -1,0 +1,13 @@
+{
+  "stage": "WebShop W1-ext",
+  "status": "completed",
+  "new_train_tasks_completed": 1200,
+  "combined_train_tasks": 1400,
+  "combined_wake": 188,
+  "combined_dorm": 188,
+  "w2_data_eligible": true,
+  "training_started": false,
+  "dev_rerun": false,
+  "test_sessions_opened": 0,
+  "all_remote_jobs_terminal": true
+}

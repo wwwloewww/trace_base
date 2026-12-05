@@ -1,0 +1,16 @@
+{
+  "jobs": 36,
+  "gpu_actors": 280,
+  "tasks": 1200,
+  "tasks_per_actor": [
+    4,
+    5
+  ],
+  "dev_tasks": 0,
+  "training_started": false,
+  "all_submitted": true,
+  "actual_submitted_gpu_by_pool": {
+    "queuing": 268,
+    "instant": 12
+  }
+}

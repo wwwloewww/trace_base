@@ -1,0 +1,12 @@
+{
+  "new_train_count": 1200,
+  "old_train_count": 200,
+  "combined_count": 1400,
+  "new_old_intersection": 0,
+  "new_dev_intersection": 0,
+  "new_test_intersection": 0,
+  "queue_sha256": "981672e5fb2c94995ad6aa69bb3ac7d33b2d7c06fdb384d2f3f6a29389223688",
+  "new_ids_sha256": "07e777e15622c8c37cdafdbd3f082c8e8b00241ac7bc28880249021439cddb35",
+  "population_order": "original frozen manifest train ID order, excluding W1 cohort",
+  "seed": 17
+}

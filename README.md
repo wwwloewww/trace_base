@@ -1,8 +1,20 @@
 # TRACE Base · Agent 能力缺失诊断与自迭代
 
-本项目研究如何让冻结的 Agent 基座从失败交互中学习局部修正，并通过函数级休眠锚定保留正常状态下的原有行为。ALFWorld 正式封口，Retail 暂停；WebShop W1 已完成，W2 因严格翻盘池不足未放行。
+## 最新状态：WebShop W1-ext 完成，W2 数据门槛通过（2026-12-06）
 
-## 最新状态：WebShop W1 已完成，W2 未放行（2026-12-06）
+**零训练，dev 未重跑，封存测试未触碰。** 新扩采 1,200 个 train 任务，累计 1,400 题；280 张 MI308X 常驻并行，全部作业已结束。
+
+- train 裸根成功 **60/1,400（4.29%）**，平均 score **0.205190**；138 个任务严格翻盘。
+- 合并冻结 **wake / dorm = 188 / 188**，严格入池、分层锚定和零泄漏检查通过。
+- wake 中 search 占 **40.96%**，Buy Now 修正 **0 条**；完整分布已记录。
+- **W2 数据门槛通过，按要求暂停，未启动 W2 训练。** dev 基线仍为 W1 归档的 **5/100**。
+- ALFWorld 阶段保持正式封口，Retail 保持暂停。
+
+[W1-ext 报告](reports/webshop_stage1_ext_results.md) · [门控](evidence/webshop/stage1_ext/gates.json) · [接手文档](docs/HANDOFF.md)
+
+本项目研究如何让冻结的 Agent 基座从失败交互中学习局部修正，并通过函数级休眠锚定保留正常状态下的原有行为。ALFWorld 正式封口，Retail 暂停；WebShop W1-ext 已完成，188/188 合并池达到 W2 数据门槛，尚未训练。
+
+## 已归档：WebShop W1 初始阶段（2026-12-06）
 
 **ALFWorld 阶段正式封口；Retail Stage 4-a 保持暂停。** WebShop W1 完成纯本地确定性环境、100 局 dev 裸基线与 200 个 train 任务的回滚采集，全程零训练、零百炼 API 调用。
 

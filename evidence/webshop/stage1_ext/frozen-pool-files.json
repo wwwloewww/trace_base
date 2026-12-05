@@ -1,0 +1,18 @@
+{
+  "full_remote_readback_verified": true,
+  "connection_details": "retained in authorized source repository",
+  "files": {
+    "wake.jsonl": {
+      "sha256": "101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680",
+      "size": 1545004
+    },
+    "dorm.jsonl": {
+      "sha256": "c0884831a65de4c9a16ceaece70d80bff82b1bd954c85296de0736133bc9f6f4",
+      "size": 1565116
+    },
+    "summary.json": {
+      "sha256": "7d70e707c6efbbd0b6663b265a5079149b8bb78e865aa538c15bd27a8d40642b",
+      "size": 1341
+    }
+  }
+}

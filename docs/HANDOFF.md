@@ -1,6 +1,20 @@
-> 当前状态（2026-12-06）：ALFWorld 正式封口；Retail 暂停；WebShop W1 已完成，严格 wake 仅 19 条，W2 不放行。任务全部结束，当前暂停，不启动下一轮实验。
+> 当前状态（2026-12-06）：WebShop W1-ext 已完成，累计 1,400 题，wake/dorm 188/188，W2 数据门槛通过。全部扩采任务结束，当前暂停，未启动训练；ALFWorld 封口、Retail 暂停与测试封存保持不变。
 
 # 实验接手说明
+
+## WebShop W1-ext 接手入口
+
+在完全相同的 W1 协议下，从原 train 池排除已采 200 题后按 seed 17 固定扩采 1,200 题。280 张 MI308X 常驻、每卡连续 4–5 题；36 个作业全部 FINISHED，OSS 输出完整取回。没有重跑 dev，没有修改旧原始记录。
+
+累计 train 根成功 **60/1,400（4.29%）**，平均连续得分 **0.205190**，138 个原失败任务严格翻盘。228 条原始候选按相同规则去重为 **188 条 wake**，从 1,550 个正常延续状态分层抽取 **188 条 dorm**。旧 19 条 wake 全部保留；dorm 从全部成功轨迹重新均衡抽样，原小池文件不变。
+
+wake 中 search 为 **77/188（40.96%）**，Back/Next/Prev 为 **23/188（12.23%）**，Buy Now 为 **0**；dorm 六类各 31–32 条，购买锚点 32 条。该偏斜是后续实验的已知数据条件，不能当作已训练收益。
+
+**W2 数据门槛已通过，当前仍暂停，不自动启动 W2。** 后续只有用户另行要求才启动；届时使用 `runs/webshop/stage1_ext_collect/frozen-pools/` 的新 188/188 池与 W1 原 dev 基线 5/100。不得误用旧 19/19 小池，不打开 WebShop test 或 Retail 独立测试。
+
+[扩采报告](../reports/webshop_stage1_ext_results.md) · [池汇总](../evidence/webshop/stage1_ext/pool-summary.json) · [门控](../evidence/webshop/stage1_ext/gates.json) · [执行来源](../evidence/webshop/stage1_ext/execution-summary.json)。冻结对象在授权源仓的 `frozen-pools-oss.json`；公开快照不含原始提示和训练池。
+
+以下 W1 内容是扩采前的历史归档，旧 19/19 门槛失败状态仅适用于原始 200 题阶段。
 
 ## WebShop W1 接手入口
 

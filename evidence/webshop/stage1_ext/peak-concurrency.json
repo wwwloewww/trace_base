@@ -1,0 +1,6 @@
+{
+  "observed_running_jobs": 36,
+  "observed_running_gpus": 280,
+  "source_snapshot_sha256": "035fdd2aeb8997fde174b737a7ab77d2eb332eb84c610be1ac1965cbea5f7fff",
+  "snapshot_time_utc": "2026-12-05T16:47:19.250130+00:00"
+}

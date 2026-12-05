@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "wake": "05281abff07b3a6bb3270bc4ca0b88704c45dc77f21d95e2e03fbdd46db055e5",
+    "dorm": "5b6e1532b4c72df71e7862678748669f44ae116ba6c4ca4890fda4616bc4c9ab"
+  },
+  "old_train_records_verified": 200,
+  "dev_rerun": false,
+  "old_records_modified": false
+}

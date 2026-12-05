@@ -1,0 +1,13 @@
+{
+  "unit_command": ".venv/bin/python -m unittest tests.test_webshop_env tests.test_webshop_pools",
+  "tests_run": 5,
+  "failures": 0,
+  "new_scripts_compile": true,
+  "source_sha256": {
+    "scripts/nebula/prepare_webshop_ext.py": "e8db9c4a2f93bd1068ac6b8e1d327edb0860389f59a94983deebcac7c0e22c26",
+    "scripts/nebula/submit_webshop_ext.py": "8d2bc7b80c92746d4f655bc2fb70a8e2150c8eae9daf89516af9b68df9061b85",
+    "scripts/collect_webshop_ext.py": "6568b566c32fb51359dd2849002c628e6be8405cac3e3600fd238758d7b55ab6",
+    "scripts/assemble_webshop_ext.py": "a9cd04bf87b8cdd49165eb4f8c6590979dda86f6052650306ea87eca53346e89",
+    "scripts/finalize_webshop_ext.py": "2877ba17357cfde1fd9136466f5ddbe932274a2aea43c724c16fe2236fb074f6"
+  }
+}
