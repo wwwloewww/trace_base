@@ -1,0 +1,272 @@
+{
+  "m2": {
+    "eligible": false,
+    "gate_checks": {
+      "legality": true,
+      "wake_kl": false,
+      "dorm_kl": true,
+      "gradient": true,
+      "empty": true
+    },
+    "scores": {
+      "samples": 288,
+      "legal": 260,
+      "legal_rate": 0.9027777777777778,
+      "last_four_wake_kl": 0.28492095321416855,
+      "last_four_dorm_kl": 0.06650801654905081,
+      "peak_gradient": 1.3669624328613281,
+      "empty_completions": 0,
+      "samples_by_stream": {
+        "round2": 72,
+        "replay": 72,
+        "dorm": 144
+      },
+      "verbs": {
+        "go": 125,
+        "open": 12,
+        "examine": 19,
+        "take": 25,
+        "put": 22,
+        "inventory": 10,
+        "heat": 24,
+        "look": 10,
+        "clean": 16,
+        "cool": 12,
+        "close": 10,
+        "microphone": 1,
+        "and": 1,
+        "(none)": 1
+      }
+    },
+    "config": {
+      "ema_alpha": 0.0,
+      "loss": "forward_kl",
+      "skip_tokens": 0,
+      "cold_start_valid": null,
+      "cold_start_draws": 0,
+      "world_size": 8,
+      "learning_rate": 0.0005,
+      "epochs": 1,
+      "seed": 17,
+      "mode": "no-think",
+      "examples": 98,
+      "updates": 36,
+      "carrier": "kv-residual",
+      "family": null,
+      "slots": 32,
+      "lambda_dorm": 0,
+      "layers": 36,
+      "teacher": "frozen_bare",
+      "warmup_steps": 4,
+      "min_lr_ratio": 0.1,
+      "checkpoint_steps": [
+        18,
+        36
+      ],
+      "input_sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+      "parent_kv_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "initial_cache_exact_parent": true,
+      "prefix_init_shape": [
+        36,
+        8,
+        32,
+        128
+      ],
+      "trainable_parameters": 2359296,
+      "steps_per_epoch": 36,
+      "gradient_clip": 1.0,
+      "anchor_examples": 182,
+      "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+      "wake_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dorm_ranks": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "replay_examples": 182,
+      "replay_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+      "round2_ranks": [
+        0,
+        1
+      ],
+      "replay_ranks": [
+        2,
+        3
+      ]
+    },
+    "checkpoints": {
+      "18": {
+        "sha256": "a4457614a156cadd481e4b9959894d64c76054d423e07dc2606aadafe7a53b96",
+        "size": 4718760,
+        "rollback": {
+          "bitwise_verified": true,
+          "exception_elements": {
+            "keys": 0,
+            "values": 0
+          },
+          "rollback_sha256": "97d9cf5a2ae4d4665dc40f0961c2370cf44e1ca5066852db12196943ae45474a",
+          "restored_file_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+          "parent_tensor_sha256": "394179a55584b48adea0e67bc20ef34191fd55dc608fe22e776b964865338e05"
+        }
+      },
+      "36": {
+        "sha256": "72f2d199abd4fd2044594c5c978fbd4647358be8556f33f695f1b5cf664f575c",
+        "size": 4718760,
+        "rollback": {
+          "bitwise_verified": true,
+          "exception_elements": {
+            "keys": 0,
+            "values": 0
+          },
+          "rollback_sha256": "edc6a35a2c2c49a3036487a13b47de258150eae321d4703e5d5737985e1fa3e1",
+          "restored_file_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+          "parent_tensor_sha256": "394179a55584b48adea0e67bc20ef34191fd55dc608fe22e776b964865338e05"
+        }
+      }
+    },
+    "schedule_verified": true,
+    "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0"
+  },
+  "pooled": {
+    "eligible": true,
+    "gate_checks": {
+      "legality": true,
+      "wake_kl": true,
+      "dorm_kl": true,
+      "gradient": true,
+      "empty": true
+    },
+    "scores": {
+      "samples": 656,
+      "legal": 615,
+      "legal_rate": 0.9375,
+      "last_four_wake_kl": 0.10636868420988321,
+      "last_four_dorm_kl": 0.06806477066129446,
+      "peak_gradient": 2.618454694747925,
+      "empty_completions": 0,
+      "samples_by_stream": {
+        "wake": 328,
+        "dorm": 328
+      },
+      "verbs": {
+        "go": 284,
+        "take": 65,
+        "heat": 34,
+        "examine": 52,
+        "look": 27,
+        "inventory": 20,
+        "put": 48,
+        "open": 37,
+        "(none)": 8,
+        "clean": 35,
+        "character": 1,
+        "cool": 24,
+        "close": 20,
+        "goto": 1
+      }
+    },
+    "config": {
+      "ema_alpha": 0.0,
+      "loss": "forward_kl",
+      "skip_tokens": 0,
+      "cold_start_valid": null,
+      "cold_start_draws": 0,
+      "world_size": 8,
+      "learning_rate": 0.002,
+      "epochs": 2,
+      "seed": 17,
+      "mode": "no-think",
+      "examples": 280,
+      "updates": 82,
+      "carrier": "kv-residual",
+      "family": null,
+      "slots": 32,
+      "lambda_dorm": 0,
+      "layers": 36,
+      "teacher": "frozen_bare",
+      "warmup_steps": 4,
+      "min_lr_ratio": 0.1,
+      "checkpoint_steps": [
+        70,
+        82
+      ],
+      "input_sha256": "1ebe249bba876a3b6073ba8926716b0ee31a84c95074b3c36830acebe14e9a3c",
+      "prefix_init_text": "<|im_start|>user\nComplete the household task.\nRecent steps: none.\nCurrent observation: you are in a room.\nAvailable commands: listed in each state.<|im_end|>\n",
+      "prefix_init_token_ids": [
+        151644,
+        872,
+        198,
+        12548,
+        279,
+        13732,
+        3383,
+        624,
+        25140,
+        7354,
+        25,
+        6857,
+        624,
+        5405,
+        21930,
+        25,
+        498,
+        525,
+        304,
+        264,
+        3054,
+        624,
+        16485,
+        11293,
+        25,
+        10007,
+        304,
+        1817,
+        1584,
+        13,
+        151645,
+        198
+      ],
+      "prefix_init_shape": [
+        36,
+        8,
+        32,
+        128
+      ],
+      "trainable_parameters": 2359296,
+      "steps_per_epoch": 70,
+      "gradient_clip": 1.0,
+      "anchor_examples": 182,
+      "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+      "wake_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dorm_ranks": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "checkpoints": {
+      "70": {
+        "sha256": "f6b4677bf76dae2a7ebdcf22fce2b91fd84be5919d194e77207befbc1c1340ac",
+        "size": 4718760
+      },
+      "82": {
+        "sha256": "d6cd7f33960f2d9bfba088a00f1d7c6c12ccd3e22aa7f3bde999946fc2094aec",
+        "size": 4718760
+      }
+    },
+    "schedule_verified": true,
+    "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0"
+  }
+}
