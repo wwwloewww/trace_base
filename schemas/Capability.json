@@ -1,0 +1,126 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "mock": {
+      "title": "Mock",
+      "type": "boolean"
+    },
+    "capability_id": {
+      "minLength": 1,
+      "title": "Capability Id",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "definition": {
+      "minLength": 1,
+      "title": "Definition",
+      "type": "string"
+    },
+    "discovery_version": {
+      "title": "Discovery Version",
+      "type": "string"
+    },
+    "diagnostic_student_id": {
+      "title": "Diagnostic Student Id",
+      "type": "string"
+    },
+    "diagnostic_module_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Diagnostic Module Ids",
+      "type": "array"
+    },
+    "evidence_task_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Task Ids",
+      "type": "array"
+    },
+    "evidence_trajectory_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Trajectory Ids",
+      "type": "array"
+    },
+    "label_run_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Label Run Ids",
+      "type": "array"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Coverage"
+    },
+    "contrastive_gap": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Contrastive Gap"
+    },
+    "consistency_count": {
+      "minimum": 0,
+      "title": "Consistency Count",
+      "type": "integer"
+    },
+    "selection_status": {
+      "enum": [
+        "candidate",
+        "selected",
+        "rejected",
+        "insufficient_evidence"
+      ],
+      "title": "Selection Status",
+      "type": "string"
+    },
+    "selection_reason": {
+      "title": "Selection Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "mock",
+    "capability_id",
+    "name",
+    "definition",
+    "discovery_version",
+    "diagnostic_student_id",
+    "diagnostic_module_ids",
+    "evidence_task_ids",
+    "evidence_trajectory_ids",
+    "label_run_ids",
+    "coverage",
+    "contrastive_gap",
+    "consistency_count",
+    "selection_status",
+    "selection_reason"
+  ],
+  "title": "Capability",
+  "type": "object"
+}

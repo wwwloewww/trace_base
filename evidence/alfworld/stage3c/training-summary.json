@@ -1,0 +1,119 @@
+{
+  "eligible": false,
+  "gate_checks": {
+    "legality": false,
+    "wake_kl": false,
+    "dorm_kl": true
+  },
+  "config": {
+    "ema_alpha": 0.0,
+    "loss": "forward_kl",
+    "skip_tokens": 0,
+    "cold_start_valid": null,
+    "cold_start_draws": 0,
+    "world_size": 8,
+    "learning_rate": 0.001,
+    "epochs": 1,
+    "seed": 17,
+    "mode": "no-think",
+    "examples": 98,
+    "updates": 36,
+    "carrier": "kv-residual",
+    "family": null,
+    "slots": 32,
+    "lambda_dorm": 0,
+    "layers": 36,
+    "teacher": "frozen_bare",
+    "warmup_steps": 4,
+    "min_lr_ratio": 0.1,
+    "checkpoint_steps": [
+      18,
+      36
+    ],
+    "input_sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+    "parent_kv_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+    "initial_cache_exact_parent": true,
+    "prefix_init_shape": [
+      36,
+      8,
+      32,
+      128
+    ],
+    "trainable_parameters": 2359296,
+    "steps_per_epoch": 36,
+    "gradient_clip": 1.0,
+    "anchor_examples": 182,
+    "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+    "wake_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "dorm_ranks": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "replay_examples": 182,
+    "replay_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+    "round2_ranks": [
+      0,
+      1
+    ],
+    "replay_ranks": [
+      2,
+      3
+    ]
+  },
+  "checkpoints": {
+    "18": {
+      "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3c/train-m2/w00/retrieved/output/smoke/kv-prefix-step-000018.safetensors",
+      "size": 4718760,
+      "sha256": "f4bfe6a67ec741793f3b079e16db3260053fdaf6abe5d077d35899b40fe254c7",
+      "learned_delta_sha256": "cf8a65412525fb46e39d3545c378d042e080467fc4b40bbc0b7305e87e07f24d",
+      "rollback": {
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3c/m2-step-18-rollback.safetensors",
+        "sha256": "ae19221587342b32850871764a5bcb27cedc65572c6510806a1d5e29b6b76fc5",
+        "exception_elements": {
+          "keys": 0,
+          "values": 0
+        },
+        "bitwise_verified": true
+      }
+    },
+    "36": {
+      "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3c/train-m2/w00/retrieved/output/smoke/kv-prefix-step-000036.safetensors",
+      "size": 4718760,
+      "sha256": "6714170fb2cf5ba896be256c64de30031bd0d31ec82f6015cc6604f7f6cba874",
+      "learned_delta_sha256": "d0e95e504c8277505d1d174e7f355c549f4d97561a346a9807a5783d76a7410f",
+      "rollback": {
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3c/m2-step-36-rollback.safetensors",
+        "sha256": "e2e832b9a843693807ec62f7ce40f337a1c98a4d53c92bb35c9f1623caaa887b",
+        "exception_elements": {
+          "keys": 0,
+          "values": 0
+        },
+        "bitwise_verified": true
+      }
+    }
+  },
+  "online_legal": [
+    259,
+    288
+  ],
+  "last_four_wake_kl": 0.2717883102595806,
+  "last_four_dorm_kl": 0.05984359607100487,
+  "valid_by_source": {
+    "round2": 64,
+    "replay": 66,
+    "anchor": 129
+  },
+  "peak_gradient": 1.3029570579528809,
+  "samples_by_source": {
+    "round2": 72,
+    "replay": 72,
+    "anchor": 144
+  }
+}

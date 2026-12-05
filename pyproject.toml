@@ -1,0 +1,32 @@
+[project]
+name = "trace-base"
+version = "0.1.0"
+description = "Capability diagnosis and frozen-student soft-prompt distillation"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.12,<3"]
+
+[project.optional-dependencies]
+benchmark = ["tau2"]
+training = ["torch>=2.6,<2.7", "transformers>=4.51,<4.58", "safetensors>=0.5,<1"]
+infrastructure = ["oss2>=2.19,<3"]
+analysis = [
+    "matplotlib>=3.11,<3.12",
+]
+
+[tool.uv.sources]
+tau2 = { git = "https://github.com/sierra-research/tau2-bench.git", rev = "768f3d8fe8528b4f32a5096f9ed008ae50f48ead" }
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[project.scripts]
+trace-base = "trace_base.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trace_base", "src/dormant_kv"]

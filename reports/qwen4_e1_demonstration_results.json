@@ -1,0 +1,39 @@
+{
+  "scope": "E1_generic_demonstration_collection_not_student_training",
+  "batch_id": "qwen4-goal-e1-v1",
+  "generic_control": true,
+  "reference_package": "qwen4-goal-continuation-a2:v1",
+  "reference_note": "Package and behavior rules used only for admission; no knowledge package supplied to B. A2 is not a trained winner.",
+  "scheduled": 108,
+  "completed": 108,
+  "terminations": {
+    "agent_error": 4,
+    "user_stop": 103,
+    "max_steps": 1
+  },
+  "native_reward_one": 72,
+  "behavior_valid": 107,
+  "behavior_invalid_episode_ids": [
+    "qwen4-goal-e1-v1-t23-s101"
+  ],
+  "accepted_demonstrations": 0,
+  "unique_tasks": 0,
+  "admission_status": "insufficient_demonstrations",
+  "rejection_reason_counts": {
+    "target_behavior_missing": 100,
+    "outside_matched_training_pool": 80,
+    "benchmark_not_successful": 36,
+    "invalid_behavior_or_trajectory": 1,
+    "incomplete_or_error_episode": 5
+  },
+  "admission_report": "runs/qwen4-xhigh-v1/admission-e1-v1-final/admission.json",
+  "oss_archive": {
+    "batch_id": "qwen4-goal-e1-v1",
+    "archive": "runs/qwen4-xhigh-v1/collection-archives/qwen4-goal-e1-v1.tgz",
+    "archive_sha256": "ef4a6944d0e38aa4f5de1bc753dabfb5273a35608c293ee3f8a620f65a7cd881",
+    "file_count": 217,
+    "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/teacher-collections/qwen4-goal-e1-v1/ef4a6944d0e38aa4f5de1bc753dabfb5273a35608c293ee3f8a620f65a7cd881.tgz",
+    "status": "uploaded_and_full_readback_verified",
+    "readback": "runs/qwen4-xhigh-v1/collection-archives/qwen4-goal-e1-v1-readback.tgz"
+  }
+}

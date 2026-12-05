@@ -1,0 +1,977 @@
+{
+  "scope": "D5 initial on-policy student rollouts; no validation/test supervision",
+  "episodes": [
+    {
+      "episode_id": "diag-d5-rollout-t6-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "6",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t6-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "6",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t7-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "7",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t7-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "7",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t8-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "8",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t8-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "8",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t10-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "10",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t10-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "10",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t11-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "11",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t11-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "11",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t13-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "13",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t13-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "13",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t14-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "14",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t14-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "14",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t19-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "19",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t19-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "19",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t20-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "20",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t20-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "20",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t21-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "21",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t21-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "21",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t22-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "22",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t22-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "22",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t23-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "23",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t23-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "23",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t24-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "24",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t24-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "24",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t34-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "34",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t34-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "34",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t35-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "35",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t35-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "35",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t37-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "37",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t37-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "37",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t41-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "41",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t41-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "41",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t43-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "43",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t43-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "43",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t46-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "46",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t46-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "46",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t47-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "47",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t47-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "47",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t48-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "48",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t48-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "48",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t50-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "50",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t50-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "50",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t54-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "54",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t54-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "54",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t57-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "57",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t57-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "57",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t58-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "58",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t58-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "58",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t59-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "59",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t59-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "59",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t63-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "63",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t63-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "63",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t66-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "66",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t66-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "66",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t67-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "67",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t67-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "67",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t69-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "69",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t69-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "69",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t72-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "72",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t72-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "72",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t73-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "73",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t73-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "73",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t75-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "75",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t75-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "75",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t76-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "76",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t76-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "76",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t78-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "78",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t78-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "78",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t81-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "81",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t81-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "81",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t82-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "82",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t82-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "82",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t83-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "83",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t83-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "83",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t84-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "84",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t84-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "84",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t85-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "85",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t85-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "85",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t87-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "87",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t87-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "87",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t88-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "88",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t88-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "88",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t89-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "89",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t89-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "89",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t91-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "91",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t91-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "91",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t92-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "92",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t92-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "92",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t93-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "93",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t93-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "93",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t95-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "95",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t95-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "95",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t96-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "96",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t96-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "96",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t106-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "106",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t106-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "106",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t107-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "107",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t107-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "107",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t109-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "109",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t109-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "109",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t110-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "110",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t110-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "110",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t112-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "112",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t112-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "112",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t113-s101",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "113",
+      "seed": 101,
+      "split": "train_demo",
+      "arm": "bare"
+    },
+    {
+      "episode_id": "diag-d5-rollout-t113-s102",
+      "configuration": "D5-ROLLOUT",
+      "replicate": "A",
+      "task_id": "113",
+      "seed": 102,
+      "split": "train_demo",
+      "arm": "bare"
+    }
+  ]
+}

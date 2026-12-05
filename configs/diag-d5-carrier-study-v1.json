@@ -1,0 +1,58 @@
+{
+  "stage": "D5 Skill A carrier selection",
+  "status": "budget_frozen_before_formal_training; dataset_pending_final_verification",
+  "carriers": [
+    "soft_prompt",
+    "kv_prefix",
+    "lora"
+  ],
+  "anchor_weights": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "seed": 17,
+  "optimizer": "AdamW",
+  "learning_rate": {
+    "soft_prompt": 0.003,
+    "kv_prefix": 0.003,
+    "lora": 0.0001
+  },
+  "weight_decay": 0.01,
+  "gradient_clip_norm": 1.0,
+  "max_steps": 30,
+  "checkpoint_interval": 10,
+  "stop_after_steps_per_segment": 10,
+  "batch_per_population": 8,
+  "sampling": "with replacement; identical step-indexed RNG across carriers and positive anchor weights",
+  "microbatch": 1,
+  "gradient_checkpointing": true,
+  "training_backend": "math",
+  "evaluation_backend": "math",
+  "data": {
+    "failure": "all individually accepted original teacher-full-32b-v1 Skill A outputs; immutable index required before start",
+    "anchor": "186 accepted anchors-final-v1",
+    "recency_probe": "separate diagnostic; excluded from this study",
+    "independent_test": "forbidden"
+  },
+  "selection": {
+    "split": "validation",
+    "tasks": 20,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "cases_per_checkpoint": 60,
+    "metric": "task success count",
+    "patience": 2,
+    "checkpoint_tie": "earlier checkpoint",
+    "baseline": "MI308X Bare thinking 19/60",
+    "report_all_trials": true,
+    "claim": "development selection, not independent-test generalization"
+  },
+  "rationale": "Bound initial optimization to 240 failure and 240 anchor draws per configuration, with complete development checks every 80 draws per population; extend only as a separately declared follow-up, never silently after observing results.",
+  "parallelism": "single-node data parallel after verified gradient synchronization and resume; preserve global population batch8",
+  "target_gpus_per_configuration": 4,
+  "parallelism_activation": "user authorized immediate four-GPU formal submission without waiting for additional engineering validation; record resume or restart provenance"
+}

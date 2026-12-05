@@ -1,0 +1,32 @@
+{
+  "scope": "format_self_correction_engineering_validation_only",
+  "policy": "one_mixed_action_self_correction_v1",
+  "result": "not_sufficient_to_resolve_observed_protocol_errors",
+  "runs": [
+    {
+      "episode_id": "retail-format-task19-20261127",
+      "task_id": "19",
+      "termination": "agent_error",
+      "model_attempts": {
+        "agent": 5,
+        "user": 2
+      },
+      "format_correction_count": 1,
+      "report_sha256": "b9dd08119253f2daf29da0b00763ab692129d56c4b4b9e3da75e942465e596a9",
+      "admit_for_training": false
+    },
+    {
+      "episode_id": "retail-format-task6-20261127",
+      "task_id": "6",
+      "termination": "agent_error",
+      "model_attempts": {
+        "agent": 9,
+        "user": 5
+      },
+      "format_correction_count": 1,
+      "report_sha256": "a1e7f97b6dd8892036ae8836b9f1909d3698aba42a5ecafc2cff3e96e72a5d11",
+      "admit_for_training": false
+    }
+  ],
+  "research_result": false
+}

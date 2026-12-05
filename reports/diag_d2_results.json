@@ -1,0 +1,107 @@
+{
+  "scope": "20 validation tasks x 3 seeds; independent test untouched",
+  "arms": {
+    "D2-1": {
+      "successes": 14.0,
+      "n": 60,
+      "rate": 0.23333333333333334
+    },
+    "D2-2": {
+      "successes": 15.0,
+      "n": 60,
+      "rate": 0.25
+    },
+    "D2-4": {
+      "successes": 26.0,
+      "n": 60,
+      "rate": 0.43333333333333335
+    },
+    "D2-5": {
+      "successes": 22.0,
+      "n": 60,
+      "rate": 0.36666666666666664
+    }
+  },
+  "comparisons": {
+    "D2-2 vs D2-1": {
+      "right_wins": 4,
+      "right_losses": 3,
+      "ties": 53,
+      "paired_count": 60,
+      "independent_tasks": 20,
+      "right_minus_left": 0.016666666666666666,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "task_cluster_bootstrap_95_ci": [
+        -0.06666666666666667,
+        0.1
+      ],
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261202,
+      "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+    },
+    "D2-5 vs D2-4": {
+      "right_wins": 9,
+      "right_losses": 13,
+      "ties": 38,
+      "paired_count": 60,
+      "independent_tasks": 20,
+      "right_minus_left": -0.06666666666666667,
+      "mcnemar_exact_two_sided_p": 0.5234670639038086,
+      "task_cluster_bootstrap_95_ci": [
+        -0.23333333333333334,
+        0.1
+      ],
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261202,
+      "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+    },
+    "D2-4 vs D2-1": {
+      "right_wins": 17,
+      "right_losses": 5,
+      "ties": 38,
+      "paired_count": 60,
+      "independent_tasks": 20,
+      "right_minus_left": 0.2,
+      "mcnemar_exact_two_sided_p": 0.01690053939819336,
+      "task_cluster_bootstrap_95_ci": [
+        0.05,
+        0.36666666666666664
+      ],
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261202,
+      "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+    },
+    "D2-5 vs D2-2": {
+      "right_wins": 9,
+      "right_losses": 2,
+      "ties": 49,
+      "paired_count": 60,
+      "independent_tasks": 20,
+      "right_minus_left": 0.11666666666666665,
+      "mcnemar_exact_two_sided_p": 0.0654296875,
+      "task_cluster_bootstrap_95_ci": [
+        0.0,
+        0.2333333333333333
+      ],
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261202,
+      "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+    },
+    "D2-5 vs D2-1": {
+      "right_wins": 11,
+      "right_losses": 3,
+      "ties": 46,
+      "paired_count": 60,
+      "independent_tasks": 20,
+      "right_minus_left": 0.13333333333333333,
+      "mcnemar_exact_two_sided_p": 0.057373046875,
+      "task_cluster_bootstrap_95_ci": [
+        0.016666666666666666,
+        0.26666666666666666
+      ],
+      "bootstrap_draws": 20000,
+      "bootstrap_seed": 20261202,
+      "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+    }
+  }
+}

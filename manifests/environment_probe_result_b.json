@@ -1,0 +1,28 @@
+{
+  "task_id": 5137330,
+  "training_job_id": 4547253,
+  "fission_job_id": 21688500,
+  "platform_status": "FAILED",
+  "platform_start": "2026-11-26 19:41:02",
+  "platform_end": "2026-11-26 19:57:01",
+  "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/environment-probes/trace-env-20261126b.tgz",
+  "readback_bytes": 626,
+  "readback_sha256": "27f678072116a82c7648cdc9e5e2345aff7cd7701d992e3212c2440b89e04bbc",
+  "internal_manifest_verified": true,
+  "remote_full_sha_receipt_available": false,
+  "report": {
+    "kind": "cpu_environment_probe",
+    "research_result": false,
+    "gpu_allocated": false,
+    "status": "failed",
+    "worker": {
+      "returncode": 1,
+      "timed_out": false,
+      "worker_wall_seconds": 0.12033069133758545,
+      "timeout_seconds": 900,
+      "scope": "worker_process_group_not_platform_allocation_or_billing"
+    }
+  },
+  "failure_log": "Provide the reviewed uv 0.13.7 executable through TRACE_UV_BIN.",
+  "scope": "container_upload_and_cli_readback_verified_environment_preparation_failed"
+}

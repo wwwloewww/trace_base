@@ -1,0 +1,8 @@
+{
+  "status": "scoped_oss_restore_and_native_adapter_initialization_verified",
+  "benchmark_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "split_manifest_hash": "87b82eb905f2bcf68221bad381feeeea1953b569343ece416f6e9b45e796044f",
+  "file_count": 4,
+  "native_adapter_initialized": true,
+  "scope": "Mac restore path verification; no remote GPU, API calls, task execution or scores"
+}

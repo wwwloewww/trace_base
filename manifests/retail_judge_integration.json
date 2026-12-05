@@ -1,0 +1,19 @@
+{
+  "scope": "real_native_language_assertion_scoring_integration_not_learning",
+  "episode_id": "retail-json3-task19-20261127",
+  "task_id": "19",
+  "termination": "user_stop",
+  "reward": 0.0,
+  "judge_calls": 1,
+  "executor_identity": {
+    "model": "deepseek-v4.1-flash-1017",
+    "action_transport": "exclusive_json_v3_tool_array",
+    "input_admission_limit": 64000
+  },
+  "report_sha256": "00a961a50ea9211b6bb6f081a0ab2703f1772ec1baf51ef8fd6cf96adbf0e851",
+  "archive_sha256": "52b18913bc0c86c17600a253e78c7b485749c327b2e349a2ec21f2d0af0bc004",
+  "admit_as_successful_demo": false,
+  "monetary_accounting": "unknown_user_authorized",
+  "oss_cli_full_readback_verified": true,
+  "result_object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/integration/retail-judge-integration-20261127.tgz"
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "real_OSS_transport_with_fixture_actor_no_GPU_or_model_execution",
+  "run_id": "transport-fixture-941c9521fb07",
+  "request_sha256": "560a97518af48451aa2f7d53c8b14dc0ba50bbd05bee15b1e34d40125a931c9d",
+  "response_sha256": "c7e6ebbeca506fbcf831a10e4c694573b5e1f14ff4f3624511cdea3732efb339",
+  "request_object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/student-rpc/transport-fixture-941c9521fb07/request/000.json",
+  "response_object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/student-rpc/transport-fixture-941c9521fb07/response/000.json",
+  "exact_roundtrip_verified": true,
+  "api_credentials_transferred": false
+}

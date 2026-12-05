@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-27T04:12:26.903197+00:00",
+  "protocol": 2,
+  "scope": "real_oss_transport_with_fake_actor_no_gpu_no_api_no_benchmark",
+  "run_id": "transport-v2-fixture-c50b45ce6d1043bfb8ca87e0157fc80f",
+  "object_prefix": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/student-rpc/transport-v2-fixture-c50b45ce6d1043bfb8ca87e0157fc80f/",
+  "readiness_verified": true,
+  "stop_acknowledged": true,
+  "full_readbacks": [
+    {
+      "sequence": 0,
+      "operation": "generate",
+      "request_hash": "a7cfd5210f7e82b97859ddea2e3e36f8a0195f01e71ac180b6f03b25bc5a1f54",
+      "response_hash": "ff2a0a0b36a09d324e48ae91823e5c8fe3613d4efcb34e8e2e6416b39a3faa42"
+    },
+    {
+      "sequence": 1,
+      "operation": "stop",
+      "request_hash": "7835d81e604f0b033f54a43c423134ef88f6b4b1858d5d1fe2af19eefe0387ee",
+      "response_hash": "2b3df7bd411de9fd34249f4d47c577591b53316243abad827b97ad69ada803d8"
+    }
+  ]
+}

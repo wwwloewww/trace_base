@@ -1,0 +1,181 @@
+{
+  "scope": "offline_exact_failed_agent_request_reconstruction_no_API_calls",
+  "findings": [
+    {
+      "episode_id": "deepseek-goal-a1-v1-t20-s101",
+      "request_id": "deepseek-goal-a1-v1-t20-s101:agent:12",
+      "conservative_byte_bound": 65701,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a1-v1-t23-s102",
+      "request_id": "deepseek-goal-a1-v1-t23-s102:agent:10",
+      "conservative_byte_bound": 64676,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a1-v1-t54-s101",
+      "request_id": "deepseek-goal-a1-v1-t54-s101:agent:11",
+      "conservative_byte_bound": 64061,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a1-v1-t54-s102",
+      "request_id": "deepseek-goal-a1-v1-t54-s102:agent:12",
+      "conservative_byte_bound": 64008,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t20-s102",
+      "request_id": "deepseek-goal-a2-v1-t20-s102:agent:7",
+      "conservative_byte_bound": 64241,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t23-s101",
+      "request_id": "deepseek-goal-a2-v1-t23-s101:agent:10",
+      "conservative_byte_bound": 68866,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t21-s102",
+      "request_id": "deepseek-goal-a2-v1-t21-s102:agent:15",
+      "conservative_byte_bound": 64096,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t23-s102",
+      "request_id": "deepseek-goal-a2-v1-t23-s102:agent:14",
+      "conservative_byte_bound": 65135,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t37-s101",
+      "request_id": "deepseek-goal-a2-v1-t37-s101:agent:15",
+      "conservative_byte_bound": 64405,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t37-s102",
+      "request_id": "deepseek-goal-a2-v1-t37-s102:agent:12",
+      "conservative_byte_bound": 64967,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t35-s102",
+      "request_id": "deepseek-goal-a2-v1-t35-s102:agent:14",
+      "conservative_byte_bound": 64064,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t41-s101",
+      "request_id": "deepseek-goal-a2-v1-t41-s101:agent:12",
+      "conservative_byte_bound": 64282,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t54-s102",
+      "request_id": "deepseek-goal-a2-v1-t54-s102:agent:7",
+      "conservative_byte_bound": 64586,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t54-s101",
+      "request_id": "deepseek-goal-a2-v1-t54-s101:agent:9",
+      "conservative_byte_bound": 64154,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t58-s101",
+      "request_id": "deepseek-goal-a2-v1-t58-s101:agent:12",
+      "conservative_byte_bound": 65031,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t58-s102",
+      "request_id": "deepseek-goal-a2-v1-t58-s102:agent:10",
+      "conservative_byte_bound": 65080,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t72-s101",
+      "request_id": "deepseek-goal-a2-v1-t72-s101:agent:11",
+      "conservative_byte_bound": 64610,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t76-s101",
+      "request_id": "deepseek-goal-a2-v1-t76-s101:agent:12",
+      "conservative_byte_bound": 64961,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t76-s102",
+      "request_id": "deepseek-goal-a2-v1-t76-s102:agent:12",
+      "conservative_byte_bound": 64029,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t107-s102",
+      "request_id": "deepseek-goal-a2-v1-t107-s102:agent:13",
+      "conservative_byte_bound": 65711,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t112-s101",
+      "request_id": "deepseek-goal-a2-v1-t112-s101:agent:21",
+      "conservative_byte_bound": 65133,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    },
+    {
+      "episode_id": "deepseek-goal-a2-v1-t112-s102",
+      "request_id": "deepseek-goal-a2-v1-t112-s102:agent:27",
+      "conservative_byte_bound": 64186,
+      "input_limit": 64000,
+      "failure": "input_admission_exceeded_before_request",
+      "network_calls_in_reconstruction": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/assets/uv/2c9bdc4a872b60a93c5f26c0791089ea11585a4f9d3b3c017d78eb8487505e25/uv-linux.whl",
+  "sha256": "2c9bdc4a872b60a93c5f26c0791089ea11585a4f9d3b3c017d78eb8487505e25",
+  "bytes": 17202345,
+  "official_manifest": "manifests/uv_linux.json",
+  "full_oss_readback_verified": true,
+  "scope": "official_tool_asset_not_environment_installation_success"
+}

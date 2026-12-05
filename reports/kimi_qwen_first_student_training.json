@@ -1,0 +1,12 @@
+{
+  "training_job_id": 4560894,
+  "status": "training_completed_artifacts_verified",
+  "steps": 170,
+  "first_loss": 0.7216450917197097,
+  "last_loss": 0.42248271073185606,
+  "artifact_identity": "564c6d1985fcafed9446c55e8b9b139ee7bc81679904b39ec28799834b70c83d",
+  "prompt_sha256": "36c37b740fe0168a2015418e37e9040813a6b3a839c39b72d75c05f264cd7d72",
+  "online_validation": "not_started",
+  "result_directory": "/Users/example-user/Documents/agentrsi/trace_base/runs/kimi-from-qwen4-unlimited-v1/train-a100-s17-localfs-result",
+  "archive": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/prompt-training/trace-prompt-kimi-qwen-a1-s17-20261129-d.tgz"
+}

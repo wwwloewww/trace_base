@@ -1,0 +1,26 @@
+{
+  "split": "train",
+  "seed": 17,
+  "examples": 182,
+  "unique_task_ids": 94,
+  "source_cohorts": {
+    "Clean": {
+      "examples": 49,
+      "sha256": "73720a0b185a64bafe6d332bcbaf27bc930be489d23fae1adf798e62f7ef8ec9"
+    },
+    "Heat": {
+      "examples": 43,
+      "sha256": "b4a7b5693e1f2ece2ce254fae34e77d586c7c82d9adcb52c8ed216953bcee495"
+    },
+    "Cool": {
+      "examples": 47,
+      "sha256": "7d01847c994b6a377e2bcd2939cb23031697de17364bb822c7b5fb9822dfc6a7"
+    },
+    "PickTwo": {
+      "examples": 43,
+      "sha256": "0158dd6ae0f559b9482bfd6428fd45a702b84e17272e26d2f28fcd59060bba6f"
+    }
+  },
+  "input_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+  "family_field_removed": true
+}

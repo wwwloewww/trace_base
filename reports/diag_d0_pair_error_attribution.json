@@ -1,0 +1,3523 @@
+{
+  "scope": "D0-2 descriptive multi-label evidence, not causal attribution",
+  "limitations": [
+    "Novel IDs and mismatched write arguments are candidates for review, not proven hallucination or wrong intent.",
+    "Features overlap; totals do not sum to failure count.",
+    "Only persisted development evaluation checks used; no independent test accessed."
+  ],
+  "routes": {
+    "v1:qwen4": {
+      "complete_pairs": 60,
+      "counts": {
+        "regression": 13,
+        "regression:repeated_failed_tool_loop": 3,
+        "regression:missing_write_mutation": 4,
+        "improvement": 12,
+        "improvement:unmatched_write_args_candidate": 4,
+        "improvement:repeated_failed_tool_loop": 3,
+        "improvement:hallucinated_id_or_arg_candidate": 4,
+        "regression:unmatched_write_args_candidate": 5,
+        "improvement:missing_write_mutation": 1,
+        "regression:db_match_but_other_evaluation_failure": 1,
+        "regression:hallucinated_id_or_arg_candidate": 5
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t0-s101.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 9,
+                "call_message": 8
+              },
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              },
+              {
+                "message": 21,
+                "call_message": 20
+              },
+              {
+                "message": 23,
+                "call_message": 22
+              },
+              {
+                "message": 25,
+                "call_message": 24
+              },
+              {
+                "message": 27,
+                "call_message": 26
+              },
+              {
+                "message": 29,
+                "call_message": 28
+              },
+              {
+                "message": 31,
+                "call_message": 30
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 47,
+                "call_message": 46
+              },
+              {
+                "message": 49,
+                "call_message": 48
+              },
+              {
+                "message": 57,
+                "call_message": 56
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "0",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t0-s102.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "0",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t0-s103.json",
+          "features": {}
+        },
+        {
+          "task_id": "1",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t1-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t1-s103.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 23,
+                "call_message": 22
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "103",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t103-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 2,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 70,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 35,
+                "call_message": 34
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t15-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t15-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t15-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 24,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 26,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t16-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "16_6",
+                "tool": "cancel_pending_order"
+              },
+              {
+                "expected_action_id": "16_7",
+                "tool": "cancel_pending_order"
+              },
+              {
+                "expected_action_id": "16_8",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "2",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t2-s101.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 9,
+                "call_message": 8
+              },
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "2_11",
+                "tool": "return_delivered_order_items"
+              }
+            ],
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "2",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t2-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "2_11",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "25",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "25",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s103.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t29-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 18,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 22,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "29_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "3",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t3-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "product_id",
+                "value": "6086499569"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t30-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 2,
+                "argument": "order_id",
+                "value": "#W0000000"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t30-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t4-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 12,
+                "argument": "product_id",
+                "value": "6086499569"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t44-s103.json",
+          "features": {}
+        },
+        {
+          "task_id": "52",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t52-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 10,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 12,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 14,
+                "argument": "item_id",
+                "value": "1008292231"
+              },
+              {
+                "message": 16,
+                "argument": "product_id",
+                "value": "6086499569"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t80-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "80_0",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t80-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 10,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 12,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 14,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 16,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 18,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 20,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 22,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 24,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 26,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 28,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 30,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 32,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 34,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 36,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 38,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 40,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 42,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 44,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 46,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 48,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 50,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 52,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 54,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 56,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 58,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 60,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 62,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 64,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 66,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 68,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 70,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 72,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 74,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 76,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 78,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 80,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              },
+              {
+                "message": 21,
+                "call_message": 20
+              },
+              {
+                "message": 23,
+                "call_message": 22
+              },
+              {
+                "message": 25,
+                "call_message": 24
+              },
+              {
+                "message": 27,
+                "call_message": 26
+              },
+              {
+                "message": 29,
+                "call_message": 28
+              },
+              {
+                "message": 31,
+                "call_message": 30
+              },
+              {
+                "message": 33,
+                "call_message": 32
+              },
+              {
+                "message": 35,
+                "call_message": 34
+              },
+              {
+                "message": 37,
+                "call_message": 36
+              },
+              {
+                "message": 39,
+                "call_message": 38
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 47,
+                "call_message": 46
+              },
+              {
+                "message": 49,
+                "call_message": 48
+              },
+              {
+                "message": 51,
+                "call_message": 50
+              },
+              {
+                "message": 53,
+                "call_message": 52
+              },
+              {
+                "message": 55,
+                "call_message": 54
+              },
+              {
+                "message": 57,
+                "call_message": 56
+              },
+              {
+                "message": 59,
+                "call_message": 58
+              },
+              {
+                "message": 61,
+                "call_message": 60
+              },
+              {
+                "message": 63,
+                "call_message": 62
+              },
+              {
+                "message": 65,
+                "call_message": 64
+              },
+              {
+                "message": 67,
+                "call_message": 66
+              },
+              {
+                "message": 69,
+                "call_message": 68
+              },
+              {
+                "message": 71,
+                "call_message": 70
+              },
+              {
+                "message": 73,
+                "call_message": 72
+              },
+              {
+                "message": 75,
+                "call_message": 74
+              },
+              {
+                "message": 77,
+                "call_message": 76
+              },
+              {
+                "message": 79,
+                "call_message": 78
+              },
+              {
+                "message": 81,
+                "call_message": 80
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "99",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-prompt-t99-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 10,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 12,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 16,
+                "argument": "item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 16,
+                "argument": "item_ids",
+                "value": "1008292232"
+              },
+              {
+                "message": 16,
+                "argument": "new_item_ids",
+                "value": "1008292231"
+              },
+              {
+                "message": 16,
+                "argument": "new_item_ids",
+                "value": "1008292233"
+              },
+              {
+                "message": 22,
+                "argument": "item_ids",
+                "value": "5996159314"
+              },
+              {
+                "message": 22,
+                "argument": "new_item_ids",
+                "value": "5996159313"
+              },
+              {
+                "message": 22,
+                "argument": "new_item_ids",
+                "value": "5996159315"
+              },
+              {
+                "message": 28,
+                "argument": "item_ids",
+                "value": "5996159317"
+              },
+              {
+                "message": 28,
+                "argument": "new_item_ids",
+                "value": "5996159313"
+              },
+              {
+                "message": 28,
+                "argument": "new_item_ids",
+                "value": "5996159318"
+              },
+              {
+                "message": 34,
+                "argument": "item_ids",
+                "value": "5996159319"
+              },
+              {
+                "message": 34,
+                "argument": "new_item_ids",
+                "value": "5996159313"
+              },
+              {
+                "message": 34,
+                "argument": "new_item_ids",
+                "value": "5996159320"
+              },
+              {
+                "message": 44,
+                "argument": "new_item_ids",
+                "value": "7758198586"
+              },
+              {
+                "message": 44,
+                "argument": "new_item_ids",
+                "value": "4068787149"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "100_0",
+                "tool": "exchange_delivered_order_items"
+              },
+              {
+                "expected_action_id": "100_1",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v1:qwen38": {
+      "complete_pairs": 60,
+      "counts": {
+        "regression": 10,
+        "regression:missing_write_mutation": 2,
+        "regression:unmatched_write_args_candidate": 4,
+        "improvement": 8,
+        "improvement:hallucinated_id_or_arg_candidate": 5,
+        "improvement:unmatched_write_args_candidate": 4,
+        "improvement:repeated_failed_tool_loop": 2,
+        "regression:repeated_failed_tool_loop": 1,
+        "regression:db_match_but_other_evaluation_failure": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t0-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t1-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t104-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "105_1",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "105_3",
+                "tool": "modify_pending_order_items"
+              },
+              {
+                "expected_action_id": "action_1746656550382",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t104-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "15",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t15-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 24,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t15-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 16,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 18,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 51,
+                "call_message": 50
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t16-s101.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 25,
+                "call_message": 24
+              }
+            ],
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t16-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "16_8",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t29-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t29-s103.json",
+          "features": {}
+        },
+        {
+          "task_id": "30",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t30-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t30-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "31",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t31-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "4",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-prompt-t4-s102.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "4_12",
+                "tool": "modify_pending_order_items"
+              },
+              {
+                "expected_action_id": "4_13",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "52",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t52-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 26,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "52_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "52",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t52-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 26,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "52_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t80-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 10,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 12,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 14,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 16,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 18,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 20,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 22,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 24,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 26,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 28,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 30,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 32,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 34,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 36,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 38,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 40,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 42,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 44,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 46,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 48,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 50,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 52,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 54,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 56,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 58,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 60,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 62,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 64,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 66,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 68,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 70,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 72,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 74,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 76,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 78,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 80,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              },
+              {
+                "message": 21,
+                "call_message": 20
+              },
+              {
+                "message": 23,
+                "call_message": 22
+              },
+              {
+                "message": 25,
+                "call_message": 24
+              },
+              {
+                "message": 27,
+                "call_message": 26
+              },
+              {
+                "message": 29,
+                "call_message": 28
+              },
+              {
+                "message": 31,
+                "call_message": 30
+              },
+              {
+                "message": 33,
+                "call_message": 32
+              },
+              {
+                "message": 35,
+                "call_message": 34
+              },
+              {
+                "message": 37,
+                "call_message": 36
+              },
+              {
+                "message": 39,
+                "call_message": 38
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 47,
+                "call_message": 46
+              },
+              {
+                "message": 49,
+                "call_message": 48
+              },
+              {
+                "message": 51,
+                "call_message": 50
+              },
+              {
+                "message": 53,
+                "call_message": 52
+              },
+              {
+                "message": 55,
+                "call_message": 54
+              },
+              {
+                "message": 57,
+                "call_message": 56
+              },
+              {
+                "message": 59,
+                "call_message": 58
+              },
+              {
+                "message": 61,
+                "call_message": 60
+              },
+              {
+                "message": 63,
+                "call_message": 62
+              },
+              {
+                "message": 65,
+                "call_message": 64
+              },
+              {
+                "message": 67,
+                "call_message": 66
+              },
+              {
+                "message": 69,
+                "call_message": 68
+              },
+              {
+                "message": 71,
+                "call_message": 70
+              },
+              {
+                "message": 73,
+                "call_message": 72
+              },
+              {
+                "message": 75,
+                "call_message": 74
+              },
+              {
+                "message": 77,
+                "call_message": 76
+              },
+              {
+                "message": 79,
+                "call_message": 78
+              },
+              {
+                "message": 81,
+                "call_message": 80
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v1:deepseek": {
+      "complete_pairs": 60,
+      "counts": {
+        "regression": 16,
+        "regression:missing_write_mutation": 8,
+        "improvement": 7,
+        "improvement:hallucinated_id_or_arg_candidate": 3,
+        "improvement:missing_write_mutation": 3,
+        "regression:unmatched_write_args_candidate": 6,
+        "improvement:repeated_failed_tool_loop": 2,
+        "improvement:unmatched_write_args_candidate": 2,
+        "regression:db_match_but_other_evaluation_failure": 3,
+        "regression:hallucinated_id_or_arg_candidate": 4,
+        "regression:repeated_failed_tool_loop": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t0-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "0",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t0-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "0",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t0-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "103",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t103-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 18,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 30,
+                "argument": "item_ids",
+                "value": "4900661473"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "104_2",
+                "tool": "modify_pending_order_address"
+              },
+              {
+                "expected_action_id": "104_3",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t104-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "105_0",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "105_1",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "105_2",
+                "tool": "modify_pending_order_address"
+              },
+              {
+                "expected_action_id": "105_3",
+                "tool": "modify_pending_order_items"
+              },
+              {
+                "expected_action_id": "action_1746656550382",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t104-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "105_0",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "105_1",
+                "tool": "return_delivered_order_items"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "105_2",
+                "tool": "modify_pending_order_address"
+              },
+              {
+                "expected_action_id": "105_3",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t104-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "105_0",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "105_1",
+                "tool": "return_delivered_order_items"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "105_2",
+                "tool": "modify_pending_order_address"
+              },
+              {
+                "expected_action_id": "105_3",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t15-s102.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 9,
+                "call_message": 8
+              }
+            ],
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 32,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t16-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "16_6",
+                "tool": "cancel_pending_order"
+              },
+              {
+                "expected_action_id": "16_7",
+                "tool": "cancel_pending_order"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "16_8",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "25",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t25-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t29-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "29_4",
+                "tool": "exchange_delivered_order_items"
+              },
+              {
+                "expected_action_id": "29_5",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "3",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t3-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "30",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t30-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t30-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 2,
+                "argument": "order_id",
+                "value": "#W0000000"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "30_6",
+                "tool": "return_delivered_order_items"
+              },
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              },
+              {
+                "expected_action_id": "30_12",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t30-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_12",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t4-s101.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t4-s102.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t4-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 28,
+                "argument": "new_item_ids",
+                "value": "6124970213"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "4_12",
+                "tool": "modify_pending_order_items"
+              },
+              {
+                "expected_action_id": "4_13",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t44-s102.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t80-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 16,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 16,
+                "argument": "item_id",
+                "value": "1008292231"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "80_0",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t80-s103.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 37,
+                "call_message": 36
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 53,
+                "call_message": 52
+              }
+            ],
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 30,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 32,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 36,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 40,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 44,
+                "argument": "product_id",
+                "value": "6086499569"
+              },
+              {
+                "message": 52,
+                "argument": "product_id",
+                "value": "6086499569"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "99",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-prompt-t99-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 15,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 15,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 27,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 27,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "100_0",
+                "tool": "exchange_delivered_order_items"
+              },
+              {
+                "expected_action_id": "100_1",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v1:kimi": {
+      "complete_pairs": 60,
+      "counts": {
+        "improvement": 5,
+        "regression": 12,
+        "regression:unmatched_write_args_candidate": 5,
+        "improvement:unmatched_write_args_candidate": 3,
+        "regression:repeated_failed_tool_loop": 1,
+        "regression:missing_write_mutation": 3,
+        "regression:db_match_but_other_evaluation_failure": 1,
+        "improvement:hallucinated_id_or_arg_candidate": 2,
+        "improvement:repeated_failed_tool_loop": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-v1-bare-t0-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "1",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t1-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t1-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t1-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "104",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t104-s102.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 29,
+                "call_message": 28
+              },
+              {
+                "message": 31,
+                "call_message": 30
+              },
+              {
+                "message": 33,
+                "call_message": 32
+              },
+              {
+                "message": 35,
+                "call_message": 34
+              },
+              {
+                "message": 37,
+                "call_message": 36
+              },
+              {
+                "message": 39,
+                "call_message": 38
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 47,
+                "call_message": 46
+              },
+              {
+                "message": 49,
+                "call_message": 48
+              },
+              {
+                "message": 51,
+                "call_message": 50
+              },
+              {
+                "message": 53,
+                "call_message": 52
+              },
+              {
+                "message": 55,
+                "call_message": 54
+              },
+              {
+                "message": 57,
+                "call_message": 56
+              },
+              {
+                "message": 59,
+                "call_message": 58
+              },
+              {
+                "message": 61,
+                "call_message": 60
+              },
+              {
+                "message": 63,
+                "call_message": 62
+              },
+              {
+                "message": 65,
+                "call_message": 64
+              },
+              {
+                "message": 67,
+                "call_message": 66
+              },
+              {
+                "message": 69,
+                "call_message": 68
+              },
+              {
+                "message": 71,
+                "call_message": 70
+              },
+              {
+                "message": 73,
+                "call_message": 72
+              },
+              {
+                "message": 75,
+                "call_message": 74
+              },
+              {
+                "message": 77,
+                "call_message": 76
+              },
+              {
+                "message": 79,
+                "call_message": 78
+              },
+              {
+                "message": 81,
+                "call_message": 80
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t15-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t15-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t15-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "2",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t2-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "2_11",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "25",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t25-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "3",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t3-s101.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "30",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t30-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t44-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "44_4",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "52",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t52-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 28,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "52_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t80-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 10,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 12,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 14,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 16,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 18,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 20,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 22,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 24,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 26,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 28,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 30,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 32,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 34,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 36,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 38,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 40,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 42,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 44,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 46,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 48,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 50,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 52,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 54,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 56,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 58,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 60,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 62,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 64,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 66,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 68,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 70,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 72,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 74,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 76,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 78,
+                "argument": "item_id",
+                "value": "1008292230"
+              },
+              {
+                "message": 80,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              },
+              {
+                "message": 21,
+                "call_message": 20
+              },
+              {
+                "message": 23,
+                "call_message": 22
+              },
+              {
+                "message": 25,
+                "call_message": 24
+              },
+              {
+                "message": 27,
+                "call_message": 26
+              },
+              {
+                "message": 29,
+                "call_message": 28
+              },
+              {
+                "message": 31,
+                "call_message": 30
+              },
+              {
+                "message": 33,
+                "call_message": 32
+              },
+              {
+                "message": 35,
+                "call_message": 34
+              },
+              {
+                "message": 37,
+                "call_message": 36
+              },
+              {
+                "message": 39,
+                "call_message": 38
+              },
+              {
+                "message": 41,
+                "call_message": 40
+              },
+              {
+                "message": 43,
+                "call_message": 42
+              },
+              {
+                "message": 45,
+                "call_message": 44
+              },
+              {
+                "message": 47,
+                "call_message": 46
+              },
+              {
+                "message": 49,
+                "call_message": 48
+              },
+              {
+                "message": 51,
+                "call_message": 50
+              },
+              {
+                "message": 53,
+                "call_message": 52
+              },
+              {
+                "message": 55,
+                "call_message": 54
+              },
+              {
+                "message": 57,
+                "call_message": 56
+              },
+              {
+                "message": 59,
+                "call_message": 58
+              },
+              {
+                "message": 61,
+                "call_message": 60
+              },
+              {
+                "message": 63,
+                "call_message": 62
+              },
+              {
+                "message": 65,
+                "call_message": 64
+              },
+              {
+                "message": 67,
+                "call_message": 66
+              },
+              {
+                "message": 69,
+                "call_message": 68
+              },
+              {
+                "message": 71,
+                "call_message": 70
+              },
+              {
+                "message": 73,
+                "call_message": 72
+              },
+              {
+                "message": 75,
+                "call_message": 74
+              },
+              {
+                "message": 77,
+                "call_message": 76
+              },
+              {
+                "message": 79,
+                "call_message": 78
+              },
+              {
+                "message": 81,
+                "call_message": 80
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "80",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-prompt-t80-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "80_0",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v2:qwen4": {
+      "complete_pairs": 37,
+      "counts": {
+        "improvement": 6,
+        "improvement:hallucinated_id_or_arg_candidate": 3,
+        "improvement:unmatched_write_args_candidate": 4,
+        "regression": 4,
+        "improvement:repeated_failed_tool_loop": 1,
+        "regression:repeated_failed_tool_loop": 1,
+        "improvement:db_match_but_other_evaluation_failure": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t0-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "new_item_ids",
+                "value": "1151293681"
+              },
+              {
+                "message": 8,
+                "argument": "new_item_ids",
+                "value": "4983901481"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t1-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-prompt-t15-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t15-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 26,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              },
+              {
+                "message": 30,
+                "argument": "item_id",
+                "value": "1008292230"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t25-s101.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 32,
+                "argument": "payment_method_id",
+                "value": "credit_card_0000000"
+              },
+              {
+                "message": 36,
+                "argument": "payment_method_id",
+                "value": "credit_card_0000000"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 37,
+                "call_message": 36
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "29",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-prompt-t29-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "3",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-prompt-t3-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "3",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-prompt-t3-s103.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t4-s103.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen4-dev-r2-cspd-v1/val-qwen4-dev-r2-cspd-v1-bare-t44-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "44_4",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v2:qwen38": {
+      "complete_pairs": 28,
+      "counts": {
+        "regression": 9,
+        "regression:unmatched_write_args_candidate": 6,
+        "improvement": 3,
+        "improvement:db_match_but_other_evaluation_failure": 1,
+        "regression:hallucinated_id_or_arg_candidate": 1,
+        "regression:repeated_failed_tool_loop": 1,
+        "regression:db_match_but_other_evaluation_failure": 1,
+        "regression:missing_write_mutation": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t0-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "0",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t0-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t1-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "1",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t1-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t1-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "2",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-bare-t2-s101.json",
+          "features": {
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "2",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t2-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 8,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 10,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 12,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 14,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 16,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 18,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 20,
+                "argument": "order_id",
+                "value": "#W0000000"
+              },
+              {
+                "message": 22,
+                "argument": "order_id",
+                "value": "#W0000000"
+              }
+            ],
+            "repeated_failed_tool_loop": [
+              {
+                "message": 11,
+                "call_message": 10
+              },
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 19,
+                "call_message": 18
+              },
+              {
+                "message": 21,
+                "call_message": 20
+              },
+              {
+                "message": 23,
+                "call_message": 22
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "2_11",
+                "tool": "return_delivered_order_items"
+              }
+            ],
+            "db_match_but_other_evaluation_failure": [
+              true
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-bare-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "25",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t25-s103.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t29-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "29_4",
+                "tool": "exchange_delivered_order_items"
+              },
+              {
+                "expected_action_id": "29_5",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "3",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-bare-t3-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "4",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-qwen38-dev-r2-cspd-v1/val-qwen38-dev-r2-cspd-v1-prompt-t4-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "4_12",
+                "tool": "modify_pending_order_items"
+              },
+              {
+                "expected_action_id": "4_13",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v2:deepseek": {
+      "complete_pairs": 40,
+      "counts": {
+        "regression": 7,
+        "regression:unmatched_write_args_candidate": 3,
+        "regression:repeated_failed_tool_loop": 1,
+        "regression:missing_write_mutation": 2,
+        "improvement": 9,
+        "improvement:hallucinated_id_or_arg_candidate": 2,
+        "improvement:missing_write_mutation": 2,
+        "improvement:unmatched_write_args_candidate": 5
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t0-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t1-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "1",
+          "seed": 102,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t1-s102.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "1",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t1-s103.json",
+          "features": {
+            "repeated_failed_tool_loop": [
+              {
+                "message": 13,
+                "call_message": 12
+              },
+              {
+                "message": 15,
+                "call_message": 14
+              },
+              {
+                "message": 17,
+                "call_message": 16
+              },
+              {
+                "message": 27,
+                "call_message": 26
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "1_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t15-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "15",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t15-s102.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 30,
+                "argument": "new_item_ids",
+                "value": "1008292230"
+              }
+            ],
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "15",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t15-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "15_6",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t16-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "16_8",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "16",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t16-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "16_8",
+                "tool": "return_delivered_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "25",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t25-s101.json",
+          "features": {}
+        },
+        {
+          "task_id": "29",
+          "seed": 102,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t29-s102.json",
+          "features": {}
+        },
+        {
+          "task_id": "30",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t30-s101.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "30_8",
+                "tool": "cancel_pending_order"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 101,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t4-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "4_13",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "4",
+          "seed": 103,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t4-s103.json",
+          "features": {
+            "hallucinated_id_or_arg_candidate": [
+              {
+                "message": 6,
+                "argument": "order_id",
+                "value": "#W0000000"
+              }
+            ],
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "4_13",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 101,
+          "direction": "improvement",
+          "analyzed_failed_arm": "bare",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-bare-t44-s101.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "44_4",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        },
+        {
+          "task_id": "44",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-deepseek-dev-r2-cspd-v1/val-deepseek-dev-r2-cspd-v1-prompt-t44-s103.json",
+          "features": {
+            "missing_write_mutation": [
+              {
+                "expected_action_id": "44_4",
+                "tool": "modify_pending_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "v2:kimi": {
+      "complete_pairs": 3,
+      "counts": {
+        "regression": 1,
+        "regression:unmatched_write_args_candidate": 1
+      },
+      "discordant_pairs": [
+        {
+          "task_id": "0",
+          "seed": 103,
+          "direction": "regression",
+          "analyzed_failed_arm": "prompt",
+          "source": "runs/validation-kimi-dev-r2-cspd-v1/val-kimi-dev-r2-cspd-v1-prompt-t0-s103.json",
+          "features": {
+            "unmatched_write_args_candidate": [
+              {
+                "expected_action_id": "0_4",
+                "tool": "exchange_delivered_order_items"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

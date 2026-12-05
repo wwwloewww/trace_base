@@ -1,0 +1,72 @@
+{
+  "model": "deepseek-v4.1-flash-1017",
+  "enable_thinking": true,
+  "reasoning_effort": "max",
+  "accepted_labels": 12000,
+  "completed_capability_rounds": 80,
+  "trajectory_source_hash": "fa4b6fc313c4b9e88e9dbe9af2e91707683004259de5fe52c32dfc1d127c0948",
+  "selected_stage": "labels:diagnosis16k-deepseek-max-v1:cap.revision_aware_goal_continuation:capability:selected",
+  "selection_rule": "highest contrastive_gap median among candidates passing frozen consistency and coverage thresholds; same rule as Qwen branch",
+  "capabilities": [
+    {
+      "capability_id": "cap.grounded_arguments_and_support_discovery",
+      "coverage": 0.9428571428571428,
+      "contrastive_gap": 0.31587301587301586,
+      "consistency_count": 10,
+      "selection_status": "candidate"
+    },
+    {
+      "capability_id": "cap.constraint_led_candidate_resolution",
+      "coverage": 0.9285714285714286,
+      "contrastive_gap": 0.31631749643203855,
+      "consistency_count": 10,
+      "selection_status": "candidate"
+    },
+    {
+      "capability_id": "cap.revision_aware_goal_continuation",
+      "coverage": 0.9238095238095239,
+      "contrastive_gap": 0.4571428571428572,
+      "consistency_count": 10,
+      "selection_status": "selected"
+    },
+    {
+      "capability_id": "cap.state_aware_mutation_planning_and_preflight",
+      "coverage": 0.8714285714285714,
+      "contrastive_gap": 0.2541581969105514,
+      "consistency_count": 9,
+      "selection_status": "candidate"
+    },
+    {
+      "capability_id": "cap.scoped_validated_action_execution",
+      "coverage": 0.9714285714285714,
+      "contrastive_gap": 0.11103896103896099,
+      "consistency_count": 0,
+      "selection_status": "rejected"
+    },
+    {
+      "capability_id": "cap.error_aware_recovery_and_calibrated_escalation",
+      "coverage": 0.9047619047619048,
+      "contrastive_gap": 0.39191230816051476,
+      "consistency_count": 10,
+      "selection_status": "candidate"
+    },
+    {
+      "capability_id": "cap.grounded_outcome_communication",
+      "coverage": 0.8285714285714286,
+      "contrastive_gap": 0.16688034188034184,
+      "consistency_count": 2,
+      "selection_status": "rejected"
+    },
+    {
+      "capability_id": "cap.signed_scenario_accounting",
+      "coverage": 0.7619047619047619,
+      "contrastive_gap": 0.022398589065255714,
+      "consistency_count": 0,
+      "selection_status": "rejected"
+    }
+  ],
+  "teacher_A_model": "deepseek-v4.1-flash-1017",
+  "teacher_B_model": "deepseek-v4.1-flash-1017",
+  "teacher_B_enable_thinking": false,
+  "scope": "labeling_and_target_selection_not_student_learning_gain; A and B share the model snapshot on this branch with different thinking modes"
+}

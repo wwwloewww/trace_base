@@ -1,0 +1,64 @@
+{
+  "split": "train",
+  "seed": 17,
+  "examples": 182,
+  "wake_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+  "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+  "source_audit": {
+    "rollback-gate1-v1": {
+      "task_archives": 128,
+      "successful_branches": 53,
+      "skipped_rewind_first_turns": 35,
+      "eligible_unique": 300,
+      "deduplicated": 86
+    },
+    "picktwo-gate1b-v1": {
+      "task_archives": 96,
+      "successful_branches": 71,
+      "skipped_rewind_first_turns": 58,
+      "eligible_unique": 412,
+      "deduplicated": 142,
+      "excluded_frozen_trigger_overlap": 3
+    },
+    "kv-gate1b-final/collect-wave1": {
+      "task_archives": 192,
+      "successful_branches": 144,
+      "skipped_rewind_first_turns": 118,
+      "eligible_unique": 877,
+      "deduplicated": 259,
+      "excluded_frozen_trigger_overlap": 1
+    },
+    "kv-gate1b-final/collect-wave2": {
+      "task_archives": 48,
+      "successful_branches": 33,
+      "skipped_rewind_first_turns": 27,
+      "eligible_unique": 167,
+      "deduplicated": 36,
+      "excluded_frozen_trigger_overlap": 1
+    }
+  },
+  "eligible_by_verb": {
+    "take": 325,
+    "clean": 74,
+    "put": 404,
+    "examine": 448,
+    "inventory": 110,
+    "open": 163,
+    "close": 40,
+    "heat": 56,
+    "look": 60,
+    "cool": 76
+  },
+  "selected_by_verb": {
+    "clean": 20,
+    "cool": 20,
+    "heat": 20,
+    "take": 20,
+    "put": 20,
+    "open": 20,
+    "examine": 16,
+    "close": 16,
+    "inventory": 15,
+    "look": 15
+  }
+}

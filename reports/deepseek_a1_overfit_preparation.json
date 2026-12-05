@@ -1,0 +1,19 @@
+{
+  "scope": "prepared_four_trajectory_overfit_inputs_not_gpu_execution_or_student_gain",
+  "config": "configs/pilot_16k_deepseek_max.toml",
+  "batch_id": "deepseek-goal-a1-v1",
+  "input_directory": "runs/deepseek-max-v1/overfit-inputs-a1-v1",
+  "input_id": "6cba79d4ea6d2999e419144f119919574bdba178ad9b1e54e9c866ff0573544f",
+  "episode_ids": [
+    "deepseek-goal-a1-v1-t6-s102",
+    "deepseek-goal-a1-v1-t41-s101",
+    "deepseek-goal-a1-v1-t59-s102",
+    "deepseek-goal-a1-v1-t78-s101"
+  ],
+  "accepted_demonstrations": 4,
+  "unique_tasks": 4,
+  "assistant_samples": 44,
+  "supervised_tokens": 4335,
+  "gpu_submitted": false,
+  "submission_dependency": "fresh_resources_query_after_pending_manual_authentication_refresh"
+}

@@ -1,0 +1,111 @@
+mode = "mock"
+seed = 17
+
+[api]
+base_url = "https://ws-example.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+api_key_env = "DASHSCOPE_API_KEY"
+transport = "direct_no_environment_proxy"
+teacher_a = "kimi-k3.1-pro"
+teacher_enable_thinking = true
+teacher_unlimited_input = true
+teacher_model_output_limit = 1048576
+analyst = "kimi-k3.1-pro"
+analyst_temperature = 1.0
+executor_b = "kimi-k3.1-pro"
+allow_same_model_teacher_roles = true
+executor_enable_thinking = true
+executor_timeout_seconds = 1800
+teacher_episode_seconds = 7200
+user_simulator = "qwen3.8-flash"
+judge = "qwen3.8-max-0902"
+timeout_seconds = 120
+max_retries = 2
+concurrency = 4
+teacher_temperature = 1.0
+executor_temperature = 1.0
+simulator_temperature = 0.0
+judge_temperature = 0.0
+executor_max_tokens = 2048
+simulator_max_tokens = 1024
+judge_max_tokens = 4096
+enable_thinking = false
+
+[student]
+max_context = 16384
+model_id = "Qwen/Qwen3-8B"
+revision = "b968826d9c46dd6066d109eabc6255188de91218"
+tokenizer_revision = "b968826d9c46dd6066d109eabc6255188de91218"
+enable_thinking = false
+dtype = "bfloat16"
+
+[benchmark]
+name = "tau2-bench"
+domain = "retail"
+revision = "768f3d8fe8528b4f32a5096f9ed008ae50f48ead"
+manifest = "manifests/retail_v1.json"
+
+[diagnosis]
+source_revision = "d2db23085409555b3f13ea426f42d62cf0bbc43d"
+labeling_runs = 10
+coverage_threshold = 0.10
+gap_threshold = 0.20
+consistency_min = 8
+max_capabilities = 8
+
+[teaching]
+initial_candidates = 2
+max_revisions = 2
+demos_per_task = 2
+outer_rounds = 1
+min_accepted_demos = 24
+min_unique_tasks = 12
+
+[soft_prompt]
+length = 128
+embedding_dimension = 4096
+learning_rate = 0.003
+global_batch_size = 16
+micro_batch_size = 1
+max_steps = 300
+max_epochs = 10
+max_sequence_length = 16384
+weight_decay = 0.0
+gradient_clip = 1.0
+warmup_ratio = 0.05
+min_lr_ratio = 0.1
+initialization = "seeded_non_special_token_embeddings"
+insertion_rule = "after_bos_before_first_message"
+
+[evaluation]
+training_seeds = [17, 29, 43]
+episode_seeds = [101, 102, 103]
+min_target_gain = 0.05
+max_group_regression = 0.05
+min_unique_tasks_per_group = 8
+
+[budget]
+api_calls = 25000
+input_tokens = 100000000
+output_tokens = 8000000
+cost_micros_cny = 3000000000
+gpu_seconds = 576000
+
+[budget.smoke]
+cost_micros_cny = 200000000
+gpu_seconds = 28800
+
+[budget.diagnosis]
+cost_micros_cny = 600000000
+gpu_seconds = 115200
+
+[budget.candidates]
+cost_micros_cny = 800000000
+gpu_seconds = 172800
+
+[budget.confirmation]
+cost_micros_cny = 1000000000
+gpu_seconds = 201600
+
+[budget.recovery]
+cost_micros_cny = 400000000
+gpu_seconds = 57600

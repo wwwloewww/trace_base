@@ -1,0 +1,109 @@
+{
+  "task_id": 5137392,
+  "training_job_id": 4547314,
+  "fission_job_id": 21688743,
+  "platform_status": "COMPLETED",
+  "platform_start": "2026-11-26 20:20:02",
+  "platform_end": "2026-11-26 20:21:01",
+  "oss_object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/environment-probes/trace-env-20261126c.tgz",
+  "archive_size": 3065,
+  "local_archive_sha256": "66cc3f493228d6f627292aa02aa48432bcf24a5653ec7c3fb2834e5078ca69a5",
+  "internal_file_hashes_verified": true,
+  "remote_full_archive_hash_independently_compared": false,
+  "platform_metadata_unchanged": true,
+  "reports": {
+    "report": {
+      "kind": "cpu_environment_probe",
+      "research_result": false,
+      "gpu_allocated": false,
+      "status": "environment_prepared",
+      "worker": {
+        "returncode": 0,
+        "timed_out": false,
+        "worker_wall_seconds": 62.64678347110748,
+        "timeout_seconds": 900,
+        "scope": "worker_process_group_not_platform_allocation_or_billing"
+      }
+    },
+    "project-runtime": {
+      "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "executable": "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12",
+      "prefix": "/workspace/train/.venv",
+      "base_prefix": "/root/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu",
+      "packages": {
+        "torch": {
+          "version": "2.6.0",
+          "location": "/workspace/train/.venv/lib/python3.12/site-packages",
+          "record_sha256": "5dfd70ecc353ec85152fc1930546fb89f6a736594ba9d20b4fc579d89920a388"
+        },
+        "torchelastic": null,
+        "transformers": {
+          "version": "4.57.6",
+          "location": "/workspace/train/.venv/lib/python3.12/site-packages",
+          "record_sha256": "6eb8ffa68a3143131c0f8495cfa3433cc1972bdb807aeb4f06fd52671b7cb218"
+        },
+        "safetensors": {
+          "version": "0.8.0",
+          "location": "/workspace/train/.venv/lib/python3.12/site-packages",
+          "record_sha256": "c5110881c0c39a4f163a23b2ccc88cad19ce1823b6dce1ceef353d33f16c004b"
+        },
+        "tau2": {
+          "version": "2.0.0",
+          "location": "/workspace/train/.venv/lib/python3.12/site-packages",
+          "record_sha256": "a81089169262459bad61e360903b3bedd125623efa368c6557fe6c1a2ee5627e"
+        }
+      }
+    },
+    "system-before": {
+      "python": "3.10.10 (main, Mar 21 2023, 18:45:11) [GCC 11.2.0]",
+      "executable": "/opt/conda/bin/python3.10",
+      "prefix": "/opt/conda",
+      "base_prefix": "/opt/conda",
+      "packages": {
+        "torch": {
+          "version": "2.6.0",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "9aed8b44a8058b92ab2a9f97e565740dc01d12f45e69e5611e372e6eae9e1406"
+        },
+        "torchelastic": null,
+        "transformers": {
+          "version": "4.51.3",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "79221223607ff0b1b01bdaabaf557bf787ce03737ee68a439245cb0a75e3e0ad"
+        },
+        "safetensors": {
+          "version": "0.5.3",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "21e14491e70ac4df6eec73f819573330a649db56b3d46f47b543a86edb61f261"
+        },
+        "tau2": null
+      }
+    },
+    "system-after": {
+      "python": "3.10.10 (main, Mar 21 2023, 18:45:11) [GCC 11.2.0]",
+      "executable": "/opt/conda/bin/python3.10",
+      "prefix": "/opt/conda",
+      "base_prefix": "/opt/conda",
+      "packages": {
+        "torch": {
+          "version": "2.6.0",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "9aed8b44a8058b92ab2a9f97e565740dc01d12f45e69e5611e372e6eae9e1406"
+        },
+        "torchelastic": null,
+        "transformers": {
+          "version": "4.51.3",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "79221223607ff0b1b01bdaabaf557bf787ce03737ee68a439245cb0a75e3e0ad"
+        },
+        "safetensors": {
+          "version": "0.5.3",
+          "location": "/opt/conda/lib/python3.10/site-packages",
+          "record_sha256": "21e14491e70ac4df6eec73f819573330a649db56b3d46f47b543a86edb61f261"
+        },
+        "tau2": null
+      }
+    }
+  },
+  "scope": "CPU environment preparation and OSS return only; no CUDA loading or research results"
+}

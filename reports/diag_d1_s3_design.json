@@ -1,0 +1,225 @@
+{
+  "status": "prepared_not_submitted",
+  "gpu_type": "PPU-ZW810E",
+  "judge": "qwen4-max",
+  "judge_effort": "xhigh",
+  "provider_seed": "not applicable: local greedy decoding",
+  "replicate_cache_policy": "separate ledger per configuration and replicate",
+  "episodes": [
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "0",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t0-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "0",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t0-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "0",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t0-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "1",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t1-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "1",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t1-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "1",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t1-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "2",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t2-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "2",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t2-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "2",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t2-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "3",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t3-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "3",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t3-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "A",
+      "task_id": "3",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-a-t3-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "0",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t0-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "0",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t0-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "0",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t0-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "1",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t1-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "1",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t1-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "1",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t1-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "2",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t2-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "2",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t2-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "2",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t2-s103"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "3",
+      "seed": 101,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t3-s101"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "3",
+      "seed": 102,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t3-s102"
+    },
+    {
+      "configuration": "S3",
+      "replicate": "B",
+      "task_id": "3",
+      "seed": 103,
+      "arm": "bare",
+      "episode_id": "diag-d1-s3-b-t3-s103"
+    }
+  ],
+  "simulator": "Qwen/Qwen3-8B",
+  "simulator_enable_thinking": false,
+  "simulator_temperature": 0,
+  "probe": "pending full native interaction and quality review",
+  "early_stop": "stop at second flip or clear simulator quality failure",
+  "simulator_backend": "local frozen weights, fresh KV per request, native user prompt",
+  "simulator_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "simulator_max_new_tokens": 1024,
+  "label": "S2 local-model alternative, operational identifier S3",
+  "acceptance": {
+    "pairs": 12,
+    "max_flips": 1,
+    "quality": "review all 24 against S2 for constraint omission, wrong concession, premature stop, scoring consistency",
+    "fallback": "local Qwen3-8B thinking; strip reasoning"
+  },
+  "parallel_execution": {
+    "workers": 3,
+    "cards_per_worker": 1,
+    "model_loads_per_worker": 1,
+    "pair_placement": "both repeats of each task-seed on same card",
+    "tasks_per_worker": 8,
+    "source": "user reports three idle 810E and requests migration"
+  }
+}

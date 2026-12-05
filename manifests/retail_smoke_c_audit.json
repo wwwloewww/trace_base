@@ -1,0 +1,13 @@
+{
+  "episode_id": "retail-live-smoke-20261127c",
+  "report_sha256": "0189fcf27d8e2b5a53f57437f363e643710c3de78a67214b826ce21e5af0d2a3",
+  "scope": "integration_only_exclude_from_diagnosis_and_demonstrations",
+  "observed_raw_termination": "agent_error",
+  "corrected_classification": "infrastructure_error",
+  "reason": "Pre-request conservative input byte admission bound exceeded; original provider raised ValueError and episode wrapper misclassified it",
+  "reconstructed_input_byte_bound": 28001,
+  "input_admission_limit": 24000,
+  "research_score": null,
+  "raw_report_preserved": true,
+  "fix_commit": "a78d3e4"
+}

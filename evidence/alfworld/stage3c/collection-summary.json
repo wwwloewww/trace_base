@@ -1,0 +1,64 @@
+{
+  "split": "train",
+  "checkpoint_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+  "sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+  "unique_triggers": 98,
+  "verb_counts": {
+    "take": 3,
+    "go": 83,
+    "look": 5,
+    "examine": 4,
+    "put": 2,
+    "open": 1
+  },
+  "correction_stats": {
+    "duplicate_corrections": 31,
+    "inadmissible_go_corrected": 13,
+    "repeated_inadmissible_go_corrected": 10,
+    "inadmissible_go_changed_to_interaction": 2
+  },
+  "family_stats": {
+    "Clean": {
+      "games": 40,
+      "root_wins": 17,
+      "failed_root_with_navigation_loop": 16,
+      "tasks_with_verified_flip": 10,
+      "verified_flips": 15
+    },
+    "Heat": {
+      "games": 40,
+      "root_wins": 17,
+      "failed_root_with_navigation_loop": 16,
+      "tasks_with_verified_flip": 16,
+      "verified_flips": 32
+    },
+    "Cool": {
+      "games": 40,
+      "root_wins": 6,
+      "failed_root_with_navigation_loop": 29,
+      "tasks_with_verified_flip": 18,
+      "verified_flips": 33
+    },
+    "PickTwo": {
+      "games": 40,
+      "root_wins": 8,
+      "failed_root_with_navigation_loop": 23,
+      "tasks_with_verified_flip": 12,
+      "verified_flips": 18
+    }
+  },
+  "root_wins": 48,
+  "root_games": 160,
+  "root_wilson_95": [
+    0.234363639507977,
+    0.375014838560625
+  ],
+  "archived_bare_wins": 18,
+  "archived_bare_games": 128,
+  "archived_bare_wilson_95": [
+    0.09083969494262253,
+    0.21135249237896162
+  ],
+  "independent_cohort_fisher_p": 0.0017811386814290183,
+  "tasks_with_verified_flip": 56
+}

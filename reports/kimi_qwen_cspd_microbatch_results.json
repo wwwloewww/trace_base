@@ -1,0 +1,44 @@
+{
+  "scope": "completed_training_and_longest_sample_microbatch_profile_not_validation",
+  "training_job": 4561408,
+  "recovery_job": 4562020,
+  "complete": true,
+  "steps": 170,
+  "first_loss": 0.7451014091677106,
+  "last_loss": 0.419430809937694,
+  "artifact_identity": "85950559c6fc681aa305f9350a842641ec9e2c5a4ba0078dfc9a9084856a70f8",
+  "profile": {
+    "requested": 4,
+    "selected": 1,
+    "sample_indices": [
+      230,
+      212,
+      228,
+      229
+    ],
+    "records": [
+      {
+        "micro_batch_size": 1,
+        "status": "ok",
+        "measured_seconds": 18.457634948194027,
+        "warmup_seconds": 18.880111157894135,
+        "peak_allocated_bytes": 47063223296,
+        "peak_reserved_bytes": 53114568704
+      },
+      {
+        "micro_batch_size": 2,
+        "status": "ok",
+        "measured_seconds": 39.93073581904173,
+        "warmup_seconds": 40.254823334515095,
+        "peak_allocated_bytes": 78143495168,
+        "peak_reserved_bytes": 79568044032
+      },
+      {
+        "micro_batch_size": 4,
+        "status": "out_of_memory"
+      }
+    ],
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "total_memory_bytes": 85094825984
+  }
+}

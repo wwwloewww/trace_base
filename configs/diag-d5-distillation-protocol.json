@@ -1,0 +1,151 @@
+{
+  "stage": "D5",
+  "gpu_platform": "nebula",
+  "project": "example_research_queue",
+  "queue": "example_research_queue_308x",
+  "gpu_type": "AMD-Instinct-MI308X-OAM",
+  "runtime": {
+    "preserve_preinstalled_rocm_torch": true,
+    "attention": "sdpa",
+    "cuda_extensions": false,
+    "teacher_32b_attention": "native_ROCm_efficient_SDPA_with_explicit_HF_repeat_kv",
+    "student_evaluation_attention": "sdpa_math_matching_MI308X_baseline",
+    "teacher_32b_flash_dense_padding": "rejected_by_kernel; six infrastructure failures; zero semantic outputs",
+    "teacher_32b_variable_length_batch_acceptance": {
+      "batch_size": 2,
+      "input_tokens": [
+        15086,
+        12000
+      ],
+      "peak_allocated_GiB": 74.38,
+      "complete_generation_passed": true
+    },
+    "native_gqa_shortcut_on_efficient": false,
+    "teacher_32b_single_cache_acceptance": {
+      "task_id": "01a23b544c133a35fc17b13641949b1b",
+      "seconds": 10.2614,
+      "peak_allocated_GiB": 62.4,
+      "full_target_tokens": 377,
+      "cache_sha_readback_passed": true
+    }
+  },
+  "baseline": {
+    "required_hardware": "MI308X",
+    "tasks": 20,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "episodes": 60,
+    "reuse_a100_scores": false,
+    "frozen_openings": "runs/diag-d2/frozen-openings",
+    "gpu_workers": 12,
+    "episodes_per_worker": 5,
+    "model_residency": "load_once_per_worker",
+    "partition": "disjoint_task_seed",
+    "release_gate": "first_worker_RPC_handshake"
+  },
+  "generation": {
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_new_tokens": 4096
+  },
+  "teacher_probe": {
+    "skill_A_fail_turns": 10,
+    "skill_B_fail_turns": 10,
+    "initial_teacher": "Qwen/Qwen3-8B",
+    "accept_corrected_and_no_meta_leak_fraction": 0.8,
+    "upgrade_below_fraction": 0.6,
+    "upgrade_teacher": "Qwen/Qwen3-32B",
+    "intermediate_result": "hold_full_cache_and_review; do_not_automatically_pass",
+    "require_valid_corrected_action": true,
+    "eight_b_result": {
+      "accepted": 6,
+      "total": 20,
+      "fraction": 0.3,
+      "decision": "upgrade_32b",
+      "evidence": "runs/diag-d5/teacher-probe-v2/judgment_summary.json"
+    },
+    "current_teacher": "Qwen/Qwen3-32B",
+    "current_teacher_gate": "20-case characterization complete; individual verification required for every full-generation target",
+    "thirty_two_b_result": {
+      "accepted": 7,
+      "total": 20,
+      "fraction": 0.35,
+      "meta_leak": 4,
+      "generation_failed": 1,
+      "decision": "generate_candidates_and_filter_individually; no aggregate pass claim"
+    }
+  },
+  "failure_targets": {
+    "context": "real_student_prefix + skill_rules + single_step_hindsight",
+    "regenerate": true,
+    "sequence": "complete_think_and_corrected_action",
+    "reject_meta_references_in_thinking": true,
+    "only_verified_corrections": true
+  },
+  "anchor_targets": {
+    "context": "real_success_anchor_prefix_only",
+    "teacher": "bare_Qwen3-8B",
+    "regenerate": true,
+    "sequence": "complete_think_and_action",
+    "require_valid_action": true
+  },
+  "logit_cache": {
+    "top_k": 64,
+    "include_thinking_tokens": true,
+    "store_token_ids": true,
+    "store_full_vocab_log_normalizer": true,
+    "store_tail_probability_mass": true
+  },
+  "loss": {
+    "direction": "KL(student || teacher)",
+    "sequence": "complete_think_and_action",
+    "stripped_action_training_forbidden": true,
+    "anchor_lambdas": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "winner_ablation_lambda": 0.0,
+    "topk_approximation_requires_explicit_definition": true,
+    "topk_approximation": {
+      "partition": "teacher top-64 token IDs plus one complementary vocabulary bucket",
+      "objective": "KL(student_partition || teacher_partition)",
+      "relation_to_full_kl": "data-processing lower bound, not exact full-vocabulary KL",
+      "tail_gradient": true,
+      "renormalize_top64_only": false
+    }
+  },
+  "independent_test_access": "forbidden",
+  "gpu_concurrency": {
+    "max_total_cards": null,
+    "scope": "all_trace_base_GPU_jobs_combined; do_not_modify_other_projects",
+    "per_card_batch": "microbatch1 fixed by latest user instruction; use idle GPUs for verified data parallelism and disjoint evaluation",
+    "training_effective_batch": "preserve_via_gradient_accumulation",
+    "historical_baseline_workers": 12,
+    "max_base_cards": 12,
+    "max_additional_elastic_cards": null,
+    "elastic_job_type": "queuing",
+    "authorization": "2026-12-03 user: guaranteed pool remains 12; remove local elastic 30 and total 42 caps; use available elastic resources subject to live platform quota and pending requests",
+    "pre_submission_pool_check": {
+      "required_before_each_batch": true,
+      "pools": [
+        "reserved/basic",
+        "elastic/queuing"
+      ],
+      "record": [
+        "query_time",
+        "capacity",
+        "used",
+        "available",
+        "pending_project_requests"
+      ],
+      "allocation": "allocate separately using each pool snapshot; instant for reserved, queuing for elastic; total authorization alone is insufficient"
+    },
+    "elastic_policy": "Use current platform-available elastic GPUs after subtracting submitted, not-yet-scheduled requests; no local elastic or total cap."
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "scope": "paired_training_demo_descriptive_comparison_not_heldout_causal_confirmation",
+  "control": "qwen4-goal-e1-v1",
+  "package": "qwen4-goal-a2-v1",
+  "pairs": 108,
+  "counts": {
+    "both_success": 59,
+    "improved": 17,
+    "neither_success": 19,
+    "regressed": 13
+  },
+  "control_unscored": 0,
+  "package_unscored": 1,
+  "note": "Missing rewards count as not successful in scheduled denominator; two seeds per task are not independent tasks. No significance or generalization claim.",
+  "changed_pairs": [
+    {
+      "task_id": "107",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "14",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "20",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "21",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "21",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "22",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "23",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "23",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": null,
+      "change": "regressed"
+    },
+    {
+      "task_id": "34",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "35",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "35",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "41",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "46",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "46",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "47",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "54",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "58",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "59",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "6",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "6",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "63",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "66",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "69",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "72",
+      "seed": 102,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "8",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "82",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "88",
+      "seed": 101,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "91",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    },
+    {
+      "task_id": "91",
+      "seed": 102,
+      "control_reward": 0.0,
+      "package_reward": 1.0,
+      "change": "improved"
+    },
+    {
+      "task_id": "93",
+      "seed": 101,
+      "control_reward": 1.0,
+      "package_reward": 0.0,
+      "change": "regressed"
+    }
+  ]
+}

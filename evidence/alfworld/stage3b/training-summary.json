@@ -1,0 +1,307 @@
+{
+  "kv": {
+    "name": "kv",
+    "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0",
+    "config": {
+      "ema_alpha": 0.0,
+      "loss": "forward_kl",
+      "skip_tokens": 0,
+      "cold_start_valid": null,
+      "cold_start_draws": 0,
+      "world_size": 8,
+      "learning_rate": 0.002,
+      "epochs": 1,
+      "seed": 17,
+      "mode": "no-think",
+      "examples": 182,
+      "updates": 46,
+      "carrier": "kv-residual",
+      "family": null,
+      "slots": 32,
+      "lambda_dorm": 0,
+      "layers": 36,
+      "teacher": "frozen_bare",
+      "warmup_steps": 4,
+      "min_lr_ratio": 0.1,
+      "checkpoint_steps": [
+        23,
+        46
+      ],
+      "input_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+      "prefix_init_text": "<|im_start|>user\nComplete the household task.\nRecent steps: none.\nCurrent observation: you are in a room.\nAvailable commands: listed in each state.<|im_end|>\n",
+      "prefix_init_token_ids": [
+        151644,
+        872,
+        198,
+        12548,
+        279,
+        13732,
+        3383,
+        624,
+        25140,
+        7354,
+        25,
+        6857,
+        624,
+        5405,
+        21930,
+        25,
+        498,
+        525,
+        304,
+        264,
+        3054,
+        624,
+        16485,
+        11293,
+        25,
+        10007,
+        304,
+        1817,
+        1584,
+        13,
+        151645,
+        198
+      ],
+      "prefix_init_shape": [
+        36,
+        8,
+        32,
+        128
+      ],
+      "trainable_parameters": 2359296,
+      "steps_per_epoch": 46,
+      "gradient_clip": 1.0,
+      "anchor_examples": 182,
+      "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+      "wake_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dorm_ranks": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "scores": {
+      "admissible_actions": 345,
+      "samples": 368,
+      "last_four_kl": 0.16359977796673775,
+      "last_four_wake_kl": 0.2121827071532607,
+      "last_four_dorm_kl": 0.11501684878021479,
+      "valid_wake": 173,
+      "valid_dorm": 172,
+      "peak_gradient": 3.446202278137207,
+      "cold_valid": null,
+      "action_verbs": {
+        "take": 41,
+        "go": 152,
+        "put": 27,
+        "heat": 26,
+        "examine": 29,
+        "clean": 20,
+        "open": 18,
+        "look": 8,
+        "(未提取动作)": 3,
+        "inventory": 17,
+        "close": 9,
+        "cool": 18
+      },
+      "invalid_action_verbs": {
+        "go": 13,
+        "put": 4,
+        "heat": 3,
+        "(未提取动作)": 3
+      },
+      "action_verbs_by_stream": {
+        "wake": {
+          "take": 26,
+          "go": 119,
+          "put": 9,
+          "heat": 7,
+          "examine": 14,
+          "clean": 3,
+          "open": 1,
+          "look": 4,
+          "(未提取动作)": 1
+        },
+        "dorm": {
+          "put": 18,
+          "open": 17,
+          "inventory": 17,
+          "heat": 19,
+          "clean": 17,
+          "take": 15,
+          "go": 33,
+          "examine": 15,
+          "close": 9,
+          "(未提取动作)": 2,
+          "cool": 18,
+          "look": 4
+        }
+      },
+      "changed_slot_zero_elements": {
+        "keys": 33832,
+        "values": 36655
+      }
+    },
+    "gate_checks": {
+      "legality": true,
+      "wake_kl": true,
+      "dorm_kl": true
+    },
+    "eligible": true,
+    "checkpoints": {
+      "23": {
+        "sha256": "2ca2a1ba6ca093eda01cd36e2d50b7e137c6601ac9e33eba060ed32a34e290e9",
+        "size": 4718760,
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3b/train-kv/w00/retrieved/output/smoke/kv-prefix-step-000023.safetensors"
+      },
+      "46": {
+        "sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+        "size": 4718760,
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3b/train-kv/w00/retrieved/output/smoke/kv-prefix-step-000046.safetensors"
+      }
+    },
+    "schedule_sha256": "8f13e2ab55a7286f16d7b438131018cc180fa09e2d3e6d84f64b964103a1fc58"
+  },
+  "lora": {
+    "name": "lora",
+    "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0",
+    "config": {
+      "rank": 16,
+      "ema_alpha": 0.0,
+      "loss": "forward_kl",
+      "skip_tokens": 0,
+      "cold_start_valid": null,
+      "cold_start_draws": 0,
+      "world_size": 8,
+      "learning_rate": 0.0001,
+      "epochs": 2,
+      "seed": 17,
+      "mode": "no-think",
+      "examples": 182,
+      "updates": 46,
+      "carrier": "lora",
+      "teacher": "frozen_bare",
+      "warmup_steps": 4,
+      "min_lr_ratio": 0.1,
+      "steps_per_epoch": 46,
+      "gradient_clip": 1.0,
+      "checkpoint_steps": [
+        23,
+        46
+      ],
+      "input_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+      "trainable_parameters": 43646976,
+      "alpha": 32,
+      "anchor_examples": 182,
+      "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+      "wake_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dorm_ranks": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "scores": {
+      "admissible_actions": 336,
+      "samples": 368,
+      "last_four_kl": 0.11481179483234882,
+      "last_four_wake_kl": 0.16283331345766783,
+      "last_four_dorm_kl": 0.06679026689380407,
+      "valid_wake": 165,
+      "valid_dorm": 171,
+      "peak_gradient": 5.602423667907715,
+      "cold_valid": null,
+      "action_verbs": {
+        "take": 30,
+        "go": 164,
+        "put": 25,
+        "heat": 30,
+        "examine": 32,
+        "cool": 22,
+        "clean": 15,
+        "open": 19,
+        "close": 11,
+        "choose": 1,
+        "drop": 1,
+        "look": 7,
+        "inventory": 10,
+        "(未提取动作)": 1
+      },
+      "invalid_action_verbs": {
+        "put": 7,
+        "go": 10,
+        "cool": 4,
+        "examine": 1,
+        "heat": 5,
+        "open": 1,
+        "choose": 1,
+        "drop": 1,
+        "(未提取动作)": 1,
+        "take": 1
+      },
+      "action_verbs_by_stream": {
+        "wake": {
+          "take": 15,
+          "go": 121,
+          "put": 12,
+          "heat": 8,
+          "examine": 14,
+          "cool": 3,
+          "clean": 1,
+          "open": 3,
+          "close": 1,
+          "choose": 1,
+          "drop": 1,
+          "look": 2,
+          "inventory": 2
+        },
+        "dorm": {
+          "heat": 22,
+          "open": 16,
+          "inventory": 8,
+          "clean": 14,
+          "go": 43,
+          "take": 15,
+          "examine": 18,
+          "close": 10,
+          "cool": 19,
+          "put": 13,
+          "look": 5,
+          "(未提取动作)": 1
+        }
+      }
+    },
+    "gate_checks": {
+      "legality": true,
+      "wake_kl": true,
+      "dorm_kl": true
+    },
+    "eligible": true,
+    "checkpoints": {
+      "23": {
+        "sha256": "06fe21de3a24b3ff4153162c0c0571f0b3ee42eb336645e90841557e34b7bbf2",
+        "size": 174647944,
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3b/train-lora/w00/retrieved/output/smoke/lora-step-000023.safetensors"
+      },
+      "46": {
+        "sha256": "d8dbe983a74a2535023fc0a237de1264f4a07eaf0b661ff513dcf97ad80c652c",
+        "size": 174647944,
+        "path": "/Users/example-user/Documents/agentrsi/trace_base/runs/alfworld/stage3b/train-lora/w00/retrieved/output/smoke/lora-step-000046.safetensors"
+      }
+    },
+    "schedule_sha256": "8f13e2ab55a7286f16d7b438131018cc180fa09e2d3e6d84f64b964103a1fc58"
+  }
+}

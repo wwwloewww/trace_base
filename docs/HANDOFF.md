@@ -1,0 +1,58 @@
+# 实验接手说明
+
+## 当前研究问题
+
+能否把 Agent 从失败中得到的修正存进少量可回退的参数，并在正常交互状态保留冻结模型原有的行为？当前以 ALFWorld 的 Clean、Heat、Cool、PickTwo 四类任务检验这个问题。方法分三步。
+
+1. **失败诊断与纠错。** 裸学生或当前学生模块在官方 `train` 任务上执行。失败后回退到决策前缀，采样有反思提示的替代分支。训练池只接收动作合法、动作有变化且最终成功的反事实修正。
+2. **在线自蒸馏与休眠。** 冻结 Qwen3-8B。触发状态由带反事实经验的同源教师指导学生当前采样的 completion。成功分支中合法、无反思的正常交互步作为锚点，教师与学生使用同样的 prompt，约束学生回到裸模型的输出分布。两部分使用 completion Forward KL。
+3. **迭代与回退。** 第一轮得到 M¹。挂载 M¹ 采集新的失败与修正，第二轮训练只在冻结 M¹ 上叠加零初始化的残差。部署检查点仍为 32 槽，回退记录可逐位恢复父缓存。Stage 3-c 验证了 M²→M¹ 的恢复。
+
+## 实验账本
+
+以下 ALFWorld 结果来自相同的 92 局 `valid_seen` 开发任务，任务族大小为 27 / 16 / 25 / 24，评测 seed 101。Stage 3 使用 MI308X 配对评测。组合 Oracle 使用任务族标签路由。
+
+| 阶段 | 开发集成功数 | 实验发现 |
+| --- | ---: | --- |
+| 裸 Qwen3-8B | 13/92 | 开发参照 |
+| Gate 1B-final 单族 Oracle | 38/92 | 已知任务族时，选择对应模块有效 |
+| Gate 2 常驻拼接 | 19/92 | 朴素拼接下性能掉落 |
+| Gate 2 Shared-Sink / Sink-Frozen 拼接 | 28/92 | 两个变体各为 28/92 |
+| Gate 2 Pooled KV-34 | 32/92 | 单一池化 KV 对照 |
+| Stage 3-a 无锚点 KV Step 16 / Step 32 | 23/92、20/92 | 182 条触发样本中 160 条是导航修正，训练后导航动作膨胀 |
+| Stage 3-a 无锚点 Joint LoRA | 0/92 | 99.78% 生成动作为 `go` |
+| Stage 3-b 锚定 KV M¹ / 锚定 LoRA | 40/92、41/92 | 触发与锚定各 182 条，两组共享冻结裸教师，交互动作恢复 |
+| Stage 3-c 锚定 KV M² Step 36 | 47/92 | 继承 M¹，再加入新修正和旧样本回放 |
+
+Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全部门槛，按阶段规则没有进入正式开发评测。相关负结果见 [v2](../reports/alfworld_gate2c_v2_results_2026-12-04.md) 和 [v3](../reports/alfworld_gate2c_v3_results_2026-12-04.md)。
+
+### Stage 3-c 证据边界
+
+- M¹ 在另选的 160 个官方训练游戏上取得 48/160 根成功，收集到 98 条合法二阶修正，其中 15 条为非导航动作。历史裸学生 18/128 属于另一批训练游戏。
+- M² 每个训练步用 2 条新修正、2 条第一轮回放和 4 条正常交互锚点。Step 36 合法动作率 259/288（89.93%），末四步唤醒 KL 0.27179，均未达到自动门槛。人工授权仅覆盖该 SHA-256 的 Step 36 开发评测。
+- M² 相对 M¹ 的 95% 配对 Bootstrap 区间为 [0.00, +15.22] pp，精确 McNemar p=0.0923。相对锚定 LoRA 为 +6.52 pp，区间 [−2.17, +15.22] pp，p=0.210。这两项比较都未达到 0.05 显著性水平。
+- Stage 3-b 与 3-a 调整了触发暴露量，LoRA 另切换了教师。Stage 3-c 补做的无锚点 Step 16 与 Step 32 夹住了 M¹ 的触发暴露量，锚点本身的独立因果效应仍待分离。
+- 当前停在 Stage 3-c 汇总，Stage 4 处于计划阶段。ALFWorld `valid_unseen` 和 Retail 独立测试均未用于上述选型、训练或评分。
+
+完整数字和释义见 [Stage 3-c 报告](../reports/alfworld_stage3c_results.md) 与 [配对汇总 JSON](../evidence/alfworld/stage3c/paired-summary.json)。
+
+## 代码与证据入口
+
+| 用途 | 文件 |
+| --- | --- |
+| ALFWorld 环境与基线执行 | [alfworld_env.py](../src/dormant_kv/alfworld_env.py)、[baseline.py](../src/dormant_kv/baseline.py) |
+| 回滚分支采集 | [counterfactual.py](../src/dormant_kv/counterfactual.py)、[collect_alfworld_nebula.py](../scripts/collect_alfworld_nebula.py) |
+| 载体与训练 | [residual_kv.py](../src/dormant_kv/residual_kv.py)、[train_lora.py](../src/dormant_kv/train_lora.py)、[online_distill.py](../src/dormant_kv/online_distill.py) |
+| Stage 3-a / 3-b 训练打包 | [prepare_alfworld_stage3a.py](../scripts/nebula/prepare_alfworld_stage3a.py)、[prepare_alfworld_stage3b.py](../scripts/nebula/prepare_alfworld_stage3b.py) |
+| Stage 3-c 条件冻结、评测与评分 | [stage3c 运行脚本](../runs/alfworld/stage3c/)、[配对汇总](../evidence/alfworld/stage3c/) |
+| 逐位回退 | [restore_alfworld_kv.py](../scripts/restore_alfworld_kv.py) |
+
+`evidence/alfworld/` 保存原本位于 `runs/alfworld/` 下的选定结果汇总，其中锚点溯源逐条记录已省略。归档脚本保留原路径和流程，复算时应从有权访问的运行归档恢复其输入。根目录中的旧报告可能引用历史提交、对象路径和平台任务，阅读时以本目录的可访问证据为准。
+
+## Retail 历史结果
+
+早期方案从开发轨迹提取能力，由教师构造知识包和示范，再训练连续软提示。D2 的 Bare 不思考、Compact 不思考、Bare 思考和 Compact 思考依次为 14/60、15/60、26/60、22/60。思考组同时改变了解码和输出预算。D5-v2 使用同硬件 MI308X 裸基线 19/60，Skill B 第 10 步 KV Prefix 为 16/60、LoRA 为 13/60、Soft Prompt 为 13/59 已评分，最终范围 13–14/60。三个载体均未满足总成功率和目标技能同时改善的续训门槛，项目由此切入 ALFWorld。
+
+## 快照范围
+
+快照以给另一模型阅读和接手为目标，包含工作区最新代码和小型研究资料。权重、训练轨迹、原始日志、缓存、私有连接配置、人员权限及独立测试资料均留在原环境。平台脚本保留工作流程，示例化的地址、队列和存储对象需要使用获准环境的配置。GitHub 快照独立成历史，源仓库的未提交工作仍在原工作区。

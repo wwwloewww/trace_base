@@ -1,0 +1,31 @@
+{
+  "batch_id": "qwen4-goal-a2-v1",
+  "behavior_judgments_valid": 107,
+  "behavior_judgments_invalid_after_three_attempts": [
+    "qwen4-goal-a2-v1-t107-s101"
+  ],
+  "status": "insufficient_demonstrations",
+  "accepted_trajectories": 6,
+  "unique_tasks": 5,
+  "assistant_samples": 68,
+  "supervised_tokens": 7624,
+  "length_admission": {
+    "attempted_assistant_turns": 68,
+    "overlength_turns": 0,
+    "rejected_turns": [],
+    "overlength_ratio": 0.0,
+    "max_overlength_ratio": 0.1,
+    "protocol_revision_required": false
+  },
+  "matched_success_rejection_counts": {
+    "target_behavior_missing": 11,
+    "invalid_behavior_or_trajectory": 1
+  },
+  "production_requirement": {
+    "trajectories": 24,
+    "tasks": 12
+  },
+  "correction": "Admission now uses the same native policy plus existing transport reminder as episode protocol 7. Previously six valid trajectories were rejected by a missing-reminder context comparison. Frozen episodes and behavior criteria unchanged.",
+  "report_path": "runs/qwen4-xhigh-v1/admission-a2-v1-context-fixed/admission.json",
+  "scope": "admission_only_no_student_training_or_generalization_result"
+}

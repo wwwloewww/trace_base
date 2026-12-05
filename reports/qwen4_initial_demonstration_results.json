@@ -1,0 +1,66 @@
+{
+  "scope": "completed_initial_teacher_demonstrations_no_student_learning_result",
+  "production_threshold": {
+    "trajectories": 24,
+    "unique_tasks": 12
+  },
+  "batches": [
+    {
+      "batch_id": "qwen4-goal-a1-v1",
+      "episodes": 108,
+      "benchmark_reward_one": 12,
+      "unscored": 1,
+      "terminations": {
+        "agent_error": 86,
+        "user_stop": 21,
+        "infrastructure_error": 1
+      },
+      "valid_behavior_judgments": 91,
+      "invalid_behavior_judgments": [
+        "qwen4-goal-a1-v1-t6-s101",
+        "qwen4-goal-a1-v1-t8-s101",
+        "qwen4-goal-a1-v1-t14-s101",
+        "qwen4-goal-a1-v1-t20-s101",
+        "qwen4-goal-a1-v1-t22-s102",
+        "qwen4-goal-a1-v1-t48-s102",
+        "qwen4-goal-a1-v1-t57-s102",
+        "qwen4-goal-a1-v1-t81-s101",
+        "qwen4-goal-a1-v1-t82-s101",
+        "qwen4-goal-a1-v1-t84-s101",
+        "qwen4-goal-a1-v1-t85-s101",
+        "qwen4-goal-a1-v1-t88-s101",
+        "qwen4-goal-a1-v1-t88-s102",
+        "qwen4-goal-a1-v1-t92-s102",
+        "qwen4-goal-a1-v1-t96-s101",
+        "qwen4-goal-a1-v1-t109-s102",
+        "qwen4-goal-a1-v1-t110-s102"
+      ],
+      "accepted_demonstrations": 0,
+      "unique_tasks": 0,
+      "assistant_samples": 0,
+      "status": "insufficient_demonstrations"
+    },
+    {
+      "batch_id": "qwen4-goal-a2-v1",
+      "episodes": 108,
+      "benchmark_reward_one": 76,
+      "unscored": 1,
+      "terminations": {
+        "user_stop": 100,
+        "agent_error": 7,
+        "infrastructure_error": 1
+      },
+      "valid_behavior_judgments": 107,
+      "invalid_behavior_judgments": [
+        "qwen4-goal-a2-v1-t107-s101"
+      ],
+      "accepted_demonstrations": 6,
+      "unique_tasks": 5,
+      "assistant_samples": 68,
+      "status": "insufficient_demonstrations"
+    }
+  ],
+  "diagnostic_input": "runs/qwen4-xhigh-v1/overfit-inputs-a2-v1",
+  "diagnostic_status": "prepared_four_admitted_episodes_not_run",
+  "revision_status": "awaiting_user_decision_on_demonstration_feedback_before_student_training"
+}

@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-11-27T07:04:32.037841+00:00",
+  "submitted_jobs": 20,
+  "native_student_sessions_with_generation": 1,
+  "native_student_generations_before_context_error": 6,
+  "first_episode": "diagnosis-bare-v1-t6-s101",
+  "first_episode_evaluated": false,
+  "context_failure": {
+    "input_tokens": 7440,
+    "output_reservation": 1024,
+    "limit": 8192
+  },
+  "worker_archives_downloaded": 8,
+  "other_started_workers": 7,
+  "other_started_workers_processed_requests": 0,
+  "jobs_failed_before_training_start": 12,
+  "prestart_failure_reason": "not_available_in_official_status_receipt",
+  "remaining_work": "resolve coordinator initial failure, rerun real diagnosis; all research outcome claims remain unvalidated",
+  "fixes": [
+    "Bounded retry for read-only OSS requests",
+    "Preserve primary exception when stop cleanup also fails",
+    "Return safe student context/OOM error codes"
+  ],
+  "resource_query": "2026-11-27 15:03 Asia/Shanghai AUTH_OR_ACCESS_HTTP_302; manual refresh requested"
+}

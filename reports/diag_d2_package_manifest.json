@@ -1,0 +1,35 @@
+{
+  "status": "prepared_not_evaluated",
+  "source": "runs/qwen4-cspd-repair-dev-r2/package-v2.json",
+  "compact_path": "manifests/diag_d2_compact_package.md",
+  "compact_sha256": "c0a25d63a98b324807840bff68d74438c71af27f6ba83077d35fc0acf0a8ec1e",
+  "compact_qwen3_tokens": 863,
+  "tokenizer_manifest": "manifests/student_tokenizer.json",
+  "construction": "manual condensation of seven generic operational themes; no task IDs, answers or concrete product/order examples",
+  "arms": [
+    {
+      "thinking": false,
+      "package": "bare",
+      "max_new_tokens": 2048
+    },
+    {
+      "thinking": false,
+      "package": "compact",
+      "max_new_tokens": 2048
+    },
+    {
+      "thinking": true,
+      "package": "bare",
+      "max_new_tokens": 2048
+    },
+    {
+      "thinking": true,
+      "package": "compact",
+      "max_new_tokens": 2048
+    }
+  ],
+  "protocol_source": "诊断实验方案_根因定位与ICML重构验证_2026-12-02.md",
+  "protocol_sha256": "997f416bbf34c1e32bd9e52c29073dac381f3e4d0e15f3b8cc0d71dab9d79de4",
+  "next_stage": "D5; D3/D4 deferred until successful MVP",
+  "stage_transition_policy": "Reread full current diagnostic plan after each completed stage, before starting the next."
+}

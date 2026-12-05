@@ -1,0 +1,27 @@
+{
+  "status": "source_selection_in_progress",
+  "trace": {
+    "repository": "https://github.com/ScalingIntelligence/TRACE",
+    "commit": "d2db23085409555b3f13ea426f42d62cf0bbc43d",
+    "inspected_file": "prompts/tau-bench/capability_selection.md",
+    "reuse": "formula reimplementation; no upstream script executed",
+    "deviations": [
+      "Maximum discovery candidates 8 rather than upstream example 10",
+      "Use trajectory IDs to distinguish repeated episodes of a task",
+      "Undefined applicable-success or failure denominator means insufficient evidence"
+    ]
+  },
+  "tau2_bench": {
+    "repository": "https://github.com/sierra-research/tau2-bench",
+    "commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+    "status": "checkout_verified_manifest_frozen",
+    "python_requirement": ">=3.12,<3.14",
+    "retail_official_counts": {"train": 74, "test": 40}
+  },
+  "student": {
+    "model_id": "Qwen/Qwen3-8B",
+    "commit": "b968826d9c46dd6066d109eabc6255188de91218",
+    "metadata_source": "https://huggingface.co/api/models/Qwen/Qwen3-8B/revision/main",
+    "status": "official_commit_resolved_weight_hashes_pending"
+  }
+}

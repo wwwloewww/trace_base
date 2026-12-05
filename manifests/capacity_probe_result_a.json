@@ -1,0 +1,50 @@
+{
+  "training_job_id": 4547703,
+  "task_id": 5137783,
+  "archive_sha256": "e227f3c35bbbef55c29428074f6f1efcf0b69ffdb164cfb220ee4f245989dea9",
+  "archive_internal_hashes_verified": true,
+  "worker_result": {
+    "kind": "cuda_capacity_probe",
+    "research_result": false,
+    "status": "failed",
+    "worker": {
+      "returncode": 1,
+      "timed_out": false,
+      "worker_wall_seconds": 264.830659609288,
+      "timeout_seconds": 3600,
+      "scope": "worker_process_group_not_platform_allocation_or_billing"
+    }
+  },
+  "capacity_result": {
+    "status": "failed",
+    "research_result": false,
+    "runtime": {
+      "python": [
+        3,
+        12,
+        16
+      ],
+      "torch": "2.6.0+cu124",
+      "torch_cuda_build": "12.4",
+      "cuda_available": true,
+      "visible_devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA L20",
+          "total_memory_bytes": 47665709056,
+          "compute_capability": [
+            8,
+            9
+          ],
+          "multiprocessor_count": 92,
+          "native_bfloat16_supported": true
+        }
+      ],
+      "scope": "worker_visible_devices_not_allocation_or_billing"
+    },
+    "error_type": "SafetensorError",
+    "error": "Error while serializing: I/O error: Permission denied (os error 13)",
+    "wall_seconds": 89.49860002472997
+  },
+  "scope": "failed_capacity_probe; CUDA visible, no full capacity pass; platform allocation accounting pending"
+}

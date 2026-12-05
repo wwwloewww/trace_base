@@ -1,0 +1,145 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "mock": {
+      "title": "Mock",
+      "type": "boolean"
+    },
+    "package_id": {
+      "minLength": 1,
+      "title": "Package Id",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "parent_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Version"
+    },
+    "capability_id": {
+      "minLength": 1,
+      "title": "Capability Id",
+      "type": "string"
+    },
+    "capability_definition": {
+      "minLength": 1,
+      "title": "Capability Definition",
+      "type": "string"
+    },
+    "applicability": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Applicability",
+      "type": "array"
+    },
+    "non_applicability": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Non Applicability",
+      "type": "array"
+    },
+    "expert_principles": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Expert Principles",
+      "type": "array"
+    },
+    "decision_rules": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Decision Rules",
+      "type": "array"
+    },
+    "execution_procedure": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Execution Procedure",
+      "type": "array"
+    },
+    "pitfalls_and_recovery": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Pitfalls And Recovery",
+      "type": "array"
+    },
+    "observable_behavior_checks": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Observable Behavior Checks",
+      "type": "array"
+    },
+    "matched_task_ids": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Matched Task Ids",
+      "type": "array"
+    },
+    "task_match_rationales": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Task Match Rationales",
+      "type": "object"
+    },
+    "revision_hypothesis": {
+      "title": "Revision Hypothesis",
+      "type": "string"
+    },
+    "change_summary": {
+      "title": "Change Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "mock",
+    "package_id",
+    "version",
+    "parent_version",
+    "capability_id",
+    "capability_definition",
+    "applicability",
+    "non_applicability",
+    "expert_principles",
+    "decision_rules",
+    "execution_procedure",
+    "pitfalls_and_recovery",
+    "observable_behavior_checks",
+    "matched_task_ids",
+    "task_match_rationales",
+    "revision_hypothesis",
+    "change_summary"
+  ],
+  "title": "KnowledgePackage",
+  "type": "object"
+}

@@ -1,0 +1,34 @@
+{
+  "benchmark_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "split_manifest_hash": "87b82eb905f2bcf68221bad381feeeea1953b569343ece416f6e9b45e796044f",
+  "bucket": "trace-example-bucket",
+  "files": {
+    "tasks.json": {
+      "object_key": "visual-intelligence/example-namespace/trace-base/datasets/tau2/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/retail/tasks.json",
+      "size": 345982,
+      "sha256": "8e03ebce7901bd6218e7a7dc3105faa9324091a68058f7fe61c65262868812e8",
+      "full_readback_verified": true
+    },
+    "split_tasks.json": {
+      "object_key": "visual-intelligence/example-namespace/trace-base/datasets/tau2/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/retail/split_tasks.json",
+      "size": 3263,
+      "sha256": "ed0580ec52575b63fbf76568af42490da6ee7783ecb4aa81af46961291358f20",
+      "full_readback_verified": true
+    },
+    "db.json": {
+      "object_key": "visual-intelligence/example-namespace/trace-base/datasets/tau2/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/retail/db.json",
+      "size": 2811616,
+      "sha256": "413a65160adbdb5fde0ffc0015c49b6d70250b10c18128de169b597af7766765",
+      "full_readback_verified": true
+    },
+    "policy.md": {
+      "object_key": "visual-intelligence/example-namespace/trace-base/datasets/tau2/768f3d8fe8528b4f32a5096f9ed008ae50f48ead/retail/policy.md",
+      "size": 6699,
+      "sha256": "2c9652afbce57d6e087768d37cda64d31c53d50b3e3225cfdb791bac66466467",
+      "full_readback_verified": true
+    }
+  },
+  "status": "all_retail_source_files_uploaded_and_readback_verified",
+  "scope": "source_asset_integrity_not_benchmark_execution",
+  "data_roles": "original source files retain all official splits; adapter task-pool guards remain mandatory; test access is not authorized for development"
+}

@@ -1,0 +1,73 @@
+{
+  "training_job_id": 4547771,
+  "task_id": 5137851,
+  "archive_sha256": "3ac74067a8fd5a0d5100f55b88d3be9a46e81c4efb3c8fc6b97d4c1d212d5b46",
+  "archive_internal_hashes_verified": true,
+  "worker_result": {
+    "kind": "cuda_capacity_probe",
+    "research_result": false,
+    "status": "capacity_passed",
+    "worker": {
+      "returncode": 0,
+      "timed_out": false,
+      "worker_wall_seconds": 332.66542187333107,
+      "timeout_seconds": 3600,
+      "scope": "worker_process_group_not_platform_allocation_or_billing"
+    }
+  },
+  "capacity_result": {
+    "status": "passed",
+    "research_result": false,
+    "runtime": {
+      "python": [
+        3,
+        12,
+        16
+      ],
+      "torch": "2.6.0+cu124",
+      "torch_cuda_build": "12.4",
+      "cuda_available": true,
+      "visible_devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA L20",
+          "total_memory_bytes": 47665709056,
+          "compute_capability": [
+            8,
+            9
+          ],
+          "multiprocessor_count": 92,
+          "native_bfloat16_supported": true
+        }
+      ],
+      "scope": "worker_visible_devices_not_allocation_or_billing"
+    },
+    "scope": "synthetic_single_microbatch_training_capacity_not_research_or_overfit",
+    "stage": "reload_verified",
+    "nonreentrant_gradient_checkpointing": true,
+    "sequence_positions": 8192,
+    "loss": 0.33598998188972473,
+    "gradient_norm": 1.9211617708206177,
+    "elapsed_seconds": 5.646913442760706,
+    "input_tokens_per_second": 1428.0367641083606,
+    "backbone_sha256": "a01b3aa0d8d5b17ade5cca37e34989557ac46bfad39baa06b9000c4edcd62014",
+    "backbone_unchanged": true,
+    "prompt_reload_exact": true,
+    "cuda_memory": {
+      "total_bytes": 47665709056,
+      "free_after_step_bytes": 9893707776,
+      "peak_allocated_bytes": 33886906880,
+      "peak_reserved_bytes": 37390123008,
+      "headroom_passed": true
+    },
+    "training_capacity_passed": true,
+    "remaining_gates": [
+      "online_inference_capacity_and_latency",
+      "four_training_trajectory_overfit",
+      "remote_api_connectivity"
+    ],
+    "identity": "ddc04c38d99daf90a8012af3adf5ce2f1affdf1d9dfe55ec5b78d75e84378f78",
+    "wall_seconds": 97.73618016764522
+  },
+  "scope": "synthetic_training_capacity_passed; not research gain, inference, overfit, or allocation billing evidence"
+}

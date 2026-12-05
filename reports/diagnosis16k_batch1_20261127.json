@@ -1,0 +1,77 @@
+{
+  "protocol": "16k-v2",
+  "student_context": 16384,
+  "scope": "first_eight_native_training_diagnosis_episodes_not_final_benchmark_or_learning",
+  "episodes": [
+    {
+      "episode_id": "diagnosis-bare16k-v2-t10-s101",
+      "task_id": "10",
+      "seed": 101,
+      "termination": "user_stop",
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t10-s102",
+      "task_id": "10",
+      "seed": 102,
+      "termination": "user_stop",
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s101",
+      "task_id": "7",
+      "seed": 101,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s102",
+      "task_id": "7",
+      "seed": 102,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s103",
+      "task_id": "7",
+      "seed": 103,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s101",
+      "task_id": "8",
+      "seed": 101,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s102",
+      "task_id": "8",
+      "seed": 102,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s103",
+      "task_id": "8",
+      "seed": 103,
+      "termination": "user_stop",
+      "reward": 0.0,
+      "success": false
+    }
+  ],
+  "completed": 8,
+  "successes": 2,
+  "failures": 6,
+  "unscored": 0,
+  "training_executed": false,
+  "remaining_diagnosis_episodes": 154
+}

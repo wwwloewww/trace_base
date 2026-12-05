@@ -1,0 +1,48 @@
+{
+  "protocol": "isolated_training_development_and_new_test_v1",
+  "decision_date": "2026-11-30",
+  "training_and_development_manifest": "manifests/retail_v1.json",
+  "training_tasks": 54,
+  "development_tasks": 20,
+  "new_independent_test_status": "frozen_environment_controls_passed_not_model_evaluated",
+  "same_task_full_retail_role": "exploratory_only_not_primary_training",
+  "full_retail_evaluation_role": "cancelled_by_user_preserve_existing_results_only",
+  "same_task_teacher_generation_authorized_as_primary": false,
+  "diagnosis_source": "training_student_trajectories_only",
+  "test_feedback_into_development": false,
+  "existing_background_jobs": "continue_only_four_retained_cspd_routes",
+  "independent_test_manifest": "manifests/retail_independent_test_v1.json",
+  "independent_test_tasks": 40,
+  "independent_test_construction_checks": "work/independent-retail-test-v1/construction-checks.json",
+  "full_retail_evaluation_enabled": false,
+  "active_student_routes": [
+    "deepseek_cspd",
+    "qwen4_cspd",
+    "qwen38_cspd",
+    "kimi_cspd"
+  ],
+  "retired_student_routes": [
+    "deepseek_original_soft_prompt"
+  ],
+  "api_reasoning_policy": "highest_supported",
+  "capability_labeler": {
+    "model": "qwen4-max",
+    "reasoning_effort": "xhigh"
+  },
+  "behavior_evaluator": {
+    "model": "qwen4-max",
+    "reasoning_effort": "xhigh"
+  },
+  "development_model_judge": {
+    "model": "qwen4-max",
+    "reasoning_effort": "xhigh"
+  },
+  "legacy_scores": "preserve_separately_not_pooled_with_new_judge",
+  "role_policy_applies_to_routes": [
+    "deepseek_cspd",
+    "qwen4_cspd",
+    "qwen38_cspd",
+    "kimi_cspd"
+  ],
+  "role_policy_migration_status": "qwen4_xhigh_behavior_rescoring_started_all_four_routes; new_evaluation_configs_prepared; legacy_inflight_episodes_keep_original_identity"
+}

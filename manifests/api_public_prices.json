@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-11-26",
+  "region": "cn-beijing",
+  "currency": "CNY",
+  "unit": "per_million_tokens",
+  "source": "https://help.aliyun.com/zh/model-studio/model-pricing",
+  "status": "official_public_tariffs_verified_workspace_contract_unverified",
+  "not_an_account_balance_or_invoice": true,
+  "models": {
+    "qwen3.8-max-0902": {"input": 12, "output": 36},
+    "deepseek-v4.1-flash-1017": {"input_peak": 2, "output_peak": 8, "input_off_peak": 1, "output_off_peak": 4},
+    "qwen3.8-flash": {"input": 0.8, "output": 2.7}
+  },
+  "notes": [
+    "Use peak uncached prices as public list-price estimates; discounts and contract prices are not verified.",
+    "This file is not sufficient to mark the production provider's workspace price lock verified."
+  ]
+}

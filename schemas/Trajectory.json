@@ -1,0 +1,195 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "mock": {
+      "title": "Mock",
+      "type": "boolean"
+    },
+    "trajectory_id": {
+      "title": "Trajectory Id",
+      "type": "string"
+    },
+    "task_id": {
+      "title": "Task Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "train_diagnose",
+        "train_demo",
+        "validation",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "environment_version": {
+      "title": "Environment Version",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "producer_role": {
+      "enum": [
+        "student",
+        "executor_b"
+      ],
+      "title": "Producer Role",
+      "type": "string"
+    },
+    "producer_model": {
+      "title": "Producer Model",
+      "type": "string"
+    },
+    "producer_identity": {
+      "additionalProperties": true,
+      "title": "Producer Identity",
+      "type": "object"
+    },
+    "package_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Package Id"
+    },
+    "package_version": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Package Version"
+    },
+    "messages": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Messages",
+      "type": "array"
+    },
+    "tool_calls": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Tool Calls",
+      "type": "array"
+    },
+    "tool_results": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Tool Results",
+      "type": "array"
+    },
+    "terminal_status": {
+      "enum": [
+        "completed",
+        "truncated",
+        "model_error",
+        "environment_error"
+      ],
+      "title": "Terminal Status",
+      "type": "string"
+    },
+    "benchmark_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Benchmark Score"
+    },
+    "success": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Success"
+    },
+    "behavior_check_results": {
+      "additionalProperties": true,
+      "title": "Behavior Check Results",
+      "type": "object"
+    },
+    "validation_errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Validation Errors",
+      "type": "array"
+    },
+    "api_usage": {
+      "additionalProperties": true,
+      "title": "Api Usage",
+      "type": "object"
+    },
+    "estimated_cost": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Estimated Cost"
+    },
+    "latency": {
+      "minimum": 0,
+      "title": "Latency",
+      "type": "number"
+    }
+  },
+  "required": [
+    "mock",
+    "trajectory_id",
+    "task_id",
+    "split",
+    "environment_version",
+    "seed",
+    "producer_role",
+    "producer_model",
+    "package_id",
+    "package_version",
+    "messages",
+    "tool_calls",
+    "tool_results",
+    "terminal_status",
+    "benchmark_score",
+    "success",
+    "behavior_check_results",
+    "validation_errors",
+    "api_usage",
+    "estimated_cost",
+    "latency"
+  ],
+  "title": "Trajectory",
+  "type": "object"
+}

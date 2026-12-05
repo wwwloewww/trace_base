@@ -1,0 +1,21 @@
+{
+  "training_job_id": 4547765,
+  "task_id": 5137845,
+  "archive_sha256": "7abd158a4c67134f2ae97a88d825c2b9a6cbfdc5aabdcfd34f214d11df7ef5ef",
+  "archive_internal_hashes_verified": true,
+  "worker_result": {
+    "kind": "cuda_capacity_probe",
+    "research_result": false,
+    "status": "failed",
+    "worker": {
+      "returncode": 1,
+      "timed_out": false,
+      "worker_wall_seconds": 162.73227137327194,
+      "timeout_seconds": 3600,
+      "scope": "worker_process_group_not_platform_allocation_or_billing"
+    }
+  },
+  "failure_stage": "project_environment_preparation",
+  "error_summary": "GitHub HTTP/2 stream failure fetching frozen tau2 commit; model validation did not start",
+  "scope": "failed_capacity_probe_not_research_result; allocation accounting pending"
+}

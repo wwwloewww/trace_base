@@ -1,0 +1,15 @@
+{
+  "technical_gate": "mechanical_checks_pass; full_run_authorization_pending",
+  "episodes": 5,
+  "successes": 4.0,
+  "valid_generations": 29,
+  "output_tokens_min": 263,
+  "output_tokens_max": 1576,
+  "tool_calls": 21,
+  "cutoff_tokens": [
+    2048
+  ],
+  "no_reasoning_in_shared_history": true,
+  "full_run_allowed": false,
+  "reason": "One of five episodes exhausted the required 2048-token budget; automatic approval rejected full-run launch, explicit user confirmation pending."
+}

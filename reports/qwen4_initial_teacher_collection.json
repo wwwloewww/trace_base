@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-28T17:42:21.847152+00:00",
+  "scope": "completed_teacher_collection_and_admission_upper_bounds_not_student_results",
+  "batches": [
+    {
+      "batch_id": "qwen4-goal-a1-v1",
+      "package_hash": "c9ba5f1889742932722ae62f9a934cd6392454c02e72261e6859108184e95076",
+      "completed": 108,
+      "termination_counts": {
+        "agent_error": 86,
+        "user_stop": 21,
+        "infrastructure_error": 1
+      },
+      "task_successes_before_behavior_and_length_checks": 12,
+      "matched_success_upper_bound": 0,
+      "matched_task_upper_bound": 0,
+      "required_trajectories": 24,
+      "required_tasks": 12,
+      "training_eligible": false,
+      "reason": "matched task success upper bound below frozen admission thresholds",
+      "behavior_judgments_completed_at_snapshot": 13
+    },
+    {
+      "batch_id": "qwen4-goal-a2-v1",
+      "package_hash": "c510a586f68841f9ec118a8f96a605cacbcff8cdc595ef6479f1b154ca3323fd",
+      "completed": 108,
+      "termination_counts": {
+        "user_stop": 100,
+        "agent_error": 7,
+        "infrastructure_error": 1
+      },
+      "task_successes_before_behavior_and_length_checks": 76,
+      "matched_success_upper_bound": 18,
+      "matched_task_upper_bound": 10,
+      "required_trajectories": 24,
+      "required_tasks": 12,
+      "training_eligible": false,
+      "reason": "matched task success upper bound below frozen admission thresholds",
+      "behavior_judgments_completed_at_snapshot": 21
+    }
+  ]
+}

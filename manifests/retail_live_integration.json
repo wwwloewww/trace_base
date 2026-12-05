@@ -1,0 +1,47 @@
+{
+  "scope": "fixed_training_task_integration_only_not_learning_or_benchmark_estimate",
+  "task_selection": "first three train_demo tasks without initial history excluding prior task 6",
+  "episode_protocol": 7,
+  "api_monetary_accounting": "unpriced_user_authorized",
+  "results": [
+    {
+      "task_id": "7",
+      "episode_id": "retail-smoke-task7-20261127",
+      "termination": "user_stop",
+      "reward": 1.0,
+      "agent_calls": 14,
+      "user_calls": 10,
+      "judge_calls": 0,
+      "report_sha256": "6f56602deeac75a99e3fb7d6b39cc8ff9921ce6f5c03babdf4e0ca0908e8d4ea"
+    },
+    {
+      "task_id": "8",
+      "episode_id": "retail-smoke-task8-20261127",
+      "termination": "agent_error",
+      "reward": 0.0,
+      "agent_calls": 9,
+      "user_calls": 6,
+      "judge_calls": 0,
+      "report_sha256": "5cb61af1369189632944929d7142688f57a91f04048f2e15f7e3fc99b7c48f73"
+    },
+    {
+      "task_id": "10",
+      "episode_id": "retail-smoke-task10-20261127",
+      "termination": "infrastructure_error",
+      "reward": null,
+      "agent_calls": 8,
+      "user_calls": 5,
+      "judge_calls": 0,
+      "report_sha256": "c7ae21d50fa2eb74600488375556a27a3f0dae64fd08d43e77b3a5a43f5fb645"
+    }
+  ],
+  "remaining": [
+    "real judge API scoring on applicable assertions",
+    "student native online episodes",
+    "four real demonstration overfit",
+    "research comparisons"
+  ],
+  "archive_sha256": "3e5bca5fe3ef24570c7a02cf2983ff7f7d24f0625dc9dbad322d39b79f08ec5a",
+  "oss_cli_full_readback_verified": true,
+  "result_object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/integration/retail-integration-20261127.tgz"
+}

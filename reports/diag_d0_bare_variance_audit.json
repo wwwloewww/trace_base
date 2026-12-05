@@ -1,0 +1,1973 @@
+{
+  "scope": "D0-1 offline development comparison",
+  "common_pairs": 60,
+  "first_user_all_identical": 0,
+  "pairwise": {
+    "qwen4__qwen38": {
+      "pairs": 60,
+      "score_disagreement": 21,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    },
+    "qwen4__deepseek": {
+      "pairs": 60,
+      "score_disagreement": 18,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    },
+    "qwen4__kimi": {
+      "pairs": 60,
+      "score_disagreement": 26,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    },
+    "qwen38__deepseek": {
+      "pairs": 60,
+      "score_disagreement": 17,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    },
+    "qwen38__kimi": {
+      "pairs": 60,
+      "score_disagreement": 25,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    },
+    "deepseek__kimi": {
+      "pairs": 60,
+      "score_disagreement": 22,
+      "first_user_identical": 0,
+      "both_first_actions_present": 0,
+      "first_action_identical_given_same_user": 0
+    }
+  },
+  "routes": {
+    "qwen4": {
+      "bare_count": 60,
+      "bare_successes": 15.0,
+      "terminations": {
+        "user_stop": 51,
+        "agent_error": 1,
+        "max_steps": 8
+      },
+      "judge_models": {
+        "qwen4-max": 60
+      },
+      "failed_count": 45,
+      "failures_with_agent_error": 1
+    },
+    "qwen38": {
+      "bare_count": 60,
+      "bare_successes": 16.0,
+      "terminations": {
+        "user_stop": 52,
+        "agent_error": 1,
+        "max_steps": 7
+      },
+      "judge_models": {
+        "qwen4-max": 60
+      },
+      "failed_count": 44,
+      "failures_with_agent_error": 1
+    },
+    "deepseek": {
+      "bare_count": 60,
+      "bare_successes": 21.0,
+      "terminations": {
+        "user_stop": 58,
+        "max_steps": 2
+      },
+      "judge_models": {
+        "qwen3.8-max-0902": 60
+      },
+      "failed_count": 39,
+      "failures_with_agent_error": 0
+    },
+    "kimi": {
+      "bare_count": 60,
+      "bare_successes": 17.0,
+      "terminations": {
+        "user_stop": 51,
+        "max_steps": 7,
+        "agent_error": 2
+      },
+      "judge_models": {
+        "qwen4-max": 60
+      },
+      "failed_count": 43,
+      "failures_with_agent_error": 2
+    }
+  },
+  "task_seed_matrix": [
+    {
+      "task_id": "0",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "ac5baa080be3228f2e07762e77be69f7f834e25407b4160771eb04c19b30fbd4",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t0-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "9f3d19c0dafb244d17c952100070e44e3641d29d29d1e4be7c14cb90fb7a5e88",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t0-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "1c2669ee0130837ada2f5c76e4301eef8d531fae7ab627a88f10a7ddce94fa3f",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t0-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a97cbcac5f5699e42e31fc305d277c6e3f0edff0eb9c3e87bd537c6ceeebf6ca",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-v1-bare-t0-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "0",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "63a0925d2bbaa243dea376547a0e428ed4922bf162262103622447c6147fda68",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t0-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "681f8fc84c743a06d603e80e61b371b33fa67dc3f9506c7321f75dc7141b985c",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t0-s102.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "caf182fb6a102326955a6c804b0710c5dc7701338f3a9dba06ad34958fea328e",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t0-s102.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "643d5ebf1e286f6c1d718dec476cbcc3f40c3187d19b9b3c8a56a2a046275916",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t0-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "0",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "f899518babcb41edeaaf2a92928b76b30e26469196cc3c5653986d6ed92573c1",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t0-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "ca712e405170da3e0b5b9aed3acf5c49291e71c8e3cef58ac26fbcbf1a6ab3ec",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t0-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "f9055dbbd7584689ea453708e348e17cf512260fc973eaf838bee02a76543e4a",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t0-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "f6b18fc460208560eff64828d50ad318b1ddbc7a6762e07809897d5e2f8cae20",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t0-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "1",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "10449c3faf0d6438f2d9ae5e042a00427b9f6a749ce0bfa2fe4abf24a3cf1053",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t1-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "c5d85bccecf0453aed743808317b39503cd99ee5af716ce9d144230f6a0029da",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t1-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "95e076a28ba6696175ef9250b0300baaa4f3a9a7047197cfb86add017a6a75e2",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t1-s101.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "9abf6e34355f3960dc10f16fb1ad4f3bd339dac66983e032946cccd390093e2e",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t1-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "1",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "6fa36d926eae18433af0a645a4af7653c030778068b2a4bd3df1aba4ad4c8ec5",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t1-s102.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "8274e5569137831e39017824c2cd57aff1678eb0c4c9483d6ec51704c94f0b37",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t1-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "433fda25e43366be2b60993e70575325ab370fad69b26e8efc92c47cce76d38b",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t1-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a4efdbf5309df915b5d8685a0247aac608b386fb20f30b6fe6825a567889983c",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t1-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "1",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "b806645cd328ac3fefc2c936f6fe15e7e962c02f27e9ab34cb1a37d1b1ff7955",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t1-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "12c6ab60f0261fd4e923399e66f690e2c8479107eab516d422e747c7d423d687",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t1-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "d25efa9f43f99b7498877a21cb023758a35fdd67aa985378190ca349a0dffa56",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t1-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "16d8afb426da7a337ef081232be17de46c226138a38bda32f68e6a2d3b05f560",
+          "first_action_sha256": "023756c32f70ccd5a6bea036c79f81c31928f4734ccf65e783eb0d44ca485abb",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t1-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "103",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "6f7c3a1de70830d4bb04c111f93592a7d6cfeacae64cef76457291679e05644c",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t103-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "d211a14e0f821c6569ff1cd9df7d6db416dfdc999ba42ac564ffa1ab994bbc1e",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t103-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "8bc484a0ea5db1d7a977ab1fc42a3a9639d70bfc91251753d4d38c117d74ed8e",
+          "first_action_sha256": "99107fcee4a7df994db2530f08fde656cc017e50a8fad878ddcf77a863a3ba77",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t103-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "faa7c3830fa01c38d0de71ad8660bec3ddea6d1582f0d68a28aaf2f6704f8345",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t103-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "103",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "faa7c3830fa01c38d0de71ad8660bec3ddea6d1582f0d68a28aaf2f6704f8345",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t103-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "97a97c6c09c27a0366ed0f5f5b91522c7da4e2f2256352da389f3e7fed72a0a0",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t103-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "f28a910e1b4dec15379360bcb9589739059ad6eccc26cad60f9b278e919c2a08",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t103-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "680fcfc5bc375f267ad38e8b156f749850ca9b98a8b66cce782d267da339be49",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t103-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "103",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "2520fdfeadd2e711d14e0b6c3a69e9cf12051dd9c9dae55e3bb8672ecf872804",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t103-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "6f7c3a1de70830d4bb04c111f93592a7d6cfeacae64cef76457291679e05644c",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t103-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "389de9f2e1cf26a57b615cd3805ed7539d1598ee19937b7da0d62c138cf63cd6",
+          "first_action_sha256": "9bf1c8c4f6f321303a2ba9b2cb0a6eddc18e8333929ac26df0648450e3cede7a",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t103-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "48ce038d361e1189d0ff37a8bb137bed0300ad6d74280c09b3aaae3c471286a1",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t103-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "104",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "b091528946a9b5f6cb7b692ced00dbf05c0370b93b9b570b9d011e9016db41ec",
+          "first_action_sha256": "238b07b2a8e70aeae6d1a166dd4818491d67eca7bf0fb8de901a57e118d35078",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t104-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "67da6cb8ae6f1a54ad629738618def3da4441400b96de50ec3b24bf4f17b22c9",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t104-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "560e7e52f5cd238f3f0c546bf69b3af534a22fb4020199e3974e9f3cd0e89d6a",
+          "first_action_sha256": "5270c35325e528ac1bf214f9853c3df8632c2c12c34b78a93e9694fba67e63f3",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t104-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "aca64b50a78fafaeba18ce424af7c5ac29e5f0051879677254429a4e778cb02d",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t104-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "104",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "7a0063c3e6b8724888d79a5f5f9957824f15c4e2afbf02e8fb9cb7456dc4ff43",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t104-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "27b498f13a2dd8316f7a659e71e65271224105851dc266664b7a6e4866204da6",
+          "first_action_sha256": "04ecc2cab1fb60d5023d272559afd3531d39e8e71d311054b0fb8889cc715ac3",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t104-s102.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "560e7e52f5cd238f3f0c546bf69b3af534a22fb4020199e3974e9f3cd0e89d6a",
+          "first_action_sha256": "5270c35325e528ac1bf214f9853c3df8632c2c12c34b78a93e9694fba67e63f3",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t104-s102.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "f6ef5aab11ed010b6e9016967e81478740995984677383d2a2ede65bbcb34f23",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t104-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "104",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "9b2e3c1a8d96c8538d8de2f15917f7f23d554645dab46a45db556a01f0c5e26a",
+          "first_action_sha256": "4624e68fcdca7732f2f20dec0e79dea2c09cde379281fbcf85e52d766cb2d95c",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t104-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "22cb63f421c72691d6be9bf58187191d71a4b491847409b568a20f7d3ace8fd9",
+          "first_action_sha256": "436881ffb68939228d5895d4cd81f8617c3d52c2418f2fcac6d42a5869b1f69f",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t104-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "560e7e52f5cd238f3f0c546bf69b3af534a22fb4020199e3974e9f3cd0e89d6a",
+          "first_action_sha256": "5270c35325e528ac1bf214f9853c3df8632c2c12c34b78a93e9694fba67e63f3",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t104-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "91fee9146a8bb5133ee66d1aa412c67638bb117c30557d67bee7583e695917a2",
+          "first_action_sha256": "3dccad64dd395f141f158caa2cdc0203c6596159685e7536bddeda860834b432",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t104-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "105",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "836937675159123ee9463c225fb4e9c877bbabda2b0172a5ee084e2e532a619b",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t105-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "d86fea730d5ae35e71080fbbd9932eb6d12162020d2da723814a8eb1d69b1c9e",
+          "first_action_sha256": "61615a00a412eed3f5ab8084beab464c37d2a7d1e6aa5b3de6e0803a5bc87ba9",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t105-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "943da6d36909cc862e9c52e94ffa12477463c7ef7044dc99117bb09e5abf7136",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t105-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "45c173dd7b02b7bbf50c2b6239d7435ac6d4e16c24f97a61c05ff34214e6279c",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t105-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "105",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "c97e1bb27cd7f521991c2a6dc7bf5862b4f763b9fd77511d30dff14f6ccd098f",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t105-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "93fee76b0615c5ef016ad1f50aca79d65673a7d0c5d184022c8a3db5445ed62d",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t105-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "943da6d36909cc862e9c52e94ffa12477463c7ef7044dc99117bb09e5abf7136",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t105-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "9b320adb43f4e63cbd33136b138461776879c5ce547becff580ede5f3d1b6cc6",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t105-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "105",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "fe4e7615a69030b53138ee7edd6431cdc077495f8b0d7f2afc4e0045c6d6aa62",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t105-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "0bb2079e7603b8043710b15e6df7f492ef940d9360b2b32c12f5e6ee8f0d5058",
+          "first_action_sha256": "2d31875f6ff91f6cc19e2d07112008e53b1f01c7070dc908af8a4d9668938f59",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t105-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "943da6d36909cc862e9c52e94ffa12477463c7ef7044dc99117bb09e5abf7136",
+          "first_action_sha256": "0d730995192d7c584c3e93b6da12140c041886ae3aded632d6ba09b52c163b20",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t105-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "46554ecdcee2fc85e02fa801d8811f04f16d0bc712b202ddee56a42c51b26c9b",
+          "first_action_sha256": "61cb971a9c06252089a5a3c0fe141cbe7648fd1b8802afe75551d184f0fd46ac",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t105-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "15",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "dd22ff558da9af3b2804ddc032f8fc53cd7a6adebef5b1ecc3ace7a9367a561f",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t15-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "b3326fd07316fa6eb19c871ba9eba6aa6df3408aafdf0f517b9e4c7dcf7285ba",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t15-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "d68e5d3ef2cdf19b237e50f30a01d4f9235dfb706908d4b89267235d007b0a55",
+          "first_action_sha256": "99107fcee4a7df994db2530f08fde656cc017e50a8fad878ddcf77a863a3ba77",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t15-s101.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "fbfafe8bdffe27bca42610803cae8c70efab822ad3ac4a045769edba01ed6730",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t15-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "15",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "eff70e4d55c6b5f5ea062a56445b477da2d9c28f0ca5d0e02872b55cb3d84f1b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t15-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "c587e8fff4f6c27dad6bb56ba6fe5a75fd1d3e6243006c3788d413deb30b76c3",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t15-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "7f0443135c083b715ebca79057baa591566ddbbb297179e86fe05cd04dd86646",
+          "first_action_sha256": "9ce9f391f65779bd994edf9336632da4e9d852093422ada76ffdcd47f185a1ae",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t15-s102.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "ce6ec2e4d103f390c91f43e2e6d1e0c801509ab5f39a0af79cc8251df95872e9",
+          "first_action_sha256": "843126f6b1de455bb5b7ee80febddd0168efbb31e8f4ed47f6ed1f4efac7482b",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t15-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "15",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "138725bc5a76e17bde78582316d0cde4e55ec41534d210a56770b313d08cc0ae",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t15-s103.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "238112e0870a0cef00ed693a7f22a77838752fee3599878fff4001bdc777dc80",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t15-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "94485cd0be88391ee5dda3450a8fcc15fc945090a883b28ee75ad91b781b6845",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t15-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "8ab7b92f785ea3d8c8296b90a14e9fb21409f20ff86f75c51e8e78bbd29fbdea",
+          "first_action_sha256": "b17deadc3bfa6970cabcbffb59c86c1e4aa680c4c1975afabb1d070660bef065",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t15-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "16",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "b47637e2923709ccce9c7c831d584cb9e6f401795b7d6ed88f4e3aaf1694222f",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t16-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "e1a88ad6d6f1edef99efda47dfb5eb9d0770f2951625de6adfb2ccca24740a35",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t16-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "7308641615cdd286bf5d9bcd18a3d3f4915758a9e61ac762a1d93c6e878bbea6",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t16-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "bd54ef72303912497f4f588e7e86ed7ad45001fcce75850624a38d652d6e8220",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t16-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "16",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "beabc0c68cc95d200cd6032c87973ad79ea4a882b4f09c0ed0172316740ad0d5",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t16-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "22f71f4ee658de96f1e1d396ccb398b40759a8320c67c592f9f27972f68bfa17",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t16-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "cde8ba839589e1e3aa29826a06547996fad8c325236ce4e3ae69b0b2dd83efec",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t16-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "6e46b50f2a01cb3dd6cd137d84ee9fb79a03f3fff910e9b9c9a878acedfa0f62",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t16-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "16",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "ec6c21d8bde52c309285ee4fe0533a86bd146dfa5b298465b7ddd4d2b6ab96ac",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t16-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "becc7b2146443ec71637b00cee4b097104f2102af823188f203776d7dc60ef8c",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t16-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "5bce399d84211c2ff5b108867e3dd48f7bad17306d645e13dad3e273edd647ba",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t16-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a6f73a85c35a2195b91feb7b802968fcf7c8cf80b30548bbeb396e7220e476d9",
+          "first_action_sha256": "61b9e3101891ce1ff170df8e63167e7a5d76a89458103d352c9d08edb5dae2f8",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t16-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "2",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "5e1b5bfa2d38f47da9e585a0f66dc9493cf6a2a48c7667ce9ebc747ceb4a5229",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t2-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "5aebf7a7940440a5f28090c8f81405d65e568bdb1c7e699f7e0e053a477078e3",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t2-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "1e0577a4cc9b690ec3ed2c22c840d68e8d322379bf25916ca450b96cd5f66079",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t2-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a7240a5a8e7da7974e8da2e9259c9d6ab77d99fc1e1a4550580029943d429eed",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t2-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "2",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "c62fee39470d9643051a77a5890a42cdce4cd12fd6698a27b51fff9363bb5966",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t2-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "9320d91783356e58eef3fb13c6ffb5f9051223d7f96c3e3f35d7e5c7ab881e6c",
+          "first_action_sha256": "4632687353b20f241a3d706abab1437692363cabcdfc925f66a473705cd10b69",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t2-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "e0a38dce2b66c5f4d5df74d370b7529809536f2d498546c3444d5afbc7b42b6e",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t2-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "6a8fdfe27ef44973dde22818e05379cb53d01d90c4d1a11ae7c49ac42cbd7ef0",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t2-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "2",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "797d303a230dff2931427ebc006caf0d0e02d60dfb5f1ae51a081087d270e698",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t2-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "6dfdb1a1169203e65d2a067b53a7cfe5d2a40e099cba035c447c239a36d9057b",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t2-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "8c4ed0a6f83ae5503914498ce3619fb2e312087607f0638c8e9fd04e340dd874",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t2-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "bf5a94a07ea40722179b837c16c4a45b0c03823690dd7651fcd8f0dd4350f5ff",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t2-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "25",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "ce7517199a501d2a4879ff9ad6c3bda4596fd77f10b7ceb193c02c993d7a84eb",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "3030992422ec52d3ed9904ea6af554d02d5999319d3443f871fd8197b1bcea41",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t25-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "35f8eafd868e7d4ac78bda5513a7c42e56f14df173ecf6d6f133a3233d23a0f8",
+          "first_action_sha256": "c9efd1bcccf6471279e1bb14e9ce102cd94115f090dab15ba411924997321278",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t25-s101.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "14b1bc6c9b0f032c0fe344101996a159ad4c978f38456fe856c49453c621f6d5",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t25-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "25",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "68ae472b834bbcad3e52f25df868c74f0bfbdf9aa9b40c9878ed59c5cb6e5d6a",
+          "first_action_sha256": "2eba2c893a2a7c6e6b4756479b515815a4d7130e20067389cc4987fa027f0852",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "d474e2babe3581aa0770e40d535eb5c99a4a44ae9323e59af6f5edfffe125d36",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t25-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "9748da5de8aea22ae864992021cf2a1856d3bc30ff88b530c817908954608ea1",
+          "first_action_sha256": "c9efd1bcccf6471279e1bb14e9ce102cd94115f090dab15ba411924997321278",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t25-s102.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "1cd70515595d7b264777b0704502074ec4ed9678704589617e7a9c30fd55c6f2",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t25-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "25",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "1e3b24fe03b07be5de2baa5893d3cd9a025f0d6c2cdb177a658cb80c1bd85a31",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t25-s103.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "451b6b1f06c30215988118d099746a35fd2141f72146a28da383ec1845107d28",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t25-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "e5528fc6aabd90571c2ad8cf1d55045cd52e9acb21ac3599b06ad594ff78eb0a",
+          "first_action_sha256": "c9efd1bcccf6471279e1bb14e9ce102cd94115f090dab15ba411924997321278",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t25-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a6b4151724d0c4bd2ec977049377001d285f3d8bcf9adcd2f564497c6ab5fa0a",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t25-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "28",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "dba8f1ba30dbb913469cc952facb2acb3951f66ebed9962c7b634c702bbaa57b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t28-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "1d2836e099d93fa0603f6e3a24e2ee7583ad7261fca852cd2eeabbbcdb3a809b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t28-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "d0555d5005c18b1b0ff5d1bcb5d8f40f94be27c003844333492e21286a2bf5ab",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t28-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "8d07acba625527465071f5cbc22d927881814d0e13c69bffa57d6364e0703ddf",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t28-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "28",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "6c6633458714e3e326d5bd1a60ee39556a7fe20e7f3dac23b4e10d4f756e9f0b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t28-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "1b2f6164b2a979b04527a76a9b2380f26954b71ad465f891e01ddf8f2741ddf8",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t28-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "d0555d5005c18b1b0ff5d1bcb5d8f40f94be27c003844333492e21286a2bf5ab",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t28-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "5a1fbe1507ff7deb0bf6776d28bc24257dbb24bc0278161a7ae52ec85f05c9ad",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t28-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "28",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "388939b64a801896cfac7fe06b3d8078ab6636b22f1a94524e451dff9a330218",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t28-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "58ff40ebba790daec1eb56b574a7ad5c5737d32c7bb0ff4f04c0d5c7040e49d3",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t28-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "d0555d5005c18b1b0ff5d1bcb5d8f40f94be27c003844333492e21286a2bf5ab",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t28-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "1d2836e099d93fa0603f6e3a24e2ee7583ad7261fca852cd2eeabbbcdb3a809b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t28-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "29",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "df2e3fc1b3ad64e726160202b106649655ad99bce9f2f7c1a9b9fbb76835f9a7",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t29-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "296de464e85566c4b4e0e500d959831d863f99c6ea8685cb6437bedffdfb358c",
+          "first_action_sha256": "69848fe505e014feca6d71e03ea4b936afd7bbbe7b0b6bcdc0050128909529bb",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t29-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "4305ddf9689e5cb7a08b796b642428ce176ead1c574968c34aef0aa130f03ab0",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t29-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "538228785434e230c3986b2feb2790a5976accd370901f78875109f14de7990b",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t29-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "29",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "1537ce117baafcee82ef5cb469ef2caea113632a99aa9280804d47841dd1a29c",
+          "first_action_sha256": "2eba2c893a2a7c6e6b4756479b515815a4d7130e20067389cc4987fa027f0852",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t29-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "e8f31301d1a5632104e953e18790be6249dc2a2e6970cbe9310da52c61797ce2",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t29-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "dfcf46791ec4749f1f8dc3c567bb509d8c3b94563d92c251e2e5276fd3bd7235",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t29-s102.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "4cf43ebc7b58d2bcf7ece5c6cc1804408211d062c55fd002882167c4d1f4c002",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t29-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "29",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "0f6a3fa761071ed2a73afa14f0cb4293192f5d8a674e35f413aad3aa2f6e0bb1",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t29-s103.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "1caca7bbf6b04f1a3b349b302c9b59ade7f7e15481c16ffb4caa33c024781913",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t29-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "e67dad22c5fd6338dd57587bcda10faa6e2370392d31ef861e918984752d2a95",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t29-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "395d4a42c49d32782778c72f8efaf0f35948dc2c99cbdfd3ad488af728976245",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t29-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "3",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "c9733404a439cc71942d0d1dbd3495ee29af52c1b51d091fbf20ad288df2a6c1",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t3-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "08d1042d1c23d0550543635389966d11fa26903875363e04b6b9eebf4552e236",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t3-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "c9df6b188c6b41b9a8135553f7c2968697c713040bcc3b3fe73601067d68de75",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t3-s101.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "5945d20c6dc6880c99b27807dee9d3192b8d4abda380c4934e7726a080769222",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t3-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "3",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "cf52c0baa8e9dff5310fc4249593dea3d6318f5e0abecd874885c922acdd69b5",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t3-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "4ad2463a8a84dca04ef50be24f1b53446ab3ef72d845f78d3577f2ca89031948",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t3-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "c4a84bff45b887b18de9bbdf70869bcd773b545634db169ad23f22b39a55946e",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t3-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "492f852a15f376b7a4cc640d1333be2e6e962bb4ab8079ec9a99c7d1b0a1952a",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t3-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "3",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "bdeac7b0f41914c7fa9ef6ff2b3102f156c4731669c6c449d8c82ea770eddad7",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t3-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "c25febbbe9b7dc65590662b9f365fc28f4ded68f1cf7fd54e2f68e6e0409dc90",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t3-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "c9f682ffb762608b661c273b10da911be0a78585d439ec2c49df3e5eee5f4da9",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t3-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "d08621ff478f8a7d8ca18830c955b3bb874d270bc1fc2575e017ffdf47b9b008",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t3-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "30",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "2e4bf82080cb986daf19e06a5d8e42202d2246fbd699c7fd35889cf8da59c715",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t30-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "2162100ee689c257eaf2482ed4c8cb53a5e4e3c23645755795b73b4311df3789",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t30-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "5d276fc25416f2754f13c8a5daa27fbaa10704022800f67122a0cebe504bc7f0",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t30-s101.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "7ea2ac903019672c40b77ec07095b31ceb9e31fa8775a7d87f9133da5152aab0",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t30-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "30",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "f68545f589e746398cf45f1eaee8349281c1778b4e252b09a688a013d2818aa6",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t30-s102.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "ae2337c6c2f8bde3fe3041caa1d41614698d20789d1d7e44dcc855e59fbe077e",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t30-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "9ba5374ed7d1aa44935f890d7a64a92e06122143c1f8380b864496cc8a05726b",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t30-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "2e4bf82080cb986daf19e06a5d8e42202d2246fbd699c7fd35889cf8da59c715",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t30-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "30",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "0d4bffe59673b53a469a52561be830560e8fcef2d5f5b565183d6bc9e16089b4",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t30-s103.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "ae2337c6c2f8bde3fe3041caa1d41614698d20789d1d7e44dcc855e59fbe077e",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t30-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "6e94e62aef079ed4db316e0cf0a56c165e2bc3d1dd5964c6960f6097fae7bc36",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t30-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "3510dbd1c7438fe40e8eb9faa8191556f694efe2f888a06ea0c6f3c28465589b",
+          "first_action_sha256": "50f1b061202c3deb719bb820de1ea5e3ed036f4c204d881d23b1c900afda9784",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t30-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "31",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "4029eb47b38732fb926bfbe830dc89dc981dbafc4e4dc7a7a6bf51a5d6c73e28",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t31-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "9e73893dce0163afce6dd69c909a5c66da046ce9bbc49fa0c7d4f963dccb089b",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t31-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "9e4a2592ed0afa48da282e727306ec96fbfe2949b44bdb94b85882f9f51e6f25",
+          "first_action_sha256": "a04fffdc9e5d9a2ce7ce497a8e093915d748f9ca1243032a8f52b6432a094e5f",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t31-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "e4f78f5b107da724d2aaea683d4840ee624e293e1af8fe083e6821d0f8a8f89c",
+          "first_action_sha256": "a8663ec990b0dbca345c037571d1a1864e467503edf914f6c399841c5d1d8a9a",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t31-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "31",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "ddffb2a3e23500a236a0545cafe67052e26f9817215530b12215f539360fd565",
+          "first_action_sha256": "1b468307c34f55067ab906b4dfcac3fecdf8f9b70b5b3f1ef473dbc87d9c5301",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t31-s102.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "a48f638a4ba73593ee902deb2dd239a2ccd7334e707c1c3973a6aac36ef5b89d",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t31-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "8a47fe068d7d6f7d9153c6bef2abc4d67a72351bd14fc688ca03f28e8e68045f",
+          "first_action_sha256": "a04fffdc9e5d9a2ce7ce497a8e093915d748f9ca1243032a8f52b6432a094e5f",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t31-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "1a6c9f8afbdd8703436e3e21eaba1986f973ec7749424d4815607ee9241033a0",
+          "first_action_sha256": "980ff490d4e28df1286a985f55cc1c8c0384e3ad802f396c19b9764dead4d518",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t31-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "31",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "f1d3268d57c575775227f9101f96381455a52060e658d11ddf005f29690c1ac8",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t31-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "918de10711491d190f97f8a8c55d215b5dd267d4f49be97743811f556f2de339",
+          "first_action_sha256": "f506716d4818ffa980026f2d1a05c1d1b222a4abb3e2e9b64c02496d5e1158e1",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t31-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "3858040d1da16b5081fee5457ac9716c0ca8fc68fdca5eec422c03a1be38936d",
+          "first_action_sha256": "5ff2e96b0098e51b210131f908c73f516504c30fbb373ac8fa1fd6d07134c204",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t31-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a60b9bc581075caf157d270ee5c1122345bc0ce0bd28bf84b5fff3924e073418",
+          "first_action_sha256": "d75f321752ad20464fa2cc945b414e2597e7a385c5daec803bad7b5c6466617e",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t31-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "4",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "229d90d6087ec9cc817242cbda5f99a815885096e9d141b96ccc10e4e0526554",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t4-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "23a837373dc337cc97f7cb4b0a9b2a0bde69138e3cf34790510dc9c64e518080",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t4-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "3077383c4a04ae024aa388207766f0436f3d241234edaee933bb4ec9e319d3cc",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t4-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "03e6291ae20252006bac8749bb995faf0d26f6c3d8abe1653b0491356a248830",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t4-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "4",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "7a6546397306df7dae52873f8cef794539bbf0f015ec16ff21b811edbb0c8f2f",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t4-s102.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "2582dda518b8d990785bdc645ec4b48bb8ff48978e87698ae9c6c25a9c57f8e3",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t4-s102.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "3077383c4a04ae024aa388207766f0436f3d241234edaee933bb4ec9e319d3cc",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t4-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "147b824b0254b25a91cfaef81010d3d1f73a78a42410ce38e9bedea964d615b7",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t4-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "4",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "e522c302745e771d83e806901da2ba493d2abbc42b1cb12a2f29c9584d4835c8",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t4-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "86e21dfb689dc1531405de399c9a3f9e57b74b744d2d7442718aad544d425005",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t4-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "3077383c4a04ae024aa388207766f0436f3d241234edaee933bb4ec9e319d3cc",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t4-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "e163f21fa1a904911830911cf4660baee50de463647a7417dc8835e848681fd9",
+          "first_action_sha256": "defa5885d13ed5d8b907362493494c9cd739ec4b75aec48b2a5596e4ed143edf",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t4-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "44",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "8ff721ba6e6e714574da78b57f4e927c4f27be98fa4b37cdff516d92f1e7fe2a",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t44-s101.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "782c90c8b5f4c5f73dec23d453e83fea602ff6fca24fa2ffdd414799aeae2221",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t44-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "b62da0e01ca58ed2a4b6c705815b33a058bd2f5de370f763b1ce8e89e1c51eda",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t44-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "47b10528491a43cb36b1ca6d11d02f0c10822d5afba0043398d6d9a22f38bba7",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t44-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "44",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "4f908c1b598ddd67f708245b4c0947d3b0cdfeab0beafe1af939686f8de85004",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t44-s102.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "43510f76b92d18d60e8ef380ba3c15e249df2e6816eb97344345e55eacf2cdbf",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t44-s102.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "b62da0e01ca58ed2a4b6c705815b33a058bd2f5de370f763b1ce8e89e1c51eda",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t44-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "4a1acaaee833bbb92a1b6db71b86c7c97371dd46e5aa227bae52effc3d2864cd",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t44-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "44",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "d57a8ac8e0c041cdd1fd7eddf41a56b055f13edf1b5d76e3fb5956afabe13ed7",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t44-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "c33897f81cb0f703221ac8a90a5b8d83ad2d15cd3988f5aa043bcc00674005ca",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t44-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "136d0f7fd81b50c3acee9cdc5f7c287594f135b1e20c1a3508bd8c7c808b2bbb",
+          "first_action_sha256": "d78f04e2a4d34f78fd0c5aaba05331d254f3a0698fa7ae852c96fc78b08ebcda",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t44-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "442140337bd3ef764e945dbcf3093145785ae2de02009a87d36340a3115360cb",
+          "first_action_sha256": "b9c65fbdfa77c70a80c06aa2124ec260be8e2aa264487b41c3e9933eabefea02",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t44-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "52",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "c6c8097358338d0eb4f2b396f91a2d039cbeb636c14acb190319f3de9e1cc0da",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t52-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "e9439e83de0e783de3eb8ab94a558232433acfabd6ac80d975b2c034ea1dc938",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t52-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "ee74a72b1d2d73fed35561f060340bde53a750eef4913b4bb38e3f3ae3dc95d5",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t52-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a0a30af35ecb6a817f341ff6c26a291d46794505d16896b9027315c808efe4cb",
+          "first_action_sha256": "99107fcee4a7df994db2530f08fde656cc017e50a8fad878ddcf77a863a3ba77",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t52-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "52",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "01abaa55bc74a4516188cf3628c9072f25856cfcd29083ea88f38de801f337ae",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t52-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "3adce772a54c8a3d755927809b6a8e7ae1817756396c998d1bcf5a99c8de6664",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t52-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "7fe84959e7982b173cbb9551bd8b0d3dd1b6033593b82eb7b57ca40c1d0bb6bf",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t52-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "2beb5ec8342246d3284cdd585019f07160df2143bdcc1973ca0b6b8cbe58bbf6",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t52-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "52",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "9a15ec034ee746f6f604ce63db0d0c15c20987881a6bfaca2c0cc9f9ef167e5c",
+          "first_action_sha256": "99107fcee4a7df994db2530f08fde656cc017e50a8fad878ddcf77a863a3ba77",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t52-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "4d4f42f5fff1cfe19e8479c6195b57516702427cfd03198161b39db506d23cc9",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t52-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "ee74a72b1d2d73fed35561f060340bde53a750eef4913b4bb38e3f3ae3dc95d5",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t52-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "7d3618bab59e9b9898c818e8c8a6c657db79eed376e47a1859baca272af094b1",
+          "first_action_sha256": "99107fcee4a7df994db2530f08fde656cc017e50a8fad878ddcf77a863a3ba77",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t52-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "80",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "298ed0a6df912af824dfbf84a1f9e23288a3e362e9179e5e4ed288e28e8976c8",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t80-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "f5732271511cf2606461979df27e54f8ec1a25181772ec20de3b0b555196a2a1",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t80-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "47dab0ce38f4d3e868cff6700bc0b4179f4e17cea5e6cb8a98b69e08c98a5e48",
+          "first_action_sha256": "1cdd889c9bb6b444c825800c3041a6225d6b946c734f91ba8c8fefc06c3fad7f",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t80-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "23780bcf9beef548976161e46985c71532e59a2b249beb0f325b8ed5f203d10d",
+          "first_action_sha256": "caf6df7eab417afd0a7f292430c8ecfc1e763e56a520cb4b11c8f5c84d5304f2",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t80-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "80",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "6412c5d74b4b529e2e98e377c5f1af102ec00d128eb0926a25f6795191a84f6b",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t80-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "7bece685a01796f9efa5d6c740a5da17acfa9a7ce1aed608e7fe65f8b89ee5f3",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t80-s102.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "7e0ef3d08f6d89c08c705e6329731e31c2af5535ff163a88842842c02826437e",
+          "first_action_sha256": "5b7f02a37969cfa2fcade66c14f3119ed68120ec52ff1d4a3060b996fb8f30fb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t80-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "166a8bb4ca29d98f8bc6ab322c63498120004d4539eb1e3a5d6dbcfb06a87c19",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t80-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "80",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "dcc7ab633441c11090689f52de26f66ac05f8f356ade812624a736b334bbc24a",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t80-s103.json"
+        },
+        "qwen38": {
+          "score": 1.0,
+          "first_user_sha256": "63b7fc9ecf64a80e8ffdf565c68bce48a40cfa7a9f49e36989d6da540f4dd3e4",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t80-s103.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "dec0aa77caec046fe3897285369886ea5d431d3621466cce4dcb1cb2ec9e8ad9",
+          "first_action_sha256": "5b7f02a37969cfa2fcade66c14f3119ed68120ec52ff1d4a3060b996fb8f30fb",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t80-s103.json"
+        },
+        "kimi": {
+          "score": 1.0,
+          "first_user_sha256": "7d762baa36efb13605e022bad4039538153e3ee2ddda3b3bc52a703504cc1e92",
+          "first_action_sha256": "5ef5eb449cc63b956b7458e2a00c8fd9194561bbebae8082280fbba5970b8b68",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t80-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "98",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "e99172c6386ebee740942cadb0b953e402272a95d84490331a87474ac7494c99",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t98-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "2eeea299634dd4b4630faf6f2d7b72a4014aea1d685a982de5ef1732543465a1",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t98-s101.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "4c928021192c235d04665b8da24cbd8ef2ae02fb5a5efd2fdf802da94b6e5cf7",
+          "first_action_sha256": "d8ecfd9818c7caa4301cef243dba1f771761ab7b5b2b609e54345622119f0298",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t98-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "4ff92420455902362dc9ceb97792f8790be29051ddbaec62e94b0a0d6979b9d5",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t98-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "98",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "9eb11f93dc40c3bb55f39246941fba9448c1e387c691e3b5defe7dc8a239a26a",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t98-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "23af09054cd564a830fd501bd0b72fd8233c219d077a6b7ea703edcf68eaa9cc",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t98-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "e36e62fefa9d0785e406d97b2b88aaf63b445efcce7a70c771cec236d42f17d9",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t98-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "a87a0ed99743b038a208731c79231aa2361421460edc9548a3f8e4c3d4f66d35",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t98-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "98",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "fe6a4629e44dc6fb1f260154ca73e633b172095e809ce740f0da9d169e2e3068",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t98-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "ce1e11262f9d70ee28ebc174ef623be2093d43f589ef3ee9354628c5228a29d2",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t98-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "e9b4fce07c2ac672574d65d7dfb925044d89a5b1612797f090023b5f892745c0",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t98-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "b91e8931ffe9f91a54c980f0079f6e4358feb686b94b0939fa8a3ffba33b69a0",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t98-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "99",
+      "seed": 101,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "e760e7a1b235d19b48e5beea63564b43e92eeccbf05a736b8217966c60fde49a",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t99-s101.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "c5677dce59ba837c23cb34bc36a03188334b880d6e6d38c30d9b47e281360683",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t99-s101.json"
+        },
+        "deepseek": {
+          "score": 1.0,
+          "first_user_sha256": "ea98e42b3eadb24814b009eb8aa657fef52158a298079cf533ff730f52fd4c58",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t99-s101.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "80264a98048946c6d4f374b6d5cf07191bb9940823d62bf9343be283727278ef",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t99-s101.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "99",
+      "seed": 102,
+      "routes": {
+        "qwen4": {
+          "score": 0.0,
+          "first_user_sha256": "20431d1bb5c4c8c0fcb06d94b2e00e36551cf02420af3e036bb9a7f68a42722f",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t99-s102.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "8d3622fc52d131087137d2e2d7c69c775b27a81d00d6f57a142219d55816cb60",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t99-s102.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "3046756b49ad92bfdab36712bfd8cdf1cf44770265919895794719eb34ae4852",
+          "first_action_sha256": "a54c44e10b8ae85af6c20f140f6b81803869cd35201a71afc830065749aafd5f",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t99-s102.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "730cabab0f738157698e644e6f116685f8ed5bb5018f0cea3d892be611b532b5",
+          "first_action_sha256": "3c707b2402b28df136a9ddf0f81a9e789f818866c9d9d528094a931ad1344821",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t99-s102.json"
+        }
+      },
+      "first_user_all_identical": false
+    },
+    {
+      "task_id": "99",
+      "seed": 103,
+      "routes": {
+        "qwen4": {
+          "score": 1.0,
+          "first_user_sha256": "5b1f80a498c333bde9f2ddac7276ee058acc1b2cbfefd2a6476f8c11e388710d",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen4-highest-cspd-v1/val-qwen4-highest-cspd-v1-bare-t99-s103.json"
+        },
+        "qwen38": {
+          "score": 0.0,
+          "first_user_sha256": "afbe325838fb1aab93e60d09df63130d8df43f93723fa3a8497803660100ea23",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen38-highest-cspd-v1/val-qwen38-highest-cspd-v1-bare-t99-s103.json"
+        },
+        "deepseek": {
+          "score": 0.0,
+          "first_user_sha256": "3510eb5550ce0021af0e4ffaa1fdb4c02ad418c47fcd1a890550bf7b612e1da8",
+          "first_action_sha256": "190aa7ba04977376632f9c06051b9944fbc3d2870682f1d24fedeadc9b1f3be4",
+          "source": "runs/validation-qwen-kimi-cspd-native-v1/val-qk-cspd-native1-bare-t99-s103.json"
+        },
+        "kimi": {
+          "score": 0.0,
+          "first_user_sha256": "99d0db7789c99560e3f808b568ac075e3ce6093f133be4bc50c17fdaa4fad726",
+          "first_action_sha256": "d3160e8896eef614a54025226e2d587072527336e8d505d1a1bde47de7159ed7",
+          "source": "runs/validation-kimi-cspd-ppu-complete-v1/val-kimi-cspd-ppu-bulk-v1-bare-t99-s103.json"
+        }
+      },
+      "first_user_all_identical": false
+    }
+  ],
+  "limitations": [
+    "Different first-user text proves input divergence, not simulator-thinking causality.",
+    "Same user text is not proof of identical full model input/runtime; GPU causal attribution requires controlled D1.",
+    "Tool call IDs removed and JSON args normalized in action comparisons."
+  ]
+}

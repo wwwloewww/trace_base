@@ -1,0 +1,87 @@
+{
+  "training_job_id": 4547795,
+  "task_id": 5137875,
+  "archive_sha256": "9881a4c9897daa447513f52dcbcb6d0e3b0b3b8eb9bc559c859511be0dab8d20",
+  "archive_internal_hashes_verified": true,
+  "worker_result": {
+    "kind": "cuda_capacity_probe",
+    "research_result": false,
+    "mode": "inference",
+    "status": "capacity_passed",
+    "worker": {
+      "returncode": 0,
+      "timed_out": false,
+      "worker_wall_seconds": 343.0698249824345,
+      "timeout_seconds": 3600,
+      "scope": "worker_process_group_not_platform_allocation_or_billing"
+    }
+  },
+  "capacity_result": {
+    "status": "passed",
+    "research_result": false,
+    "runtime": {
+      "python": [
+        3,
+        12,
+        16
+      ],
+      "torch": "2.6.0+cu124",
+      "torch_cuda_build": "12.4",
+      "cuda_available": true,
+      "visible_devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA L20",
+          "total_memory_bytes": 47665709056,
+          "compute_capability": [
+            8,
+            9
+          ],
+          "multiprocessor_count": 92,
+          "native_bfloat16_supported": true
+        }
+      ],
+      "scope": "worker_visible_devices_not_allocation_or_billing"
+    },
+    "inference_cases": [
+      {
+        "use_prompt": false,
+        "input_positions": 7168,
+        "generated_tokens": 1024,
+        "elapsed_seconds": 32.786884024739265,
+        "time_to_first_token_seconds": 1.710761833935976,
+        "cuda_memory": {
+          "total_bytes": 47665709056,
+          "free_after_decode_bytes": 26440237056,
+          "peak_reserved_bytes": 20851982336,
+          "peak_allocated_bytes": 19689001472,
+          "headroom_passed": true
+        }
+      },
+      {
+        "use_prompt": true,
+        "input_positions": 7168,
+        "generated_tokens": 1024,
+        "elapsed_seconds": 32.45403743162751,
+        "time_to_first_token_seconds": 1.3993241302669048,
+        "cuda_memory": {
+          "total_bytes": 47665709056,
+          "free_after_decode_bytes": 26440237056,
+          "peak_reserved_bytes": 20851982336,
+          "peak_allocated_bytes": 19747777024,
+          "headroom_passed": true
+        }
+      }
+    ],
+    "inference_capacity_passed": true,
+    "scope": "synthetic_cached_decoding_capacity_not_online_task_validation",
+    "remaining_gates": [
+      "native_online_task_execution",
+      "four_training_trajectory_overfit"
+    ],
+    "identity": "ddc04c38d99daf90a8012af3adf5ce2f1affdf1d9dfe55ec5b78d75e84378f78",
+    "mode": "inference",
+    "wall_seconds": 88.30895976349711
+  },
+  "scope": "synthetic_cached_inference_passed_on_L20; not online task performance or other GPU validation"
+}

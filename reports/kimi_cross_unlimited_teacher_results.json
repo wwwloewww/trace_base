@@ -1,0 +1,89 @@
+{
+  "scope": "all_local_api_token_caps_removed_training_task_comparison_no_student_learning",
+  "groups": {
+    "qwen_labels_kimi": {
+      "success": 77,
+      "total": 108,
+      "terminations": {
+        "user_stop": 102,
+        "agent_error": 6
+      },
+      "paired_vs_control": {
+        "improved": 23,
+        "both_success": 54,
+        "regressed": 18,
+        "neither_success": 13
+      },
+      "admission": {
+        "accepted": 21,
+        "unique_tasks": 13,
+        "status": "insufficient_demonstrations",
+        "valid_behavior_judgments": 108,
+        "report": "runs/kimi-from-qwen4-unlimited-v1/admission-a1-repaired-v1/admission.json"
+      }
+    },
+    "deepseek_labels_kimi": {
+      "success": 74,
+      "total": 108,
+      "terminations": {
+        "user_stop": 103,
+        "max_steps": 2,
+        "agent_error": 3
+      },
+      "paired_vs_control": {
+        "both_success": 58,
+        "improved": 16,
+        "neither_success": 20,
+        "regressed": 14
+      },
+      "admission": {
+        "accepted": 5,
+        "unique_tasks": 4,
+        "status": "insufficient_demonstrations",
+        "valid_behavior_judgments": 107,
+        "report": "runs/kimi-from-deepseek-unlimited-v1/admission-a1-repaired-v1/admission.json"
+      }
+    },
+    "control": {
+      "success": 72,
+      "total": 108,
+      "terminations": {
+        "user_stop": 104,
+        "agent_error": 4
+      },
+      "paired_vs_control": {
+        "neither_success": 36,
+        "both_success": 72
+      },
+      "admission": {
+        "accepted": 16,
+        "unique_tasks": 11,
+        "status": "insufficient_demonstrations",
+        "valid_behavior_judgments": 108,
+        "report": "runs/kimi-from-qwen4-unlimited-v1/admission-generic-repaired-v1/admission.json"
+      }
+    }
+  },
+  "behavior_evaluation": "bounded_format_repair_completed_one_invalid_judgment_remains",
+  "limitations": "54 tasks with two seeds; descriptive paired result, not independent heldout validation",
+  "second_candidates": {
+    "qwen4": {
+      "native_success": 71,
+      "total": 108,
+      "valid_behavior_judgments": 108,
+      "accepted_demonstrations": 14,
+      "unique_tasks": 9,
+      "admission_status": "insufficient_demonstrations",
+      "report": "runs/kimi-from-qwen4-unlimited-v1/admission-a2-v1/admission.json"
+    },
+    "deepseek": {
+      "native_success": 71,
+      "total": 108,
+      "valid_behavior_judgments": 108,
+      "accepted_demonstrations": 10,
+      "unique_tasks": 8,
+      "admission_status": "insufficient_demonstrations",
+      "report": "runs/kimi-from-deepseek-unlimited-v1/admission-a2-v1/admission.json"
+    }
+  }
+}

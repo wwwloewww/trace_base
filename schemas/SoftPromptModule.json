@@ -1,0 +1,141 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "mock": {
+      "title": "Mock",
+      "type": "boolean"
+    },
+    "module_id": {
+      "title": "Module Id",
+      "type": "string"
+    },
+    "capability_id": {
+      "title": "Capability Id",
+      "type": "string"
+    },
+    "package_id": {
+      "title": "Package Id",
+      "type": "string"
+    },
+    "package_version": {
+      "title": "Package Version",
+      "type": "integer"
+    },
+    "student_model_revision": {
+      "title": "Student Model Revision",
+      "type": "string"
+    },
+    "tokenizer_revision": {
+      "title": "Tokenizer Revision",
+      "type": "string"
+    },
+    "chat_template_hash": {
+      "title": "Chat Template Hash",
+      "type": "string"
+    },
+    "prompt_method": {
+      "const": "input_embedding_prompt_tuning",
+      "title": "Prompt Method",
+      "type": "string"
+    },
+    "prompt_length": {
+      "exclusiveMinimum": 0,
+      "title": "Prompt Length",
+      "type": "integer"
+    },
+    "embedding_dimension": {
+      "exclusiveMinimum": 0,
+      "title": "Embedding Dimension",
+      "type": "integer"
+    },
+    "initialization": {
+      "title": "Initialization",
+      "type": "string"
+    },
+    "training_config": {
+      "additionalProperties": true,
+      "title": "Training Config",
+      "type": "object"
+    },
+    "training_seed": {
+      "title": "Training Seed",
+      "type": "integer"
+    },
+    "demo_dataset_hash": {
+      "title": "Demo Dataset Hash",
+      "type": "string"
+    },
+    "checkpoint_path": {
+      "title": "Checkpoint Path",
+      "type": "string"
+    },
+    "checkpoint_hash": {
+      "title": "Checkpoint Hash",
+      "type": "string"
+    },
+    "validation_results": {
+      "additionalProperties": true,
+      "title": "Validation Results",
+      "type": "object"
+    },
+    "enabled_module_context": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Enabled Module Context",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "accepted",
+        "rejected",
+        "archived"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "parent_module_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Module Id"
+    }
+  },
+  "required": [
+    "mock",
+    "module_id",
+    "capability_id",
+    "package_id",
+    "package_version",
+    "student_model_revision",
+    "tokenizer_revision",
+    "chat_template_hash",
+    "prompt_method",
+    "prompt_length",
+    "embedding_dimension",
+    "initialization",
+    "training_config",
+    "training_seed",
+    "demo_dataset_hash",
+    "checkpoint_path",
+    "checkpoint_hash",
+    "validation_results",
+    "enabled_module_context",
+    "status",
+    "parent_module_id"
+  ],
+  "title": "SoftPromptModule",
+  "type": "object"
+}

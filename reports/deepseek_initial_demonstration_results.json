@@ -1,0 +1,71 @@
+{
+  "scope": "completed_initial_teacher_demonstrations_not_student_learning",
+  "production_threshold": {
+    "trajectories": 24,
+    "unique_tasks": 12
+  },
+  "batches": [
+    {
+      "batch_id": "deepseek-goal-a1-v1",
+      "episodes": 108,
+      "terminations": {
+        "user_stop": 95,
+        "agent_error": 8,
+        "infrastructure_error": 4,
+        "max_steps": 1
+      },
+      "benchmark_reward_one": 72,
+      "valid_behavior_judgments": 104,
+      "invalid_behavior_judgments": [
+        "deepseek-goal-a1-v1-t43-s102",
+        "deepseek-goal-a1-v1-t47-s102",
+        "deepseek-goal-a1-v1-t50-s102",
+        "deepseek-goal-a1-v1-t113-s101"
+      ],
+      "accepted_demonstrations": 9,
+      "unique_tasks": 8,
+      "assistant_samples": 112,
+      "status": "insufficient_demonstrations"
+    },
+    {
+      "batch_id": "deepseek-goal-a2-v1",
+      "episodes": 108,
+      "terminations": {
+        "user_stop": 87,
+        "agent_error": 3,
+        "infrastructure_error": 18
+      },
+      "benchmark_reward_one": 67,
+      "valid_behavior_judgments": 107,
+      "invalid_behavior_judgments": [
+        "deepseek-goal-a2-v1-t54-s101"
+      ],
+      "accepted_demonstrations": 6,
+      "unique_tasks": 4,
+      "assistant_samples": 47,
+      "status": "insufficient_demonstrations"
+    }
+  ],
+  "input_failure_evidence": "reports/deepseek_teacher_input_rejections.json",
+  "teacher_B_input_policy_clarification": "pending_user_response",
+  "archives": [
+    {
+      "batch_id": "deepseek-goal-a1-v1",
+      "archive": "runs/deepseek-max-v1/collection-archives/deepseek-goal-a1-v1.tgz",
+      "archive_sha256": "c7c03da6208a8dc25838670bba3ca31947951945aaa4f4fb36bc81c69c6a9348",
+      "file_count": 217,
+      "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/teacher-collections/deepseek-goal-a1-v1/c7c03da6208a8dc25838670bba3ca31947951945aaa4f4fb36bc81c69c6a9348.tgz",
+      "status": "uploaded_and_full_readback_verified",
+      "readback": "runs/deepseek-max-v1/collection-archives/deepseek-goal-a1-v1-readback.tgz"
+    },
+    {
+      "batch_id": "deepseek-goal-a2-v1",
+      "archive": "runs/deepseek-max-v1/collection-archives/deepseek-goal-a2-v1.tgz",
+      "archive_sha256": "c3d608262265e4de8c6b6ffc325219cc08530390e5c89b62130e661ef7d56b71",
+      "file_count": 217,
+      "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/teacher-collections/deepseek-goal-a2-v1/c3d608262265e4de8c6b6ffc325219cc08530390e5c89b62130e661ef7d56b71.tgz",
+      "status": "uploaded_and_full_readback_verified",
+      "readback": "runs/deepseek-max-v1/collection-archives/deepseek-goal-a2-v1-readback.tgz"
+    }
+  ]
+}

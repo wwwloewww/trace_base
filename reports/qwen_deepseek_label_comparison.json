@@ -1,0 +1,152 @@
+{
+  "scope": "descriptive_cross_model_label_comparison_not_gold_accuracy_or_student_gain",
+  "source_trajectories": 150,
+  "shared_capability_definitions": 8,
+  "labels_per_model": 12000,
+  "comparison": "unique modal label across ten rounds per capability/trajectory; ties excluded and counted; diagnostic target selection remains the original per-round TRACE aggregation",
+  "source_hash": "fa4b6fc313c4b9e88e9dbe9af2e91707683004259de5fe52c32dfc1d127c0948",
+  "rows": [
+    {
+      "capability_id": "cap.constraint_led_candidate_resolution",
+      "qwen_gap": 0.31464278979129995,
+      "deepseek_gap": 0.31631749643203855,
+      "qwen_pass_rounds": 10,
+      "deepseek_pass_rounds": 10,
+      "unique_mode_comparable_trajectories": 145,
+      "mode_agreements": 132,
+      "mode_agreement_rate": 0.9103448275862069,
+      "excluded_mode_ties": 5,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 114,
+        "NA -> LACKING": 6,
+        "PRESENT -> PRESENT": 14,
+        "LACKING -> PRESENT": 4,
+        "LACKING -> NA": 3,
+        "NA -> NA": 4
+      }
+    },
+    {
+      "capability_id": "cap.error_aware_recovery_and_calibrated_escalation",
+      "qwen_gap": 0.30353535353535355,
+      "deepseek_gap": 0.39191230816051476,
+      "qwen_pass_rounds": 10,
+      "deepseek_pass_rounds": 10,
+      "unique_mode_comparable_trajectories": 147,
+      "mode_agreements": 135,
+      "mode_agreement_rate": 0.9183673469387755,
+      "excluded_mode_ties": 3,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 120,
+        "PRESENT -> PRESENT": 14,
+        "LACKING -> PRESENT": 9,
+        "NA -> NA": 1,
+        "PRESENT -> NA": 1,
+        "PRESENT -> LACKING": 1,
+        "LACKING -> NA": 1
+      }
+    },
+    {
+      "capability_id": "cap.grounded_arguments_and_support_discovery",
+      "qwen_gap": 0.22063492063492063,
+      "deepseek_gap": 0.31587301587301586,
+      "qwen_pass_rounds": 7,
+      "deepseek_pass_rounds": 10,
+      "unique_mode_comparable_trajectories": 149,
+      "mode_agreements": 141,
+      "mode_agreement_rate": 0.9463087248322147,
+      "excluded_mode_ties": 1,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 129,
+        "PRESENT -> PRESENT": 12,
+        "LACKING -> PRESENT": 7,
+        "PRESENT -> LACKING": 1
+      }
+    },
+    {
+      "capability_id": "cap.grounded_outcome_communication",
+      "qwen_gap": 0.08066239316239315,
+      "deepseek_gap": 0.16688034188034184,
+      "qwen_pass_rounds": 0,
+      "deepseek_pass_rounds": 2,
+      "unique_mode_comparable_trajectories": 149,
+      "mode_agreements": 135,
+      "mode_agreement_rate": 0.9060402684563759,
+      "excluded_mode_ties": 1,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 108,
+        "PRESENT -> LACKING": 7,
+        "LACKING -> PRESENT": 6,
+        "PRESENT -> PRESENT": 27,
+        "NA -> LACKING": 1
+      }
+    },
+    {
+      "capability_id": "cap.revision_aware_goal_continuation",
+      "qwen_gap": 0.334920634920635,
+      "deepseek_gap": 0.4571428571428572,
+      "qwen_pass_rounds": 10,
+      "deepseek_pass_rounds": 10,
+      "unique_mode_comparable_trajectories": 144,
+      "mode_agreements": 136,
+      "mode_agreement_rate": 0.9444444444444444,
+      "excluded_mode_ties": 6,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 115,
+        "PRESENT -> LACKING": 1,
+        "PRESENT -> PRESENT": 21,
+        "LACKING -> PRESENT": 7
+      }
+    },
+    {
+      "capability_id": "cap.scoped_validated_action_execution",
+      "qwen_gap": 0.10476190476190472,
+      "deepseek_gap": 0.11103896103896099,
+      "qwen_pass_rounds": 0,
+      "deepseek_pass_rounds": 0,
+      "unique_mode_comparable_trajectories": 147,
+      "mode_agreements": 145,
+      "mode_agreement_rate": 0.9863945578231292,
+      "excluded_mode_ties": 3,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 139,
+        "LACKING -> PRESENT": 2,
+        "PRESENT -> PRESENT": 6
+      }
+    },
+    {
+      "capability_id": "cap.signed_scenario_accounting",
+      "qwen_gap": 0.05480480480480482,
+      "deepseek_gap": 0.022398589065255714,
+      "qwen_pass_rounds": 0,
+      "deepseek_pass_rounds": 0,
+      "unique_mode_comparable_trajectories": 146,
+      "mode_agreements": 144,
+      "mode_agreement_rate": 0.9863013698630136,
+      "excluded_mode_ties": 4,
+      "mode_confusion_qwen_to_deepseek": {
+        "NA -> NA": 36,
+        "LACKING -> LACKING": 108,
+        "NA -> LACKING": 2
+      }
+    },
+    {
+      "capability_id": "cap.state_aware_mutation_planning_and_preflight",
+      "qwen_gap": 0.21980647171999623,
+      "deepseek_gap": 0.2541581969105514,
+      "qwen_pass_rounds": 7,
+      "deepseek_pass_rounds": 9,
+      "unique_mode_comparable_trajectories": 147,
+      "mode_agreements": 141,
+      "mode_agreement_rate": 0.9591836734693877,
+      "excluded_mode_ties": 3,
+      "mode_confusion_qwen_to_deepseek": {
+        "LACKING -> LACKING": 116,
+        "PRESENT -> PRESENT": 21,
+        "NA -> NA": 4,
+        "PRESENT -> LACKING": 2,
+        "LACKING -> PRESENT": 4
+      }
+    }
+  ],
+  "both_selected": "cap.revision_aware_goal_continuation"
+}

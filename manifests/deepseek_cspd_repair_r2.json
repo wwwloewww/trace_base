@@ -1,0 +1,45 @@
+{
+  "status": "knowledge_package_revision_requested_with_seven_task_training_feedback",
+  "source_candidate": "d1a72a0645d05a04a2dad167e849d30b5cc37b890f87ca2d7fa01c8aede6ab13",
+  "source_candidate_accepted": false,
+  "accepted_baseline": "bare_student",
+  "training_schedule": "manifests/deepseek_cspd_repair_r2_schedule.json",
+  "diagnosis_tasks": 54,
+  "diagnosis_episodes": 162,
+  "capability_extractor": "Kimi",
+  "labeler": "Qwen",
+  "knowledge_package_teacher": "Kimi",
+  "demonstration_teacher": "DeepSeek",
+  "student_training": "CSPD",
+  "development_tasks": 20,
+  "independent_test_feedback": false,
+  "next_steps": [
+    "collect_current_candidate_training_trajectories",
+    "diagnose_and_label_current_deficits",
+    "revise_knowledge_package",
+    "generate_qualified_DeepSeek_demonstrations",
+    "train_revised_CSPD",
+    "paired_development_validation_against_bare_and_previous_candidate"
+  ],
+  "regression_analyst": "kimi-k3.1-pro",
+  "regression_thinking": true,
+  "bare_control_schedule": "manifests/deepseek_cspd_repair_r2_bare_schedule.json",
+  "regression_feedback_required_for": [
+    "knowledge_package_revision",
+    "demonstration_generation_and_screening"
+  ],
+  "regression_evidence_scope": "paired_training_trajectories_only",
+  "regression_output_requirements": [
+    "evidence_episode_ids",
+    "observed_behavior_vs_hypothesis",
+    "rules_to_keep_modify_remove",
+    "applicability_and_exceptions",
+    "demonstration_coverage_and_preservation_checks"
+  ],
+  "regression_feedback": "runs/deepseek-cspd-repair-r2/kimi-regression/package-feedback.json",
+  "regression_completed_tasks": 7,
+  "regression_scope_note": "Seven analyzed training tasks support concrete behavioral repair proposals; partial evidence, not complete or causal attribution.",
+  "revision_config": "configs/deepseek-repair-r2-highest.toml",
+  "revision_feedback": "runs/deepseek-cspd-repair-r2/teaching-revision-v2/feedback-frozen.json",
+  "revision_output": "runs/deepseek-cspd-repair-r2/teaching-revision-v2/package-v2.json"
+}

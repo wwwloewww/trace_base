@@ -1,0 +1,10 @@
+{
+  "scope": "completed_cspd_student_training_not_validation_result",
+  "artifact_identity": "d1a72a0645d05a04a2dad167e849d30b5cc37b890f87ca2d7fa01c8aede6ab13",
+  "steps": 170,
+  "complete": true,
+  "first_loss": 0.7451014091677106,
+  "last_loss": 0.40829925099569664,
+  "verified_archive": "runs/kimi-from-qwen4-unlimited-v1/train-a100-cspd-s17-result.tgz",
+  "job_id": 4561195
+}

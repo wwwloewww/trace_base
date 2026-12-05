@@ -1,0 +1,27 @@
+{
+  "scope": "training_task_transport_integration_not_research_performance",
+  "action_transport": "exclusive_json_v2_singleton_envelope",
+  "results": [
+    {
+      "task_id": "6",
+      "episode_id": "retail-json2-task6-20261127",
+      "termination": "user_stop",
+      "reward": 1.0,
+      "judge_calls": 0,
+      "report_sha256": "46685e3ae4af2c5b07aa14a05a0bc3033e908ff5a86f8ef3b75907b161122075"
+    },
+    {
+      "task_id": "19",
+      "episode_id": "retail-json2-task19-20261127",
+      "termination": "agent_error",
+      "reward": 0.0,
+      "judge_calls": 0,
+      "report_sha256": "c252f9d9a0dca0d7d44e4e6b393bea7a0c5f32c3ff3db9e0f5261158d0fecdb8"
+    }
+  ],
+  "remaining": [
+    "bare tool array response on task 19 is rejected; no silent reinterpretation",
+    "native language assertion judge API validation",
+    "student online validation and training"
+  ]
+}

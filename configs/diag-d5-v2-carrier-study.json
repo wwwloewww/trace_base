@@ -1,0 +1,34 @@
+{
+  "stage": "D5-v2 Skill B",
+  "recipe": "d5-v2",
+  "carriers": [
+    "soft_prompt",
+    "kv_prefix",
+    "lora"
+  ],
+  "anchor_weight": 1.0,
+  "learning_rate": {
+    "soft_prompt": 0.001,
+    "kv_prefix": 0.01,
+    "lora": 0.0001
+  },
+  "learning_rate_status": "initial smoke candidates; KV rate must pass five-step stability assessment before formal training",
+  "max_steps": 30,
+  "smoke_steps": 5,
+  "checkpoint_interval": 10,
+  "warmup_fraction": 0.1,
+  "decay": "cosine",
+  "batch_per_population": 8,
+  "microbatch": 1,
+  "world_size": 8,
+  "gradient_clip_norm": 1.0,
+  "failure_loss": "forward_partition_kl",
+  "failure_weights": {
+    "think_including_close_delimiter": 0.5,
+    "action_after_close_including_eos": 0.5
+  },
+  "anchor_loss": "reverse_partition_kl_token_mean",
+  "dataset_status": "awaiting individually accepted resample and immutable combined cache index",
+  "selection": "full validation60 per checkpoint; unchanged paired MI308X baseline19/60; no old grid continuation",
+  "independent_test_access": "forbidden"
+}

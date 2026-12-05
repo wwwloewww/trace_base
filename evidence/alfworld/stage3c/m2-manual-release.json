@@ -1,0 +1,37 @@
+{
+  "scope": {
+    "checkpoint_step": 36,
+    "checkpoint_sha256": "6714170fb2cf5ba896be256c64de30031bd0d31ec82f6015cc6604f7f6cba874",
+    "split": "valid_seen",
+    "episodes": 92,
+    "shards": 46,
+    "gpu": "MI308X"
+  },
+  "decision": "user_authorized_after_training_curve_review",
+  "authorization": "授权人工放行并提交 M² Step 36 的 46 个分片",
+  "automatic_training_gate": {
+    "legality": false,
+    "wake_kl": false,
+    "dorm_kl": true
+  },
+  "online_legal": [
+    259,
+    288
+  ],
+  "peak_gradient": 1.3029570579528809,
+  "empty_completions": 0,
+  "last_four_wake_kl": 0.2717883102595806,
+  "last_four_dorm_kl": 0.05984359607100487,
+  "tail_wake_by_step": {
+    "33": 0.20922252535820007,
+    "34": 0.21071119606494904,
+    "35": 0.5012859106063843,
+    "36": 0.16593360900878906
+  },
+  "wake_mean_excluding_step35_diagnostic": 0.1952891101439794,
+  "last_step_legal": [
+    8,
+    8
+  ],
+  "parent_rollback_bitwise_verified": true
+}

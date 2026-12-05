@@ -1,0 +1,156 @@
+[
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t21-s101",
+    "agent_request_byte_bound": 64348,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t10-s102",
+    "agent_request_byte_bound": 49889,
+    "exceeds_local_64000": false,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t20-s101",
+    "agent_request_byte_bound": 64055,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t23-s102",
+    "agent_request_byte_bound": 65938,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t54-s101",
+    "agent_request_byte_bound": 64471,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t23-s101",
+    "agent_request_byte_bound": 65791,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t20-s102",
+    "agent_request_byte_bound": 65446,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-qwen4-v1",
+    "episode_id": "kimi-from-qwen4-a1-v1-t6-s102",
+    "agent_request_byte_bound": 58880,
+    "exceeds_local_64000": false,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t20-s102",
+    "agent_request_byte_bound": 65242,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t54-s101",
+    "agent_request_byte_bound": 64694,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t23-s101",
+    "agent_request_byte_bound": 64889,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t37-s101",
+    "agent_request_byte_bound": 64312,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t21-s102",
+    "agent_request_byte_bound": 64820,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t41-s101",
+    "agent_request_byte_bound": 64338,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t7-s101",
+    "agent_request_byte_bound": 64893,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t41-s102",
+    "agent_request_byte_bound": 64872,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t21-s101",
+    "agent_request_byte_bound": 64340,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t6-s102",
+    "agent_request_byte_bound": 64563,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t23-s102",
+    "agent_request_byte_bound": 65916,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t37-s102",
+    "agent_request_byte_bound": 64254,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t54-s102",
+    "agent_request_byte_bound": 66721,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  },
+  {
+    "branch": "kimi-from-deepseek-v1",
+    "episode_id": "kimi-from-deepseek-a1-v1-t20-s101",
+    "agent_request_byte_bound": 65024,
+    "exceeds_local_64000": true,
+    "scope": "offline_last_transcript_agent_payload_no_network; does_not_identify_other_role_failures"
+  }
+]

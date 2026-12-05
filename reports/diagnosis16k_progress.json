@@ -1,0 +1,140 @@
+{
+  "scope": "training_diagnosis_progress_not_final_benchmark",
+  "planned": 162,
+  "scored": 19,
+  "rows": [
+    {
+      "episode_id": "diagnosis-bare16k-v2-t10-s101",
+      "task_id": "10",
+      "seed": 101,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t10-s102",
+      "task_id": "10",
+      "seed": 102,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t10-s103",
+      "task_id": "10",
+      "seed": 103,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t11-s101",
+      "task_id": "11",
+      "seed": 101,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t11-s102",
+      "task_id": "11",
+      "seed": 102,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t11-s103",
+      "task_id": "11",
+      "seed": 103,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t13-s101",
+      "task_id": "13",
+      "seed": 101,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t13-s102",
+      "task_id": "13",
+      "seed": 102,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t13-s103",
+      "task_id": "13",
+      "seed": 103,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t14-s101",
+      "task_id": "14",
+      "seed": 101,
+      "reward": 1.0,
+      "success": true
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t14-s102",
+      "task_id": "14",
+      "seed": 102,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t6-s102",
+      "task_id": "6",
+      "seed": 102,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t6-s103",
+      "task_id": "6",
+      "seed": 103,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s101",
+      "task_id": "7",
+      "seed": 101,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s102",
+      "task_id": "7",
+      "seed": 102,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t7-s103",
+      "task_id": "7",
+      "seed": 103,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s101",
+      "task_id": "8",
+      "seed": 101,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s102",
+      "task_id": "8",
+      "seed": 102,
+      "reward": 0.0,
+      "success": false
+    },
+    {
+      "episode_id": "diagnosis-bare16k-v2-t8-s103",
+      "task_id": "8",
+      "seed": 103,
+      "reward": 0.0,
+      "success": false
+    }
+  ]
+}

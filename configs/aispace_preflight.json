@@ -1,0 +1,97 @@
+{
+  "status": "preflight_incomplete_not_a_submission_profile",
+  "observed_date": "2026-11-27",
+  "repository": {
+    "url": "git@gitlab.example.invalid:shucaizhou/trace_base.git",
+    "permissions_page": "https://code.example.invalid/example-namespace/trace_base/members",
+    "visibility": "private",
+    "service_account": "volcano_admin",
+    "service_account_id": "WORKER_1639298414745",
+    "inherited_group": "shucaizhou",
+    "inherited_role": "developer",
+    "membership_expiration": "none",
+    "read_permission_verified_via_members_ui": true,
+    "platform_clone_test_completed": true,
+    "platform_clone_evidence": "task 5137268 reached the pinned project Python entry point; later URL validation failed"
+  },
+  "training_image": {
+    "source": "https://aispace.example.invalid/#/train/traintask/list",
+    "control": "New training task / trainingImagePath",
+    "observed_option": "torch-2.6-cuda124-cudnn9-rocky9-train-v2.0",
+    "full_registry_reference": "reg.docker.example.invalid/algorithm/quake:torch-2.6-cuda124-cudnn9-rocky9-train-v2.0",
+    "official_documentation": "https://aliyuque.antfin.com/mteedoc/wuzg7l/yacr566g5sh49i3v",
+    "documented_python_version": "3.10",
+    "documented_torch_version": "2.6",
+    "documented_cuda_version": "12.4",
+    "immutable_digest": null,
+    "runtime_python_version": "3.10.10",
+    "runtime_torch_version": "2.6.0",
+    "compatibility_test_completed": true,
+    "cpu_environment_preparation_completed": true,
+    "compatibility_evidence": [
+      "manifests/capacity_probe_result_c.json",
+      "manifests/inference_probe_result_a.json"
+    ]
+  },
+  "environment_policy": {
+    "project_owned_uv_environment": true,
+    "use_other_project_environment": false,
+    "include_system_site_packages": false,
+    "modify_platform_torch_or_torchelastic": false
+  },
+  "remaining_before_submission": [
+    "Refresh dashboard availability and choose maximum useful GPU parallelism within the frozen budget; all dashboard pools are user-authorized",
+    "Reserve GPU allocation budget and bind platform receipt reconciliation",
+    "For native benchmark jobs: load the explicit user-authorized API accounting policy and retain benchmark dependencies"
+  ],
+  "job_submitted": true,
+  "submitted_scope": "CPU environment and single-L20 synthetic training/inference capacity probes; no research experiment",
+  "submission_manifest": "manifests/environment_probe_submission.json",
+  "output_archiving": {
+    "container_upload_verified": true,
+    "oss_cli_download_verified": true,
+    "internal_manifest_hashes_verified": true,
+    "evidence": "manifests/inference_probe_result_a.json",
+    "scope": "Worker logs and reports verified through OSS; synthetic prompt roundtrip also verified in capacity result C; full optimizer checkpoint resume remains unverified",
+    "mode": "end_of_run_not_live_streaming"
+  },
+  "submission_manifests": [
+    "manifests/environment_probe_submission.json",
+    "manifests/environment_probe_retry_b.json",
+    "manifests/environment_probe_retry_c.json",
+    "manifests/capacity_probe_submission.json",
+    "manifests/capacity_probe_submission_b.json",
+    "manifests/capacity_probe_submission_c.json",
+    "manifests/inference_probe_submission_a.json"
+  ],
+  "latest_platform_result": {
+    "task_id": 5137875,
+    "status": "COMPLETED",
+    "evidence": "manifests/inference_probe_result_a.json",
+    "environment_prepared": true,
+    "synthetic_inference_capacity_passed": true
+  },
+  "remaining_after_training_run": [
+    "Verify real training checkpoint OSS archiving, readback and resume before claiming recoverable training"
+  ],
+  "project_runtime": {
+    "python": "3.12.16",
+    "torch": "2.6.0",
+    "transformers": "4.57.6",
+    "prefix": "/workspace/train/.venv",
+    "evidence": "manifests/environment_probe_result_c.json"
+  },
+  "training_capacity": {
+    "passed": true,
+    "evidence": "manifests/capacity_probe_result_c.json",
+    "scope": "L20 synthetic single microbatch, 8192 positions, 15 percent memory headroom and exact prompt reload"
+  },
+  "inference_capacity": {
+    "passed": true,
+    "evidence": "manifests/inference_probe_result_a.json",
+    "scope": "L20 synthetic cached decode; not native task performance or other GPU validation"
+  },
+  "unresolved_provenance": [
+    "Immutable training image digest remains unknown; tag and actual runtime versions are recorded"
+  ]
+}
