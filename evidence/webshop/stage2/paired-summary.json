@@ -1,0 +1,239 @@
+{
+  "comparisons": [
+    {
+      "a": "dormant-kv",
+      "b": "unanchored-kv",
+      "n": 100,
+      "paired_wins": 7,
+      "paired_losses": 0,
+      "ties": 93,
+      "success_difference": 0.07,
+      "success_difference_ci95": [
+        0.02,
+        0.12
+      ],
+      "mcnemar_exact_two_sided_p": 0.015625,
+      "mean_score_difference": 0.10300000000000001,
+      "mean_score_difference_ci95": [
+        0.04833333333333334,
+        0.16466666666666668
+      ],
+      "paired_permutation_two_sided_p": 0.0009765625,
+      "permutation_method": "exact",
+      "mcnemar_holm10_p": 0.109375,
+      "permutation_holm10_p": 0.0048828125
+    },
+    {
+      "a": "dormant-lora",
+      "b": "unanchored-lora",
+      "n": 100,
+      "paired_wins": 13,
+      "paired_losses": 0,
+      "ties": 87,
+      "success_difference": 0.13,
+      "success_difference_ci95": [
+        0.07,
+        0.2
+      ],
+      "mcnemar_exact_two_sided_p": 0.000244140625,
+      "mean_score_difference": 0.20552380952380955,
+      "mean_score_difference_ci95": [
+        0.13394999999999999,
+        0.283148809523809
+      ],
+      "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 0.00244140625,
+      "permutation_holm10_p": 4.9999750001249995e-05
+    },
+    {
+      "a": "dormant-kv",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 5,
+      "paired_losses": 3,
+      "ties": 92,
+      "success_difference": 0.02,
+      "success_difference_ci95": [
+        -0.03,
+        0.08
+      ],
+      "mcnemar_exact_two_sided_p": 0.7265625,
+      "mean_score_difference": -0.14772619047619048,
+      "mean_score_difference_ci95": [
+        -0.21261011904761903,
+        -0.08756666666666672
+      ],
+      "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 1.0,
+      "permutation_holm10_p": 4.9999750001249995e-05
+    },
+    {
+      "a": "unanchored-kv",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 0,
+      "paired_losses": 5,
+      "ties": 95,
+      "success_difference": -0.05,
+      "success_difference_ci95": [
+        -0.1,
+        -0.01
+      ],
+      "mcnemar_exact_two_sided_p": 0.0625,
+      "mean_score_difference": -0.2507261904761905,
+      "mean_score_difference_ci95": [
+        -0.32044464285714286,
+        -0.18286408730158737
+      ],
+      "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 0.286865234375,
+      "permutation_holm10_p": 4.9999750001249995e-05
+    },
+    {
+      "a": "dormant-lora",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 11,
+      "paired_losses": 3,
+      "ties": 86,
+      "success_difference": 0.08,
+      "success_difference_ci95": [
+        0.01,
+        0.15
+      ],
+      "mcnemar_exact_two_sided_p": 0.057373046875,
+      "mean_score_difference": -0.04520238095238094,
+      "mean_score_difference_ci95": [
+        -0.12339136904761902,
+        0.03271468253968251
+      ],
+      "paired_permutation_two_sided_p": 0.26119869400652995,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 0.286865234375,
+      "permutation_holm10_p": 0.7835960820195899
+    },
+    {
+      "a": "unanchored-lora",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 0,
+      "paired_losses": 5,
+      "ties": 95,
+      "success_difference": -0.05,
+      "success_difference_ci95": [
+        -0.1,
+        -0.01
+      ],
+      "mcnemar_exact_two_sided_p": 0.0625,
+      "mean_score_difference": -0.2507261904761905,
+      "mean_score_difference_ci95": [
+        -0.32044464285714286,
+        -0.18286408730158737
+      ],
+      "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 0.286865234375,
+      "permutation_holm10_p": 4.9999750001249995e-05
+    },
+    {
+      "a": "offline-sft-lora",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 13,
+      "paired_losses": 2,
+      "ties": 85,
+      "success_difference": 0.11,
+      "success_difference_ci95": [
+        0.04,
+        0.19
+      ],
+      "mcnemar_exact_two_sided_p": 0.00738525390625,
+      "mean_score_difference": -0.037726190476190476,
+      "mean_score_difference_ci95": [
+        -0.10616299603174602,
+        0.030813888888888866
+      ],
+      "paired_permutation_two_sided_p": 0.290958545207274,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 0.06646728515625,
+      "permutation_holm10_p": 0.7835960820195899
+    },
+    {
+      "a": "dormant-lora",
+      "b": "offline-sft-lora",
+      "n": 100,
+      "paired_wins": 5,
+      "paired_losses": 8,
+      "ties": 87,
+      "success_difference": -0.03,
+      "success_difference_ci95": [
+        -0.1,
+        0.04
+      ],
+      "mcnemar_exact_two_sided_p": 0.5810546875,
+      "mean_score_difference": -0.0074761904761904766,
+      "mean_score_difference_ci95": [
+        -0.08199999999999999,
+        0.06595238095238096
+      ],
+      "paired_permutation_two_sided_p": 0.8523207383963081,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm10_p": 1.0,
+      "permutation_holm10_p": 0.8523207383963081
+    },
+    {
+      "a": "dormant-kv",
+      "b": "offline-sft-lora",
+      "n": 100,
+      "paired_wins": 1,
+      "paired_losses": 10,
+      "ties": 89,
+      "success_difference": -0.09,
+      "success_difference_ci95": [
+        -0.15,
+        -0.03
+      ],
+      "mcnemar_exact_two_sided_p": 0.01171875,
+      "mean_score_difference": -0.11,
+      "mean_score_difference_ci95": [
+        -0.17666666666666664,
+        -0.05
+      ],
+      "paired_permutation_two_sided_p": 0.001220703125,
+      "permutation_method": "exact",
+      "mcnemar_holm10_p": 0.09375,
+      "permutation_holm10_p": 0.0048828125
+    },
+    {
+      "a": "dormant-kv",
+      "b": "dormant-lora",
+      "n": 100,
+      "paired_wins": 0,
+      "paired_losses": 6,
+      "ties": 94,
+      "success_difference": -0.06,
+      "success_difference_ci95": [
+        -0.11,
+        -0.02
+      ],
+      "mcnemar_exact_two_sided_p": 0.03125,
+      "mean_score_difference": -0.10252380952380953,
+      "mean_score_difference_ci95": [
+        -0.16085714285714287,
+        -0.051952380952380944
+      ],
+      "paired_permutation_two_sided_p": 0.000244140625,
+      "permutation_method": "exact",
+      "mcnemar_holm10_p": 0.1875,
+      "permutation_holm10_p": 0.00146484375
+    }
+  ],
+  "bootstrap_draws": 20000,
+  "seed": 17,
+  "permutation_draws_if_not_exact": 200000,
+  "confidence_level": 0.95,
+  "multiplicity": "raw and Holm over 10 predeclared contrasts"
+}

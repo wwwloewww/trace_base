@@ -1,6 +1,35 @@
-> 当前状态（2026-12-06）：WebShop W1-ext 已完成，累计 1,400 题，wake/dorm 188/188，W2 数据门槛通过。全部扩采任务结束，当前暂停，未启动训练；ALFWorld 封口、Retail 暂停与测试封存保持不变。
+> 当前状态（2026-12-06）：WebShop W2已完成，五组47步训练、500条dev评测与配对统计已归档，当前暂停；测试封存，不自动启动W3。
 
 # 实验接手说明
+
+## WebShop W2 完成结果
+
+| 组别 | 严格成功 | 成功率95%CI | 平均score | 均分95%CI |
+| --- | --- | --- | --- | --- |
+| Bare（W1复用） | 5/100（5.00%） | [1.00, 10.00] | 0.250726 | [0.1829, 0.3204] |
+| Dormant KV | 7/100（7.00%） | [2.00, 12.00] | 0.103000 | [0.0483, 0.1647] |
+| Unanchored KV | 0/100（0.00%） | [0.00, 0.00] | 0.000000 | [0.0000, 0.0000] |
+| Dormant LoRA | 13/100（13.00%） | [7.00, 20.00] | 0.205524 | [0.1339, 0.2831] |
+| Unanchored LoRA | 0/100（0.00%） | [0.00, 0.00] | 0.000000 | [0.0000, 0.0000] |
+| Offline SFT LoRA | 16/100（16.00%） | [9.00, 23.00] | 0.213000 | [0.1383, 0.2927] |
+
+两组无锚点均为0/100；Dormant LoRA相对无锚点的成功率收益经Holm10校正显著（p=0.00244）。Offline SFT严格成功最高16/100，但在线方法未显著优于该对照，所有训练组平均score均低于Bare。评测申请500卡，观测同时RUNNING峰值364卡，所有作业已结束。
+
+[正式报告](../reports/webshop_stage2_results.md)包含完整训练门槛、10项预设比较、置信区间和六类动作行为。用户后续另行指定前不得启动W3、重跑dev或解封测试。以下为本轮实际执行方法，保留供复算，不是待执行指令。
+
+## WebShop W2 复算入口
+
+运行根目录 `runs/webshop/stage2_anchor_2x2/`。实际生产尝试为五组各自的 `train/<group>/w02`，每组有独立 `receipt.json`、冻结代码 SHA 与 OSS 回传入口。`w00/w01` 训练包从未提交；`preflight/w00/w01/w02` 为独立技术检查，不能当作正式训练结果。
+
+五组分别为 Dormant KV（8 卡）、Unanchored KV（4 卡）、Dormant LoRA（8 卡）、Unanchored LoRA（4 卡）、Offline SFT+Rehearsal LoRA（8 卡）。所有组 seed17、47 步、精确188次 wake 暴露；带锚点组另188次 dorm 暴露，逐条匹配 wake 行号、顺序、生成种子（stride8），在线冻结裸教师，禁止 EMA。
+
+中性前缀为合法 WebShop chat，恰好32 token，全部槽零 FP32 残差。实际8卡验证与裸模型原生分段缓存逐层相同且输出最大误差0；BF16整段前向与分段缓存数值不同，保留诊断数值。W2 独立生成入口由增长中的 attention mask 计算位置编号，并在推理期间关闭 HF 层检查点机制，避免位置不前进与生成缓存被丢弃；KV/LoRA多 token解码逐步等价测试通过。
+
+读取训练进度：`.venv/bin/python scripts/collect_webshop_w2.py --stage train`。只有全部五组47步完成且有限、无持续空生成崩塌，才执行 `scripts/nebula/prepare_webshop_w2_eval.py`，该入口回读校验固定Step47权重并准备500条dev（每组100）评测。`scripts/nebula/submit_webshop_w2_eval.py` 每次提交均查询双池，采用合法1/2/4/8卡规格，最多500个独立单题actor；资源不足则保留队列待继续，不重复已提交任务。
+
+参考合法率/KL门槛只记录，不阻断预设完整对照。训练和评测分别由 `scripts/summarize_webshop_w2.py --stage train/dev` 汇总，固定10项配对比较、20000次Bootstrap、seed17、精确McNemar、连续得分配对置换检验。复用 W1 Bare 5/100，不重跑 Bare，不打开测试，不启动 W3。
+
+[执行报告](../reports/webshop_stage2_results.md) · [协议](../evidence/webshop/stage2/protocol.json)。以下 W1-ext 暂停状态是已归档历史，本轮用户已明确启动 W2。
 
 ## WebShop W1-ext 接手入口
 

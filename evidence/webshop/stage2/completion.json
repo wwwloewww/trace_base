@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "training_groups": 5,
+  "dev_episodes": 500,
+  "bare_reused": true,
+  "webshop_test_sessions": 0,
+  "retail_independent_test_read": false,
+  "w3_started": false,
+  "post_stage_state": "paused"
+}

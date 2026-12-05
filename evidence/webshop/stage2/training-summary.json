@@ -1,0 +1,200 @@
+{
+  "groups": {
+    "dormant-kv": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 2359296,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": 0.9893617021276596,
+      "last_four_wake_loss": 0.1504956353455782,
+      "last_four_dorm_loss": 0.06369316391646862,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 2.9070754051208496,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 81,
+        "search": 107,
+        "click[product]": 63,
+        "click[Back/Next/Prev]": 49,
+        "click[Buy Now]": 41,
+        "click[details]": 31,
+        "illegal/unparsed": 4
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "53ec3c5cca6711f459318201184cdedace8785601ed904786bf671f825e34d16",
+          "filename": "kv-prefix-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "b1a9ff84984e6661e24d2b0103abce53e0d8f8c859c2ebcdf6b730d0b0d3b316",
+          "filename": "kv-prefix-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "unanchored-kv": {
+      "completed_steps": 47,
+      "world_size": 4,
+      "trainable_parameters": 2359296,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 0,
+      "online_legal_action_rate": 0.9893617021276596,
+      "last_four_wake_loss": 0.15330531634390354,
+      "last_four_dorm_loss": null,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 7.685897350311279,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 41,
+        "search": 77,
+        "click[product]": 32,
+        "click[Back/Next/Prev]": 17,
+        "click[Buy Now]": 3,
+        "click[details]": 16,
+        "illegal/unparsed": 2
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "a53935a5a36757dbe9231d6ec1f5d018f41082107d1d39a42848b279955a06d8",
+          "filename": "kv-prefix-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "33611485b5fc44db7c4f06a492a21049117e1a0913d61579e17d7430f886418d",
+          "filename": "kv-prefix-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "dormant-lora": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 43646976,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": 0.9867021276595744,
+      "last_four_wake_loss": 0.14465403277426958,
+      "last_four_dorm_loss": 0.08471606532111764,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 4.301410675048828,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 75,
+        "search": 107,
+        "click[product]": 57,
+        "click[Back/Next/Prev]": 56,
+        "click[details]": 39,
+        "illegal/unparsed": 5,
+        "click[Buy Now]": 37
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "5c48ed95dc787e49ca5cda15ce6a5e4a629f273f6556aebaf7eb3a3aa174bea8",
+          "filename": "lora-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "2853dc2a4f8d110bc963c32eca29d4141a775d929bf26ecd2e020e39c8f863b0",
+          "filename": "lora-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "unanchored-lora": {
+      "completed_steps": 47,
+      "world_size": 4,
+      "trainable_parameters": 43646976,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 0,
+      "online_legal_action_rate": 0.9680851063829787,
+      "last_four_wake_loss": 0.13741725217550993,
+      "last_four_dorm_loss": null,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 9.556879997253418,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 45,
+        "search": 76,
+        "click[product]": 27,
+        "click[Back/Next/Prev]": 24,
+        "click[details]": 9,
+        "illegal/unparsed": 6,
+        "click[Buy Now]": 1
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "b42bddc990af10b0c02ba0e32c45f5bede0fd63cd40aac5b73a4492d789d90a4",
+          "filename": "lora-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "3b6b591cf3f167668016c107b15911939ad3a88bcf518138b5261db774fd133b",
+          "filename": "lora-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "offline-sft-lora": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 43646976,
+      "teacher": "none_offline_labels",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": null,
+      "last_four_wake_loss": 0.15550245344638824,
+      "last_four_dorm_loss": 0.07137702964246273,
+      "loss_type": "completion_ce",
+      "preclip_gradient_peak": 6.559875965118408,
+      "visible_empty_generations": null,
+      "truncated_generations": null,
+      "online_action_distribution": null,
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": null,
+      "checkpoints": {
+        "24": {
+          "sha256": "a89b367981ce2af3da40d4a022881f10990ee4b079d9bbe463a03de57656f9f7",
+          "filename": "lora-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "e30cf8e14d94bc87ad2f78a3e3ffba509aad6d77e3613f7bb6423f8a0cee4094",
+          "filename": "lora-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    }
+  },
+  "all_188_wake_draws_and_seeds_matched": true,
+  "all_training_complete": true,
+  "test_sessions_opened": 0,
+  "reference_thresholds_are_nonblocking": true
+}

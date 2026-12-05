@@ -1,0 +1,586 @@
+{
+  "training_jobs": 5,
+  "evaluation_jobs": 65,
+  "evaluation_episodes": 500,
+  "all_remote_jobs_terminal": true,
+  "all_production_jobs_succeeded": true,
+  "evaluation_requested_gpus": 500,
+  "observed_peak_running_gpus": 364,
+  "peak_snapshot_time_utc": "2026-12-05T18:33:21.454197+00:00",
+  "all_actors_MI308X": true,
+  "loaded_torch_versions": [
+    "2.10.0+rocm7.2.0.gitb6ee5fde"
+  ],
+  "loaded_transformers_versions": [
+    "4.57.6"
+  ],
+  "mean_model_load_seconds": 13.034560612931616,
+  "fixed_checkpoint_step": 47,
+  "bare_dev_reused_without_rerun": true,
+  "bare_summary_sha256": "58d2c5679325a6274500fa98d5ad0e129d087e2b3a2badeb9390dd77a6d07c47",
+  "test_sessions_opened": 0,
+  "retail_independent_test_read": false,
+  "w3_started": false,
+  "archive_receipts": [
+    {
+      "run": "eval/dormant-kv/s00-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "6b6eb37a581793cb544ecff6a0ca2a53d7173b818b690fe4988afbb108671d86",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s01-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "8498e3dfca7f3c594568f6a78e14e5c08ddff6f403808dbd9bd36f5e052af9f3",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s02-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "b91adae86b6716b433fae7ace1e0602b1178ad5129a50cbed0d22aefbbb59cce",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s03-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "10d8de68a378c7bc5c927d4f3b63ef24dfaf6140efdc4aac23e4d6e26b37abe7",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s04-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "bede5cc68d192054ecc25d4a9b0ec836d39551bb33b887f6f0e4a69e730da3b1",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s05-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "45887bf937ed2870b28128f28bf0122e3685b9e22cad3f1ab38defe4d9498d4f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s06-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "09fb20f0e4e898db54833407ae1432b8c45c26aeab385fd51ac6a65ee82e0fb8",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s07-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "33ce8903ac46404d65a7834a0231b8135d03e6eeb480b2e0c626ed876aafa049",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s08-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "e0e21bea2f249abd2507d97f0fa17297c1cdb7da38b80041d15c0fe7912bbd51",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s09-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "45c1a65098d40317dae55a026316931aaa933aab30357957cc8ab063f79cebc8",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s10-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "d0246987ddb5d8bd26f0f69b34039f5f5e7d456d74fd561fea846c2c63f8ada3",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s11-a00",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "876ba091849e21653753e05daaaa101a76b933ec94283d71bd2f97fda953fe5d",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-kv/s12-a00",
+      "group": "dormant-kv",
+      "gpus": 4,
+      "stage": "eval",
+      "archive_sha256": "9da31c2141145c4a007cd0bf0f8b07f79a1460720a3de8cd09ef7e7e519eb637",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s00-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "0c647195738183af6c1be77e9ec583e690b1f982cd795d62537ee3e47cb1a75b",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s01-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "69a83ae9d0170287ea483b987660bbbb694e9549ae0904c18c23725eaa1cf625",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s02-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "3b574a1e68835c608e38cb3046ae37b7df3135eb98fc30b0bb0276b358296a97",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s03-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "a687ec2098375ed71b4776497004adb537964f45dd3ee48d466a3f65b1648813",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s04-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "a702c2c6a1296b78406824a3b830fb8968909960612008f2d662f2e61f9c1ea8",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s05-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "f1fbc8622d0e56757ddad41c7dc51dfea0d4210d990dbb4f2c50c3133a42081e",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s06-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "e8efabdfb48588b129cef4c0d20450f1822f0d929cd1b765876600914b1dc06e",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s07-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "17399876d8f41cc8e9e0fafa363b89d59bae3a5d6400aa3f66c17baaddf01074",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s08-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "6258da36eadc7e3d418107a317e9a2c45f98bdde72e03f5563439e99a02646f6",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s09-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "c897f43cb751e381993138a5271dec145e89fd8524f96b2185a5c10e4e98ac85",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s10-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "3dc4febf65faafdc4dff7f4d6aab01c75c8d64f3f4597c9e9e91ed01aac43e35",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s11-a00",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "778258efe45b7f3a66d3a54d444326659a8e5f370a6d6b0e068401e740bb863c",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/dormant-lora/s12-a00",
+      "group": "dormant-lora",
+      "gpus": 4,
+      "stage": "eval",
+      "archive_sha256": "8f479ba72e6a0f342ad9887ac0dc091335e755a4da704700279775f6e5f33d19",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s00-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "c1a0fcb356ba0eb65e998431ebd696e6ad729ee97e50cb4ea93f26f1d8b43462",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s01-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "29f44536167042722a21c77cf3c8091d42dc63350ff6dcc87c9d28ac15baad0a",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s02-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "9ec3a4bd3b22ca80de5ab5e18ef2e5f56538d2a3449030f99c3ea2375616edac",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s03-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "ec0aac0d15fb8c4ba104bd64c61957d8c7f9d372db1c05ef22168d553f964e94",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s04-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "25ae271d308a3742d31b5366245a962a9f3bd05343a742554d96abc8616d08a1",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s05-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "985d5c7883490720191c7c05b3b9acbd4ffc6395bbc8f70bcabb2bc8d76d638d",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s06-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "e3a293c25b5cf26f5dfbbae8c50e336225f4c85a3e936df78367b39d8fa07b84",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s07-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "f216f08adec6e04ec95cfd22e8d14f8cc8423bc87936f67439cc479e65355d70",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s08-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "c1f667dd48c680bd1db9000efdaf0f0f0d0a7e385716761f9d70eb28c12e505f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s09-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "4e5eebd40d745ecd13dabf6c70e809eaa502f8d9edd8ac9afab3aea5d579653f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s10-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "7054a048d71793cedf96b2eacb23b3b9b7f7cd091083b59e9dee17fd8532491f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s11-a00",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "b908b73b1565e43a4d99f3407fbc70ce1ff1e46036a9563d19ff22256bd21845",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/offline-sft-lora/s12-a00",
+      "group": "offline-sft-lora",
+      "gpus": 4,
+      "stage": "eval",
+      "archive_sha256": "f2a3254ff92d095873654a67bb66cef63be1b29b69583ea3e259671079e526f9",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s00-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "51cf8f45fc5ed6193613f2f7f43dcd02a91e336a95ee535523d8230fa6c75874",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s01-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "7628bff6c642b9d8c6748f7ac841e0ca5cea86bee6e1ede26728a58776a8df8b",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s02-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "6c1f0f0290cccf7b3649b6bd4c5b6434b60cebc32bcc4cdf82763a2f24ce6523",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s03-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "009a91592b141013720003347835b85a662bdda5920d05268c36635ea0c95e90",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s04-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "1394e12b9b213bad4942e56f20d21ef9d6356ead3f72ccdecf94094d1b8d2451",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s05-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "adad7bb4dd830aaa5fbc9c141e6ebd55e44c1d1676310712f65439b3ac989e21",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s06-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "0e9cae21b973e2aea0b31327535c2471728b6f2b549a838eccddfc171044ddb3",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s07-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "11dda56cf31f7a62e240b8a4ee9284ccb6f806813594b44734b88f81bca63ae9",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s08-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "2e5217a46ad6a6b157270286034c03ab722cc3112f17b137a2aa1b2a73831cb9",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s09-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "bb34e7cef2c8c57db0630c24d8fbd5e5906cde0c6d804d3aa9e726c6d70b654c",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s10-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "f7e1a4ba9f2b298236d00e462a87ae160808bcdeb5cf08eee75518db23742316",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s11-a00",
+      "group": "unanchored-kv",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "30bf6cfeee9abff14677f5d866f60808b7372d95b17e528f7786ac81a7dfc2aa",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-kv/s12-a00",
+      "group": "unanchored-kv",
+      "gpus": 4,
+      "stage": "eval",
+      "archive_sha256": "60c94708d352783de78ea0ae62654ef0f6ace709fdb08a237e0e323463bcb00f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s00-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "008bd95a531a07dad8b9371a564d37d3b4d0e04992c5d09982c990934535ea60",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s01-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "e1240200b74c7aacd95f5d36363a0be42be6a9167adc7ad1c1764374201fa2ef",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s02-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "8cc005531aa90c1bb950eeb8f4304010206cbe88469db09609171552f7ccf14f",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s03-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "f415d0ae0d7653d332deb524a5a31bcde66733c725858904e8255e0c01f66d29",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s04-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "d482d6d72cc2ceb760878877b4e61b23dc27cb761d9a05e5b716814e4d2f106b",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s05-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "16eaf6daa84cc768570c76e28a2d32418c9f5da3691ef6a375d29f4936db9e46",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s06-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "2b6387505c8e3f583e585adcdabe4e9a4e0507d9b0f40e70dd0b010ecee18440",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s07-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "e6212ccfcd35c765b6e899456bae7b59a6fe36473f313d98c9ac81f510101209",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s08-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "6c63f83e27f1ca4d677a6bffbb44d61d5a9d59a520c5403c6326025d4e9c7b64",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s09-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "f0f9fe6390d1ca250bcc9039b486a4423562db5c1273fe5bfef5db866f2982ae",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s10-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "503e11169e15ea04d76036310b0c54b648433abcc07e3015f70313a3818571e1",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s11-a00",
+      "group": "unanchored-lora",
+      "gpus": 8,
+      "stage": "eval",
+      "archive_sha256": "ff52317d694eefa12a246d28dcaea586ffd14f4b9761870c8bddac4bc7cff141",
+      "worker_exit": 0
+    },
+    {
+      "run": "eval/unanchored-lora/s12-a00",
+      "group": "unanchored-lora",
+      "gpus": 4,
+      "stage": "eval",
+      "archive_sha256": "dc5969071db861c17c6df59327c7caa129b9138c9b0789d386b3888bedca0e0f",
+      "worker_exit": 0
+    },
+    {
+      "run": "train/dormant-kv/w02",
+      "group": "dormant-kv",
+      "gpus": 8,
+      "stage": "train",
+      "archive_sha256": "4675b8a0f17ae77b5834c5f50e49029f92328abeb2181fc312e5326ffdc24023",
+      "worker_exit": 0
+    },
+    {
+      "run": "train/dormant-lora/w02",
+      "group": "dormant-lora",
+      "gpus": 8,
+      "stage": "train",
+      "archive_sha256": "017d20d9f50947ef942a4929870b2622d2773c0d23769e1bf84500de2d2f7845",
+      "worker_exit": 0
+    },
+    {
+      "run": "train/offline-sft-lora/w02",
+      "group": "offline-sft-lora",
+      "gpus": 8,
+      "stage": "train",
+      "archive_sha256": "3d756228aa7aa5ddedcac492a05005c0e6868abd9db14a17b979a99f023c6d39",
+      "worker_exit": 0
+    },
+    {
+      "run": "train/unanchored-kv/w02",
+      "group": "unanchored-kv",
+      "gpus": 4,
+      "stage": "train",
+      "archive_sha256": "543c1bbc85aa0ea8fad96f1c35c973ed602a12293b7792fd287ab582b881d81b",
+      "worker_exit": 0
+    },
+    {
+      "run": "train/unanchored-lora/w02",
+      "group": "unanchored-lora",
+      "gpus": 4,
+      "stage": "train",
+      "archive_sha256": "a60ee4a4f47875dbf91ed42f7eca38e93537dae1d88c7c8af97848893d1d98ff",
+      "worker_exit": 0
+    }
+  ]
+}

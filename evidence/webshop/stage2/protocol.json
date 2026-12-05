@@ -1,0 +1,110 @@
+{
+  "groups": {
+    "dormant-kv": {
+      "carrier": "kv",
+      "anchored": true,
+      "gpus": 8,
+      "learning_rate": 0.002,
+      "objective": "online-kl"
+    },
+    "unanchored-kv": {
+      "carrier": "kv",
+      "anchored": false,
+      "gpus": 4,
+      "learning_rate": 0.002,
+      "objective": "online-kl"
+    },
+    "dormant-lora": {
+      "carrier": "lora",
+      "anchored": true,
+      "gpus": 8,
+      "learning_rate": 0.0001,
+      "objective": "online-kl"
+    },
+    "unanchored-lora": {
+      "carrier": "lora",
+      "anchored": false,
+      "gpus": 4,
+      "learning_rate": 0.0001,
+      "objective": "online-kl"
+    },
+    "offline-sft-lora": {
+      "carrier": "lora",
+      "anchored": true,
+      "gpus": 8,
+      "learning_rate": 0.0001,
+      "objective": "offline-sft"
+    }
+  },
+  "updates": 47,
+  "wake_exposures": 188,
+  "dorm_exposures": 188,
+  "seed": 17,
+  "skip_tokens": 0,
+  "warmup_steps": 4,
+  "min_lr_ratio": 0.1,
+  "gradient_clip": 1.0,
+  "save_steps": [
+    24,
+    47
+  ],
+  "evaluation_step": 47,
+  "dev_tasks": 100,
+  "dev_decoding": "greedy_no_think_96_tokens_15_steps",
+  "test_sessions_opened": 0,
+  "assets_verified": true,
+  "input_sha256": {
+    "wake": "101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680",
+    "dorm": "c0884831a65de4c9a16ceaece70d80bff82b1bd954c85296de0736133bc9f6f4"
+  },
+  "evaluation_gate": "finite training and no persistent all-empty visible completions; reference legal/KL thresholds do not block the predeclared grid",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 17,
+  "paired_permutation_draws": 200000,
+  "paired_permutation_seed": 17,
+  "paired_permutation_method": "exact if <=18 nonzero differences; otherwise sign flips with plus-one correction",
+  "comparisons": [
+    [
+      "dormant-kv",
+      "unanchored-kv"
+    ],
+    [
+      "dormant-lora",
+      "unanchored-lora"
+    ],
+    [
+      "dormant-kv",
+      "bare"
+    ],
+    [
+      "unanchored-kv",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "bare"
+    ],
+    [
+      "unanchored-lora",
+      "bare"
+    ],
+    [
+      "offline-sft-lora",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "dormant-lora"
+    ]
+  ],
+  "multiplicity": "raw and Holm-adjusted p over the 10 predeclared comparisons",
+  "empty_generation_collapse": "all visible completions empty for every sample in all final four updates"
+}

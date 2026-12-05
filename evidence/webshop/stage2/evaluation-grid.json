@@ -1,0 +1,24 @@
+{
+  "episodes": 500,
+  "gpus_if_fully_concurrent": 500,
+  "jobs": 65,
+  "per_group_shard_gpus": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    4
+  ],
+  "step": 47,
+  "all_training_finished_before_grid_preparation": true,
+  "bare_reused_without_rerun": true,
+  "test_sessions_opened": 0
+}

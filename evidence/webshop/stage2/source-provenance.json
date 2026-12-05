@@ -1,0 +1,24 @@
+{
+  "source_gitlab_commit": "f6dfcf6f297c4a2a4653fcd14dd4ae7f6ff5d266",
+  "stage": "WebShop W2",
+  "source_repository": "private TRACE Base GitLab",
+  "scope": "research implementation, completed reports, aggregate results and lightweight archive hashes",
+  "excluded": "raw trajectories, wake/dorm pools, model weights, sealed test contents and IDs, credentials and private platform snapshots",
+  "operational_identifiers": "replaced with example values; deployed workers used source file hashes recorded in implementation-checks.json",
+  "published_files_sha256": {
+    "src/dormant_kv/webshop_training.py": "cae7d06d6da851605cf3dac1d749f8623e0640897d18f725cc6139a14c4e1290",
+    "src/dormant_kv/train_webshop.py": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a",
+    "src/dormant_kv/webshop_w2_eval.py": "e80016292d50d92b23828b19361bd1715f93a00b42f59b7525a454189ba62f60",
+    "scripts/nebula/mi308x_webshop_w2.py": "25f0917fb97b99868e4b3c4495d421176080f4b012fc94e4d2741c0220a6c8d0",
+    "scripts/nebula/prepare_webshop_w2.py": "305ec5b03b18f8cca3505b5938c223aba53945efe75d96433680bf523654e91c",
+    "scripts/nebula/prepare_webshop_w2_eval.py": "bdba3b4a67eecab962c69d7b9537050a9299926c71b054995282baa820786865",
+    "scripts/nebula/submit_webshop_w2_eval.py": "ba463a1d9fb2d88d3ff017e8a427722185332d16d725907b4e399190fe669999",
+    "scripts/collect_webshop_w2.py": "6ff2443110d18a77c44fc8879c4daffd9cdc108f92b287aa03e43f04c9051b7d",
+    "scripts/summarize_webshop_w2.py": "18797b4f487673dd270164ecc14766adc537fe4a4b27c4eaaea425603a8bef7c",
+    "scripts/snapshot_webshop_w2.py": "b2a53bcd8e90bc1a43a1a4684fc9428f85e28f620f856b2184b098f2843ae408",
+    "scripts/archive_webshop_w2_execution.py": "bd674d98ab9d7843ed792df0fe60efa7482b830654e263d91d0650b99c5a4c3f",
+    "scripts/finalize_webshop_w2.py": "611dd599d3da441446ec2dbf53a966f3982d468a0bf665bec65291970ff3fadc",
+    "tests/test_webshop_training.py": "49025f3470b042eaacc1feb5cdfc1a99082de873ecd5f23ac3a9991433a99d00",
+    "reports/webshop_stage2_results.md": "0f89b161dfbd26334da05b5ac781df900572b06f3d0be3ed88522c99dad41f6f"
+  }
+}

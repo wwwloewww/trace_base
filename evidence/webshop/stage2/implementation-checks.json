@@ -1,0 +1,53 @@
+{
+  "shared_source_commit": "9b0cafc80adc205ffc931bcc0ece55df23f19879",
+  "production_attempt": "w02",
+  "matching_new_training_modules": {
+    "src/dormant_kv/train_webshop.py": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a",
+    "src/dormant_kv/webshop_training.py": "cae7d06d6da851605cf3dac1d749f8623e0640897d18f725cc6139a14c4e1290"
+  },
+  "all_five_trainers_identical": true,
+  "cpu_tests": {
+    "tests": 5,
+    "failures": 0,
+    "command": ".venv/bin/python -m unittest tests.test_webshop_training"
+  },
+  "preflight_attempts": [
+    {
+      "job": "w00",
+      "stage": "retrieved",
+      "worker_exit": 1,
+      "archive_sha256": "0d0422dc3b7ce94980eaec3195a75b755610cc408000a6dc939f3e8926a29327",
+      "run": "w00"
+    },
+    {
+      "job": "w01",
+      "stage": "retrieved",
+      "worker_exit": 1,
+      "archive_sha256": "c67e27f5863af44f34d0580181e164577f2f44f5f4f9d416f7ecb6be52943385",
+      "run": "w01"
+    },
+    {
+      "job": "w02",
+      "stage": "retrieved",
+      "worker_exit": 0,
+      "archive_sha256": "b3486c9fd92b07b425d4399766107e4be1bb37a77384097b06b34763b68d9a1b",
+      "run": "w02"
+    }
+  ],
+  "preflight_note": "w00/w01 failed overstrict one-shot-vs-split BF16 check; w02 native cached equivalence exact and one distributed optimizer update passed; corrected autoregressive position advancement and inference checkpoint flags before all production attempts",
+  "final_source_sha256": {
+    "src/dormant_kv/webshop_training.py": "cae7d06d6da851605cf3dac1d749f8623e0640897d18f725cc6139a14c4e1290",
+    "src/dormant_kv/train_webshop.py": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a",
+    "src/dormant_kv/webshop_w2_eval.py": "e80016292d50d92b23828b19361bd1715f93a00b42f59b7525a454189ba62f60",
+    "scripts/nebula/mi308x_webshop_w2.py": "25f0917fb97b99868e4b3c4495d421176080f4b012fc94e4d2741c0220a6c8d0",
+    "scripts/nebula/prepare_webshop_w2.py": "e01f91ba1039d15a6d4dc3b93e7ed175aff3e47af639cd622ad52f6401d5e7bb",
+    "scripts/nebula/prepare_webshop_w2_eval.py": "bdba3b4a67eecab962c69d7b9537050a9299926c71b054995282baa820786865",
+    "scripts/nebula/submit_webshop_w2_eval.py": "9f562d39ab07981cc78a1e9bcb601c7bf51fc2487333188567dfe273ed2bd16f",
+    "scripts/collect_webshop_w2.py": "6ff2443110d18a77c44fc8879c4daffd9cdc108f92b287aa03e43f04c9051b7d",
+    "scripts/summarize_webshop_w2.py": "18797b4f487673dd270164ecc14766adc537fe4a4b27c4eaaea425603a8bef7c",
+    "scripts/snapshot_webshop_w2.py": "357eb0ccbf1e20f29cf38cbb4cb71fa59f81058cbc4ca111527a02a81eae43df",
+    "scripts/archive_webshop_w2_execution.py": "bd674d98ab9d7843ed792df0fe60efa7482b830654e263d91d0650b99c5a4c3f",
+    "scripts/finalize_webshop_w2.py": "611dd599d3da441446ec2dbf53a966f3982d468a0bf665bec65291970ff3fadc",
+    "tests/test_webshop_training.py": "49025f3470b042eaacc1feb5cdfc1a99082de873ecd5f23ac3a9991433a99d00"
+  }
+}
