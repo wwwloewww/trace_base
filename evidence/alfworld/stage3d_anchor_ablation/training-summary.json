@@ -1,0 +1,127 @@
+{
+  "config": {
+    "ema_alpha": 0.0,
+    "loss": "forward_kl",
+    "skip_tokens": 0,
+    "cold_start_valid": null,
+    "cold_start_draws": 0,
+    "world_size": 4,
+    "learning_rate": 0.002,
+    "epochs": 1,
+    "seed": 17,
+    "mode": "no-think",
+    "examples": 182,
+    "updates": 46,
+    "carrier": "kv-residual",
+    "family": null,
+    "slots": 32,
+    "lambda_dorm": 0,
+    "layers": 36,
+    "teacher": "frozen_bare",
+    "warmup_steps": 4,
+    "min_lr_ratio": 0.1,
+    "checkpoint_steps": [
+      23,
+      46
+    ],
+    "input_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+    "prefix_init_text": "<|im_start|>user\nComplete the household task.\nRecent steps: none.\nCurrent observation: you are in a room.\nAvailable commands: listed in each state.<|im_end|>\n",
+    "prefix_init_token_ids": [
+      151644,
+      872,
+      198,
+      12548,
+      279,
+      13732,
+      3383,
+      624,
+      25140,
+      7354,
+      25,
+      6857,
+      624,
+      5405,
+      21930,
+      25,
+      498,
+      525,
+      304,
+      264,
+      3054,
+      624,
+      16485,
+      11293,
+      25,
+      10007,
+      304,
+      1817,
+      1584,
+      13,
+      151645,
+      198
+    ],
+    "prefix_init_shape": [
+      36,
+      8,
+      32,
+      128
+    ],
+    "trainable_parameters": 2359296,
+    "steps_per_epoch": 46,
+    "gradient_clip": 1.0,
+    "matched_wake": true,
+    "seed_stride": 8,
+    "wake_ranks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "reference_step46_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+  "checkpoints": {
+    "23": {
+      "sha256": "a2645640b743f45b40db1182df289c219aa8109c4cade0dcf2e84eedb8710cd9",
+      "size": 4718760
+    },
+    "46": {
+      "sha256": "560020c2c49498448df9c0782afb4225cfb2b10fae95c0cc4668844e7c74c5e4",
+      "size": 4718760
+    }
+  },
+  "schedule": {
+    "matches_archived_stage3b_wake": true,
+    "draws": 184,
+    "unique_rows": 182,
+    "rank_step_row_seed_sha256": "ee28b9948d76e6ac7ce8cac37ac8083079a163d09803037576b676fbae3ea807"
+  },
+  "scores": {
+    "exposures": 184,
+    "legal": 176,
+    "legal_rate": 0.9565217391304348,
+    "last_four_forward_kl": 0.1409757484216243,
+    "peak_preclip_gradient": 5.733537197113037,
+    "first_verbs": {
+      "take": 12,
+      "go": 145,
+      "put": 8,
+      "heat": 3,
+      "examine": 11,
+      "open": 1,
+      "look": 3,
+      "clean": 1
+    },
+    "go_share": 0.7880434782608695,
+    "empty_completions": 0,
+    "longest_all_empty_update_run": 0
+  },
+  "release": {
+    "eligible": true,
+    "finite": true,
+    "empty_collapse": false,
+    "empty_collapse_rule": "at least half of completions or four consecutive all-empty updates",
+    "training_legality_is_descriptive": true
+  }
+}

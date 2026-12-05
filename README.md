@@ -2,14 +2,17 @@
 
 本项目研究如何让冻结的 Qwen3-8B 从自己的失败交互中学到局部行为修正，并在后续交互中保留原有能力。当前主线在 ALFWorld 上回退失败轨迹，寻找能使任务成功的反事实动作，再用在线自蒸馏把修正写入 32 槽残差 KV。对成功分支的正常交互步，用冻结裸学生约束输出分布，减少模块在无需纠错时造成的动作偏移。
 
-**进度截至 2026-12-05。Stage 3-c 已完成，Stage 4 尚未启动。** 92 局 ALFWorld `valid_seen` 开发评测中，裸学生为 **13/92**，带函数级休眠锚点的第一轮 KV 为 **40/92**，LoRA 为 **41/92**，第二轮 KV **M² Step 36 为 47/92**。M² 相对第一轮 KV 配对 10 胜 3 负，差值 +7.61 pp，精确 McNemar p=0.0923。该检查点未通过自动训练门槛，经人工批准进入这次开发评测。
+**截至 2026-12-05，Stage 3-d-1 已完成，后续训练未启动。** 匹配 184 次触发暴露、逐条采样种子和 46 步调度后，带休眠锚点的模型在同批开发任务上成功 **40/92**，无锚点组成功 **15/92**。配对 28 胜、3 负、61 平，差值 **+27.17 pp**，95% CI [+16.30, +38.04] pp，双侧精确 McNemar p=4.65×10⁻⁶。无锚点组的 `go` 占比达 94.74%，达到预设导航偏斜判定线。 [Stage 3-d-1 报告](reports/alfworld_stage3d_anchor_ablation_results.md)
+
+**Stage 3-c 的迭代结果。** 92 局 ALFWorld `valid_seen` 开发评测中，裸学生为 **13/92**，带函数级休眠锚点的第一轮 KV 为 **40/92**，LoRA 为 **41/92**，第二轮 KV **M² Step 36 为 47/92**。M² 相对第一轮 KV 配对 10 胜 3 负，差值 +7.61 pp，精确 McNemar p=0.0923。该检查点未通过自动训练门槛，经人工批准进入这次开发评测。
 
 ## 阅读顺序
 
 1. [接手文档](docs/HANDOFF.md) 汇总方法、实验账本、目前可下的结论和代码入口。
-2. [Stage 3-a](reports/alfworld_stage3a_results.md)、[Stage 3-b](reports/alfworld_stage3b_results.md)、[Stage 3-c](reports/alfworld_stage3c_results.md) 保留实验配方、配对统计和行为变化。机器可读汇总在 [evidence/alfworld](evidence/alfworld/)。
-3. [ALFWorld 执行方案](新主线执行方案_顶会锚点复现与休眠KV门控验证_2026-12-04.md) 和 [论文证据草稿](论文核心进展与证据源汇编_ICML2027_2026-12-04.md) 记录设计演变。阶段报告和接手文档反映较新的实际进度。
-4. [Retail 历史入口](README.retail-history.md) 串联 TRACE 风格的能力诊断、知识包、示范及软提示实验。[D2](reports/diag_d2_summary_2026-12-03.md) 和 [D5-v2 收口](reports/diag_d5_v2_first_checkpoint_results_2026-12-04.md) 记录转向 ALFWorld 前的主要证据。
+2. [Stage 3-d-1 消融](reports/alfworld_stage3d_anchor_ablation_results.md) 检验休眠锚点的独立贡献，包含 [训练摘要](evidence/alfworld/stage3d_anchor_ablation/training-summary.json) 和 [配对统计](evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)。
+3. [Stage 3-a](reports/alfworld_stage3a_results.md)、[Stage 3-b](reports/alfworld_stage3b_results.md)、[Stage 3-c](reports/alfworld_stage3c_results.md) 保留实验配方、配对统计和行为变化。机器可读汇总在 [evidence/alfworld](evidence/alfworld/)。
+4. [ALFWorld 执行方案](新主线执行方案_顶会锚点复现与休眠KV门控验证_2026-12-04.md) 和 [论文证据草稿](论文核心进展与证据源汇编_ICML2027_2026-12-04.md) 记录设计演变。阶段报告和接手文档反映较新的实际进度。
+5. [Retail 历史入口](README.retail-history.md) 串联 TRACE 风格的能力诊断、知识包、示范及软提示实验。[D2](reports/diag_d2_summary_2026-12-03.md) 和 [D5-v2 收口](reports/diag_d5_v2_first_checkpoint_results_2026-12-04.md) 记录转向 ALFWorld 前的主要证据。
 
 ## 本地入口
 

@@ -23,6 +23,7 @@
 | Stage 3-a 无锚点 Joint LoRA | 0/92 | 99.78% 生成动作为 `go` |
 | Stage 3-b 锚定 KV M¹ / 锚定 LoRA | 40/92、41/92 | 触发与锚定各 182 条，两组共享冻结裸教师，交互动作恢复 |
 | Stage 3-c 锚定 KV M² Step 36 | 47/92 | 继承 M¹，再加入新修正和旧样本回放 |
+| Stage 3-d-1 无锚点 KV Step 46 | 15/92 | 184 次触发及调度与 Stage 3-b 对齐，去除休眠锚定流，`go` 占比升至 94.74% |
 
 Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全部门槛，按阶段规则没有进入正式开发评测。相关负结果见 [v2](../reports/alfworld_gate2c_v2_results_2026-12-04.md) 和 [v3](../reports/alfworld_gate2c_v3_results_2026-12-04.md)。
 
@@ -31,10 +32,21 @@ Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全
 - M¹ 在另选的 160 个官方训练游戏上取得 48/160 根成功，收集到 98 条合法二阶修正，其中 15 条为非导航动作。历史裸学生 18/128 属于另一批训练游戏。
 - M² 每个训练步用 2 条新修正、2 条第一轮回放和 4 条正常交互锚点。Step 36 合法动作率 259/288（89.93%），末四步唤醒 KL 0.27179，均未达到自动门槛。人工授权仅覆盖该 SHA-256 的 Step 36 开发评测。
 - M² 相对 M¹ 的 95% 配对 Bootstrap 区间为 [0.00, +15.22] pp，精确 McNemar p=0.0923。相对锚定 LoRA 为 +6.52 pp，区间 [−2.17, +15.22] pp，p=0.210。这两项比较都未达到 0.05 显著性水平。
-- Stage 3-b 与 3-a 调整了触发暴露量，LoRA 另切换了教师。Stage 3-c 补做的无锚点 Step 16 与 Step 32 夹住了 M¹ 的触发暴露量，锚点本身的独立因果效应仍待分离。
-- 当前停在 Stage 3-c 汇总，Stage 4 处于计划阶段。ALFWorld `valid_unseen` 和 Retail 独立测试均未用于上述选型、训练或评分。
+- Stage 3-b 与 3-a 调整了触发暴露量，LoRA 另切换了教师。Stage 3-c 补做的无锚点 Step 16 与 Step 32 夹住了 M¹ 的触发暴露量，进一步的匹配对照由 Stage 3-d-1 完成。
 
 完整数字和释义见 [Stage 3-c 报告](../reports/alfworld_stage3c_results.md) 与 [配对汇总 JSON](../evidence/alfworld/stage3c/paired-summary.json)。
+
+### Stage 3-d-1 匹配触发暴露量消融
+
+四卡无锚点组逐条复用 Stage 3-b ranks 0–3 的触发行号和采样种子。两组共用 184 次触发暴露、46 步调度、32 槽零残差初始化和冻结裸教师。无锚点组每步对四条触发样本的梯度求均值。Stage 3-b 结果直接复用。
+
+同批 92 局开发评测中，带锚点组为 40/92，无锚点组为 15/92。配对 28 胜、3 负、61 平，差值 +27.17 pp，95% CI [+16.30, +38.04] pp，精确 McNemar p=4.65×10⁻⁶。无锚点组 `go` 占比为 94.74%，两目的地往返循环为 50 局，带锚点组分别为 84.15% 和 29 局。无锚点组合法动作率为 95.02%，表明不少无效导航循环由合法动作组成。最大分族点估计出现在 PickTwo，从 0/24 到 12/24。
+
+结果达到预设判定线，支持休眠锚定在本次冻结训练流和开发队列上的独立贡献。证据来自单个训练种子。Stage 3-d-1 已收口，Stage 4 尚未启动，ALFWorld `valid_unseen` 与 Retail 独立测试继续封存。
+
+实现对应 GitLab 提交 `9caec25813269bce0e6293db3c07477feb8452ec`。复算入口是该提交中的 `src/dormant_kv/train_lora.py --matched-wake`、`scripts/nebula/prepare_alfworld_stage3d.py` 和 `scripts/nebula/score_alfworld_stage3d.py`，依赖冻结的 Stage 3-b 训练包和开发轨迹。
+
+[完整消融报告](../reports/alfworld_stage3d_anchor_ablation_results.md) · [训练摘要](../evidence/alfworld/stage3d_anchor_ablation/training-summary.json) · [配对统计](../evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)
 
 ## 代码与证据入口
 
