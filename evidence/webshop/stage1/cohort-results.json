@@ -1,0 +1,2594 @@
+{
+  "dev": [
+    {
+      "task_id": "webshop-small-env1000-goal-00548",
+      "score": 0.2857142857142857,
+      "success": false,
+      "seconds": 15.937969338148832,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 4,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00553",
+      "score": 0.6,
+      "success": false,
+      "seconds": 14.584010992199183,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 2,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00577",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.308953007683158,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 13,
+        "click[product]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00679",
+      "score": 0.0,
+      "success": false,
+      "seconds": 17.914877973496914,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 2,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00762",
+      "score": 0.0,
+      "success": false,
+      "seconds": 7.259255966171622,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 3,
+        "click[product]": 1,
+        "click[option]": 8,
+        "illegal": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00783",
+      "score": 1.0,
+      "success": true,
+      "seconds": 4.131464965641499,
+      "actions": {
+        "search": 1,
+        "click[product]": 2,
+        "click[Back/Next/Prev]": 1,
+        "click[option]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00897",
+      "score": 0.8,
+      "success": false,
+      "seconds": 2.3176595270633698,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00988",
+      "score": 0.0,
+      "success": false,
+      "seconds": 8.899043940007687,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 8,
+        "click[product]": 6
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01015",
+      "score": 0.0,
+      "success": false,
+      "seconds": 9.29001353122294,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 10,
+        "click[product]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01038",
+      "score": 0.0,
+      "success": false,
+      "seconds": 7.78084516339004,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 3,
+        "click[option]": 2,
+        "click[details]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01040",
+      "score": 0.14285714285714285,
+      "success": false,
+      "seconds": 18.35256451740861,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 3,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01053",
+      "score": 0.8,
+      "success": false,
+      "seconds": 13.811934627592564,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01076",
+      "score": 1.0,
+      "success": true,
+      "seconds": 14.335168417543173,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01129",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 13.620934046804905,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01165",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.32208043895662,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01188",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.417943323031068,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 8,
+        "click[product]": 5,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01227",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.69478345476091,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01275",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.301090128719807,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01407",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.939052971079946,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01473",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.72876777499914,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01642",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.666353514418006,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01649",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 13.436465034261346,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01728",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 13.150234527885914,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01735",
+      "score": 0.0,
+      "success": false,
+      "seconds": 21.50720688700676,
+      "actions": {
+        "search": 3,
+        "click[Back/Next/Prev]": 9,
+        "click[product]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01756",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.836018685251474,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 7,
+        "click[details]": 3,
+        "click[Back/Next/Prev]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01819",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.425303786993027,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 4,
+        "click[option]": 2,
+        "click[details]": 2
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01862",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.707188464701176,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01964",
+      "score": 0.6,
+      "success": false,
+      "seconds": 19.788222409784794,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 9,
+        "click[product]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01981",
+      "score": 0.14285714285714285,
+      "success": false,
+      "seconds": 15.504602000117302,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 2,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01984",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.378932882100344,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 7,
+        "click[product]": 1,
+        "click[option]": 3,
+        "click[details]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02069",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.699559858068824,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 7,
+        "click[product]": 3,
+        "click[option]": 1,
+        "click[details]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02083",
+      "score": 0.3,
+      "success": false,
+      "seconds": 22.049705657875165,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 7,
+        "click[product]": 4,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02095",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 17.3242371880915,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02145",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.56077463994734,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02206",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.85304025001824,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02234",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.471983382012695,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02239",
+      "score": 0.3333333333333333,
+      "success": false,
+      "seconds": 14.415749527979642,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02257",
+      "score": 0.2857142857142857,
+      "success": false,
+      "seconds": 17.30692849494517,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 4,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02275",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.123630452901125,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 9,
+        "click[product]": 3,
+        "click[option]": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02316",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.502191748470068,
+      "actions": {
+        "search": 1,
+        "click[product]": 7,
+        "click[Back/Next/Prev]": 7
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02376",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.7873572409153,
+      "actions": {
+        "search": 1,
+        "click[product]": 7,
+        "click[Back/Next/Prev]": 7
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02456",
+      "score": 0.5555555555555556,
+      "success": false,
+      "seconds": 16.16619862616062,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 2,
+        "click[product]": 1,
+        "click[option]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02590",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.82632578536868,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 1,
+        "click[option]": 4,
+        "click[details]": 4
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02646",
+      "score": 0.875,
+      "success": false,
+      "seconds": 17.716865707188845,
+      "actions": {
+        "search": 1,
+        "click[product]": 2,
+        "click[Back/Next/Prev]": 4,
+        "click[option]": 1,
+        "click[details]": 3,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02689",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.93375252187252,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02775",
+      "score": 1.0,
+      "success": true,
+      "seconds": 16.06940459087491,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[details]": 3,
+        "click[Back/Next/Prev]": 3,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02863",
+      "score": 0.0,
+      "success": false,
+      "seconds": 21.059149872511625,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 7,
+        "click[product]": 1,
+        "click[option]": 3,
+        "click[details]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02992",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.826714113354683,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 11,
+        "click[product]": 2
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03050",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.656008131802082,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03055",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.61304809898138,
+      "actions": {
+        "search": 2,
+        "click[product]": 3,
+        "click[Back/Next/Prev]": 8,
+        "click[details]": 2
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03170",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.55038509517908,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03191",
+      "score": 0.14285714285714285,
+      "success": false,
+      "seconds": 16.959294766187668,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03195",
+      "score": 0.4,
+      "success": false,
+      "seconds": 16.42732048034668,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 4,
+        "click[product]": 1,
+        "click[details]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03265",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.337831538170576,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[details]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03330",
+      "score": 0.5,
+      "success": false,
+      "seconds": 14.48302062228322,
+      "actions": {
+        "search": 1,
+        "click[product]": 2,
+        "click[Back/Next/Prev]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03332",
+      "score": 0.5714285714285714,
+      "success": false,
+      "seconds": 14.249209776520729,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03438",
+      "score": 0.0,
+      "success": false,
+      "seconds": 25.02653009444475,
+      "actions": {
+        "search": 5,
+        "click[product]": 5,
+        "click[Back/Next/Prev]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03445",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.674351196736097,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03471",
+      "score": 0.7142857142857143,
+      "success": false,
+      "seconds": 13.602185629308224,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03502",
+      "score": 0.4,
+      "success": false,
+      "seconds": 16.002802047878504,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 3,
+        "click[product]": 2,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03538",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.340410612523556,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03572",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.617175325751305,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03607",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.049469757825136,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 8,
+        "click[product]": 4,
+        "click[details]": 2
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03732",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.74457442201674,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03808",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.340290820226073,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03814",
+      "score": 0.016666666666666666,
+      "success": false,
+      "seconds": 15.977132968604565,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 3,
+        "click[product]": 2,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03815",
+      "score": 0.8333333333333334,
+      "success": false,
+      "seconds": 14.32540100440383,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03927",
+      "score": 0.8,
+      "success": false,
+      "seconds": 15.46325233578682,
+      "actions": {
+        "search": 2,
+        "click[product]": 2,
+        "click[Back/Next/Prev]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03959",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.116691859439015,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 1,
+        "click[option]": 2,
+        "click[details]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03964",
+      "score": 0.8888888888888888,
+      "success": false,
+      "seconds": 14.096808245405555,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04023",
+      "score": 0.8333333333333334,
+      "success": false,
+      "seconds": 16.075088198296726,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 2,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04037",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.23278016410768,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 11,
+        "click[product]": 2,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04087",
+      "score": 0.0,
+      "success": false,
+      "seconds": 24.81975118163973,
+      "actions": {
+        "search": 5,
+        "click[product]": 5,
+        "click[Back/Next/Prev]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04123",
+      "score": 0.8333333333333334,
+      "success": false,
+      "seconds": 13.27516916114837,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04147",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.278926730155945,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 2,
+        "click[option]": 4,
+        "click[details]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04157",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.18699566088617,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[details]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04273",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.843534231185913,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04301",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.28731671348214,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 12,
+        "click[product]": 1,
+        "click[option]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04326",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.813475771807134,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04331",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.216592581011355,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04364",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 14.897902527824044,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 3,
+        "click[product]": 1,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04392",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.131013391539454,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 8,
+        "click[product]": 2,
+        "click[details]": 4
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04476",
+      "score": 0.8333333333333334,
+      "success": false,
+      "seconds": 16.527442953549325,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 4,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04583",
+      "score": 0.4,
+      "success": false,
+      "seconds": 19.81769723817706,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 3,
+        "click[option]": 4,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04624",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.199626717716455,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04681",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 13.901298611424863,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[details]": 1,
+        "click[Back/Next/Prev]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04846",
+      "score": 1.0,
+      "success": true,
+      "seconds": 14.089125968515873,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 2,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04876",
+      "score": 0.2,
+      "success": false,
+      "seconds": 16.72225176729262,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 2,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04883",
+      "score": 0.0,
+      "success": false,
+      "seconds": 20.710137424990535,
+      "actions": {
+        "search": 2,
+        "click[Back/Next/Prev]": 10,
+        "click[product]": 3
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04901",
+      "score": 0.42857142857142855,
+      "success": false,
+      "seconds": 15.1089097391814,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 2,
+        "click[product]": 2,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04917",
+      "score": 1.0,
+      "success": true,
+      "seconds": 14.604350918903947,
+      "actions": {
+        "search": 1,
+        "click[product]": 2,
+        "click[Back/Next/Prev]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04983",
+      "score": 0.0,
+      "success": false,
+      "seconds": 19.513046715408564,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 9,
+        "click[product]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04993",
+      "score": 0.0,
+      "success": false,
+      "seconds": 13.398912839591503,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 1,
+        "click[product]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05123",
+      "score": 0.8888888888888888,
+      "success": false,
+      "seconds": 17.721418214961886,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 5,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[details]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05161",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.679199244827032,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 14
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05215",
+      "score": 0.6666666666666666,
+      "success": false,
+      "seconds": 13.128334928303957,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05260",
+      "score": 0.0,
+      "success": false,
+      "seconds": 17.65004823356867,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 1,
+        "click[option]": 2,
+        "click[details]": 5
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05431",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.361196365207434,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 6,
+        "click[product]": 6,
+        "click[option]": 1,
+        "click[Buy Now]": 1
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05459",
+      "score": 0.0,
+      "success": false,
+      "seconds": 18.06669106706977,
+      "actions": {
+        "search": 1,
+        "click[Back/Next/Prev]": 10,
+        "click[product]": 4
+      }
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05496",
+      "score": 0.0,
+      "success": false,
+      "seconds": 15.868002839386463,
+      "actions": {
+        "search": 1,
+        "click[product]": 1,
+        "click[option]": 1,
+        "click[details]": 6,
+        "click[Back/Next/Prev]": 6
+      }
+    }
+  ],
+  "train": [
+    {
+      "task_id": "webshop-small-env1000-goal-04863",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03961",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 8,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03033",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03556",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02919",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01958",
+      "root_score": 0.05,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05018",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 7,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02825",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 13,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01421",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00724",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02581",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03710",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04007",
+      "root_score": 0.3,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02610",
+      "root_score": 0.5,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04695",
+      "root_score": 0.8,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 2
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03150",
+      "root_score": 0.4,
+      "root_success": false,
+      "attempts": 6,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03856",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01647",
+      "root_score": 0.4,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05108",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 3
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01018",
+      "root_score": 0.75,
+      "root_success": false,
+      "attempts": 9,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01667",
+      "root_score": 0.3,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02143",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01761",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04956",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05173",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02258",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03264",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05016",
+      "root_score": 0.8888888888888888,
+      "root_success": false,
+      "attempts": 15,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01531",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01079",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03082",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03923",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01185",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 7,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04741",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04465",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01682",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03914",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04731",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03309",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00649",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04118",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 2
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03612",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05280",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00930",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03463",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 12,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00919",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04492",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03633",
+      "root_score": 0.2,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05348",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00542",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03888",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 13,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02499",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01479",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05155",
+      "root_score": 0.05,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02290",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02578",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04906",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03506",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 12,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00983",
+      "root_score": 0.3333333333333333,
+      "root_success": false,
+      "attempts": 8,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02733",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01035",
+      "root_score": 0.2857142857142857,
+      "root_success": false,
+      "attempts": 14,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02802",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02111",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05145",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04958",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05128",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01580",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02592",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03069",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03405",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03162",
+      "root_score": 0.3,
+      "root_success": false,
+      "attempts": 12,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01925",
+      "root_score": 0.42857142857142855,
+      "root_success": false,
+      "attempts": 13,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03274",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01288",
+      "root_score": 0.5,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05306",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05334",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02778",
+      "root_score": 0.125,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03299",
+      "root_score": 0.8333333333333334,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00582",
+      "root_score": 0.2,
+      "root_success": false,
+      "attempts": 9,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00921",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03406",
+      "root_score": 0.8333333333333334,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00660",
+      "root_score": 0.7142857142857143,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04408",
+      "root_score": 0.2857142857142857,
+      "root_success": false,
+      "attempts": 9,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04463",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 12,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00949",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02158",
+      "root_score": 0.25,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03087",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02658",
+      "root_score": 0.8571428571428571,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01127",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04555",
+      "root_score": 0.5,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00672",
+      "root_score": 0.45454545454545453,
+      "root_success": false,
+      "attempts": 15,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05217",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 11,
+      "raw_flip_rows": 2
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04891",
+      "root_score": 0.5,
+      "root_success": false,
+      "attempts": 15,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01655",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03868",
+      "root_score": 0.8571428571428571,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05432",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03771",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02031",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 2
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02135",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02602",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01760",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 11,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01423",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02278",
+      "root_score": 0.42857142857142855,
+      "root_success": false,
+      "attempts": 10,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00918",
+      "root_score": 0.3333333333333333,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04990",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 2,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03047",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03134",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03139",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 14,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00912",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01848",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04002",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01278",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03104",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02595",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03873",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 6,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04517",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 2,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05034",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01213",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05041",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 9,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02522",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 13,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02383",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04951",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02717",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05315",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01865",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02965",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00910",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04570",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 8,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05400",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03781",
+      "root_score": 0.8,
+      "root_success": false,
+      "attempts": 7,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04568",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02362",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05132",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03908",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04810",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04221",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 7,
+      "raw_flip_rows": 3
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01148",
+      "root_score": 0.5714285714285714,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04343",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02331",
+      "root_score": 0.7142857142857143,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02417",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04539",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03157",
+      "root_score": 0.2,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02077",
+      "root_score": 0.025,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03543",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00736",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 5,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05332",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05248",
+      "root_score": 0.375,
+      "root_success": false,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04841",
+      "root_score": 0.04000000000000001,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04033",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00946",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03246",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 11,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05336",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01912",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05147",
+      "root_score": 0.2,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02434",
+      "root_score": 0.5,
+      "root_success": false,
+      "attempts": 6,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03117",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03576",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01937",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02267",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04127",
+      "root_score": 0.5714285714285714,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03470",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04254",
+      "root_score": 0.5714285714285714,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05443",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01283",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04834",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01382",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04873",
+      "root_score": 0.3333333333333333,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00589",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02106",
+      "root_score": 0.4444444444444444,
+      "root_success": false,
+      "attempts": 12,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05313",
+      "root_score": 0.6666666666666666,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01994",
+      "root_score": 0.5714285714285714,
+      "root_success": false,
+      "attempts": 11,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04257",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04379",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04226",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04716",
+      "root_score": 0.5555555555555556,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01644",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04984",
+      "root_score": 0.8,
+      "root_success": false,
+      "attempts": 4,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-05093",
+      "root_score": 0.5714285714285714,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04472",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04286",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00602",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 15,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02957",
+      "root_score": 1.0,
+      "root_success": true,
+      "attempts": 1,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02702",
+      "root_score": 0.9090909090909091,
+      "root_success": false,
+      "attempts": 10,
+      "raw_flip_rows": 1
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02037",
+      "root_score": 0.3333333333333333,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00569",
+      "root_score": 0.16666666666666666,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04410",
+      "root_score": 0.6,
+      "root_success": false,
+      "attempts": 15,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03317",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02268",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00931",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 2
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01325",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04826",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00628",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00729",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01443",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04446",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-03017",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-02205",
+      "root_score": 0.2857142857142857,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-01326",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 7,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-00718",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04308",
+      "root_score": 0.0,
+      "root_success": false,
+      "attempts": 16,
+      "raw_flip_rows": 0
+    }
+  ]
+}

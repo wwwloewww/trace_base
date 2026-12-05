@@ -6,5 +6,6 @@
   "environment_seed": 1000,
   "task_contents_published": false,
   "task_sessions_opened": 0,
-  "full_partition_manifest_status": "not_created"
+  "full_partition_manifest_status": "frozen_and_verified",
+  "manifest_sha256": "e6ac8fb3b90330875efa7ac6eca67e59cd3dd6556d2dafd703308f0a489b014a"
 }

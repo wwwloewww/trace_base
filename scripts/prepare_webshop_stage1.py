@@ -8,7 +8,7 @@ import random
 import shutil
 import subprocess
 import sys
-from dormant_kv.webshop_env import canonical,task_id,build_server,WebShopEpisode
+from dormant_kv.webshop_env import canonical,task_id,build_server,WebShopEpisode,action_type
 
 ROOT=Path.cwd();WORK=ROOT/'work/webshop';SITE=WORK/'site'
 RUN=ROOT/'runs/webshop/stage1_baseline_and_pools';EVIDENCE=ROOT/'evidence/webshop/stage1'
@@ -70,11 +70,10 @@ def main():
     for identifier in frozen['train_cohort'][:2]:
         first=WebShopEpisode(SITE,SITE/'data',manifest,identifier,'train',runtime=runtime)
         states=[first.current];actions=['search[<r>]'];states.append(first.step(actions[-1]))
-        product=next((a for a in first.current.actions if a.startswith('click[b')),None)
+        product=next((a for a in first.current.actions if action_type(a)=='click[product]'),None)
         assert product,'Native random search must return product links'
         actions.append(product);states.append(first.step(product))
-        navigation={'click[buy now]','click[description]','click[features]','click[reviews]','click[attributes]','click[back to search]'}
-        option=next((a for a in first.current.actions if a not in navigation and not a.startswith('search[')),None)
+        option=next((a for a in first.current.actions if action_type(a)=='click[option]'),None)
         if option:actions.append(option);states.append(first.step(option))
         assert 'click[buy now]' in first.current.actions
         actions.append('click[buy now]');states.append(first.step(actions[-1]))

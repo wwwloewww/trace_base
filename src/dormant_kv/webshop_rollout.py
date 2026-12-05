@@ -11,18 +11,22 @@ import time
 from .baseline import QwenPolicy
 from .counterfactual import Branch,REFLECTION
 from .webshop_env import WebShopEpisode,WebShopState,canonical,parse_action,legal_action,action_type
+from .webshop_prompts import WEBSHOP_TEMPLATE, WEBSHOP_TEMPLATE_NO_HIS
 
 def make_prompt(goal,state,history,*,thinking=False):
     recent=history[-2:]
-    text=f'You are an expert autonomous agent operating in the WebShop e-commerce environment.\nYour task is to: {goal}.\n'
+    values=dict(task_description=goal,current_observation=state.observation,
+        available_actions='\n'.join(f"'{a}'," for a in state.actions))
+    text=WEBSHOP_TEMPLATE_NO_HIS.format(**values)
     if recent:
         records='\n'.join(f"[Observation {i+1}: '{s.observation}', Action {i+1}: '{a}']" for i,(s,a) in enumerate(history) if i>=len(history)-2)
-        text+=f'Prior to this step, you have already taken {len(history)} step(s). Here are the most recent {len(recent)} observations and actions:\n{records}\n'
-    text+=f'Your current observation is: {state.observation}.\nYour admissible actions are:\n[\n'+\
-        '\n'.join(repr(a)+',' for a in state.actions)+'\n].\n'
-    if thinking:text+='Reason briefly inside <think> </think>, then return exactly one admissible action inside <action> </action>.'
-    else:text+='Choose exactly one admissible action. Return only <action>search[your query]</action> or <action>click[button]</action>, with no extra text.'
-    if len(text)>13000 and recent:return make_prompt(goal,state,[],thinking=thinking)
+        candidate=WEBSHOP_TEMPLATE.format(**values,step_count=len(history),history_length=len(recent),
+            action_history=records,current_step=len(history)+1)
+        if len(candidate)<=13000:text=candidate
+    if not thinking:
+        text=text.split('You should first reason step-by-step')[0]+(
+            'Choose exactly one admissible action and return only <action>search[your query]</action> '
+            'or <action>click[button]</action>, with no extra text.\n')
     return text
 
 class WebShopPolicy(QwenPolicy):
@@ -48,6 +52,10 @@ class WebShopPolicy(QwenPolicy):
 def state_from_record(record):
     return WebShopState(**{**record,'actions':tuple(record['actions']),'clickables':tuple(record['clickables'])})
 
+def prefix_digest(history,current):
+    value={'history':[(s.sha256,a) for s,a in history],'current':current.sha256}
+    return hashlib.sha256(canonical(value).encode()).hexdigest()
+
 def run_episode(episode,policy,thinking,seed,*,prefix=None,reflection='',sample=False):
     history=list(prefix or []);episode.replay(history);turns=[];start=time.monotonic()
     for step in range(len(history),episode.max_steps):
@@ -57,9 +65,12 @@ def run_episode(episode,policy,thinking,seed,*,prefix=None,reflection='',sample=
         injected=bool(reflection) and not turns
         prompt=bare+f'\nExperience from the previous attempt:\n{reflection}\nUse the evidence to try a corrected action.' if injected else bare
         generated=policy.generate(prompt,thinking,seed+step*17,rollout_sample=sample)
-        action=parse_action(generated['text']);legal=legal_action(action,state)
+        action=parse_action(generated['text'],thinking=thinking);legal=legal_action(action,state)
         after=episode.step(action)
         turns.append({'step':step+1,'state':asdict(state),'student_prompt':bare,'generation_prompt':prompt,
+            # The model sees its prompt (last two turns), not the full hidden replay history.
+            'prefix_sha256':hashlib.sha256(bare.encode()).hexdigest(),
+            'history_sha256':prefix_digest(history,state),
             'reflection_injected':injected,'action':action,'parsed':action is not None,'admissible':legal,
             'action_type':action_type(action) if legal else ('unparsed' if action is None else 'illegal'),
             'generation':generated,'after':asdict(after)})
@@ -96,7 +107,7 @@ def collect_flips(episode,policy,thinking,seed,*,max_depth=3,max_branches=16,max
             if not result['turns']:continue
             first=result['turns'][0];state=state_from_record(first['state']);action=first['action']
             if not first['admissible'] or action==branch.replaced_action:continue
-            prompt=first['student_prompt'];key=hashlib.sha256(prompt.encode()).hexdigest()
+            prompt=first['student_prompt'];key=first['prefix_sha256']
             flips.append({'task_id':episode.identifier,'split':'train','seed':seed,'attempt':number,
                 'parent':branch.parent,'depth':branch.depth,'prefix_sha256':key,
                 'student_prompt':prompt,'teacher_prompt':prompt+f'\nExperience from the previous attempt:\n{branch.reflection}\nA successful action at this state was <action>{action}</action>. Use the evidence to produce a response of your own.',

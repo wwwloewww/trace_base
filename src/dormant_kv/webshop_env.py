@@ -54,8 +54,11 @@ class WebShopState:
     @property
     def sha256(self):return hashlib.sha256(canonical(asdict(self)).encode()).hexdigest()
 
-def parse_action(text):
+def parse_action(text,*,thinking=False):
     """Parse only the final action, never examples inside private thinking."""
+    # Qwen's thinking chat template puts the opening tag in the INPUT prompt.
+    # A truncated completion can therefore lack both tags, while quoting an action.
+    if thinking and '</think>' not in text:return None
     tail=text.rsplit('</think>',1)[-1]
     if '<think>' in tail:return None
     matches=ACTION.findall(tail)

@@ -1,0 +1,39 @@
+{
+  "train_tasks": 200,
+  "root_success": 8,
+  "root_mean_score": 0.22299238816738817,
+  "strict_flipped_tasks": 14,
+  "wake_count": 19,
+  "dorm_count": 19,
+  "dorm_candidates": 185,
+  "wake_action_types": {
+    "click[option]": 4,
+    "click[product]": 3,
+    "search": 6,
+    "click[details]": 2,
+    "click[Back/Next/Prev]": 4
+  },
+  "dorm_action_types": {
+    "click[Back/Next/Prev]": 4,
+    "click[Buy Now]": 3,
+    "click[details]": 3,
+    "click[option]": 3,
+    "click[product]": 3,
+    "search": 3
+  },
+  "candidate_action_types": {
+    "click[option]": 52,
+    "click[Buy Now]": 29,
+    "search": 9,
+    "click[product]": 29,
+    "click[Back/Next/Prev]": 49,
+    "click[details]": 17
+  },
+  "wake_dorm_state_overlap": 0,
+  "dev_test_overlap": 0,
+  "training_started": false,
+  "pool_size_gate_passed": false,
+  "wake_sha256": "05281abff07b3a6bb3270bc4ca0b88704c45dc77f21d95e2e03fbdd46db055e5",
+  "dorm_sha256": "5b6e1532b4c72df71e7862678748669f44ae116ba6c4ca4890fda4616bc4c9ab",
+  "manifest_sha256": "e6ac8fb3b90330875efa7ac6eca67e59cd3dd6556d2dafd703308f0a489b014a"
+}

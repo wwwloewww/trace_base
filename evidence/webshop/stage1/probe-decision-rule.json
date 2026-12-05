@@ -1,0 +1,16 @@
+{
+  "dev_task_count": 10,
+  "mode_order": [
+    "no-think",
+    "think"
+  ],
+  "prefer_no_think_when": {
+    "format_compliance_min": 0.95,
+    "legal_action_rate_min": 0.9,
+    "legal_search_count_min": 1,
+    "legal_purchase_count_min": 1
+  },
+  "else": "short-think",
+  "first_created_before_probe_submission": true,
+  "no_test_content_used": true
+}

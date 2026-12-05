@@ -1,14 +1,22 @@
-> 当前状态（2026-12-05）：ALFWorld 正式封口；Retail Stage 4-a 暂停；WebShop W1 仅完成部分实现与准备，原生预检未通过。按用户要求归档，不启动下一轮实验。
+> 当前状态（2026-12-06）：ALFWorld 正式封口；Retail 暂停；WebShop W1 已完成，严格 wake 仅 19 条，W2 不放行。任务全部结束，当前暂停，不启动下一轮实验。
 
 # 实验接手说明
 
 ## WebShop W1 接手入口
 
-W1 是从房间交互转向网页购物交互的环境、裸基线与反事实池准备阶段，尚未训练。已新增 `src/dormant_kv/webshop_env.py`、`webshop_rollout.py` 和 `scripts/prepare_webshop_stage1.py`。分区拒绝、思考剥离及动态动作解析的 3 项测试通过；真实原生预检在 PySerini 导入链因缺少 `onnxruntime` 停止。
+新的网页购物交互基准复用 LEAFE 原生 1,000 商品环境和冻结 Qwen3-8B。完整 train/dev/test 为 6,310/100/500 个 ID，采集 200 个 train 任务，test 未打开。Mac 和 MI308X Linux 的观测、按钮和分数重放一致。
 
-**当前没有 WebShop 成功率或冻结 wake/dorm 池。** test 500 个索引的封存摘要已记录，完整 train/dev/test 清单须待原生任务总数确定后冻结；不能把未完成的分区审计和重放验收记为通过。依赖清单仍不完整，代码是待验收草稿，不能直接批量提交。
+正式采用 no-think 贪婪、96 输出 token、15 步、2 步历史。前 10 个 dev 任务中，no-think 成功 1/10，短 think（512 token）为 0/10，后者 123/150 步因截断未解析。完整 dev 成功 **5/100**，平均 score **0.250726**，平均每局 **17.33 秒**。
 
-用户明确要求先归档、不启动下一轮。接手模型只读梳理即可；如后续获准推进，先补齐独立 Python 3.10 uv 子环境依赖并验收原生 Lucene 重放，再做 GPU smoke 和解码选择。完整步骤、上游差异及 W2 门控见 [W1 报告](../reports/webshop_stage1_baseline_and_pools.md)，机器状态见 [progress.json](../evidence/webshop/stage1/progress.json)。WebShop test 与 Retail 独立测试继续封存；已封口 ALFWorld/Retail 归档保持不变。
+train 根成功 **8/200**，2,576 次根/分支尝试后，14 个原失败任务严格翻盘，23 条原始候选去重为 **19 条 wake**，从成功分支正常延续步按 seed 17 均衡选取 **19 条 dorm**。wake 最大类别 search 为 6/19；当前核心限制为严格翻盘池不足 100 条。
+
+**W2 不放行，未训练任何 WebShop 模块。** 用户需要再次指示才调整采集方案或启动新实验。禁止使用 WebShop test 与 Retail 独立测试弥补数据量；不得把部分得分当作严格翻盘。ALFWorld 阶段及 Retail 归档保持不变。
+
+执行中主任务并发实测达到 284 张 MI308X；6 卡尾批被平台拒绝后，只将未执行的 6 个 dev 任务拆成 4+2 补齐。39 个有效主作业、290 个任务均取回 OSS 输出，本阶段远端任务全部终止。连接配置与原始数据留在授权环境。
+
+代码入口：`src/dormant_kv/webshop_env.py`、`webshop_rollout.py`、`webshop_worker.py`，以及 `scripts/nebula/{prepare_webshop_job,launch_webshop_job,submit_webshop_cohorts}.py`。复算入口为 `scripts/{summarize_webshop_stage1,assemble_webshop_pools,finalize_webshop_stage1}.py`。完整 ID 清单与冻结池在授权源仓/运行目录；公开快照只保留数值和摘要。
+
+[W1 报告](../reports/webshop_stage1_baseline_and_pools.md) · [逐任务数值](../evidence/webshop/stage1/cohort-results.json) · [门控](../evidence/webshop/stage1/gates.json) · [进度](../evidence/webshop/stage1/progress.json)
 
 ## Retail Stage 4-a 接手入口
 

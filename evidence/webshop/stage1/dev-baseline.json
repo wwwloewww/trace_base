@@ -1,0 +1,27 @@
+{
+  "episodes": 100,
+  "successes": 5,
+  "strict_success_rate": 0.05,
+  "mean_score": 0.2507261904761905,
+  "mean_seconds": 17.32821944887983,
+  "mean_wall_seconds": 17.33281350112986,
+  "steps": 1160,
+  "format_compliance": 1.0,
+  "legal_action_rate": 0.9991379310344828,
+  "action_types": {
+    "search": 118,
+    "click[Back/Next/Prev]": 677,
+    "click[product]": 169,
+    "click[details]": 79,
+    "click[Buy Now]": 45,
+    "click[option]": 71,
+    "illegal": 1
+  },
+  "repeated_identical_query_episodes": 3,
+  "consecutive_search_episodes": 0,
+  "exhausted_without_purchase_episodes": 55,
+  "generated_tokens": 16795,
+  "truncated_generations": 0,
+  "mode": "no-think",
+  "headroom_pp": 95.0
+}

@@ -1,35 +1,19 @@
 {
   "stage": "WebShop W1",
-  "status": "paused_incomplete",
-  "alfworld_status": "formally_closed_at_stage3d4",
-  "retail_stage4a_status": "paused",
-  "upstream_commit": "d76a45cdd834cc587f781aae4079d827fa5923fa",
-  "native_preflight": {
-    "status": "failed_before_environment_ready",
-    "error_type": "ModuleNotFoundError",
-    "missing_module": "onnxruntime",
-    "import_chain": "WebShop engine -> pyserini.search.lucene -> pyserini.encode -> onnxruntime"
-  },
-  "checks": {
-    "contract_tests_passed": 3,
-    "contract_tests_failed": 0,
-    "new_python_files_compile": true,
-    "native_deterministic_replay": "not_completed"
-  },
-  "complete_partitions_frozen": false,
-  "gpu_smoke_episodes_completed": 0,
-  "dev_evaluation_episodes_completed": 0,
-  "train_collection_tasks_completed": 0,
-  "wake_pool_status": "not_created",
-  "dorm_pool_status": "not_created",
-  "w2_gates": {
-    "determinism": "not_evaluated",
-    "complete_dev_and_15pp_headroom": "not_evaluated",
-    "100_strict_wake_and_balanced_dorm": "not_evaluated"
-  },
-  "next_experiment_started": false,
+  "status": "completed_w2_gate_failed",
+  "complete_partitions_frozen": true,
+  "gpu_smoke_episodes_completed": 2,
+  "probe_episodes_completed": 20,
+  "dev_episodes_completed": 100,
+  "train_tasks_completed": 200,
+  "strict_flipped_tasks": 14,
+  "wake_count": 19,
+  "dorm_count": 19,
   "training_started": false,
-  "sealed_test_content_read": false,
-  "sealed_test_evaluated": false,
-  "note": "Zero completed episodes means not run, not a measured zero success rate."
+  "w2_started": false,
+  "webshop_test_sessions_opened": 0,
+  "retail_independent_test_opened": false,
+  "all_remote_jobs_terminal": true,
+  "alfworld_status": "formally_closed_at_stage3d4",
+  "retail_stage4a_status": "paused"
 }

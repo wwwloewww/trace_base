@@ -1,0 +1,14 @@
+{
+  "submitted_jobs": 38,
+  "requested_gpus": 290,
+  "basic_gpus": 12,
+  "elastic_gpus": 278,
+  "train_tasks": 200,
+  "dev_tasks": 90,
+  "unique_task_ids": 290,
+  "code_files_equal": true,
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "environment_sha256": "2dbbceddd94bdd7f3fb5dd6a90ccde6f1aa58dd22db500cd3dab2dc5c18e9887",
+  "dependencies_sha256": "f916b10fa2eaeb2b79dbe83b573721014c00a8aa313826724d81b96d9d086dc0",
+  "note": "Initial requests; unsupported 6-card job was replaced by 4+2. See execution summary."
+}

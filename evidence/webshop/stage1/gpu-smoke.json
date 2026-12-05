@@ -1,0 +1,81 @@
+{
+  "runtime": {
+    "rank": 0,
+    "device": "AMD Instinct MI308X",
+    "device_memory_bytes": 206141652992,
+    "model_load_seconds": 10.0883559435606,
+    "torch": "2.10.0+rocm7.2.0.gitb6ee5fde",
+    "hip": "7.2.26015",
+    "model_dtype": "torch.bfloat16",
+    "all_model_parameters_frozen": true,
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "native_goal_count": 6910
+  },
+  "replay": {
+    "passed": true,
+    "task_count": 2
+  },
+  "episodes": [
+    {
+      "task_id": "webshop-small-env1000-goal-03961",
+      "score": 0.0,
+      "success": false,
+      "seconds": 4.044082131236792,
+      "wall_seconds": 4.048738192766905
+    },
+    {
+      "task_id": "webshop-small-env1000-goal-04863",
+      "score": 0.0,
+      "success": false,
+      "seconds": 17.292209904640913,
+      "wall_seconds": 17.296653229743242
+    }
+  ],
+  "metrics": {
+    "episodes": 2,
+    "successes": 0,
+    "strict_success_rate": 0.0,
+    "mean_score": 0.0,
+    "mean_seconds": 10.668146017938852,
+    "mean_wall_seconds": 10.672695711255074,
+    "steps": 23,
+    "format_compliance": 1.0,
+    "legal_action_rate": 1.0,
+    "action_types": {
+      "search": 2,
+      "click[Back/Next/Prev]": 10,
+      "click[product]": 9,
+      "click[details]": 1,
+      "click[Buy Now]": 1
+    },
+    "repeated_identical_query_episodes": 0,
+    "consecutive_search_episodes": 0,
+    "exhausted_without_purchase_episodes": 1,
+    "generated_tokens": 348,
+    "truncated_generations": 0
+  },
+  "retrieval": {
+    "job": "w-smoke-v3",
+    "stage": "retrieved",
+    "worker_exit": 0,
+    "attempt_id": "00eb6b48c4274d8e842e22803c47b8ed",
+    "archive_sha256": "65dbacdc8156f12390f45a38946266a45e399fec0aa552f5c85b13bab9cab8f3"
+  },
+  "peak_allocated_bytes": 16958595584,
+  "raw_distribution_scan": {
+    "pyserini": "0.17.0",
+    "spacy": "3.7.2",
+    "numpy": "1.26.4",
+    "transformers": "5.2.0",
+    "onnxruntime": "1.19.2",
+    "torch": "2.10.0+rocm7.2.0.lw.gitb6ee5fde"
+  },
+  "isolated_dependency_manifest": {
+    "transformers": "4.57.6",
+    "pyserini": "0.17.0",
+    "spacy": "3.7.2",
+    "numpy": "1.26.4",
+    "onnxruntime": "1.19.2"
+  },
+  "package_scan_note": "Raw scan includes duplicate platform installations and can overwrite isolated versions; use verified dependency archive plus PYTHONPATH, and runtime.torch for the loaded torch module."
+}

@@ -1,0 +1,19 @@
+{
+  "partition_counts": {
+    "train": 6310,
+    "dev": 100,
+    "test": 500
+  },
+  "cohort_counts": {
+    "train": 200,
+    "dev": 100
+  },
+  "pairwise_intersections": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "manifest_sha256": "e6ac8fb3b90330875efa7ac6eca67e59cd3dd6556d2dafd703308f0a489b014a",
+  "complete_id_lists_file": "manifests/webshop_stage1.json",
+  "test_access_policy": "No reset, render, scoring, collection, training or tuning on test IDs."
+}

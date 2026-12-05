@@ -1,0 +1,63 @@
+{
+  "mode": "no-think",
+  "rule": "Prefer no-think if format>=95%, legal>=90%, and at least one legal search and purchase; otherwise short think.",
+  "probe": {
+    "no-think": {
+      "episodes": 10,
+      "successes": 1,
+      "strict_success_rate": 0.1,
+      "mean_score": 0.26857142857142857,
+      "mean_seconds": 10.742409440502524,
+      "mean_wall_seconds": 10.746998922526837,
+      "steps": 108,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9907407407407407,
+      "action_types": {
+        "search": 11,
+        "click[Back/Next/Prev]": 52,
+        "click[product]": 21,
+        "click[Buy Now]": 5,
+        "click[option]": 13,
+        "illegal": 1,
+        "click[details]": 5
+      },
+      "repeated_identical_query_episodes": 0,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 5,
+      "generated_tokens": 1560,
+      "truncated_generations": 0
+    },
+    "think": {
+      "episodes": 10,
+      "successes": 0,
+      "strict_success_rate": 0.0,
+      "mean_score": 0.0,
+      "mean_seconds": 211.07955474872142,
+      "mean_wall_seconds": 211.08436157479883,
+      "steps": 150,
+      "format_compliance": 0.18,
+      "legal_action_rate": 0.18,
+      "action_types": {
+        "search": 10,
+        "unparsed": 123,
+        "click[Back/Next/Prev]": 13,
+        "click[product]": 1,
+        "click[option]": 3
+      },
+      "repeated_identical_query_episodes": 0,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 10,
+      "generated_tokens": 73974,
+      "truncated_generations": 123
+    }
+  },
+  "no_think_functional": true,
+  "no_think_max_new_tokens": 96,
+  "think_max_new_tokens": 512,
+  "thought_sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "frozen_before_full_dev": true
+}

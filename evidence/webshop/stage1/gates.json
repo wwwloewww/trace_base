@@ -1,0 +1,10 @@
+{
+  "native_deterministic_replay": true,
+  "complete_dev_and_15pp_headroom": true,
+  "at_least_100_wake_and_equal_dorm": false,
+  "wake_count": 19,
+  "dorm_count": 19,
+  "w2_admitted": false,
+  "training_started": false,
+  "next_action": "pause_after_W1_report"
+}

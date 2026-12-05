@@ -15,6 +15,8 @@ class WebShopContract(unittest.TestCase):
         self.assertEqual(parse_action(text),'search[red shoes]')
         self.assertIsNone(parse_action('<think>unfinished <action>click[buy now]</action>'))
         self.assertIsNone(parse_action('<action>search[x]</action><action>search[y]</action>'))
+        self.assertIsNone(parse_action('Consider <action>search[x]</action>',thinking=True))
+        self.assertEqual(parse_action('Reasoning</think><action>search[x]</action>',thinking=True),'search[x]')
     def test_dynamic_search_and_buttons(self):
         s=WebShopState('page',('search[<your query>]','click[b012345678]'),True,('b012345678',))
         self.assertTrue(legal_action('search[red shoes]',s));self.assertFalse(legal_action('click[buy now]',s))
