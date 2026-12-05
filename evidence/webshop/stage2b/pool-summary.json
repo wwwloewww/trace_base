@@ -1,0 +1,46 @@
+{
+  "candidate_count": 1550,
+  "candidate_action_types": {
+    "click[Buy Now]": 268,
+    "click[details]": 97,
+    "click[Back/Next/Prev]": 385,
+    "click[product]": 235,
+    "click[option]": 492,
+    "search": 73
+  },
+  "selected_count": 188,
+  "selected_action_types": {
+    "click[Buy Now]": 94,
+    "click[details]": 28,
+    "click[Back/Next/Prev]": 22,
+    "click[product]": 20,
+    "click[option]": 14,
+    "search": 10
+  },
+  "wake_action_types": {
+    "click[option]": 45,
+    "click[product]": 31,
+    "search": 77,
+    "click[details]": 12,
+    "click[Back/Next/Prev]": 23
+  },
+  "combined_action_types": {
+    "click[option]": 59,
+    "click[product]": 51,
+    "search": 87,
+    "click[details]": 40,
+    "click[Back/Next/Prev]": 45,
+    "click[Buy Now]": 94
+  },
+  "combined_buy_share": 0.25,
+  "wake_sha256": "101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680",
+  "dorm_gap_aware_sha256": "5fd4a1eb06c0b7b237f0b93693e2d9543ff0ffbb89d1f81970f9273681b84e76",
+  "old_dorm_sha256": "c0884831a65de4c9a16ceaece70d80bff82b1bd954c85296de0736133bc9f6f4",
+  "old_dorm_rows_reused": 126,
+  "wake_dorm_state_overlap": 0,
+  "dev_test_task_overlap": 0,
+  "seed": 17,
+  "new_rollouts": 0,
+  "test_sessions_opened": 0,
+  "selection": "identical W1-ext canonical stratum shuffle and round-robin pop; replace per-stratum quotas only"
+}

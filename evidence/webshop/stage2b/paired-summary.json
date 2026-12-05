@@ -1,0 +1,206 @@
+{
+  "comparisons": [
+    {
+      "a": "dormant-kv",
+      "b": "w2-dormant-kv",
+      "n": 100,
+      "paired_wins": 6,
+      "paired_losses": 4,
+      "ties": 90,
+      "success_difference": 0.02,
+      "success_difference_ci95": [
+        -0.04,
+        0.08
+      ],
+      "mcnemar_exact_two_sided_p": 0.75390625,
+      "mean_score_difference": 0.10046666666666665,
+      "mean_score_difference_ci95": [
+        0.02274154761904761,
+        0.17983363095238095
+      ],
+      "paired_permutation_two_sided_p": 0.014284928575357124,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.11427942860285699
+    },
+    {
+      "a": "dormant-lora",
+      "b": "w2-dormant-lora",
+      "n": 100,
+      "paired_wins": 6,
+      "paired_losses": 5,
+      "ties": 89,
+      "success_difference": 0.01,
+      "success_difference_ci95": [
+        -0.05,
+        0.08
+      ],
+      "mcnemar_exact_two_sided_p": 1.0,
+      "mean_score_difference": 0.03957142857142858,
+      "mean_score_difference_ci95": [
+        -0.02981071428571428,
+        0.11066666666666666
+      ],
+      "paired_permutation_two_sided_p": 0.27867360663196683,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.8360208198959005
+    },
+    {
+      "a": "offline-sft-lora",
+      "b": "w2-offline-sft-lora",
+      "n": 100,
+      "paired_wins": 1,
+      "paired_losses": 7,
+      "ties": 92,
+      "success_difference": -0.06,
+      "success_difference_ci95": [
+        -0.12,
+        -0.01
+      ],
+      "mcnemar_exact_two_sided_p": 0.0703125,
+      "mean_score_difference": -0.05167619047619047,
+      "mean_score_difference_ci95": [
+        -0.10911547619047621,
+        0.0022857142857142855
+      ],
+      "paired_permutation_two_sided_p": 0.07666015625,
+      "permutation_method": "exact",
+      "mcnemar_holm8_p": 0.4921875,
+      "permutation_holm8_p": 0.38330078125
+    },
+    {
+      "a": "dormant-kv",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 7,
+      "paired_losses": 3,
+      "ties": 90,
+      "success_difference": 0.04,
+      "success_difference_ci95": [
+        -0.02,
+        0.1
+      ],
+      "mcnemar_exact_two_sided_p": 0.34375,
+      "mean_score_difference": -0.0472595238095238,
+      "mean_score_difference_ci95": [
+        -0.11614529761904761,
+        0.021686607142857136
+      ],
+      "paired_permutation_two_sided_p": 0.18136909315453423,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.7254763726181369
+    },
+    {
+      "a": "dormant-lora",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 10,
+      "paired_losses": 1,
+      "ties": 89,
+      "success_difference": 0.09,
+      "success_difference_ci95": [
+        0.03,
+        0.15
+      ],
+      "mcnemar_exact_two_sided_p": 0.01171875,
+      "mean_score_difference": -0.005630952380952379,
+      "mean_score_difference_ci95": [
+        -0.07196051587301586,
+        0.06254394841269839
+      ],
+      "paired_permutation_two_sided_p": 0.8715856420717897,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 0.09375,
+      "permutation_holm8_p": 0.8715856420717897
+    },
+    {
+      "a": "offline-sft-lora",
+      "b": "bare",
+      "n": 100,
+      "paired_wins": 8,
+      "paired_losses": 3,
+      "ties": 89,
+      "success_difference": 0.05,
+      "success_difference_ci95": [
+        -0.01,
+        0.11
+      ],
+      "mcnemar_exact_two_sided_p": 0.2265625,
+      "mean_score_difference": -0.08940238095238096,
+      "mean_score_difference_ci95": [
+        -0.16360299603174602,
+        -0.016717857142857173
+      ],
+      "paired_permutation_two_sided_p": 0.018184909075454624,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.11427942860285699
+    },
+    {
+      "a": "dormant-lora",
+      "b": "offline-sft-lora",
+      "n": 100,
+      "paired_wins": 8,
+      "paired_losses": 4,
+      "ties": 88,
+      "success_difference": 0.04,
+      "success_difference_ci95": [
+        -0.03,
+        0.11
+      ],
+      "mcnemar_exact_two_sided_p": 0.3876953125,
+      "mean_score_difference": 0.08377142857142855,
+      "mean_score_difference_ci95": [
+        0.018484285714285714,
+        0.15268571428571426
+      ],
+      "paired_permutation_two_sided_p": 0.01592992035039825,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.11427942860285699
+    },
+    {
+      "a": "dormant-kv",
+      "b": "dormant-lora",
+      "n": 100,
+      "paired_wins": 4,
+      "paired_losses": 9,
+      "ties": 87,
+      "success_difference": -0.05,
+      "success_difference_ci95": [
+        -0.12,
+        0.02
+      ],
+      "mcnemar_exact_two_sided_p": 0.266845703125,
+      "mean_score_difference": -0.04162857142857143,
+      "mean_score_difference_ci95": [
+        -0.11685035714285713,
+        0.031918749999999815
+      ],
+      "paired_permutation_two_sided_p": 0.28320358398208006,
+      "permutation_method": "monte_carlo_200000_plus_one",
+      "mcnemar_holm8_p": 1.0,
+      "permutation_holm8_p": 0.8360208198959005
+    }
+  ],
+  "bootstrap_draws": 20000,
+  "seed": 17,
+  "permutation_draws_if_not_exact": 200000,
+  "multiplicity": "Holm8, separate success and score families",
+  "hypothesis": {
+    "dormant-kv": {
+      "strict_and_mean_point_improvements_vs_bare_and_matched_W2": false,
+      "both_metrics_significant_vs_both_comparators_holm8": false
+    },
+    "dormant-lora": {
+      "strict_and_mean_point_improvements_vs_bare_and_matched_W2": false,
+      "both_metrics_significant_vs_both_comparators_holm8": false
+    },
+    "offline-sft-lora": {
+      "strict_and_mean_point_improvements_vs_bare_and_matched_W2": false,
+      "both_metrics_significant_vs_both_comparators_holm8": false
+    }
+  }
+}

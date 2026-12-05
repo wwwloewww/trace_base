@@ -1,0 +1,35 @@
+{
+  "dormant-kv": {
+    "all_runtime_python_source_identical_after_normalizing_only_dorm_integrity_literal": true,
+    "train_loop_sha256": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a"
+  },
+  "dormant-lora": {
+    "all_runtime_python_source_identical_after_normalizing_only_dorm_integrity_literal": true,
+    "train_loop_sha256": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a"
+  },
+  "offline-sft-lora": {
+    "all_runtime_python_source_identical_after_normalizing_only_dorm_integrity_literal": true,
+    "train_loop_sha256": "105f203fd5d1dde83e652dfc9a6d184ea09ff1e3c39913a2aec1bad334acca5a"
+  },
+  "archived_inputs_sha256": {
+    "evidence/webshop/stage2/cohort-results.json": "d1c4b585ceabcc84a0f475944d4ee799ed08b828ae97e78c8372051d3d62e23d",
+    "evidence/webshop/stage2/paired-summary.json": "98db42905d8e8d5c00ea1aa019f2e5d002dcdae6742f631725a4710681edcb87",
+    "runs/webshop/stage1_ext_collect/frozen-pools/wake.jsonl": "101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680",
+    "runs/webshop/stage1_ext_collect/frozen-pools/dorm.jsonl": "c0884831a65de4c9a16ceaece70d80bff82b1bd954c85296de0736133bc9f6f4"
+  },
+  "actual_loader_acceptance_passed": true,
+  "new_training_core_implementations": 0,
+  "stage": "W2-b",
+  "all_1400_source_records_match_W1_ext_archive": true,
+  "new_tool_source_sha256": {
+    "scripts/build_webshop_stage2b_pool.py": "dd892d2f9231d125e30daaa0b1fa8e48f209848a2677e443bb24e177b2c31980",
+    "scripts/nebula/prepare_webshop_stage2b.py": "436240f4f62231ddc7ff42e47679b0fb3c41316c2d66094b7b6644b02c41cd50",
+    "scripts/nebula/prepare_webshop_stage2b_eval.py": "b9d839b831afb7a97d69df975372615ebb309a9d121ada967b660e259a20b5e3",
+    "scripts/nebula/submit_webshop_stage2b_eval.py": "0079141215272ebe58c8c2e9fec31b863f2ccad14ccae98be806e38c1579f70f",
+    "scripts/collect_webshop_stage2b.py": "f36048b75e692fac0d1fa95d586c5095c4d452afde11ddca906a42608d7daa0e",
+    "scripts/snapshot_webshop_stage2b.py": "917a062f030ace5228231599d65d5a7b150407f42e5ee85bd880c455977255a2",
+    "scripts/summarize_webshop_stage2b.py": "b6f0f99792b9e92e6be16ce0968fa33a980956eedff2273dc7103cbd5639a81a",
+    "scripts/finalize_webshop_stage2b.py": "bb90f3e62dcf5ee15cd316fb6635299e5cc0f26e99d3e748756758241e5672f9"
+  },
+  "all_new_tools_compile": true
+}

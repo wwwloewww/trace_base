@@ -1,0 +1,23 @@
+{
+  "dormant-kv": {
+    "wake_exposures": 188,
+    "all_188_wake_rows_order_seeds_task_ids_match_W2": true,
+    "all_dorm_indices_order_and_seeds_match_W2": true,
+    "core_hyperparameters_match_W2": true,
+    "wake_draws_sha256": "b64f90b59290849d10e49393bb087fe79e59658ac7a839ba980c2cb972ad7446"
+  },
+  "dormant-lora": {
+    "wake_exposures": 188,
+    "all_188_wake_rows_order_seeds_task_ids_match_W2": true,
+    "all_dorm_indices_order_and_seeds_match_W2": true,
+    "core_hyperparameters_match_W2": true,
+    "wake_draws_sha256": "b64f90b59290849d10e49393bb087fe79e59658ac7a839ba980c2cb972ad7446"
+  },
+  "offline-sft-lora": {
+    "wake_exposures": 188,
+    "all_188_wake_rows_order_seeds_task_ids_match_W2": true,
+    "all_dorm_indices_order_and_seeds_match_W2": true,
+    "core_hyperparameters_match_W2": true,
+    "wake_draws_sha256": "b64f90b59290849d10e49393bb087fe79e59658ac7a839ba980c2cb972ad7446"
+  }
+}

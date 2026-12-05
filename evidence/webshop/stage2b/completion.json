@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "training_groups": 3,
+  "new_dev_episodes": 300,
+  "new_train_rollouts": 0,
+  "bare_and_W2_reruns": 0,
+  "webshop_test_sessions": 0,
+  "retail_independent_test_read": false,
+  "next_stage_started": false,
+  "post_stage_state": "paused"
+}

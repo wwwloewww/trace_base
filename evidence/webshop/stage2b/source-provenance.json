@@ -1,0 +1,19 @@
+{
+  "source_gitlab_commit": "49c61584f23a0e9f98e10a3e208ffe611297805e",
+  "source_w2_parent_commit": "f6dfcf6f297c4a2a4653fcd14dd4ae7f6ff5d266",
+  "stage": "WebShop W2-b",
+  "scope": "stage scripts, design, complete results, paired numerical dev scores and lightweight evidence",
+  "excluded": "raw prompts, trajectories, training pools, weights, sealed test contents and IDs, credentials and private platform state",
+  "operational_identifiers": "replaced with example values; actual worker identity is retained in implementation-checks",
+  "published_files_sha256": {
+    "scripts/build_webshop_stage2b_pool.py": "dd892d2f9231d125e30daaa0b1fa8e48f209848a2677e443bb24e177b2c31980",
+    "scripts/nebula/prepare_webshop_stage2b.py": "368bea7d7e3e967c87ca4bd268a23c14522120da95eff7c3754b4752d3387b7f",
+    "scripts/nebula/prepare_webshop_stage2b_eval.py": "b9d839b831afb7a97d69df975372615ebb309a9d121ada967b660e259a20b5e3",
+    "scripts/nebula/submit_webshop_stage2b_eval.py": "e42e182a9e00ce5a023a0627fe8bfab92f9b292f50e2fb4508a6ccc4ffce084a",
+    "scripts/collect_webshop_stage2b.py": "f36048b75e692fac0d1fa95d586c5095c4d452afde11ddca906a42608d7daa0e",
+    "scripts/snapshot_webshop_stage2b.py": "917a062f030ace5228231599d65d5a7b150407f42e5ee85bd880c455977255a2",
+    "scripts/summarize_webshop_stage2b.py": "b6f0f99792b9e92e6be16ce0968fa33a980956eedff2273dc7103cbd5639a81a",
+    "scripts/finalize_webshop_stage2b.py": "bb90f3e62dcf5ee15cd316fb6635299e5cc0f26e99d3e748756758241e5672f9",
+    "reports/webshop_stage2b_results.md": "52bf4c1de22737b30796239c22cbe930c9be4744e4e57180a0f560d7c4c66461"
+  }
+}

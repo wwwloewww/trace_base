@@ -1,0 +1,85 @@
+{
+  "stage": "W2-b",
+  "groups": [
+    "dormant-kv",
+    "dormant-lora",
+    "offline-sft-lora"
+  ],
+  "sole_experimental_change": "dorm input distribution",
+  "updates": 47,
+  "seed": 17,
+  "wake_exposures": 188,
+  "dorm_exposures": 188,
+  "warmup_steps": 4,
+  "min_lr_ratio": 0.1,
+  "gradient_clip": 1.0,
+  "ema_alpha": 0.0,
+  "skip_tokens": 0,
+  "checkpoint_steps": [
+    24,
+    47
+  ],
+  "evaluation_step": 47,
+  "dev_tasks": 100,
+  "max_new_tokens": 96,
+  "max_steps": 15,
+  "thinking": false,
+  "decode": "greedy",
+  "bootstrap_draws": 20000,
+  "permutation_draws": 200000,
+  "statistics_seed": 17,
+  "comparisons": [
+    [
+      "dormant-kv",
+      "w2-dormant-kv"
+    ],
+    [
+      "dormant-lora",
+      "w2-dormant-lora"
+    ],
+    [
+      "offline-sft-lora",
+      "w2-offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "bare"
+    ],
+    [
+      "offline-sft-lora",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "dormant-lora"
+    ]
+  ],
+  "multiplicity": "Holm over all 8 predeclared contrasts separately for success and mean-score tests",
+  "gate": "finite and no persistent all-empty visible generations; reference legal/KL metrics are nonblocking",
+  "wake_sha256": "101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680",
+  "dorm_gap_aware_sha256": "5fd4a1eb06c0b7b237f0b93693e2d9543ff0ffbb89d1f81970f9273681b84e76",
+  "dorm_quotas": {
+    "click[Buy Now]": 94,
+    "click[details]": 28,
+    "click[Back/Next/Prev]": 22,
+    "click[product]": 20,
+    "click[option]": 14,
+    "search": 10
+  },
+  "candidate_count": 1550,
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "environment_sha256": "2dbbceddd94bdd7f3fb5dd6a90ccde6f1aa58dd22db500cd3dab2dc5c18e9887",
+  "dependencies_sha256": "f916b10fa2eaeb2b79dbe83b573721014c00a8aa313826724d81b96d9d086dc0",
+  "dev_cohort_sha256": "62d98a407670d4b41746c3d0e0d0a29f1f2f4f555e27330a9efcbe5733aeac63",
+  "source_w2_commit": "f6dfcf6f297c4a2a4653fcd14dd4ae7f6ff5d266",
+  "new_rollouts": 0,
+  "test_sessions_opened": 0
+}

@@ -1,0 +1,122 @@
+{
+  "groups": {
+    "dormant-kv": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 2359296,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": 0.9946808510638298,
+      "last_four_wake_loss": 0.15490107983350754,
+      "last_four_dorm_loss": 0.05269452556967735,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 2.121772050857544,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 66,
+        "search": 87,
+        "click[product]": 50,
+        "click[Back/Next/Prev]": 47,
+        "click[details]": 38,
+        "click[Buy Now]": 86,
+        "illegal/unparsed": 2
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "3e00692c1fcc90f44b95b0c85363a8f1a4e5c1d924746c1f5c17f4d9cbd431ce",
+          "filename": "kv-prefix-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "4f0e3280b3be5f0e699b74bf53dea2c280e004f6274e61487d4f3f5677013924",
+          "filename": "kv-prefix-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "dormant-lora": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 43646976,
+      "teacher": "frozen_bare",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": 0.9867021276595744,
+      "last_four_wake_loss": 0.14130309503525496,
+      "last_four_dorm_loss": 0.04845545021817088,
+      "loss_type": "full_sequence_forward_kl",
+      "preclip_gradient_peak": 4.770346164703369,
+      "visible_empty_generations": 0,
+      "truncated_generations": 0,
+      "online_action_distribution": {
+        "click[option]": 59,
+        "search": 86,
+        "click[product]": 46,
+        "click[Back/Next/Prev]": 52,
+        "click[details]": 37,
+        "illegal/unparsed": 5,
+        "click[Buy Now]": 91
+      },
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": true,
+      "checkpoints": {
+        "24": {
+          "sha256": "d1cc77c2b6f5eec29d7e397cddd14ae6eb84726d7c05b4a73f13747c9476061e",
+          "filename": "lora-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "5d861b74b259dc34e2bb9d82f8df901c52659718d091232fe7f73d6e0ba35651",
+          "filename": "lora-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    },
+    "offline-sft-lora": {
+      "completed_steps": 47,
+      "world_size": 8,
+      "trainable_parameters": 43646976,
+      "teacher": "none_offline_labels",
+      "ema_alpha": 0.0,
+      "wake_exposures": 188,
+      "dorm_exposures": 188,
+      "online_legal_action_rate": null,
+      "last_four_wake_loss": 0.15925904735922813,
+      "last_four_dorm_loss": 0.08200808940455317,
+      "loss_type": "completion_ce",
+      "preclip_gradient_peak": 6.481917381286621,
+      "visible_empty_generations": null,
+      "truncated_generations": null,
+      "online_action_distribution": null,
+      "finite": true,
+      "persistent_all_empty_collapse": false,
+      "step47_released": true,
+      "reference_gate_passed": null,
+      "checkpoints": {
+        "24": {
+          "sha256": "152b04ebb168ae8037c14b72a1e9d03e0bcbb92864ceff6007f88e002ab9f20e",
+          "filename": "lora-step-000024.safetensors"
+        },
+        "47": {
+          "sha256": "4ba71f2f29483f95c1518885635802b61895ffc0bdc3d93c586421788c0c4c63",
+          "filename": "lora-step-000047.safetensors"
+        }
+      },
+      "loss_normalization": "equal per-example completion means; balanced batch mean"
+    }
+  },
+  "all_188_wake_draws_and_seeds_matched": true,
+  "all_training_complete": true,
+  "test_sessions_opened": 0,
+  "reference_thresholds_are_nonblocking": true,
+  "matched_to_archived_W2": true,
+  "stage": "W2-b"
+}

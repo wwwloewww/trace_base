@@ -1,0 +1,1002 @@
+[
+  {
+    "task_id": "webshop-small-env1000-goal-00548",
+    "bare": 0.2857142857142857,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00553",
+    "bare": 0.6,
+    "w2-dormant-kv": 0.8,
+    "w2-dormant-lora": 0.8,
+    "w2-offline-sft-lora": 0.8,
+    "dormant-kv": 0.8,
+    "dormant-lora": 0.8,
+    "offline-sft-lora": 0.8
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00577",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00679",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00762",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00783",
+    "bare": 1.0,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00897",
+    "bare": 0.8,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-00988",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.4,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01015",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01038",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01040",
+    "bare": 0.14285714285714285,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01053",
+    "bare": 0.8,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 0.8,
+    "offline-sft-lora": 0.8
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01076",
+    "bare": 1.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01129",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01165",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01188",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01227",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.8333333333333334,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.6666666666666666,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01275",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01407",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01473",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01642",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01649",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.8333333333333334,
+    "w2-dormant-lora": 0.8333333333333334,
+    "w2-offline-sft-lora": 0.8333333333333334,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.8333333333333334,
+    "offline-sft-lora": 0.8333333333333334
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01728",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.8333333333333334,
+    "w2-dormant-lora": 0.8333333333333334,
+    "w2-offline-sft-lora": 0.8333333333333334,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.8333333333333334,
+    "offline-sft-lora": 0.8333333333333334
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01735",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01756",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 0.8571428571428571,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01819",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01862",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01964",
+    "bare": 0.6,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01981",
+    "bare": 0.14285714285714285,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.7142857142857143,
+    "dormant-lora": 0.8571428571428571,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-01984",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02069",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02083",
+    "bare": 0.3,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02095",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02145",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.8571428571428571,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.42857142857142855,
+    "offline-sft-lora": 0.8571428571428571
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02206",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02234",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.8333333333333334,
+    "w2-offline-sft-lora": 0.8333333333333334,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02239",
+    "bare": 0.3333333333333333,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02257",
+    "bare": 0.2857142857142857,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02275",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02316",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02376",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02456",
+    "bare": 0.5555555555555556,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02590",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02646",
+    "bare": 0.875,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.875,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02689",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02775",
+    "bare": 1.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02863",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-02992",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03050",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03055",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03170",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03191",
+    "bare": 0.14285714285714285,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03195",
+    "bare": 0.4,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03265",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03330",
+    "bare": 0.5,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03332",
+    "bare": 0.5714285714285714,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.5714285714285714,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03438",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03445",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03471",
+    "bare": 0.7142857142857143,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03502",
+    "bare": 0.4,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03538",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03572",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03607",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03732",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03808",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03814",
+    "bare": 0.016666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.8333333333333334,
+    "offline-sft-lora": 0.8333333333333334
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03815",
+    "bare": 0.8333333333333334,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.3333333333333333,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03927",
+    "bare": 0.8,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.08000000000000002,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.08000000000000002
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03959",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-03964",
+    "bare": 0.8888888888888888,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04023",
+    "bare": 0.8333333333333334,
+    "w2-dormant-kv": 0.8333333333333334,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.8333333333333334,
+    "offline-sft-lora": 1.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04037",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04087",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04123",
+    "bare": 0.8333333333333334,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04147",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04157",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04273",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04301",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04326",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04331",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04364",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04392",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04476",
+    "bare": 0.8333333333333334,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.6666666666666666,
+    "w2-offline-sft-lora": 0.5,
+    "dormant-kv": 0.6666666666666666,
+    "dormant-lora": 0.5,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04583",
+    "bare": 0.4,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.8,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.4,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04624",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.2,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04681",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.6666666666666666,
+    "dormant-kv": 0.6666666666666666,
+    "dormant-lora": 0.6666666666666666,
+    "offline-sft-lora": 0.6666666666666666
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04846",
+    "bare": 1.0,
+    "w2-dormant-kv": 1.0,
+    "w2-dormant-lora": 1.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04876",
+    "bare": 0.2,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04883",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04901",
+    "bare": 0.42857142857142855,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04917",
+    "bare": 1.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.025,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04983",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-04993",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05123",
+    "bare": 0.8888888888888888,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 1.0,
+    "dormant-kv": 1.0,
+    "dormant-lora": 1.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05161",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05215",
+    "bare": 0.6666666666666666,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.6666666666666666,
+    "w2-offline-sft-lora": 0.8333333333333334,
+    "dormant-kv": 0.8333333333333334,
+    "dormant-lora": 0.6666666666666666,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05260",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05431",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05459",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.0,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.0,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.0
+  },
+  {
+    "task_id": "webshop-small-env1000-goal-05496",
+    "bare": 0.0,
+    "w2-dormant-kv": 0.0,
+    "w2-dormant-lora": 0.42857142857142855,
+    "w2-offline-sft-lora": 0.0,
+    "dormant-kv": 0.7142857142857143,
+    "dormant-lora": 0.0,
+    "offline-sft-lora": 0.42857142857142855
+  }
+]

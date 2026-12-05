@@ -1,0 +1,316 @@
+{
+  "groups": {
+    "bare": {
+      "episodes": 100,
+      "successes": 5,
+      "strict_success_rate": 0.05,
+      "mean_score": 0.2507261904761905,
+      "mean_seconds": 17.32821944887983,
+      "mean_wall_seconds": 17.33281350112986,
+      "steps": 1160,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9991379310344828,
+      "action_types": {
+        "search": 118,
+        "click[Back/Next/Prev]": 677,
+        "click[product]": 169,
+        "click[details]": 79,
+        "click[Buy Now]": 45,
+        "click[option]": 71,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 3,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 55,
+      "generated_tokens": 16795,
+      "truncated_generations": 0,
+      "buy_episodes": 45,
+      "buy_episode_share": 0.45,
+      "purchase_precision": 0.1111111111111111,
+      "action_shares": {
+        "search": 0.10172413793103448,
+        "click[product]": 0.1456896551724138,
+        "click[option]": 0.061206896551724135,
+        "click[Buy Now]": 0.03879310344827586,
+        "click[details]": 0.06810344827586207,
+        "click[Back/Next/Prev]": 0.5836206896551724
+      },
+      "strict_success_ci95": [
+        0.01,
+        0.1
+      ],
+      "mean_score_ci95": [
+        0.1828640873015873,
+        0.3204446428571428
+      ]
+    },
+    "w2-dormant-kv": {
+      "episodes": 100,
+      "successes": 7,
+      "strict_success_rate": 0.07,
+      "mean_score": 0.10300000000000001,
+      "mean_seconds": 20.10730443815701,
+      "mean_wall_seconds": 20.10730443815701,
+      "steps": 1386,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9992784992784993,
+      "action_types": {
+        "search": 105,
+        "click[product]": 279,
+        "click[Back/Next/Prev]": 714,
+        "click[option]": 156,
+        "click[Buy Now]": 12,
+        "click[details]": 119,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 1,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 88,
+      "generated_tokens": 19213,
+      "truncated_generations": 0,
+      "buy_episodes": 12,
+      "buy_episode_share": 0.12,
+      "purchase_precision": 0.5833333333333334,
+      "action_shares": {
+        "search": 0.07575757575757576,
+        "click[product]": 0.2012987012987013,
+        "click[option]": 0.11255411255411256,
+        "click[Buy Now]": 0.008658008658008658,
+        "click[details]": 0.08585858585858586,
+        "click[Back/Next/Prev]": 0.5151515151515151
+      },
+      "strict_success_ci95": [
+        0.02,
+        0.12
+      ],
+      "mean_score_ci95": [
+        0.04833333333333334,
+        0.16466666666666668
+      ]
+    },
+    "w2-dormant-lora": {
+      "episodes": 100,
+      "successes": 13,
+      "strict_success_rate": 0.13,
+      "mean_score": 0.20552380952380953,
+      "mean_seconds": 22.760789220063018,
+      "mean_wall_seconds": 22.760789220063018,
+      "steps": 1305,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9992337164750957,
+      "action_types": {
+        "search": 115,
+        "click[Back/Next/Prev]": 609,
+        "click[product]": 296,
+        "click[option]": 144,
+        "click[Buy Now]": 24,
+        "click[details]": 116,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 5,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 76,
+      "generated_tokens": 18618,
+      "truncated_generations": 0,
+      "buy_episodes": 24,
+      "buy_episode_share": 0.24,
+      "purchase_precision": 0.5416666666666666,
+      "action_shares": {
+        "search": 0.08812260536398467,
+        "click[product]": 0.2268199233716475,
+        "click[option]": 0.1103448275862069,
+        "click[Buy Now]": 0.01839080459770115,
+        "click[details]": 0.08888888888888889,
+        "click[Back/Next/Prev]": 0.4666666666666667
+      },
+      "strict_success_ci95": [
+        0.07,
+        0.2
+      ],
+      "mean_score_ci95": [
+        0.13394999999999999,
+        0.283148809523809
+      ]
+    },
+    "w2-offline-sft-lora": {
+      "episodes": 100,
+      "successes": 16,
+      "strict_success_rate": 0.16,
+      "mean_score": 0.213,
+      "mean_seconds": 23.709035278796218,
+      "mean_wall_seconds": 23.709035278796218,
+      "steps": 1329,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.999247554552295,
+      "action_types": {
+        "search": 174,
+        "click[Back/Next/Prev]": 740,
+        "click[product]": 176,
+        "click[option]": 129,
+        "click[Buy Now]": 23,
+        "click[details]": 86,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 16,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 77,
+      "generated_tokens": 19598,
+      "truncated_generations": 0,
+      "buy_episodes": 23,
+      "buy_episode_share": 0.23,
+      "purchase_precision": 0.6956521739130435,
+      "action_shares": {
+        "search": 0.1309255079006772,
+        "click[product]": 0.13243039879608728,
+        "click[option]": 0.09706546275395034,
+        "click[Buy Now]": 0.01730624529721595,
+        "click[details]": 0.06471030850263355,
+        "click[Back/Next/Prev]": 0.5568096313017307
+      },
+      "strict_success_ci95": [
+        0.09,
+        0.23
+      ],
+      "mean_score_ci95": [
+        0.13833333333333336,
+        0.29266666666666663
+      ]
+    },
+    "dormant-kv": {
+      "episodes": 100,
+      "successes": 9,
+      "strict_success_rate": 0.09,
+      "mean_score": 0.20346666666666666,
+      "mean_seconds": 19.56057167421095,
+      "mean_wall_seconds": 19.56057167421095,
+      "steps": 1286,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9984447900466563,
+      "action_types": {
+        "search": 110,
+        "click[Back/Next/Prev]": 841,
+        "click[product]": 205,
+        "click[option]": 72,
+        "click[Buy Now]": 27,
+        "click[details]": 29,
+        "illegal": 2
+      },
+      "repeated_identical_query_episodes": 2,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 73,
+      "generated_tokens": 17534,
+      "truncated_generations": 0,
+      "buy_episodes": 27,
+      "buy_episode_share": 0.27,
+      "purchase_precision": 0.3333333333333333,
+      "action_shares": {
+        "search": 0.08553654743390357,
+        "click[product]": 0.1594090202177294,
+        "click[option]": 0.05598755832037325,
+        "click[Buy Now]": 0.020995334370139968,
+        "click[details]": 0.02255054432348367,
+        "click[Back/Next/Prev]": 0.6539657853810265
+      },
+      "strict_success_ci95": [
+        0.04,
+        0.15
+      ],
+      "mean_score_ci95": [
+        0.13332315476190476,
+        0.27751440476190475
+      ]
+    },
+    "dormant-lora": {
+      "episodes": 100,
+      "successes": 14,
+      "strict_success_rate": 0.14,
+      "mean_score": 0.2450952380952381,
+      "mean_seconds": 22.671243074247613,
+      "mean_wall_seconds": 22.671243074247613,
+      "steps": 1236,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9991909385113269,
+      "action_types": {
+        "search": 134,
+        "click[Back/Next/Prev]": 580,
+        "click[product]": 221,
+        "click[option]": 133,
+        "click[Buy Now]": 34,
+        "click[details]": 133,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 12,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 66,
+      "generated_tokens": 17782,
+      "truncated_generations": 0,
+      "buy_episodes": 34,
+      "buy_episode_share": 0.34,
+      "purchase_precision": 0.4117647058823529,
+      "action_shares": {
+        "search": 0.10841423948220065,
+        "click[product]": 0.17880258899676377,
+        "click[option]": 0.1076051779935275,
+        "click[Buy Now]": 0.02750809061488673,
+        "click[details]": 0.1076051779935275,
+        "click[Back/Next/Prev]": 0.4692556634304207
+      },
+      "strict_success_ci95": [
+        0.07,
+        0.21
+      ],
+      "mean_score_ci95": [
+        0.1694738095238095,
+        0.32514404761904747
+      ]
+    },
+    "offline-sft-lora": {
+      "episodes": 100,
+      "successes": 10,
+      "strict_success_rate": 0.1,
+      "mean_score": 0.16132380952380954,
+      "mean_seconds": 23.76255976680666,
+      "mean_wall_seconds": 23.76255976680666,
+      "steps": 1348,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9992581602373887,
+      "action_types": {
+        "search": 147,
+        "click[Back/Next/Prev]": 906,
+        "click[product]": 136,
+        "click[option]": 75,
+        "click[Buy Now]": 20,
+        "click[details]": 63,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 11,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 80,
+      "generated_tokens": 18577,
+      "truncated_generations": 0,
+      "buy_episodes": 20,
+      "buy_episode_share": 0.2,
+      "purchase_precision": 0.5,
+      "action_shares": {
+        "search": 0.10905044510385757,
+        "click[product]": 0.10089020771513353,
+        "click[option]": 0.055637982195845696,
+        "click[Buy Now]": 0.01483679525222552,
+        "click[details]": 0.04673590504451038,
+        "click[Back/Next/Prev]": 0.672106824925816
+      },
+      "strict_success_ci95": [
+        0.05,
+        0.16
+      ],
+      "mean_score_ci95": [
+        0.09578952380952381,
+        0.23264785714285713
+      ]
+    }
+  },
+  "dev_tasks": 100,
+  "new_episodes": 300,
+  "bare_and_W2_reused": true,
+  "test_sessions_opened": 0
+}
