@@ -1,0 +1,7 @@
+{
+  "validation_completed_checked": 60,
+  "validation_exact_frozen_matches": 60,
+  "stage_specific_training_openings": 108,
+  "training_note": "The -train- episode prefix is captured by the legacy -t task regex. Training openings are independently cached in this stage; validation IDs do not have this ambiguity and reuse the original frozen opening. Training roots are not paired against historical training rollouts.",
+  "scope": "final cohort; all60 checked by summarize_retail_stage4a.py --final"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": "postfix_rules_no_meta_v2",
+  "source": "runs/diag-d5/teacher-recency-probe-32b-v2/inputs.jsonl",
+  "postfix_template_exactly_verified": true,
+  "root_baseline_unchanged": true,
+  "legacy_generic_corrections_excluded_from_frozen_wake": true,
+  "rules_sha256": {
+    "A": "d62d2bb67d3226f437a9619739b45fb4690cdd83646c2d6833823247147f4f8b",
+    "B": "ccce791cc2eeff7b1f0f9d072648ae182fd22eb62213881f3b085d797ef88e1f"
+  },
+  "teacher_model": "Qwen/Qwen3-32B",
+  "enable_thinking": true,
+  "max_new_tokens": 4096,
+  "correction_judge": "qwen4-max",
+  "reasoning_effort": "xhigh"
+}

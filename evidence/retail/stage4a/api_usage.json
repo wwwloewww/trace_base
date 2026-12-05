@@ -1,0 +1,24 @@
+{
+  "databases": 209,
+  "successful_api_responses_by_model": {
+    "qwen3.8-flash": 1216,
+    "qwen4-max": 388
+  },
+  "settled_usage": {
+    "api_calls": 1604,
+    "input_tokens": 3862472,
+    "output_tokens": 3099581
+  },
+  "pending_reserved_usage_not_actual": {
+    "api_calls": 1,
+    "input_tokens": 41517,
+    "output_tokens": 0
+  },
+  "monetary_cost": "unpriced; not zero cost",
+  "qwen4_request_policy": {
+    "requested_model": "qwen4-max",
+    "enable_thinking": true,
+    "reasoning_effort": "xhigh"
+  },
+  "local_student_and_correction_model": "Qwen/Qwen3-32B"
+}

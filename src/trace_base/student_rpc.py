@@ -127,11 +127,14 @@ class RemoteStudentActor:
 
 
 def serve_requests(student, mailbox, *, run_id, max_requests=40, seconds=2400,
-                   idle_seconds=1200, clock=time.monotonic, sleep=time.sleep, progress=None):
+                   idle_seconds=1200, clock=time.monotonic, sleep=time.sleep, progress=None,
+                   generation_seconds=None):
     # Native user simulation can take several minutes before the first GPU
     # request. Keep the worker alive across that latency, with a finite bound.
     if not 1 <= max_requests <= 9600 or not 0 < seconds <= 86400 or not 0 < idle_seconds <= 1200:
         raise ValueError('invalid worker request-loop bounds')
+    if generation_seconds is not None and not 0 < generation_seconds <= 3600:
+        raise ValueError('invalid generation time bound')
     deadline = clock() + seconds
     for sequence in range(max_requests + 1):
         idle_deadline = min(deadline, clock() + idle_seconds)
@@ -148,6 +151,8 @@ def serve_requests(student, mailbox, *, run_id, max_requests=40, seconds=2400,
         request_seconds = 1800 if ':user:' in request.get('request_id', '') and student.identity.get('local_user_decoding', {}).get('enable_thinking') else 120
         if student.identity.get('enable_thinking') and student.identity.get('decoding') == 'seeded_sampling':
             request_seconds = 300
+        if generation_seconds is not None:
+            request_seconds = generation_seconds
         limits = CallLimits(1, 1, min(request_seconds, deadline - clock()), clock=clock)
         token = active_limit.set((limits, 'agent'))
         try:

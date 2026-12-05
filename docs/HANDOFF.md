@@ -1,10 +1,32 @@
-> 当前状态（2026-12-05）：Stage 3-d-4 双集 LoRA 锚定消融完成，ALFWorld 实验阶段正式封口。Retail 独立测试继续封存。
+> 当前状态（2026-12-05）：ALFWorld 阶段正式封口；Retail Stage 4-a 采集和归档完成，严格终局主池仅 10 条，未达 40 条门槛。暂停，不启动下一轮实验，Retail 独立测试继续封存。
 
 # 实验接手说明
 
+## Retail Stage 4-a 接手入口
+
+**ALFWorld 阶段正式封口，Stage 3-d-4 为该阶段最终实验。** Retail Stage 4-a 已完成 Qwen3-32B 同源裸基线和数据池采集，本轮零训练。
+
+- 开发验证 60/60 有效评分，成功 **24/60（40.00%）**；相对历史 MI308X 8B 的 19/60 为 +8.33 pp，McNemar p=0.424，任务 Cluster-Bootstrap 95% CI [−6.67, +23.33] pp，未显著；历史时限差异需保留。
+- train_demo 54 题 × 2 seeds 共 108/108 有效评分，成功 **48/108**；全部 168 局完成技能标注。
+- 严格主 wake / dorm 为 **10 / 10**。单步辅助 wake / dorm 为 **48 / 48**，其中包含主池 10 条；43 条完整续跑仅 10 条翻盘、33 条仍失败，5 条未测终局。
+- 单步修正后由裸 32B 续跑，未持续注入特权规则。严格 40 条终局翻盘门槛未通过，**不启动 Stage 4-b 或其他下一轮实验**。Retail 独立测试继续封存。
+- 百炼 qwen4-max 开启思考和 xhigh，用于评分、标注、hindsight 与纠错验收，本轮成功响应 388 次；学生及修正动作由本地 Qwen3-32B 生成。
+
+[Stage 4-a 报告](../reports/retail_stage4a_32b_baseline_and_pools.md) · [最终汇总](../evidence/retail/stage4a/summary.json) · [数值结果](../evidence/retail/stage4a/cohort-results.json) · [接手说明](HANDOFF.md)
+
+代码入口为 `scripts/nebula/mi308x_retail_stage4a.py`、`prepare_retail_stage4a.py`、`expand_retail_stage4a.py`、`retry_retail_stage4a.py`，以及 `scripts/retail_stage4a_controller.py`、`retail_stage4a_pools.py`、`retail_stage4a_supervisor.py`、`retail_stage4a_relabel.py`、`summarize_retail_stage4a.py`。`student_rpc.py` 增加明确的单次生成时限，`student_mailbox.py` 增加有界只读重试。
+
+严格主池以 `summary.json` 的 `frozen_files.wake/dorm` 为准；`wake_step_verified` 包含严格主池，不能相加或直接作为终局成功数据。原始轨迹、完整思考、权重、平台任务回执与真实 OSS 地址留在授权环境，GitHub 只发布数值结果和轻量证据。208 个 GPU 任务尝试已结束，本地协调器也已退出。后续需要用户另行要求才启动实验。
+
+本轮源码为实验完成后的归档提交；运行时的平台 Git 元数据沿用旧 main，真实 bundle 身份另有哈希，不能将发布提交当作所有尝试运行时的 Git SHA。发布对应关系见 GitHub 的 `evidence/retail/stage4a/publication.json`。
+
+本轮源码归档对应 GitLab 提交 `62579b0259deff9445b56cfd2f7fc14542d4eb2d`，发布关联见 [publication.json](../evidence/retail/stage4a/publication.json)。该提交是完成实验后的源码归档，不代表所有运行时 bundle 的 Git 身份。
+
+以下 ALFWorld 章节保留已封口阶段的方法与结果；历史“未启动／封存”描述是当时状态，最新状态以本节为准。
+
 ## 当前研究问题
 
-能否把 Agent 从失败中得到的修正存进少量可回退的参数，并在正常交互状态保留冻结模型原有的行为？当前以 ALFWorld 的 Clean、Heat、Cool、PickTwo 四类任务检验这个问题。方法分三步。
+能否把 Agent 从失败中得到的修正存进少量可回退的参数，并在正常交互状态保留冻结模型原有的行为？已封口的 ALFWorld 阶段以 Clean、Heat、Cool、PickTwo 四类任务检验这个问题。方法分三步。
 
 1. **失败诊断与纠错。** 裸学生或当前学生模块在官方 `train` 任务上执行。失败后回退到决策前缀，采样有反思提示的替代分支。训练池只接收动作合法、动作有变化且最终成功的反事实修正。
 2. **在线自蒸馏与休眠。** 冻结 Qwen3-8B。触发状态由带反事实经验的同源教师指导学生当前采样的 completion。成功分支中合法、无反思的正常交互步作为锚点，教师与学生使用同样的 prompt，约束学生回到裸模型的输出分布。两部分使用 completion Forward KL。
@@ -27,7 +49,7 @@
 | Stage 3-c 锚定 KV M² Step 36 | 47/92 | 继承 M¹，再加入新修正和旧样本回放 |
 | Stage 3-d-1 无锚点 KV Step 46 | 15/92 | 184 次触发及调度与 Stage 3-b 对齐，去除休眠锚定流，`go` 占比升至 94.74% |
 
-Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全部门槛，按阶段规则没有进入正式开发评测。相关负结果见 [v2](../reports/alfworld_gate2c_v2_results_2026-12-04.md) 和 [v3](../reports/alfworld_gate2c_v3_results_2026-12-04.md)。
+Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全部门槛，按阶段规则没有进入正式开发评测。相关负结果见 [v2](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_gate2c_v2_results_2026-12-04.md) 和 [v3](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_gate2c_v3_results_2026-12-04.md)。
 
 ### Stage 3-c 证据边界
 
@@ -36,7 +58,7 @@ Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全
 - M² 相对 M¹ 的 95% 配对 Bootstrap 区间为 [0.00, +15.22] pp，精确 McNemar p=0.0923。相对锚定 LoRA 为 +6.52 pp，区间 [−2.17, +15.22] pp，p=0.210。这两项比较都未达到 0.05 显著性水平。
 - Stage 3-b 与 3-a 调整了触发暴露量，LoRA 另切换了教师。Stage 3-c 补做的无锚点 Step 16 与 Step 32 夹住了 M¹ 的触发暴露量，进一步的匹配对照由 Stage 3-d-1 完成。
 
-完整数字和释义见 [Stage 3-c 报告](../reports/alfworld_stage3c_results.md) 与 [配对汇总 JSON](../evidence/alfworld/stage3c/paired-summary.json)。
+完整数字和释义见 [Stage 3-c 报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3c_results.md) 与 [配对汇总 JSON](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3c/paired-summary.json)。
 
 ### Stage 3-d-1 匹配触发暴露量消融
 
@@ -48,7 +70,7 @@ Gate 2C-v2 和 v3 在训练侧 LOTO 校准中分别 0/48、0/144 配置达到全
 
 实现对应 GitLab 提交 `9caec25813269bce0e6293db3c07477feb8452ec`。复算入口是该提交中的 `src/dormant_kv/train_lora.py --matched-wake`、`scripts/nebula/prepare_alfworld_stage3d.py` 和 `scripts/nebula/score_alfworld_stage3d.py`，依赖冻结的 Stage 3-b 训练包和开发轨迹。
 
-[完整消融报告](../reports/alfworld_stage3d_anchor_ablation_results.md) · [训练摘要](../evidence/alfworld/stage3d_anchor_ablation/training-summary.json) · [配对统计](../evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)
+[完整消融报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d_anchor_ablation_results.md) · [训练摘要](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d_anchor_ablation/training-summary.json) · [配对统计](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)
 
 ### Stage 3-d-2 自动门控修复与单轮合并数据对照
 
@@ -62,7 +84,7 @@ Pooled-280 的合法动作率为 93.75%，末四步唤醒／休眠 KL 为 0.1063
 
 实现对应 GitLab 提交 `b4a8272644c2d2db45ac6a6108da86031f25944a`。入口为 `scripts/nebula/run_alfworld_stage3d2.py`、`scripts/nebula/score_alfworld_stage3d2.py` 与 `scripts/restore_alfworld_kv.py`，复算需要历史冻结运行包和相应授权资产。
 
-[阶段报告](../reports/alfworld_stage3d2_results.md) · [数据清单](../evidence/alfworld/stage3d2_m2_gated_and_pooled/data-manifest.json) · [训练汇总](../evidence/alfworld/stage3d2_m2_gated_and_pooled/training-summary.json) · [配对统计](../evidence/alfworld/stage3d2_m2_gated_and_pooled/paired-summary.json)
+[阶段报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d2_results.md) · [数据清单](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d2_m2_gated_and_pooled/data-manifest.json) · [训练汇总](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d2_m2_gated_and_pooled/training-summary.json) · [配对统计](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d2_m2_gated_and_pooled/paired-summary.json)
 
 ### Stage 3-d-3 54 步 M² 自动门控与自迭代检验
 
@@ -76,7 +98,7 @@ Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**�
 
 实现对应 GitLab 提交 `ec0e58e26abb20cf2599d7376847ebfa3d072935`，入口为 `scripts/nebula/run_alfworld_stage3d3.py` 和 `scripts/nebula/score_alfworld_stage3d3.py`。本轮产物位于独立目录，旧归档继续复用。当前停在 Stage 3-d-3，独立测试继续封存。
 
-[阶段报告](../reports/alfworld_stage3d3_results.md) · [冻结资产清单](../evidence/alfworld/stage3d3_m2_54step/data-manifest.json) · [训练汇总](../evidence/alfworld/stage3d3_m2_54step/training-summary.json) · [配对统计](../evidence/alfworld/stage3d3_m2_54step/paired-summary.json)
+[阶段报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d3_results.md) · [冻结资产清单](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d3_m2_54step/data-manifest.json) · [训练汇总](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d3_m2_54step/training-summary.json) · [配对统计](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d3_m2_54step/paired-summary.json)
 
 ## 代码与证据入口
 
@@ -86,7 +108,7 @@ Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**�
 | 回滚分支采集 | [counterfactual.py](../src/dormant_kv/counterfactual.py)、[collect_alfworld_nebula.py](../scripts/collect_alfworld_nebula.py) |
 | 载体与训练 | [residual_kv.py](../src/dormant_kv/residual_kv.py)、[train_lora.py](../src/dormant_kv/train_lora.py)、[online_distill.py](../src/dormant_kv/online_distill.py) |
 | Stage 3-a / 3-b 训练打包 | [prepare_alfworld_stage3a.py](../scripts/nebula/prepare_alfworld_stage3a.py)、[prepare_alfworld_stage3b.py](../scripts/nebula/prepare_alfworld_stage3b.py) |
-| Stage 3-c 条件冻结、评测与评分 | [stage3c 运行脚本](../runs/alfworld/stage3c/)、[配对汇总](../evidence/alfworld/stage3c/) |
+| Stage 3-c 条件冻结、评测与评分 | [stage3c 运行脚本](../runs/alfworld/stage3c/)、[配对汇总](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3c/) |
 | 逐位回退 | [restore_alfworld_kv.py](../scripts/restore_alfworld_kv.py) |
 
 `evidence/alfworld/` 保存原本位于 `runs/alfworld/` 下的选定结果汇总，其中锚点溯源逐条记录已省略。归档脚本保留原路径和流程，复算时应从有权访问的运行归档恢复其输入。根目录中的旧报告可能引用历史提交、对象路径和平台任务，阅读时以本目录的可访问证据为准。
@@ -116,7 +138,7 @@ Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**�
 
 实现对应 GitLab 提交 `5cc50f9ad9125f2bd7e4078eaeb56241f8588f4f`。分区选择默认仍为 valid_seen，本轮显式传 valid_unseen。复算脚本为 `scripts/nebula/run_alfworld_unseen_blind.py` 与 `scripts/nebula/score_alfworld_unseen_blind.py`。
 
-[盲测报告](../reports/alfworld_valid_unseen_blind_results.md) · [配对汇总](../evidence/alfworld/valid_unseen_blind_eval/paired-summary.json)
+[盲测报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_valid_unseen_blind_results.md) · [配对汇总](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/valid_unseen_blind_eval/paired-summary.json)
 
 ### Stage 3-d-4 LoRA 对称锚定消融与 ALFWorld 封口
 
@@ -131,4 +153,4 @@ valid_unseen 上，支持锚定提高成功率，差值 +54.35 pp，p=1.77636e-1
 
 实现对应 GitLab 提交 `d24b5d5feb1834babc561ae682382dad653a0452`。入口为 `scripts/nebula/run_alfworld_stage3d4.py` 与 `scripts/nebula/score_alfworld_stage3d4.py`。
 
-[封口报告](../reports/alfworld_stage3d4_lora_anchor_ablation_results.md) · [训练汇总](../evidence/alfworld/stage3d4_lora_anchor_ablation/training-summary.json) · [配对统计](../evidence/alfworld/stage3d4_lora_anchor_ablation/paired-summary.json)
+[封口报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d4_lora_anchor_ablation_results.md) · [训练汇总](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d4_lora_anchor_ablation/training-summary.json) · [配对统计](https://github.com/wwwloewww/trace_base/blob/main/evidence/alfworld/stage3d4_lora_anchor_ablation/paired-summary.json)

@@ -88,7 +88,7 @@ def main():
         if out.exists():return 'cached'
         if not raw.exists():
             req=folder/'messages.json';req.write_text(json.dumps(request,ensure_ascii=False))
-            cmd=[sys.executable,str(Path.home()/'.codex/skills/bailian-api/scripts/call_bailian.py'),'--base-url',config['api']['base_url'],'--model','qwen4-max','--effort','xhigh','--messages',str(req),'--output',str(raw),'--keychain-service','agentrsi.idea_1.bailian','--keychain-account','zhanghangrui','--timeout','1800']
+            cmd=[sys.executable,str(Path.home()/'.codex/skills/bailian-api/scripts/call_bailian.py'),'--base-url',config['api']['base_url'],'--model','qwen4-max','--effort','xhigh','--messages',str(req),'--output',str(raw),'--keychain-service','trace-example-bailian','--keychain-account','example-user','--timeout','1800']
             result=subprocess.run(cmd,capture_output=True,text=True)
             if not raw.exists():return 'request_failed_or_pending'
         response=json.loads(raw.read_text());choice=response['choices'][0]

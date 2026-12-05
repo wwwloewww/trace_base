@@ -1,0 +1,205 @@
+{
+  "scope": "Stage 4-a; validation and train_demo only; zero training",
+  "groups": {
+    "validation": {
+      "found": 60,
+      "valid": 60,
+      "successes": 24.0,
+      "terminations": {
+        "agent_error": 11,
+        "user_stop": 49
+      },
+      "mean_seconds": 703.1845753542021,
+      "p90_seconds": 1343.1262489048067,
+      "mean_agent_calls": 12.416666666666666,
+      "generation_count": 756,
+      "failed_generation_count": 11,
+      "failed_generation_types": {
+        "partial tool call or mixed speech/tool output": 11
+      },
+      "at_output_cap": 0,
+      "peak_allocated_bytes": 73783396864,
+      "labeled_episodes": 60,
+      "skill_turn_labels": {
+        "A": {
+          "pass": 683,
+          "not_applicable": 51,
+          "fail": 11
+        },
+        "B": {
+          "not_applicable": 540,
+          "fail": 94,
+          "pass": 111
+        }
+      },
+      "skill_episode_violations": {
+        "A": 8,
+        "B": 37
+      }
+    },
+    "train_demo": {
+      "found": 108,
+      "valid": 108,
+      "successes": 48.0,
+      "terminations": {
+        "user_stop": 96,
+        "agent_error": 12
+      },
+      "mean_seconds": 606.5501012388116,
+      "p90_seconds": 1005.6303637418023,
+      "mean_agent_calls": 11.25925925925926,
+      "generation_count": 1228,
+      "failed_generation_count": 12,
+      "failed_generation_types": {
+        "truncated student action": 2,
+        "partial tool call or mixed speech/tool output": 10
+      },
+      "at_output_cap": 2,
+      "peak_allocated_bytes": 74571772928,
+      "labeled_episodes": 108,
+      "skill_turn_labels": {
+        "A": {
+          "pass": 1088,
+          "not_applicable": 77,
+          "fail": 50,
+          "uncertain": 1
+        },
+        "B": {
+          "not_applicable": 927,
+          "pass": 167,
+          "fail": 120,
+          "uncertain": 2
+        }
+      },
+      "skill_episode_violations": {
+        "A": 31,
+        "B": 58
+      }
+    }
+  },
+  "unscored_infrastructure_cases": [],
+  "completed_root_workers": 164,
+  "correction_statuses": {
+    "single_step_verified": 58,
+    "rejected_by_judge": 53,
+    "terminal_flip_verified": 16,
+    "generation_invalid": 3,
+    "unchanged": 1
+  },
+  "semantically_unchanged_excluded": 0,
+  "corrections_by_teacher_protocol": {
+    "legacy_generic": {
+      "single_step_verified": 20,
+      "terminal_flip_verified": 6,
+      "rejected_by_judge": 17,
+      "unchanged": 1
+    },
+    "postfix_rules_no_meta_v2": {
+      "rejected_by_judge": 36,
+      "terminal_flip_verified": 10,
+      "single_step_verified": 38,
+      "generation_invalid": 3
+    }
+  },
+  "verified_wake_deduplicated": 48,
+  "terminal_flip_wake": 10,
+  "accepted_wake_terminal_checks": {
+    "success": 10,
+    "scored_no_flip": 33,
+    "unscored": 0,
+    "not_attempted": 5
+  },
+  "eligible_dorm_deduplicated": 479,
+  "wake_action_types": {
+    "speech": 18,
+    "tool:calculate": 9,
+    "tool:get_product_details": 4,
+    "tool:get_order_details": 12,
+    "tool:transfer_to_human_agents": 4,
+    "tool:get_user_details": 1
+  },
+  "paired_vs_historical_8b": {
+    "right_wins": 15,
+    "right_losses": 10,
+    "ties": 35,
+    "paired_count": 60,
+    "independent_tasks": 20,
+    "right_minus_left": 0.08333333333333333,
+    "mcnemar_exact_two_sided_p": 0.42435622215270996,
+    "task_cluster_bootstrap_95_ci": [
+      -0.06666666666666667,
+      0.2333333333333333
+    ],
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 20261202,
+    "mcnemar_caveat": "Exact discordant-pair binomial calculation; task-seed pairs within a task are dependent. Interpret alongside task-cluster CI."
+  },
+  "historical_budget_caveat": "Historical 8B results are reused, not a new matched-time rerun; inspect historical episode identity budgets before attributing differences solely to model size.",
+  "validation_original_frozen_openings_exactly_matched": 60,
+  "frozen_files": {
+    "wake": {
+      "rows": 10,
+      "sha256": "25053c3db4a205109e72034a791dd84a8491b95d1e8ab35d6c797d0659e9ca7c"
+    },
+    "dorm": {
+      "rows": 10,
+      "sha256": "e4c5449b828dbcd78cefc1904eb175ac8a5f814c1c6bc694c0f6fa691c34aab8"
+    },
+    "wake_step_verified": {
+      "rows": 48,
+      "sha256": "71e1d5193fece0d88129336d605ac73ee86b168158aec3252738d562d25ce4d0"
+    },
+    "dorm_step_verified": {
+      "rows": 48,
+      "sha256": "6acdc867de55811ebea324ccce2f8448736240f7b7f8aeff1da65351467fe6b1"
+    }
+  },
+  "strict_wake_rows": 10,
+  "strict_dorm_rows": 10,
+  "strict_wake_action_types": {
+    "speech": 4,
+    "tool:calculate": 1,
+    "tool:get_product_details": 3,
+    "tool:get_order_details": 2
+  },
+  "dorm_action_types": {
+    "speech": 1,
+    "tool:cancel_pending_order": 1,
+    "tool:cancel_pending_order,cancel_pending_order": 1,
+    "tool:exchange_delivered_order_items": 1,
+    "tool:find_user_id_by_email": 1,
+    "tool:find_user_id_by_name_zip": 1,
+    "tool:get_item_details": 1,
+    "tool:get_order_details": 1,
+    "tool:get_product_details": 1,
+    "tool:get_product_details,get_product_details": 1
+  },
+  "step_verified_dorm_action_types": {
+    "speech": 4,
+    "tool:cancel_pending_order": 4,
+    "tool:cancel_pending_order,cancel_pending_order": 1,
+    "tool:exchange_delivered_order_items": 4,
+    "tool:find_user_id_by_email": 4,
+    "tool:find_user_id_by_name_zip": 3,
+    "tool:get_item_details": 1,
+    "tool:get_order_details": 3,
+    "tool:get_product_details": 3,
+    "tool:get_product_details,get_product_details": 1,
+    "tool:get_user_details": 3,
+    "tool:list_all_product_types": 2,
+    "tool:modify_pending_order_address": 3,
+    "tool:modify_pending_order_items": 3,
+    "tool:modify_user_address": 3,
+    "tool:return_delivered_order_items": 3,
+    "tool:transfer_to_human_agents": 3
+  },
+  "stage4b_prerequisites": {
+    "complete_valid_baseline": true,
+    "headroom_at_least_15pp": true,
+    "at_least_40_verified_corrections": true,
+    "at_least_40_terminal_flips": false,
+    "equal_stratified_dorm": true,
+    "strict_gate_passed": false,
+    "training_authorized": false
+  }
+}

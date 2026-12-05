@@ -1,0 +1,52 @@
+{
+  "phase": "Retail Stage 4-a",
+  "date": "2026-12-05",
+  "source_archive_gitlab_commit": "62579b0259deff9445b56cfd2f7fc14542d4eb2d",
+  "source_commit_role": "Post-run source archive; not a claim that all jobs ran this commit",
+  "deployment_platform_git_metadata_commit": "d24b5d5feb1834babc561ae682382dad653a0452",
+  "alfworld_status": "formally_closed_at_stage3d4",
+  "retail_status": "stage4a_complete_strict_terminal_gate_not_passed",
+  "next_experiment_started": false,
+  "strict_wake_dorm_rows": [
+    10,
+    10
+  ],
+  "step_verified_wake_dorm_rows": [
+    48,
+    48
+  ],
+  "step_verified_pool_contains_strict_pool": true,
+  "published_results": "Numeric cohort outcomes, summaries, hashes and sanitized source; no raw trajectories",
+  "excluded": [
+    "weights",
+    "raw trajectories and full model reasoning",
+    "credentials and private connection capabilities",
+    "independent test data",
+    "raw platform logs and private task IDs"
+  ],
+  "platform_configuration": "Example settings require authorized project-specific replacement",
+  "source_files": [
+    "scripts/nebula/expand_retail_stage4a.py",
+    "scripts/nebula/mi308x_retail_stage4a.py",
+    "scripts/nebula/prepare_retail_stage4a.py",
+    "scripts/nebula/retry_retail_stage4a.py",
+    "scripts/retail_stage4a_controller.py",
+    "scripts/retail_stage4a_pools.py",
+    "scripts/retail_stage4a_relabel.py",
+    "scripts/retail_stage4a_supervisor.py",
+    "scripts/summarize_retail_stage4a.py",
+    "src/trace_base/student_mailbox.py",
+    "src/trace_base/student_rpc.py",
+    "README.md",
+    "docs/HANDOFF.md",
+    "reports/retail_stage4a_32b_baseline_and_pools.md",
+    "evidence/retail/stage4a/summary.json",
+    "evidence/retail/stage4a/protocol.json",
+    "evidence/retail/stage4a/api_usage.json",
+    "evidence/retail/stage4a/runtime_openings.json",
+    "evidence/retail/stage4a/teacher_protocol_correction.json",
+    "evidence/retail/stage4a/archive_receipt.json",
+    "evidence/retail/stage4a/cohort-results.json",
+    "evidence/retail/stage4a/attempt-summary.json"
+  ]
+}

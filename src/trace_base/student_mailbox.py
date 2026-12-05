@@ -53,6 +53,16 @@ class CLIStudentMailbox:
             raise ProviderError('student_cli_put_unconfirmed')
 
     def receive(self, sequence, timeout):
+        deadline=time.monotonic()+timeout
+        for attempt in range(3):
+            try:
+                return self._receive_once(sequence,max(.001,deadline-time.monotonic()))
+            except ProviderError:
+                remaining=deadline-time.monotonic()
+                if attempt==2 or remaining<=2:raise
+                time.sleep(min(2,remaining))
+
+    def _receive_once(self, sequence, timeout):
         with tempfile.TemporaryDirectory(prefix='trace-student-') as directory:
             path = Path(directory) / 'response.json'
             result = self._copy(self._object(sequence, 'response'), str(path), timeout)

@@ -1,0 +1,1185 @@
+{
+  "model_id": "Qwen/Qwen3-32B",
+  "revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "asset_manifest_hash": "b6e93981bfd8ef0866201c8673bdd32ab92be24557136e3f7dd44fe3af9e866d",
+  "model_assets": {
+    "tokenizer.json": {
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "size": 11422654,
+      "oss_crc64": "17522048366518589208",
+      "head_verified": true
+    },
+    "tokenizer_config.json": {
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "size": 9732,
+      "oss_crc64": "4604759749528695448",
+      "head_verified": true
+    },
+    "vocab.json": {
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "size": 2776833,
+      "oss_crc64": "18184097807486840860",
+      "head_verified": true
+    },
+    "merges.txt": {
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "size": 1671853,
+      "oss_crc64": "1235647317748264446",
+      "head_verified": true
+    },
+    "config.json": {
+      "sha256": "97e295b63283935788fac5e4f8860862a56d4089538cafc93f0431f2ebe483bb",
+      "size": 728,
+      "oss_crc64": "10138073755226941765",
+      "head_verified": true
+    },
+    "generation_config.json": {
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+      "size": 239,
+      "oss_crc64": "9896719634088892035",
+      "head_verified": true
+    },
+    "model.safetensors.index.json": {
+      "sha256": "bed42c6c55274bc08a1f616bceb3bcb84b3f02cb6584c573bd18c6519291ecd0",
+      "size": 58330,
+      "oss_crc64": "17123113527273809959",
+      "head_verified": true
+    },
+    "model-00001-of-00017.safetensors": {
+      "sha256": "52562b2ff97b61764260273e71bf5b4cf8a66f569399398f26dec0300fcf1316",
+      "size": 3957109648,
+      "oss_crc64": "15049689172677849803",
+      "head_verified": true
+    },
+    "model-00002-of-00017.safetensors": {
+      "sha256": "e26764b2c6878e3fb7198895fa833ec62838d84a19665e6abfbae43c6daf02b3",
+      "size": 3900791760,
+      "oss_crc64": "17010077949017583558",
+      "head_verified": true
+    },
+    "model-00003-of-00017.safetensors": {
+      "sha256": "6c5ba7bed9c52bc121e75cbe8a7be46936d0006cc80f42a6d5886ed40b4c2a62",
+      "size": 3900791760,
+      "oss_crc64": "14118976092694656104",
+      "head_verified": true
+    },
+    "model-00004-of-00017.safetensors": {
+      "sha256": "f736f6ac4d8c30866107fb1185a05b3c3cfce9717720082f466fa44e691bcec8",
+      "size": 3900791800,
+      "oss_crc64": "10851934691407596109",
+      "head_verified": true
+    },
+    "model-00005-of-00017.safetensors": {
+      "sha256": "a52ed375c083209c54d42ac510afeb1fbb5af4f193be2dc7d103f665a0f212d3",
+      "size": 3900791800,
+      "oss_crc64": "3059459646154140010",
+      "head_verified": true
+    },
+    "model-00006-of-00017.safetensors": {
+      "sha256": "37fae28990b0e4a70228549d040c0393e87bee3820d59e58e47844974d8dff5b",
+      "size": 3900791800,
+      "oss_crc64": "9480487481445270752",
+      "head_verified": true
+    },
+    "model-00007-of-00017.safetensors": {
+      "sha256": "37776006aeaba29eca8bc73b2b963fe3477e1c2e3f6a27cb9527be75b905e1bf",
+      "size": 3900791800,
+      "oss_crc64": "4696588675700121324",
+      "head_verified": true
+    },
+    "model-00008-of-00017.safetensors": {
+      "sha256": "73e74e9129674fe330948005075d70ab4fa0b92b68fb220c5a693f9cea553730",
+      "size": 3900791800,
+      "oss_crc64": "11963270033881814370",
+      "head_verified": true
+    },
+    "model-00009-of-00017.safetensors": {
+      "sha256": "a044b3602a01bd8ea62ff51badf9cc038ab1d73d97399480e6a55b4c86fa7fa6",
+      "size": 3900791800,
+      "oss_crc64": "14250518624616795521",
+      "head_verified": true
+    },
+    "model-00010-of-00017.safetensors": {
+      "sha256": "9966612ba7ecfc2cd2e592fb95224b86d743271ff88e172cc272a4b26382aa75",
+      "size": 3900791800,
+      "oss_crc64": "1582747515558531424",
+      "head_verified": true
+    },
+    "model-00011-of-00017.safetensors": {
+      "sha256": "e2a058a0ac7d4b992b731c29221ecfb4b76b8a48d9004d0e8a62ba44f699845c",
+      "size": 3900791800,
+      "oss_crc64": "6837516356075864857",
+      "head_verified": true
+    },
+    "model-00012-of-00017.safetensors": {
+      "sha256": "58a1aa89093fea07325f787072a468e3482a470ff4b7fe5ead5f749683907c40",
+      "size": 3900791800,
+      "oss_crc64": "8811045923215585506",
+      "head_verified": true
+    },
+    "model-00013-of-00017.safetensors": {
+      "sha256": "35f3381bab31a23370c37d922290aeecdf603418336058fb86fe42d8f51ac40c",
+      "size": 3900791800,
+      "oss_crc64": "4129706752181842252",
+      "head_verified": true
+    },
+    "model-00014-of-00017.safetensors": {
+      "sha256": "8713b062ddc178acf5917610b7f4b64eede833b2ea4aa37bd562dcf2f3a3339d",
+      "size": 3900791800,
+      "oss_crc64": "11721834388636818499",
+      "head_verified": true
+    },
+    "model-00015-of-00017.safetensors": {
+      "sha256": "bec439d23931821a236d8f62fa79deecf5551bd25602278aa2ae0ce432b378cf",
+      "size": 3900791800,
+      "oss_crc64": "17274762542607806580",
+      "head_verified": true
+    },
+    "model-00016-of-00017.safetensors": {
+      "sha256": "e569139fadd61fe7c8f9eb1c976d9a627cae48c57ddf228cfbd0593c59c64ff7",
+      "size": 3900791800,
+      "oss_crc64": "989315764180376076",
+      "head_verified": true
+    },
+    "model-00017-of-00017.safetensors": {
+      "sha256": "1f47c318fcd7797c0f85b4233cb754438b10e795b8bc874889090c416a94bd38",
+      "size": 3055341992,
+      "oss_crc64": "6996002412427458653",
+      "head_verified": true
+    }
+  },
+  "retail_manifest_canonical_sha256": "87b82eb905f2bcf68221bad381feeeea1953b569343ece416f6e9b45e796044f",
+  "retail_manifest_file_sha256": "ffbae2f8ed620b2fd046e0d11a95717b4a2f103f7760338b34e723b26b7dbec0",
+  "split_sizes": {
+    "train_demo": 54,
+    "validation": 20
+  },
+  "train_validation_overlap": [],
+  "authorized_test_id_overlap": [],
+  "episodes": [
+    {
+      "task_id": "6",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t6-s101"
+    },
+    {
+      "task_id": "6",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t6-s102"
+    },
+    {
+      "task_id": "7",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t7-s101"
+    },
+    {
+      "task_id": "7",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t7-s102"
+    },
+    {
+      "task_id": "8",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t8-s101"
+    },
+    {
+      "task_id": "8",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t8-s102"
+    },
+    {
+      "task_id": "10",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t10-s101"
+    },
+    {
+      "task_id": "10",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t10-s102"
+    },
+    {
+      "task_id": "11",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t11-s101"
+    },
+    {
+      "task_id": "11",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t11-s102"
+    },
+    {
+      "task_id": "13",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t13-s101"
+    },
+    {
+      "task_id": "13",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t13-s102"
+    },
+    {
+      "task_id": "14",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t14-s101"
+    },
+    {
+      "task_id": "14",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t14-s102"
+    },
+    {
+      "task_id": "19",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t19-s101"
+    },
+    {
+      "task_id": "19",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t19-s102"
+    },
+    {
+      "task_id": "20",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t20-s101"
+    },
+    {
+      "task_id": "20",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t20-s102"
+    },
+    {
+      "task_id": "21",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t21-s101"
+    },
+    {
+      "task_id": "21",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t21-s102"
+    },
+    {
+      "task_id": "22",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t22-s101"
+    },
+    {
+      "task_id": "22",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t22-s102"
+    },
+    {
+      "task_id": "23",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t23-s101"
+    },
+    {
+      "task_id": "23",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t23-s102"
+    },
+    {
+      "task_id": "24",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t24-s101"
+    },
+    {
+      "task_id": "24",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t24-s102"
+    },
+    {
+      "task_id": "34",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t34-s101"
+    },
+    {
+      "task_id": "34",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t34-s102"
+    },
+    {
+      "task_id": "35",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t35-s101"
+    },
+    {
+      "task_id": "35",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t35-s102"
+    },
+    {
+      "task_id": "37",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t37-s101"
+    },
+    {
+      "task_id": "37",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t37-s102"
+    },
+    {
+      "task_id": "41",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t41-s101"
+    },
+    {
+      "task_id": "41",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t41-s102"
+    },
+    {
+      "task_id": "43",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t43-s101"
+    },
+    {
+      "task_id": "43",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t43-s102"
+    },
+    {
+      "task_id": "46",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t46-s101"
+    },
+    {
+      "task_id": "46",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t46-s102"
+    },
+    {
+      "task_id": "47",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t47-s101"
+    },
+    {
+      "task_id": "47",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t47-s102"
+    },
+    {
+      "task_id": "48",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t48-s101"
+    },
+    {
+      "task_id": "48",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t48-s102"
+    },
+    {
+      "task_id": "50",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t50-s101"
+    },
+    {
+      "task_id": "50",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t50-s102"
+    },
+    {
+      "task_id": "54",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t54-s101"
+    },
+    {
+      "task_id": "54",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t54-s102"
+    },
+    {
+      "task_id": "57",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t57-s101"
+    },
+    {
+      "task_id": "57",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t57-s102"
+    },
+    {
+      "task_id": "58",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t58-s101"
+    },
+    {
+      "task_id": "58",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t58-s102"
+    },
+    {
+      "task_id": "59",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t59-s101"
+    },
+    {
+      "task_id": "59",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t59-s102"
+    },
+    {
+      "task_id": "63",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t63-s101"
+    },
+    {
+      "task_id": "63",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t63-s102"
+    },
+    {
+      "task_id": "66",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t66-s101"
+    },
+    {
+      "task_id": "66",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t66-s102"
+    },
+    {
+      "task_id": "67",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t67-s101"
+    },
+    {
+      "task_id": "67",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t67-s102"
+    },
+    {
+      "task_id": "69",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t69-s101"
+    },
+    {
+      "task_id": "69",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t69-s102"
+    },
+    {
+      "task_id": "72",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t72-s101"
+    },
+    {
+      "task_id": "72",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t72-s102"
+    },
+    {
+      "task_id": "73",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t73-s101"
+    },
+    {
+      "task_id": "73",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t73-s102"
+    },
+    {
+      "task_id": "75",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t75-s101"
+    },
+    {
+      "task_id": "75",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t75-s102"
+    },
+    {
+      "task_id": "76",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t76-s101"
+    },
+    {
+      "task_id": "76",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t76-s102"
+    },
+    {
+      "task_id": "78",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t78-s101"
+    },
+    {
+      "task_id": "78",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t78-s102"
+    },
+    {
+      "task_id": "81",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t81-s101"
+    },
+    {
+      "task_id": "81",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t81-s102"
+    },
+    {
+      "task_id": "82",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t82-s101"
+    },
+    {
+      "task_id": "82",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t82-s102"
+    },
+    {
+      "task_id": "83",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t83-s101"
+    },
+    {
+      "task_id": "83",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t83-s102"
+    },
+    {
+      "task_id": "84",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t84-s101"
+    },
+    {
+      "task_id": "84",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t84-s102"
+    },
+    {
+      "task_id": "85",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t85-s101"
+    },
+    {
+      "task_id": "85",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t85-s102"
+    },
+    {
+      "task_id": "87",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t87-s101"
+    },
+    {
+      "task_id": "87",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t87-s102"
+    },
+    {
+      "task_id": "88",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t88-s101"
+    },
+    {
+      "task_id": "88",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t88-s102"
+    },
+    {
+      "task_id": "89",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t89-s101"
+    },
+    {
+      "task_id": "89",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t89-s102"
+    },
+    {
+      "task_id": "91",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t91-s101"
+    },
+    {
+      "task_id": "91",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t91-s102"
+    },
+    {
+      "task_id": "92",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t92-s101"
+    },
+    {
+      "task_id": "92",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t92-s102"
+    },
+    {
+      "task_id": "93",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t93-s101"
+    },
+    {
+      "task_id": "93",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t93-s102"
+    },
+    {
+      "task_id": "95",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t95-s101"
+    },
+    {
+      "task_id": "95",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t95-s102"
+    },
+    {
+      "task_id": "96",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t96-s101"
+    },
+    {
+      "task_id": "96",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t96-s102"
+    },
+    {
+      "task_id": "106",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t106-s101"
+    },
+    {
+      "task_id": "106",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t106-s102"
+    },
+    {
+      "task_id": "107",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t107-s101"
+    },
+    {
+      "task_id": "107",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t107-s102"
+    },
+    {
+      "task_id": "109",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t109-s101"
+    },
+    {
+      "task_id": "109",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t109-s102"
+    },
+    {
+      "task_id": "110",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t110-s101"
+    },
+    {
+      "task_id": "110",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t110-s102"
+    },
+    {
+      "task_id": "112",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t112-s101"
+    },
+    {
+      "task_id": "112",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t112-s102"
+    },
+    {
+      "task_id": "113",
+      "seed": 101,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t113-s101"
+    },
+    {
+      "task_id": "113",
+      "seed": 102,
+      "split": "train_demo",
+      "episode_id": "stage4a-train-t113-s102"
+    },
+    {
+      "task_id": "0",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t0-s101"
+    },
+    {
+      "task_id": "0",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t0-s102"
+    },
+    {
+      "task_id": "0",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t0-s103"
+    },
+    {
+      "task_id": "1",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t1-s101"
+    },
+    {
+      "task_id": "1",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t1-s102"
+    },
+    {
+      "task_id": "1",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t1-s103"
+    },
+    {
+      "task_id": "2",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t2-s101"
+    },
+    {
+      "task_id": "2",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t2-s102"
+    },
+    {
+      "task_id": "2",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t2-s103"
+    },
+    {
+      "task_id": "3",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t3-s101"
+    },
+    {
+      "task_id": "3",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t3-s102"
+    },
+    {
+      "task_id": "3",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t3-s103"
+    },
+    {
+      "task_id": "4",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t4-s101"
+    },
+    {
+      "task_id": "4",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t4-s102"
+    },
+    {
+      "task_id": "4",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t4-s103"
+    },
+    {
+      "task_id": "15",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t15-s101"
+    },
+    {
+      "task_id": "15",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t15-s102"
+    },
+    {
+      "task_id": "15",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t15-s103"
+    },
+    {
+      "task_id": "16",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t16-s101"
+    },
+    {
+      "task_id": "16",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t16-s102"
+    },
+    {
+      "task_id": "16",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t16-s103"
+    },
+    {
+      "task_id": "25",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t25-s101"
+    },
+    {
+      "task_id": "25",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t25-s102"
+    },
+    {
+      "task_id": "25",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t25-s103"
+    },
+    {
+      "task_id": "28",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t28-s101"
+    },
+    {
+      "task_id": "28",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t28-s102"
+    },
+    {
+      "task_id": "28",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t28-s103"
+    },
+    {
+      "task_id": "29",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t29-s101"
+    },
+    {
+      "task_id": "29",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t29-s102"
+    },
+    {
+      "task_id": "29",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t29-s103"
+    },
+    {
+      "task_id": "30",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t30-s101"
+    },
+    {
+      "task_id": "30",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t30-s102"
+    },
+    {
+      "task_id": "30",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t30-s103"
+    },
+    {
+      "task_id": "31",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t31-s101"
+    },
+    {
+      "task_id": "31",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t31-s102"
+    },
+    {
+      "task_id": "31",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t31-s103"
+    },
+    {
+      "task_id": "44",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t44-s101"
+    },
+    {
+      "task_id": "44",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t44-s102"
+    },
+    {
+      "task_id": "44",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t44-s103"
+    },
+    {
+      "task_id": "52",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t52-s101"
+    },
+    {
+      "task_id": "52",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t52-s102"
+    },
+    {
+      "task_id": "52",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t52-s103"
+    },
+    {
+      "task_id": "80",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t80-s101"
+    },
+    {
+      "task_id": "80",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t80-s102"
+    },
+    {
+      "task_id": "80",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t80-s103"
+    },
+    {
+      "task_id": "98",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t98-s101"
+    },
+    {
+      "task_id": "98",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t98-s102"
+    },
+    {
+      "task_id": "98",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t98-s103"
+    },
+    {
+      "task_id": "99",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t99-s101"
+    },
+    {
+      "task_id": "99",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t99-s102"
+    },
+    {
+      "task_id": "99",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t99-s103"
+    },
+    {
+      "task_id": "103",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t103-s101"
+    },
+    {
+      "task_id": "103",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t103-s102"
+    },
+    {
+      "task_id": "103",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t103-s103"
+    },
+    {
+      "task_id": "104",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t104-s101"
+    },
+    {
+      "task_id": "104",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t104-s102"
+    },
+    {
+      "task_id": "104",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t104-s103"
+    },
+    {
+      "task_id": "105",
+      "seed": 101,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t105-s101"
+    },
+    {
+      "task_id": "105",
+      "seed": 102,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t105-s102"
+    },
+    {
+      "task_id": "105",
+      "seed": 103,
+      "split": "validation",
+      "episode_id": "stage4a-validation-t105-s103"
+    }
+  ],
+  "validation_episodes": 60,
+  "train_episodes": 108,
+  "frozen_openings_reused": 168,
+  "budget": {
+    "max_seconds": 3600,
+    "max_agent_calls": 40,
+    "max_total_calls": 80,
+    "max_new_tokens": 4096
+  },
+  "decoding": {
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "stage4b_training_authorized": false
+}

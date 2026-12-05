@@ -1,0 +1,12 @@
+{
+  "attempt_count": 208,
+  "resource_modes": {
+    "instant": 26,
+    "queuing": 182
+  },
+  "terminal_states": {
+    "finished:1": 1,
+    "finished:0": 206,
+    "platform_failed_before_bootstrap:None": 1
+  }
+}

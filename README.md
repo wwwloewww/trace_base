@@ -1,6 +1,20 @@
 # TRACE Base · Agent 能力缺失诊断与自迭代
 
-本项目研究如何让冻结的 Qwen3-8B 从自己的失败交互中学到局部行为修正，并在后续交互中保留原有能力。当前主线在 ALFWorld 上回退失败轨迹，寻找能使任务成功的反事实动作，再用在线自蒸馏把修正写入 32 槽残差 KV。对成功分支的正常交互步，用冻结裸学生约束输出分布，减少模块在无需纠错时造成的动作偏移。
+本项目研究如何让冻结的 Agent 基座从失败交互中学习局部修正，并通过函数级休眠锚定保留正常状态下的原有行为。ALFWorld 的 Qwen3-8B 阶段已正式封口；Retail 的 Qwen3-32B Stage 4-a 已完成裸基线与纠错池采集，本轮零训练。
+
+## 最新状态：Retail Stage 4-a（2026-12-05）
+
+**ALFWorld 阶段正式封口，Stage 3-d-4 为该阶段最终实验。** Retail Stage 4-a 已完成 Qwen3-32B 同源裸基线和数据池采集，本轮零训练。
+
+- 开发验证 60/60 有效评分，成功 **24/60（40.00%）**；相对历史 MI308X 8B 的 19/60 为 +8.33 pp，McNemar p=0.424，任务 Cluster-Bootstrap 95% CI [−6.67, +23.33] pp，未显著；历史时限差异需保留。
+- train_demo 54 题 × 2 seeds 共 108/108 有效评分，成功 **48/108**；全部 168 局完成技能标注。
+- 严格主 wake / dorm 为 **10 / 10**。单步辅助 wake / dorm 为 **48 / 48**，其中包含主池 10 条；43 条完整续跑仅 10 条翻盘、33 条仍失败，5 条未测终局。
+- 单步修正后由裸 32B 续跑，未持续注入特权规则。严格 40 条终局翻盘门槛未通过，**不启动 Stage 4-b 或其他下一轮实验**。Retail 独立测试继续封存。
+- 百炼 qwen4-max 开启思考和 xhigh，用于评分、标注、hindsight 与纠错验收，本轮成功响应 388 次；学生及修正动作由本地 Qwen3-32B 生成。
+
+[Stage 4-a 报告](reports/retail_stage4a_32b_baseline_and_pools.md) · [最终汇总](evidence/retail/stage4a/summary.json) · [数值结果](evidence/retail/stage4a/cohort-results.json) · [接手说明](docs/HANDOFF.md)
+
+## 已正式封口的 ALFWorld 阶段
 
 **截至 2026-12-05，Stage 3-d-4 已完成，ALFWorld 实验阶段正式封口。** 固定冻结裸教师并逐条匹配触发暴露后，无锚点 LoRA 在 valid_seen 和 valid_unseen 均为 **0/92**，锚定 LoRA 分别为 **41/92、50/92**。两集的锚定提升分别为 +44.57 pp（p=9.09×10⁻¹³）和 +54.35 pp（p=1.78×10⁻¹⁵），配对检验按预设单项报告。[ALFWorld 封口报告](reports/alfworld_stage3d4_lora_anchor_ablation_results.md)
 
@@ -9,7 +23,7 @@
 | valid_seen | 15/92 → 40/92 | 0/92 → 41/92 |
 | valid_unseen | 14/92 → 35/92 | 0/92 → 50/92 |
 
-本轮隔离了固定教师下的锚定效应。历史 EMA 组仍有暴露与调度差异，教师切换的独立贡献尚未完全隔离。Retail 独立测试继续封存，后续实验尚未启动。
+本轮隔离了固定教师下的锚定效应。历史 EMA 组仍有暴露与调度差异，教师切换的独立贡献尚未完全隔离。Retail 独立测试继续封存；最新 Stage 4-a 结果见上节，下一轮训练未启动。
 
 **此前六组一次性盲测结果。** 在官方有效四族全量 92 局上，Bare、无锚点 KV、M¹、Dormant-LoRA、Pooled-280、M²-54step 依次成功 **15、14、35、50、39、46** 局。M¹ 相对无锚点组提升 22.83 pp，七项总体 Holm 校正 p=0.000117。M² 相对 M¹ 和 Pooled-280 的优势校正后均未达到显著性，M¹ 显著低于 LoRA。M¹、M² 相对裸学生分别出现 6 局、5 局配对退化。[完整盲测报告](reports/alfworld_valid_unseen_blind_results.md)
 
@@ -26,14 +40,16 @@
 ## 阅读顺序
 
 1. [接手文档](docs/HANDOFF.md) 汇总方法、实验账本、目前可下的结论和代码入口。
-2. [Stage 3-d-4 封口报告](reports/alfworld_stage3d4_lora_anchor_ablation_results.md) 汇总 LoRA 匹配消融和 KV × LoRA 锚定总表，附 [训练与配对证据](evidence/alfworld/stage3d4_lora_anchor_ablation/)。
-3. [valid_unseen 盲测](reports/alfworld_valid_unseen_blind_results.md) 汇报总体、四族、行为指标及七项预设比较，附 [队列与配对汇总](evidence/alfworld/valid_unseen_blind_eval/)。
-4. [Stage 3-d-3](reports/alfworld_stage3d3_results.md) 记录自动放行、逐位回退和五组配对结果，附 [机器可读汇总](evidence/alfworld/stage3d3_m2_54step/)。
-5. [Stage 3-d-2](reports/alfworld_stage3d2_results.md) 记录自动门控结果及 Pooled-280 对照，附 [训练和配对汇总](evidence/alfworld/stage3d2_m2_gated_and_pooled/)。
-6. [Stage 3-d-1 消融](reports/alfworld_stage3d_anchor_ablation_results.md) 检验休眠锚点的独立贡献，包含 [训练摘要](evidence/alfworld/stage3d_anchor_ablation/training-summary.json) 和 [配对统计](evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)。
-7. [Stage 3-a](reports/alfworld_stage3a_results.md)、[Stage 3-b](reports/alfworld_stage3b_results.md)、[Stage 3-c](reports/alfworld_stage3c_results.md) 保留实验配方、配对统计和行为变化。机器可读汇总在 [evidence/alfworld](evidence/alfworld/)。
-8. [ALFWorld 执行方案](新主线执行方案_顶会锚点复现与休眠KV门控验证_2026-12-04.md) 和 [论文证据草稿](论文核心进展与证据源汇编_ICML2027_2026-12-04.md) 记录设计演变。阶段报告和接手文档反映较新的实际进度。
-9. [Retail 历史入口](README.retail-history.md) 串联 TRACE 风格的能力诊断、知识包、示范及软提示实验。[D2](reports/diag_d2_summary_2026-12-03.md) 和 [D5-v2 收口](reports/diag_d5_v2_first_checkpoint_results_2026-12-04.md) 记录转向 ALFWorld 前的主要证据。
+2. [Retail Stage 4-a 报告](reports/retail_stage4a_32b_baseline_and_pools.md) 与 [最终数值汇总](evidence/retail/stage4a/summary.json) 区分严格终局主池和单步辅助池，附 [168 局数值结果](evidence/retail/stage4a/cohort-results.json)。
+3. [Stage 3-d-4 封口报告](reports/alfworld_stage3d4_lora_anchor_ablation_results.md) 汇总 LoRA 匹配消融和 KV × LoRA 锚定总表，附 [训练与配对证据](evidence/alfworld/stage3d4_lora_anchor_ablation/)。
+4. [valid_unseen 盲测](reports/alfworld_valid_unseen_blind_results.md) 汇报总体、四族、行为指标及七项预设比较，附 [队列与配对汇总](evidence/alfworld/valid_unseen_blind_eval/)。
+5. [Stage 3-d-3](reports/alfworld_stage3d3_results.md) 记录自动放行、逐位回退和五组配对结果，附 [机器可读汇总](evidence/alfworld/stage3d3_m2_54step/)。
+6. [Stage 3-d-2](reports/alfworld_stage3d2_results.md) 记录自动门控结果及 Pooled-280 对照，附 [训练和配对汇总](evidence/alfworld/stage3d2_m2_gated_and_pooled/)。
+7. [Stage 3-d-1 消融](reports/alfworld_stage3d_anchor_ablation_results.md) 检验休眠锚点的独立贡献，包含 [训练摘要](evidence/alfworld/stage3d_anchor_ablation/training-summary.json) 和 [配对统计](evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)。
+8. [Stage 3-a](reports/alfworld_stage3a_results.md)、[Stage 3-b](reports/alfworld_stage3b_results.md)、[Stage 3-c](reports/alfworld_stage3c_results.md) 保留实验配方、配对统计和行为变化。机器可读汇总在 [evidence/alfworld](evidence/alfworld/)。
+9. [ALFWorld 执行方案](新主线执行方案_顶会锚点复现与休眠KV门控验证_2026-12-04.md) 和 [论文证据草稿](论文核心进展与证据源汇编_ICML2027_2026-12-04.md) 记录设计演变。阶段报告和接手文档反映较新的实际进度。
+10. [Retail 历史入口](README.retail-history.md) 串联 TRACE 风格的能力诊断、知识包、示范及软提示实验。[D2](reports/diag_d2_summary_2026-12-03.md) 和 [D5-v2 收口](reports/diag_d5_v2_first_checkpoint_results_2026-12-04.md) 记录转向 ALFWorld 前的主要证据。
+
 
 ## 本地入口
 

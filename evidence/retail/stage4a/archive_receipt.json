@@ -1,0 +1,11 @@
+{
+  "object": "oss://trace-example-bucket/visual-intelligence/example-namespace/trace-base/retail/stage4a_32b/archive/retail-stage4a-32b-20261205-193818.tar.gz",
+  "bytes": 25022858,
+  "sha256": "a21df668edab93997f65517cf229090f63a578b26d6c1dee6a968e6d30d0716d",
+  "file_count": 1595,
+  "oss_cli_roundtrip_verified": true,
+  "indexed_file_hashes_verified": 1594,
+  "credentials_weights_and_independent_test_excluded": true,
+  "object_is_example": true,
+  "private_archive_mapping": "Available only through the authorized project storage configuration"
+}
