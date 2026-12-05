@@ -2,7 +2,15 @@
 
 本项目研究如何让冻结的 Agent 基座从失败交互中学习局部修正，并通过函数级休眠锚定保留正常状态下的原有行为。ALFWorld 的 Qwen3-8B 阶段已正式封口；Retail 的 Qwen3-32B Stage 4-a 已完成裸基线与纠错池采集，本轮零训练。
 
-## 最新状态：Retail Stage 4-a（2026-12-05）
+## 最新状态：WebShop W1 预检归档（2026-12-05）
+
+**ALFWorld 阶段正式封口，Stage 3-d-4 为最终实验。Retail Stage 4-a 保持暂停。** WebShop W1 已新增原生环境适配、分区门控和回滚采集草稿，3 项契约测试及语法检查通过。
+
+真实环境预检因缺少 `onnxruntime` 中断，完整分区冻结与确定性重放尚未完成；GPU smoke、100 局 dev 裸基线、200 局 train 采集及 wake/dorm 池均未完成。本次发布为已有进展快照，**不启动下一轮实验或训练**。WebShop test 与 Retail 独立测试继续封存。
+
+[W1 进展报告](reports/webshop_stage1_baseline_and_pools.md) · [机器可读状态](evidence/webshop/stage1/progress.json) · [接手文档](docs/HANDOFF.md)
+
+## 已归档：Retail Stage 4-a（2026-12-05）
 
 **ALFWorld 阶段正式封口，Stage 3-d-4 为该阶段最终实验。** Retail Stage 4-a 已完成 Qwen3-32B 同源裸基线和数据池采集，本轮零训练。
 

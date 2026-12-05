@@ -1,0 +1,36 @@
+{
+  "stage": "WebShop W1 preparation snapshot",
+  "source_gitlab_commit": "a34d53ae4104b5858c6f24b84801272b1f89903b",
+  "source_commit_role": "archive of incomplete implementation, not a GPU run identity",
+  "public_repository": "https://github.com/wwwloewww/trace_base",
+  "source_files_sha256": {
+    "src/dormant_kv/webshop_env.py": "1abb311402ae85696052a80cffc198b9b9a545ee2c4a70c6054da05ada1c47b1",
+    "src/dormant_kv/webshop_rollout.py": "0ec44276c540bde3bf44d3383e33dd47e9f80ef680c4e63501ccad4052fa9008",
+    "scripts/prepare_webshop_stage1.py": "4c7bd47f837f4eebc7cdffe10a38c1901b6f6352b3949fdc8e938bef7a1e9ee9",
+    "tests/test_webshop_env.py": "9bb5f78ea36356e512d0f5596e68599914011a0847125995ea925882e16a9c68",
+    "thirdparty/webshop-requirements.txt": "cbd6611ea8d256a48136eb7921ef06d1877218cf19b0d4735a82374132db158f"
+  },
+  "public_files_sha256": {
+    "README.md": "fd89a015902b8decd22261430c5979291116483adf2b3cf78f6358a80353b811",
+    "docs/HANDOFF.md": "33653851a6dbc091758de8bfa22048b770271d7a254dba769c705c24c6992ef3",
+    "src/dormant_kv/webshop_env.py": "1abb311402ae85696052a80cffc198b9b9a545ee2c4a70c6054da05ada1c47b1",
+    "src/dormant_kv/webshop_rollout.py": "0ec44276c540bde3bf44d3383e33dd47e9f80ef680c4e63501ccad4052fa9008",
+    "scripts/prepare_webshop_stage1.py": "4c7bd47f837f4eebc7cdffe10a38c1901b6f6352b3949fdc8e938bef7a1e9ee9",
+    "tests/test_webshop_env.py": "9bb5f78ea36356e512d0f5596e68599914011a0847125995ea925882e16a9c68",
+    "thirdparty/webshop-requirements.txt": "cbd6611ea8d256a48136eb7921ef06d1877218cf19b0d4735a82374132db158f",
+    "reports/webshop_stage1_baseline_and_pools.md": "d60a28a08bd1e01d8204217701ec46d18e8e0d4be75cfd4e6a8e3943e306d486",
+    "evidence/webshop/stage1/progress.json": "6b0c681ee090289bf95ef31bc1804208c0587e3618ffe123fac22f3aca4c7d80",
+    "evidence/webshop/stage1/catalogue-assets.json": "db6f0a3c74d6c85600bc704699488f0087556b7c0608cf488da7166ff117d24c",
+    "evidence/webshop/stage1/test-seal-summary.json": "69a43a2df00ad8e74416d3953d9639c0e7f5d481163566446ccf1fe033892a46",
+    "evidence/webshop/stage1/local-checks.json": "1e75e658e94bc1679db849d785b49fff5f6dd412b201a254e9e213fb6939ed44"
+  },
+  "omitted": [
+    "sealed test ID lists",
+    "raw datasets",
+    "raw logs",
+    "weights",
+    "credentials",
+    "unrelated ALFWorld/Retail worktree edits"
+  ],
+  "experiment_status": "paused; no new experiment or training launched"
+}

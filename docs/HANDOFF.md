@@ -1,6 +1,14 @@
-> 当前状态（2026-12-05）：ALFWorld 阶段正式封口；Retail Stage 4-a 采集和归档完成，严格终局主池仅 10 条，未达 40 条门槛。暂停，不启动下一轮实验，Retail 独立测试继续封存。
+> 当前状态（2026-12-05）：ALFWorld 正式封口；Retail Stage 4-a 暂停；WebShop W1 仅完成部分实现与准备，原生预检未通过。按用户要求归档，不启动下一轮实验。
 
 # 实验接手说明
+
+## WebShop W1 接手入口
+
+W1 是从房间交互转向网页购物交互的环境、裸基线与反事实池准备阶段，尚未训练。已新增 `src/dormant_kv/webshop_env.py`、`webshop_rollout.py` 和 `scripts/prepare_webshop_stage1.py`。分区拒绝、思考剥离及动态动作解析的 3 项测试通过；真实原生预检在 PySerini 导入链因缺少 `onnxruntime` 停止。
+
+**当前没有 WebShop 成功率或冻结 wake/dorm 池。** test 500 个索引的封存摘要已记录，完整 train/dev/test 清单须待原生任务总数确定后冻结；不能把未完成的分区审计和重放验收记为通过。依赖清单仍不完整，代码是待验收草稿，不能直接批量提交。
+
+用户明确要求先归档、不启动下一轮。接手模型只读梳理即可；如后续获准推进，先补齐独立 Python 3.10 uv 子环境依赖并验收原生 Lucene 重放，再做 GPU smoke 和解码选择。完整步骤、上游差异及 W2 门控见 [W1 报告](../reports/webshop_stage1_baseline_and_pools.md)，机器状态见 [progress.json](../evidence/webshop/stage1/progress.json)。WebShop test 与 Retail 独立测试继续封存；已封口 ALFWorld/Retail 归档保持不变。
 
 ## Retail Stage 4-a 接手入口
 

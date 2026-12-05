@@ -1,0 +1,10 @@
+{
+  "status": "sealed",
+  "task_count": 500,
+  "ids_file_sha256": "07e893dba78044de2807110498155c0234ffa3a62d3439fa620afd4b10c5e46c",
+  "upstream_commit": "d76a45cdd834cc587f781aae4079d827fa5923fa",
+  "environment_seed": 1000,
+  "task_contents_published": false,
+  "task_sessions_opened": 0,
+  "full_partition_manifest_status": "not_created"
+}

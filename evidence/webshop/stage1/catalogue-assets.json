@@ -1,0 +1,24 @@
+{
+  "source": "https://hf-mirror.com/datasets/YWZBrandon/webshop-data",
+  "official_original": "https://github.com/princeton-nlp/WebShop/blob/master/setup.sh",
+  "files": [
+    {
+      "filename": "items_shuffle_1000.json",
+      "size": 4467013,
+      "sha256": "30a4765c3a327af72d9a9a95a6b2486d516f0fa1d3ecd83681901ce82a21b269",
+      "mirror_revision": "ce990fff5aee388db2706f07820c578ab68e0453"
+    },
+    {
+      "filename": "items_ins_v2_1000.json",
+      "size": 147099,
+      "sha256": "f88a36314a397b53b3d9c3fa5878e5f7b26d35019a51ec83fbedeca61a948f6f",
+      "mirror_revision": "ce990fff5aee388db2706f07820c578ab68e0453"
+    },
+    {
+      "filename": "items_human_ins.json",
+      "size": 5137548,
+      "sha256": "cf78667548a71786e1d9049c24b802e48e1084ad4bb021cae56ce1f6d96954a3",
+      "mirror_revision": "ce990fff5aee388db2706f07820c578ab68e0453"
+    }
+  ]
+}
