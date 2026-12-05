@@ -1,4 +1,4 @@
-> 当前状态（2026-12-05）：ALFWorld valid_unseen 已按用户授权完成一次性六组盲测。Retail 独立测试继续封存。最新结果见文末盲测账本。
+> 当前状态（2026-12-05）：Stage 3-d-4 双集 LoRA 锚定消融完成，ALFWorld 实验阶段正式封口。Retail 独立测试继续封存。
 
 # 实验接手说明
 
@@ -117,3 +117,18 @@ Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**�
 实现对应 GitLab 提交 `5cc50f9ad9125f2bd7e4078eaeb56241f8588f4f`。分区选择默认仍为 valid_seen，本轮显式传 valid_unseen。复算脚本为 `scripts/nebula/run_alfworld_unseen_blind.py` 与 `scripts/nebula/score_alfworld_unseen_blind.py`。
 
 [盲测报告](../reports/alfworld_valid_unseen_blind_results.md) · [配对汇总](../evidence/alfworld/valid_unseen_blind_eval/paired-summary.json)
+
+### Stage 3-d-4 LoRA 对称锚定消融与 ALFWorld 封口
+
+valid_seen 上，支持锚定提高成功率，差值 +44.57 pp，p=9.09495e-13。
+
+valid_unseen 上，支持锚定提高成功率，差值 +54.35 pp，p=1.77636e-15。
+
+- valid_seen，KV 无／有锚点 15/92 → 40/92，LoRA 无／有锚点 0/92 → 41/92。
+- valid_unseen，KV 无／有锚点 14/92 → 35/92，LoRA 无／有锚点 0/92 → 50/92。
+
+历史 EMA 组与本轮冻结教师组的暴露和调度仍不同，教师切换的独立贡献尚未完全隔离。ALFWorld 阶段正式封口。
+
+实现对应 GitLab 提交 `d24b5d5feb1834babc561ae682382dad653a0452`。入口为 `scripts/nebula/run_alfworld_stage3d4.py` 与 `scripts/nebula/score_alfworld_stage3d4.py`。
+
+[封口报告](../reports/alfworld_stage3d4_lora_anchor_ablation_results.md) · [训练汇总](../evidence/alfworld/stage3d4_lora_anchor_ablation/training-summary.json) · [配对统计](../evidence/alfworld/stage3d4_lora_anchor_ablation/paired-summary.json)
