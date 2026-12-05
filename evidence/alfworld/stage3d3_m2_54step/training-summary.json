@@ -1,0 +1,142 @@
+{
+  "m2": {
+    "eligible": true,
+    "gate_checks": {
+      "legality": true,
+      "wake_kl": true,
+      "dorm_kl": true,
+      "gradient": true,
+      "empty": true
+    },
+    "scores": {
+      "samples": 432,
+      "legal": 392,
+      "legal_rate": 0.9074074074074074,
+      "last_four_wake_kl": 0.19218016415834427,
+      "last_four_dorm_kl": 0.056351407431066036,
+      "peak_gradient": 1.3843529224395752,
+      "empty_completions": 0,
+      "samples_by_stream": {
+        "round2": 108,
+        "replay": 108,
+        "dorm": 216
+      },
+      "verbs": {
+        "go": 188,
+        "open": 23,
+        "examine": 29,
+        "take": 39,
+        "put": 31,
+        "inventory": 15,
+        "heat": 27,
+        "look": 20,
+        "close": 13,
+        "clean": 21,
+        "cool": 22,
+        "microphone": 1,
+        "and": 1,
+        "(none)": 2
+      }
+    },
+    "config": {
+      "ema_alpha": 0.0,
+      "loss": "forward_kl",
+      "skip_tokens": 0,
+      "cold_start_valid": null,
+      "cold_start_draws": 0,
+      "world_size": 8,
+      "learning_rate": 0.00075,
+      "epochs": 1,
+      "seed": 17,
+      "mode": "no-think",
+      "examples": 98,
+      "updates": 54,
+      "carrier": "kv-residual",
+      "family": null,
+      "slots": 32,
+      "lambda_dorm": 0,
+      "layers": 36,
+      "teacher": "frozen_bare",
+      "warmup_steps": 4,
+      "min_lr_ratio": 0.1,
+      "checkpoint_steps": [
+        49,
+        54
+      ],
+      "input_sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+      "parent_kv_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "initial_cache_exact_parent": true,
+      "prefix_init_shape": [
+        36,
+        8,
+        32,
+        128
+      ],
+      "trainable_parameters": 2359296,
+      "steps_per_epoch": 54,
+      "gradient_clip": 1.0,
+      "anchor_examples": 182,
+      "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+      "wake_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dorm_ranks": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "replay_examples": 182,
+      "replay_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+      "round2_ranks": [
+        0,
+        1
+      ],
+      "replay_ranks": [
+        2,
+        3
+      ]
+    },
+    "checkpoints": {
+      "49": {
+        "sha256": "44f74c5b795bcafcdcd025d51162795eda164c711f353c607dc5e202eaa82e02",
+        "size": 4718760,
+        "rollback": {
+          "bitwise_verified": true,
+          "exception_elements": {
+            "keys": 0,
+            "values": 0
+          },
+          "rollback_sha256": "a204c1335587ab9b8d2349b5fe66766a661f46fd062109d9120a0dd07ac7e8e9",
+          "restored_file_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+          "parent_tensor_sha256": "394179a55584b48adea0e67bc20ef34191fd55dc608fe22e776b964865338e05"
+        }
+      },
+      "54": {
+        "sha256": "3c6155aa817fcd065655a86be547ee78f55659c94222f184eb59ddda3d60203b",
+        "size": 4718760,
+        "rollback": {
+          "bitwise_verified": true,
+          "exception_elements": {
+            "keys": 0,
+            "values": 0
+          },
+          "rollback_sha256": "61807aec3eb5ae9ec8b311897449f8a1a4cef539c287524b8ff10f9a031c8f27",
+          "restored_file_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+          "parent_tensor_sha256": "394179a55584b48adea0e67bc20ef34191fd55dc608fe22e776b964865338e05"
+        }
+      }
+    },
+    "schedule_verified": true,
+    "runtime": "2.10.0+rocm7.2.0.gitb6ee5fde 7.2.26015 5.2.0",
+    "round2_coverage": {
+      "draws": 108,
+      "unique_rows": 98,
+      "first_epoch_complete_step": 49,
+      "last_four_from_second_epoch": true
+    }
+  }
+}

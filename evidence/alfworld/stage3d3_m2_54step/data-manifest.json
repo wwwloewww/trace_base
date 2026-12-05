@@ -1,0 +1,24 @@
+{
+  "round1_sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+  "round2_sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+  "anchor_sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+  "parent_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+  "updates": 54,
+  "peak_lr": 0.00075,
+  "save_steps": [
+    49,
+    54
+  ],
+  "draws": {
+    "round2": 108,
+    "replay": 108,
+    "dorm": 216
+  },
+  "gates": {
+    "legal_rate_min": 0.9,
+    "wake_kl_max_exclusive": 0.25,
+    "dorm_kl_max_exclusive": 0.15,
+    "gradient_max_exclusive": 20,
+    "empty_completions": 0
+  }
+}

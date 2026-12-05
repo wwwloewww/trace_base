@@ -56,11 +56,25 @@ M² 组只将原二阶残差学习率从 1e-3 下调到 5e-4。合法动作 260/
 
 Pooled-280 的合法动作率为 93.75%，末四步唤醒／休眠 KL 为 0.10637／0.06806，梯度峰值 2.61845，空生成 0，五项门槛全部通过。Step 82 经同批 92 局开发评测成功 **35/92**，分族为 Clean 14/27、Heat 8/16、Cool 4/25、PickTwo 9/24。相对裸学生 22 胜、0 负、70 平，+23.91 pp，95% CI [+15.22, +32.61] pp，p=4.77×10⁻⁷。相对 M¹ 为 6 胜、11 负、75 平，−5.43 pp，95% CI [−14.13, +3.26] pp，p=0.3323。非显著差异尚不足以确认等效。
 
-本轮未取得自动放行的 M²，自迭代相对单轮合并数据的增量优势仍缺少合格检查点的配对证据。实验停止在 Stage 3-d-2，独立测试继续封存。
+本轮未取得自动放行的 M²，自迭代相对单轮合并数据的增量优势仍缺少合格检查点的配对证据。Stage 3-d-2 按门槛收口，后续 Stage 3-d-3 的执行与结果见下文。
 
 实现对应 GitLab 提交 `b4a8272644c2d2db45ac6a6108da86031f25944a`。入口为 `scripts/nebula/run_alfworld_stage3d2.py`、`scripts/nebula/score_alfworld_stage3d2.py` 与 `scripts/restore_alfworld_kv.py`，复算需要历史冻结运行包和相应授权资产。
 
 [阶段报告](../reports/alfworld_stage3d2_results.md) · [数据清单](../evidence/alfworld/stage3d2_m2_gated_and_pooled/data-manifest.json) · [训练汇总](../evidence/alfworld/stage3d2_m2_gated_and_pooled/training-summary.json) · [配对统计](../evidence/alfworld/stage3d2_m2_gated_and_pooled/paired-summary.json)
+
+### Stage 3-d-3 54 步 M² 自动门控与自迭代检验
+
+本轮只新增一组训练，复用 Stage 3-c 的冻结 M¹、二阶 98 条修正、182 条回放与 182 条休眠锚点。每步仍为 2+2+4，训练 54 步，峰值学习率 7.5e-4，保存 Step 49 和 Step 54。实际日志验证第 49 步完整覆盖 98 条二阶样本，末四步二阶样本均来自第二轮。
+
+**五项自动门槛全部通过。** 合法动作 392/432（90.74%），末四步唤醒／休眠 KL 为 0.19218／0.05635，裁剪前梯度峰值 1.38435，空生成 0。两个保存点均逐位恢复 M¹，例外修补元素为 0，恢复文件 SHA-256 与 M¹ 相同。
+
+Step 54 在同批 92 局 valid_seen 开发评测中成功 **49/92（53.26%）**。Clean 21/27，Heat 8/16，Cool 8/25，PickTwo 12/24。相对 M¹ 为 11 胜、2 负、79 平，+9.78 pp，95% CI [+2.17, +17.39] pp，精确 McNemar p=0.02246。相对 Pooled-280 为 17 胜、3 负、72 平，+15.22 pp，95% CI [+6.52, +25.00] pp，p=0.00258。相对 LoRA 为 +8.70 pp，p=0.07681，相对历史人工放行 M² 为 +2.17 pp，p=0.72656。
+
+开发合法动作率 98.42%，go 占比 82.06%，同一 go 连发至少三次为 3 局，往返循环为 23 局。本轮取得了自动放行且可回退的二阶模块，观察到高于 M¹ 和 Pooled-280 的开发成功率。两轮累计 100 步与 400 次触发暴露，Pooled-280 为 82 步与 328 次触发暴露，性能差异仍包含预算差异。五组比较的 p 值按单项报告，尚未作多重比较校正。历史 KL 尖峰的具体成因仍缺少独立控制实验。
+
+实现对应 GitLab 提交 `ec0e58e26abb20cf2599d7376847ebfa3d072935`，入口为 `scripts/nebula/run_alfworld_stage3d3.py` 和 `scripts/nebula/score_alfworld_stage3d3.py`。本轮产物位于独立目录，旧归档继续复用。当前停在 Stage 3-d-3，独立测试继续封存。
+
+[阶段报告](../reports/alfworld_stage3d3_results.md) · [冻结资产清单](../evidence/alfworld/stage3d3_m2_54step/data-manifest.json) · [训练汇总](../evidence/alfworld/stage3d3_m2_54step/training-summary.json) · [配对统计](../evidence/alfworld/stage3d3_m2_54step/paired-summary.json)
 
 ## 代码与证据入口
 
