@@ -1,4 +1,4 @@
-"""Frozen Qwen3 backbone with explicit rank-16 LoRA reference adapters."""
+"""Frozen Qwen3/Llama/Qwen2 backbones with explicit LoRA adapters."""
 import math
 import torch
 from torch import nn
@@ -28,8 +28,8 @@ class FrozenLoRA(nn.Module):
 
     def __init__(self, backbone, rank=16, alpha=32, *, seed=17):
         super().__init__()
-        if backbone.config.model_type != 'qwen3' or rank < 1 or alpha <= 0:
-            raise ValueError('valid Qwen3 LoRA configuration required')
+        if backbone.config.model_type not in {'qwen3', 'llama', 'qwen2'} or rank < 1 or alpha <= 0:
+            raise ValueError('valid Qwen3, Llama or Qwen2 LoRA configuration required')
         self.backbone = backbone
         backbone.requires_grad_(False)
         self.checkpoint_training = False

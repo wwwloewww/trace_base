@@ -49,7 +49,7 @@ def prepare(folder,name,*,preflight=False,eval_items=None,gpus=None,checkpoint=N
     for f in core:
         dest=bundle/f;dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(subprocess.check_output(['git','show','9b0cafc80adc205ffc931bcc0ece55df23f19879:'+f],cwd=ROOT))
-    for f in ['webshop_training.py','train_webshop.py']+(['webshop_w2_eval.py'] if eval_items else []):
+    for f in ['webshop_training.py','train_webshop.py','generation.py']+(['webshop_w2_eval.py'] if eval_items else []):
         shutil.copy2(ROOT/'src/dormant_kv'/f,bundle/'src/dormant_kv'/f)
     (bundle/'manifests').mkdir();shutil.copy2(ROOT/'manifests/webshop_stage1.json',bundle/'manifests/webshop_stage1.json')
     for kind in ('wake','dorm'):shutil.copy2(ROOT/'runs/webshop/stage1_ext_collect/frozen-pools'/f'{kind}.jsonl',bundle/f'{kind}.jsonl')

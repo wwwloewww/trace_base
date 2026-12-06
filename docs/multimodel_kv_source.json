@@ -1,0 +1,35 @@
+{
+  "source_gitlab_commit": "82767d18ac26f69541220f0166356b61ccdf691e",
+  "stage": "multimodel KV and shared generation code base",
+  "families": [
+    "qwen3",
+    "llama",
+    "qwen2"
+  ],
+  "local_required_tests": 95,
+  "clean_commit_snapshot_tests": 93,
+  "legacy_compatibility_tests": 21,
+  "scope": "code and local CPU tests only",
+  "training_started": false,
+  "historical_evidence_reports_modified": false,
+  "sealed_manifests_accessed": false,
+  "existing_user_changes_included": false,
+  "public_source_sha256": {
+    "docs/multimodel_kv_base.md": "9a6828f38c812c824049e4974f38be2ab65b3eb1c15772b9817df1743e611a79",
+    "pyproject.toml": "0d3f9919df4e8dbc45b6a3d9402447d7173df104b3cced9d518af893860c0689",
+    "scripts/nebula/prepare_webshop_job.py": "95afb031af7fa8563eb1da02148ecb06561b45280749a2aa56ed892d27568fd4",
+    "scripts/nebula/prepare_webshop_w2.py": "02639f3ab46d79291bdf888ea4a0821fc3663aa2a367e057e9310b06f4f8e43b",
+    "src/dormant_kv/baseline.py": "3120ca35cff5b842c1c712ae63748ced46d6be616451d51151e6b01362dc1d55",
+    "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+    "src/dormant_kv/residual_kv.py": "6ea70cfd37c4f9ac9d9a71a74df8143b006e4ef4611835ffd0ed5fc0c8e59741",
+    "src/dormant_kv/webshop_rollout.py": "3f6b21d636ec31849cf9762d3ebed67683cee2b2e9a08a712eb525cdc30e558e",
+    "src/dormant_kv/webshop_training.py": "be942e80b974f849b2d21e5602015813acbbe45f1b90376eafde8c9b142d2677",
+    "src/trace_base/kv_prefix.py": "74a78f80757bec48f911f3554bc8ff8d4c0d1b52858c0677fffd8c8afcb62ee2",
+    "src/trace_base/lora.py": "2e07f3e70b7986792e5edd4deef2beee5821f78523fbd6dd651deeab53ae924b",
+    "tests/test_multimodel_kv_prefix.py": "7999c735956c8914a9f63b831510db4d4308d597a45beec7dddb726a709d039b",
+    "uv.lock": "864fa95bf543e1b308539fc0290b68a4d3f4fddf20dba07ddc889b022cf98c32",
+    "README.md": "855712508acd8384f07d7f0d4fe673f95c35b09fd25a89932ddc497de1f042a2",
+    "docs/HANDOFF.md": "1bd813d81f06b1dba0d310520c1c8a4c80e440380ac7dacd3fbbfb3140e052f5"
+  },
+  "github_snapshot_required_tests": 95
+}

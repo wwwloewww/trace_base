@@ -25,7 +25,7 @@ def bucket():
     c=configparser.ConfigParser();c.read(Path.home()/'.ossutilconfig');a=c['Credentials']
     session=oss2.Session();session.session.trust_env=False
     return oss2.Bucket(oss2.Auth(a['accesskeyid'],a['accesskeysecret']),
-        'https://oss-cn-zhangjiakou.aliyuncs.com','your-project-bucket',session=session,connect_timeout=180)
+        'https://oss.example.invalid','example-bucket',session=session,connect_timeout=180)
 
 def stage_asset(b,path,name):
     digest=sha(path);key=PREFIX+'assets/'+digest+'/'+name
@@ -54,7 +54,7 @@ def main():
     assert json.loads((ROOT/'evidence/webshop/stage1/environment-preflight.json').read_text())['native_replay_passed']
     a.folder.mkdir(parents=True,exist_ok=False);bundle=a.folder/'bundle';bundle.mkdir(mode=0o700)
     files=['src/dormant_kv/'+x for x in ['__init__.py','baseline.py','alfworld_env.py','counterfactual.py',
-        'webshop_env.py','webshop_rollout.py','webshop_prompts.py','webshop_worker.py']]
+        'webshop_env.py','webshop_rollout.py','webshop_prompts.py','webshop_worker.py','generation.py']]
     files+=['src/trace_base/__init__.py','src/trace_base/rocm_sdpa.py','thirdparty/webshop-linux-requirements.txt']
     for name in files:
         dest=bundle/name;dest.parent.mkdir(parents=True,exist_ok=True)

@@ -4,12 +4,12 @@ import json
 import math
 import random
 import time
-from contextlib import contextmanager
 from pathlib import Path
 import torch
 from torch.nn import functional as F
 from .webshop_rollout import WebShopPolicy
 from .webshop_env import WebShopState,legal_action,parse_action
+from .generation import generation_inputs,inference_checkpointing_disabled,generate_with_cache
 
 NEUTRAL_PROMPT=("<|im_start|>user\n"
     "Assist with the WebShop shopping task. Use page observations and available actions. "
@@ -31,25 +31,6 @@ def draw_seed(step,rank):return 17+step*8+rank
 def learning_rate_ratio(step):
     if step<=4:return step/4
     return .1+.9*.5*(1+math.cos(math.pi*(step-4)/43))
-
-def generation_inputs(policy,ids):
-    prepared,_=policy.prepare_turn(ids)
-    # HF does not advance caller-supplied position_ids during generation.
-    # Let it recompute them from the growing mask, which includes the KV slots.
-    prepared.pop('position_ids',None)
-    return prepared
-
-@contextmanager
-def inference_checkpointing_disabled(model):
-    # Native HF checkpoint layers otherwise drop past_key_values even inside
-    # inference_mode when LoRA has left those layers in training mode.
-    states=[(module,module.gradient_checkpointing) for module in model.modules()
-        if hasattr(module,'gradient_checkpointing')]
-    try:
-        for module,_ in states:module.gradient_checkpointing=False
-        yield
-    finally:
-        for module,value in states:module.gradient_checkpointing=value
 
 def load_pools(folder,gate):
     expected={'wake':'101b3cc78c9ec22981ca57e04efb2928645e5d0d8c46e70e51f280f7a357d680',
@@ -77,9 +58,9 @@ class TrainingPolicy(WebShopPolicy):
         options={'max_new_tokens':1024 if training_sample else 96,'do_sample':training_sample}
         if training_sample:options.update(temperature=1.,top_p=1.,top_k=0)
         from torch.nn.attention import sdpa_kernel,SDPBackend
-        with torch.random.fork_rng(devices=[torch.cuda.current_device()]),torch.inference_mode(),sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION),inference_checkpointing_disabled(self.model):
+        with torch.random.fork_rng(devices=[torch.cuda.current_device()]),torch.inference_mode(),sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
             torch.manual_seed(seed);prepared=generation_inputs(self,ids)
-            output=self.model.generate(**prepared,**options)
+            output=generate_with_cache(self.model,**prepared,**options)
         tokens=output[0,ids.input_ids.shape[-1]:].tolist()
         return {'text':self.tokenizer.decode(tokens,skip_special_tokens=False),'token_ids':tokens,
             'visible_empty':not self.tokenizer.decode(tokens,skip_special_tokens=True).strip(),

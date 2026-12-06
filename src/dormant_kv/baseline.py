@@ -8,6 +8,7 @@ import random
 from time import monotonic
 
 from .alfworld_env import Episode, Game, State, list_games, parse_action, tagged_action
+from .generation import prepare_generation_inputs, policy_generation_inputs, generate_with_cache
 
 
 def make_prompt(goal: str, state: State, history: list[tuple[State, str]]) -> str:
@@ -80,13 +81,7 @@ class QwenPolicy:
         ).to("cuda")
 
     def prepare_turn(self, ids):
-        if self.prefix is None:
-            return ids, {}
-        prepared = self.prefix.prepare_generation(ids.input_ids, ids.attention_mask)
-        offset = self.prefix.generation_prefix_length
-        prepared["cache_position"] = self.torch.arange(
-            offset, offset + ids.input_ids.shape[1], device=ids.input_ids.device)
-        return prepared, {}
+        return prepare_generation_inputs(ids.input_ids, ids.attention_mask, prefix=self.prefix), {}
 
     def generate(self, prompt: str, thinking: bool, seed: int, *, training_sample: bool = False,
                  rollout_sample: bool = False) -> dict:
@@ -106,8 +101,8 @@ class QwenPolicy:
         start = monotonic()
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]), torch.inference_mode():
             torch.manual_seed(seed)
-            prepared, metadata = self.prepare_turn(ids)
-            output = self.model.generate(**prepared, **decoding)
+            prepared, metadata = policy_generation_inputs(self, ids)
+            output = generate_with_cache(self.model, **prepared, **decoding)
         generated = output[0, ids.input_ids.shape[-1]:].tolist()
         text = self.tokenizer.decode(generated, skip_special_tokens=False)
         return {
@@ -187,6 +182,7 @@ def select_pilot(games: list[Game], per_family: int, seed: int) -> list[Game]:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--split", choices=("valid_seen", "valid_unseen"), default="valid_seen")
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--per-family", type=int, default=2, help="0 uses the complete split")
@@ -204,7 +200,7 @@ def main():
     if args.per_family < 0 or args.max_think_tokens < 1 or not 0 <= args.shard < args.shards:
         parser.error("Invalid pilot or shard selection")
 
-    cohort = list_games(args.data_dir, "valid_seen")
+    cohort = list_games(args.data_dir, args.split)
     if args.families:
         cohort = [game for game in cohort if game.family in args.families]
     games = select_pilot(cohort, args.per_family, args.seed)

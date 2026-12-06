@@ -33,7 +33,7 @@ class CheckpointDecoder(nn.Module):
     def __init__(self, layer):
         super().__init__()
         self.layer = layer
-        self.attention_type = layer.attention_type
+        self.attention_type = getattr(layer, 'attention_type', 'full_attention')
         self.enabled = False
 
     def forward(self, hidden_states, **kwargs):
@@ -50,9 +50,10 @@ class KVPrefix(nn.Module):
 
     def __init__(self, backbone, slots):
         super().__init__()
-        if backbone.config.model_type != 'qwen3' or slots < 1:
-            raise ValueError('positive Qwen3 KV prefix required')
-        if any(t != 'full_attention' for t in backbone.config.layer_types):
+        if backbone.config.model_type not in {'qwen3', 'llama', 'qwen2'} or slots < 1:
+            raise ValueError('positive Qwen3, Llama or Qwen2 KV prefix required')
+        layer_types = getattr(backbone.config, 'layer_types', None)
+        if layer_types and any(t != 'full_attention' for t in layer_types):
             raise ValueError('sliding attention prefix not implemented')
         self.backbone = backbone
         backbone.requires_grad_(False)

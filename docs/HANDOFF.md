@@ -1,6 +1,12 @@
-> 当前状态（2026-12-06）：WebShop W2-b已完成，三组47步训练及300条dev配对评测归档，当前暂停；测试不开放，不自动启动下一阶段。
+> 当前状态（2026-12-06）：多模型KV/生成公共底座代码升级完成并通过本地测试；四条后续实验线尚未启动。W2-b实验保持完成后暂停，封存测试不开放。
 
 # 实验接手说明
+
+## 多模型公共底座接手入口
+
+已支持qwen3 / llama / qwen2配置对应的Qwen3、Llama-3.1、Qwen2.5；Residual KV父缓存slot数从张量推断，默认中性前缀仍32槽。`neutral_prompt_ids`支持alfworld / webshop / bfcl / scienceworld，按实际tokenizer构造完整chat并严格检查长度。
+
+后续代码通过`dormant_kv.generation.prepare_generation_inputs`与`generate_with_cache`生成，统一处理位置推进、虚拟缓存偏移和checkpoint状态恢复。旧训练调用接口保持不变。使用示例与本地验收记录见[多模型底座说明](multimodel_kv_base.md)。本次工程结果不代表任何新实验效果；既有evidence/reports和封存数据不修改。
 
 ## WebShop W2-b 接手入口
 

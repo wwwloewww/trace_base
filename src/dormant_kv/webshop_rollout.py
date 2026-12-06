@@ -12,6 +12,7 @@ from .baseline import QwenPolicy
 from .counterfactual import Branch,REFLECTION
 from .webshop_env import WebShopEpisode,WebShopState,canonical,parse_action,legal_action,action_type
 from .webshop_prompts import WEBSHOP_TEMPLATE, WEBSHOP_TEMPLATE_NO_HIS
+from .generation import generation_inputs,generate_with_cache
 
 def make_prompt(goal,state,history,*,thinking=False):
     recent=history[-2:]
@@ -43,7 +44,7 @@ class WebShopPolicy(QwenPolicy):
         from torch.nn.attention import sdpa_kernel,SDPBackend
         start=time.monotonic();torch.cuda.reset_peak_memory_stats()
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]),torch.inference_mode(),sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
-            torch.manual_seed(seed);output=self.model.generate(**ids,**kwargs)
+            torch.manual_seed(seed);output=generate_with_cache(self.model,**generation_inputs(self,ids),**kwargs)
         tokens=output[0,ids.input_ids.shape[-1]:].tolist()
         return {'text':self.tokenizer.decode(tokens,skip_special_tokens=False),'token_ids':tokens,
             'token_count':len(tokens),'truncated':len(tokens)==limit,'seconds':time.monotonic()-start,

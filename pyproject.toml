@@ -5,6 +5,9 @@ description = "Capability diagnosis and frozen-student soft-prompt distillation"
 requires-python = ">=3.12,<3.13"
 dependencies = ["pydantic>=2.12,<3"]
 
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
 [project.optional-dependencies]
 benchmark = ["tau2"]
 training = ["torch>=2.6,<2.7", "transformers>=4.51,<4.58", "safetensors>=0.5,<1"]
