@@ -1,5 +1,5 @@
 {
-  "gitlab_code_commit": "38712da5cfc6c470da775a9c85fd93f3620d4dcf",
+  "gitlab_code_commit": "2945cf7cc411ccf8f3a9385a62041b357fc29ca8",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
   "status": "IN_PROGRESS",
@@ -59,9 +59,9 @@
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
     "README.md": "b288adb5393544ec06cc0eb6e2c4b338df5b2983b1695ed4730d0fe153be587e",
-    "docs/HANDOFF.md": "86ef8424d5739c10cc26dcec3802c75fff1e30eda93554ad4d8dd5f56d2a21b6",
+    "docs/HANDOFF.md": "e8415acc3e1d8eccc87d002a2ef8ffeac0886ae2f9e2385609dbbaf640a2effd",
     "docs/cross_model_reproduction.md": "7965228c0f465565e125ee18a1c46f1ac1e91dc654b3e9c75df5d6a7780e0d7a",
-    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "4ed0cd98f82d2655ee0990dea11f5489da876b4a90a1f5ba9981d5f21199c5b0",
+    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "5ab02d467f5ca7dc434914c12008dfd384c014c381953f73a1c4677f00bd0687",
     "scripts/cuda_closure_control.py": "9c112a6ffdf5b7ba88970adfffc894d2b43cdaddb3d3fbb897032ccaa30adaa1",
     "scripts/archive_cross_model.py": "09cab6cbafcf5acf4119da6234e5539f3d576a1c111fcd7b8533285febc5611f",
     "scripts/build_cross_model_pools.py": "6f23880ef99b97e6f2cfc9e8162ed2d405519086ae9702c487f7c1b65dc1c97d",
@@ -107,7 +107,7 @@
     "evidence/alfworld/cross_model/A-r1-max512.json": "6a34c1815397358b2973caa935a590421daf7b6c75de6c21eace35fdea821499",
     "evidence/alfworld/cross_model/A-r1-expansion-protocol.json": "88c9e49369911780d9b09773f83a648e4b9a7f4eaf5b1d45d70359a58a3d15fc",
     "evidence/alfworld/cross_model/A-r1-extension-progress.json": "25b78d28e1ced0b150a55957b502454afa2be4414661549f204c1f69360823a9",
-    "evidence/alfworld/cross_model/dispatch-latency.json": "7f676e9577f9158bb663811ab64d56951f8cc7eab50426c9096457a27ebf61c5",
-    "evidence/alfworld/cross_model/execution-progress.json": "aa7408554626876bad609eeeb62d1c671027e28133162317c9cbc5dd4d27e538"
+    "evidence/alfworld/cross_model/dispatch-latency.json": "6f841024ca1a9bf3394a9b38741a0427a514d5c62292f58e8cab0a4f74e39ebf",
+    "evidence/alfworld/cross_model/execution-progress.json": "7892e5afeaaeacc8bbc612668c10ac629e2dd8917cd9a8d3d9baa50a44de8102"
   }
 }

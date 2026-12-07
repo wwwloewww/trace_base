@@ -1,5 +1,5 @@
 {
-  "status": "baseline measured; optimized deployment pending",
+  "status": "deployed and measured on all three existing A slots",
   "observed_at_epoch": 1796657841.175169,
   "method": "completed worker result.time to next local published.json mtime; includes archive/readback and dispatch wait",
   "baseline": [
@@ -92,5 +92,70 @@
   "human_check_interval_minutes": 10,
   "optimized_dispatch_poll_seconds": 5,
   "fresh_heartbeat_and_no_pending_command_required": true,
-  "after_deploy": null
+  "after_deploy": {
+    "observed_at_epoch": 1796658630.038601,
+    "deployed_at_epoch": 1796657887.318594,
+    "remote_models_or_GPU_jobs_restarted": false,
+    "measurements": [
+      {
+        "slot": 1,
+        "pairs": 10,
+        "worker_end_to_next_dispatch_seconds": [
+          8.08539605140686,
+          7.024508476257324,
+          8.475140571594238,
+          2.4453651905059814,
+          4.289893627166748,
+          7.448682069778442,
+          5.731287240982056,
+          4.533664703369141,
+          5.51093602180481,
+          3.188378095626831
+        ],
+        "median_seconds": 5.621111631393433,
+        "max_seconds": 8.475140571594238
+      },
+      {
+        "slot": 2,
+        "pairs": 13,
+        "worker_end_to_next_dispatch_seconds": [
+          9.325774908065796,
+          4.024812698364258,
+          5.740926742553711,
+          5.450525283813477,
+          8.294852256774902,
+          5.415789604187012,
+          4.478138446807861,
+          6.004775285720825,
+          8.70092487335205,
+          7.702135801315308,
+          4.895798683166504,
+          7.447380065917969,
+          6.803220748901367
+        ],
+        "median_seconds": 6.004775285720825,
+        "max_seconds": 9.325774908065796
+      },
+      {
+        "slot": 5,
+        "pairs": 12,
+        "worker_end_to_next_dispatch_seconds": [
+          3.164660692214966,
+          8.040117263793945,
+          8.621136665344238,
+          7.939459800720215,
+          4.4853904247283936,
+          4.272586345672607,
+          7.060960054397583,
+          4.776166200637817,
+          8.503521919250488,
+          3.872373104095459,
+          3.7950446605682373,
+          9.182646751403809
+        ],
+        "median_seconds": 5.9185631275177,
+        "max_seconds": 9.182646751403809
+      }
+    ]
+  }
 }

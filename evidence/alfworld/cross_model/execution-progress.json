@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796657820.879665,
+    "time": 1796658628.422985,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,7 +10,7 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796657791.981727,
+    "time": 1796658587.311109,
     "phases": {
       "A": "extended_R1_collection",
       "B": "initial_collection"
@@ -50,14 +50,14 @@
   "A-r1-extension-status.json": {
     "model": "A",
     "phase": "collecting",
-    "completed_train_games": 624,
-    "verified_unique_flips": 52,
+    "completed_train_games": 661,
+    "verified_unique_flips": 54,
     "all_available_R1_games": 2199,
     "all_available_R1_exhausted": false,
     "R2_reserved_count": 256,
     "target_flips": 160,
     "fallback_minimum_only_after_exhaustion": 100,
-    "time": 1796657829.4310231,
+    "time": 1796658633.753846,
     "new_GPU_submissions": 0
   },
   "publication_status": "IN_PROGRESS",
