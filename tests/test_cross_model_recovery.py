@@ -32,4 +32,24 @@ class RecoveryTests(unittest.TestCase):
             p=Path(directory);write(p/'retrieval.json',{'exit_code':1,'full_oss_readback_verified':True})
             with self.assertRaises(RuntimeError):logical_done(p)
 
+    def test_nested_repartition_resolves_unassigned_jobs_without_rewriting_failures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);parent=root/'original';child=root/'partial'
+            for folder,sha,code,ids,completed in [(parent,'p',1,['a','b','c'],'a'),(child,'c',-15,['b','c'],'b')]:
+                write(folder/'retrieval.json',{'exit_code':code,'full_oss_readback_verified':True,'archive_sha256':sha})
+                write(folder/'plan.json',{'spec':{'items':ids}});write(folder/'retrieved/output/game.json',{'task_id':completed})
+            write(parent/'partial-recovery.json',{'failure_class':'temporary_disk_quota','original_archive_sha256':'p','recovery_folders':['partial']})
+            write(child/'partial-recovery.json',{'failure_class':'planned_repartition','original_archive_sha256':'c','recovery_jobs':['cross-b-collect-r1a-dyn-c-v1']})
+            self.assertFalse(logical_done(parent))
+            grand=root/'slot05-cross-b-collect-r1a-dyn-c-v1';write(grand/'plan.json',{'spec':{'items':['c']}})
+            self.assertFalse(logical_done(parent));write(grand/'retrieval.json',{'exit_code':0,'full_oss_readback_verified':True});write(grand/'retrieved/output/game.json',{'task_id':'c'})
+            self.assertTrue(logical_done(parent));self.assertEqual(len(logical_files(parent)),3)
+            self.assertEqual(json.loads((child/'retrieval.json').read_text())['exit_code'],-15)
+
+    def test_planned_handover_waits_for_its_explicit_repartition_registration(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);write(p/'retrieval.json',{'exit_code':-15,'full_oss_readback_verified':True})
+            write(p/'retrieved/output/yielded-for-repartition.json',{'failure_class':'planned_repartition'})
+            self.assertFalse(logical_done(p))
+
 if __name__=='__main__':unittest.main()

@@ -10,7 +10,9 @@
 
 最新采集里程碑：A首批256/256已完成并全量OSS回读，严格去重翻盘状态为26；因低于预设160条，已在slot01/02/05按86/85/85追加固定下256个游戏，总上限512不变。证据在`evidence/alfworld/cross_model/A-r1-initial256.json`。B仍在首批采集；slot04保留6个已完成游戏后，临时盘故障恢复仅继续缺失122个，预检与恢复启动退出0。不能把部分游戏数当作完整256队列，也不能提前降低训练池门槛。
 
-运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过14项CPU协议/统计/恢复/派发检查，尚待实际GPU训练与最终评测验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
+动态采集交接代码已准备，尚未执行：B的剩余任务可在已有五卡上逐游戏排队，当前游戏结束后保留所有完整结果，只重载本轮两张B actor/client，旧服务及平台任务不动。脚本`cross_model_yield_after_game.py`默认需先用`--dry-run`核实目标；交接后再启用`run_cross_model_dynamic_collection.py`。动态队列保持原256→条件512、全部任务局部种子及回滚配置。一个模型池不足时只记`needs_protocol_decision`，另一模型继续；不把缺数据报告为实验完成。嵌套覆盖、共享槽位、统计与固定训练协议共18项本地检查通过。
+
+运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过18项CPU协议/统计/恢复/派发检查，尚待实际GPU训练与最终评测验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
 
 R1采集的slot02在54/128任务后触发本地64GiB盘配额。临时动态库被ctypes映射后，即使文件名已删仍占空间；Jindo上也不能提前删除映射库（已实测清理ENOTEMPTY和退出SIGBUS）。修复为`cross_model_temp.py`给每个本轮actor分配独立Jindo PID目录，映射库保留至进程结束。纯基础设施三库冒烟完整退出0，本轮A actor重载并通过原预检后，将缺失74条分为37+37在slot02/05恢复。历史模型服务、缓存、平台占卡任务未变，原失败回执不改写。`partial-recovery.json`表达逻辑完成来源；训练池只采纳完整保存的任务，严格排除重复ID，零数据基础设施失败不计为模型失败。恢复助手仅处理已核实的临时存储故障，不新增GPU、不改变采集边界、不给失败模型补成功标签。恢复尚在进行。
 

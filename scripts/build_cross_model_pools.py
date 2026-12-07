@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from cross_model_control import RUN,asset
 
+class PoolInsufficientError(RuntimeError):pass
+
 def sha(text):return hashlib.sha256(text.encode()).hexdigest()
 
 def candidates(model,round_id):
@@ -21,7 +23,7 @@ def candidates(model,round_id):
             from cross_model_recovery import task_files
             if not task_files(planfile.parent):continue  # zero-data infrastructure attempts add no observations
             recovery=json.loads((planfile.parent/'partial-recovery.json').read_text())
-            assert recovery['failure_class']=='temporary_disk_quota' and recovery['original_archive_sha256']==receipt['archive_sha256']
+            assert recovery['failure_class'] in ('temporary_disk_quota','planned_repartition') and recovery['original_archive_sha256']==receipt['archive_sha256']
             from cross_model_recovery import logical_done
             assert logical_done(planfile.parent),'Do not freeze before every missing task has recovered'
         sources.append({'archive_sha256':receipt['archive_sha256'],'producer_result_object':plan['result_object'],
@@ -75,11 +77,12 @@ def build(model,round_id):
     if receipt.exists():return json.loads(receipt.read_text())
     wakes,anchors,sources,tasks=candidates(model,round_id);minimum,maximum,width=(160,200,4) if round_id==1 else (60,96,2)
     n=min(maximum,len(wakes))//width*width
-    assert n>=minimum,('Insufficient verified unique flips within prescribed train maximum',model,round_id,len(wakes))
+    if n<minimum:raise PoolInsufficientError(f'{model} round{round_id}: {len(wakes)} verified unique flips below required{minimum}')
     order=sorted(wakes);random.Random(17).shuffle(order);wake=[wakes[k] for k in order[:n]]
     # Match the frozen protocol's selected successful rewind branches, rather
     # than allowing anchors from successful branches outside the selected wake.
     anchor_candidates=selected_branch_anchors(anchors,wake)
+    if len(anchor_candidates)<n:raise PoolInsufficientError(f'{model} round{round_id}: {len(anchor_candidates)} selected-branch anchors below required{n}')
     dorm=select_anchor_pool(anchor_candidates,n)
     assert len(dorm)==len(wake)==n and not {(r['task_id'],r['prompt_sha256']) for r in dorm}&{(r['task_id'],r['prompt_sha256']) for r in wake}
     assert all(r['teacher_prompt']==r['student_prompt'] and 'family' not in r for r in dorm)

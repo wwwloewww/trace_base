@@ -1,0 +1,98 @@
+"""Repartition B's unchanged train cohort into one-game resident-actor jobs.
+
+Only start after the explicit current-game handover on slots03/04. No GPU job
+is submitted/cancelled, and no completed game or trajectory is rerun.
+"""
+import fcntl,hashlib,json,os,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
+from cross_model_control import RUN,asset,publish,collect,mailboxes,oss_json,SlotBusyError
+from cross_model_recovery import task_files,logical_done
+from build_cross_model_pools import candidates
+from dispatch_cross_preflight import dispatch
+
+def read(p):return json.loads(p.read_text())
+def write(p,v):
+    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix('.pending');tmp.write_text(json.dumps(v,indent=2)+'\n');tmp.replace(p)
+
+def identity(task,block):return 'cross-b-collect-r1'+block+'-dyn-'+hashlib.sha256(task.encode()).hexdigest()[:20]+'-v1'
+
+def plans():return [(p,read(p)) for p in (RUN/'jobs').glob('*/plan.json')]
+
+def known_tasks(protocol):
+    result={};allowed=set(protocol['train_r1_order'])
+    for file,plan in plans():
+        spec=plan.get('spec') or {};receipt=file.parent/'retrieval.json'
+        if not plan['id'].startswith('cross-b-collect-r1') or spec.get('model')!='B' or not receipt.exists():continue
+        r=read(receipt);assert r['full_oss_readback_verified']
+        for output in task_files(file.parent):
+            row=read(output);task=row['task_id'];assert task in allowed and task not in result
+            assert row['model_revision']==protocol['models']['B']['revision'];result[task]=row
+    return result
+
+def register_handover(protocol):
+    state=RUN/'B-dynamic-collection.json'
+    if state.exists():return True
+    parents=[]
+    for slot in (3,4):
+        file=RUN/f'jobs/slot{slot:02d}-cross-b-collect-r1a-s{slot}-v1-qfix-v1/plan.json';folder=file.parent
+        if not (folder/'retrieval.json').exists():return False
+        receipt=read(folder/'retrieval.json')
+        assert receipt['full_oss_readback_verified']
+        if receipt['exit_code']!=0:
+            marker=read(folder/'retrieved/output/yielded-for-repartition.json');assert marker['failure_class']=='planned_repartition'
+        parents.append((folder,read(file),receipt))
+    all_rows=known_tasks(protocol);assert set(all_rows)<=set(protocol['train_r1_order'][:256])
+    for folder,plan,receipt in parents:
+        if receipt['exit_code']==0:continue
+        complete={read(p)['task_id'] for p in task_files(folder)};missing=[i for i in plan['spec']['items'] if i not in complete]
+        write(folder/'partial-recovery.json',{'failure_class':'planned_repartition','original_archive_sha256':receipt['archive_sha256'],
+            'completed_tasks_preserved':len(complete),'missing_tasks':len(missing),'recovery_jobs':[identity(i,'a') for i in missing],
+            'original_receipt_unmodified':True,'scientific_parameters_changed':False})
+    write(state,{'enabled':True,'model':'B','phase':'R1_dynamic_first256_in_progress','target_games':256,
+        'all_initial_completed_games_preserved':len(all_rows),'max_physical_GPUs':5,'new_GPU_submissions':0,'game_shard_size':1,
+        'sampling_parameters_changed':False,'same_task_local_seed':101,'model_loaded_once_per_resident_actor':True})
+    print(json.dumps({'handover_registered':True,'completed_preserved':len(all_rows),'missing_first256':256-len(all_rows)}),flush=True);return True
+
+def main():
+    handle=(RUN/'dynamic-collection.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'dynamic-collection-pid.json',{'pid':os.getpid()})
+    protocol=read(RUN/'protocol.json');assert read(RUN/'B-train-gate.json')['stop'] is False
+    while True:
+        for file,plan in plans():
+            if not (file.parent/'retrieval.json').exists():collect(file)
+        if not register_handover(protocol):time.sleep(10);continue
+        state=read(RUN/'B-dynamic-collection.json');rows=known_tasks(protocol);target=state['target_games'];cohort=protocol['train_r1_order'][:target]
+        if set(cohort)<=rows.keys():
+            wakes,_,_,_=candidates('B',1)
+            if target==256 and len(wakes)<160:
+                state.update(target_games=512,phase='R1_dynamic_expansion512_in_progress',first256_verified_flips=len(wakes));write(RUN/'B-dynamic-collection.json',state);target=512;cohort=protocol['train_r1_order'][:512]
+            else:
+                state.update(phase=f'R1_collection_complete_{target}',verified_unique_flips=len(wakes),completed_games=len(rows));write(RUN/'B-dynamic-collection.json',state)
+                print(json.dumps({'fixed_collection_complete':True,'games':len(rows),'flips':len(wakes)}),flush=True);return
+        current=plans();assigned={task for _,p in current if '-dyn-' in p['id'] for task in (p.get('spec') or {}).get('items',[])}
+        pending=[i for i in cohort if i not in rows and i not in assigned]
+        slots=read(RUN/'compute-policy.json')['slots'];assert set(slots)<=set(range(1,6))
+        for slot in slots:
+            if not pending:break
+            if any(p['slot']==slot and not (file.parent/'retrieval.json').exists() for file,p in plans()):continue
+            heartbeat=oss_json(mailboxes()[f'slot{slot:02d}']['status_object'])
+            if heartbeat is None or heartbeat.get('stage')!='idle' or time.time()-heartbeat['time']>120:continue
+            pre=RUN/f'jobs/slot{slot:02d}-cross-b-preflight-v1'
+            if not (pre/'plan.json').exists():
+                try:dispatch('B',[slot])
+                except (SlotBusyError,__import__('oss2').exceptions.RequestError):pass
+                continue
+            if not (pre/'retrieval.json').exists():continue
+            assert read(pre/'retrieval.json')['exit_code']==0 and read(pre/'retrieved/output/preflight.json')['passed']
+            task=pending[0];block='a' if task in set(protocol['train_r1_order'][:256]) else 'b';job=identity(task,block)
+            spec={'id':job,'model':'B','model_revision':protocol['models']['B']['revision'],'operation':'collect','carrier':'bare','split':'train','items':[task],
+                'stage':'dynamic-fixed-R1','logical_seed':101,'unchanged_collection_recipe':protocol['collection']}
+            file=RUN/'specs'/(job+'.json');write(file,spec)
+            try:publish(slot,job,{'cross/specs/'+file.name:asset(file,file.name)},['/workspace/trace-base-closure-cuda/.venv/bin/python',
+                '/workspace/trace-base-closure-cuda/cross/runtime/cross_model_client.py','--root','/workspace/trace-base-closure-cuda/cross','--model','B',
+                '--spec','/workspace/trace-base-closure-cuda/cross/specs/'+file.name],timeout=172800,spec=spec)
+            except (SlotBusyError,__import__('oss2').exceptions.RequestError):continue
+            pending.pop(0);print(json.dumps({'model':'B','slot':slot,'one_game_dispatched':job,'model_reused_after_first_load':True}),flush=True)
+        state.update(completed_games=len(rows),time=time.time());write(RUN/'B-dynamic-collection.json',state);time.sleep(30)
+
+if __name__=='__main__':main()

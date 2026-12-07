@@ -7,7 +7,7 @@ import fcntl,hashlib,json,os,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from cross_model_control import RUN,asset,collect,publish,mailboxes,oss_json,ensure_published,SlotBusyError
-from build_cross_model_pools import build,candidates
+from build_cross_model_pools import build,candidates,PoolInsufficientError
 from dispatch_cross_preflight import dispatch
 
 REMOTE='/workspace/trace-base-closure-cuda';CROSS=REMOTE+'/cross'
@@ -157,6 +157,12 @@ def phase(model,protocol):
     assert len(final)==40
     return ('experiments_complete' if all(done(f.parent) for f,_ in final) else 'waiting_final'),None
 
+def checked_phase(model,protocol):
+    try:return phase(model,protocol)
+    except PoolInsufficientError as error:
+        write(RUN/(model+'-protocol-decision-required.json'),{'model':model,'reason':str(error),'scientific_thresholds_changed':False,'training_started':False,'other_model_continues':True})
+        return 'needs_protocol_decision',None
+
 def main():
     RUN.mkdir(parents=True,exist_ok=True);handle=(RUN/'pipeline.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'pipeline-pid.json',{'pid':os.getpid()})
     protocol=read(RUN/'protocol.json');previous=None
@@ -166,13 +172,17 @@ def main():
                 if not (file.parent/'published.json').exists():ensure_published(file)
                 if not (file.parent/'retrieval.json').exists():collect(file)
         phases={};work={}
-        for model in 'AB':phases[model],work[model]=phase(model,protocol)
+        for model in 'AB':phases[model],work[model]=checked_phase(model,protocol)
         available=idle_slots()
         for slot in available:
-            allowed=('A','B') if slot==5 else ('A',) if slot in (1,2) else ('B',)
+            allowed=('A','B') if slot in (1,2,5) else ('B',)
             for model in allowed:
-                stage,payload=phase(model,protocol)
+                if phases[model]=='needs_protocol_decision':continue
+                stage,payload=checked_phase(model,protocol)
                 if stage not in ('train_r1','collect_r2','train_m2','final_eval'):continue
+                # Slots1/2 may retain both A and historical actors. Their B
+                # inference fits; keep B's two-model training copies on3/4/5.
+                if model=='B' and slot in (1,2) and stage in ('train_r1','train_m2'):continue
                 try:
                     if not model_ready(model,slot):break
                     if stage=='train_r1':train(slot,model,payload,1,protocol)

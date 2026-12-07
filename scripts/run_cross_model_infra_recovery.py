@@ -38,7 +38,9 @@ def main():
             if not (planfile.parent/'retrieval.json').exists():collect(planfile)
         referenced=set()
         for file in (RUN/'jobs').glob('*/partial-recovery.json'):
-            m=read(file);referenced.update(m['recovery_folders']);referenced.update(m.get('superseded_zero_data_recovery_folders',[]))
+            m=read(file);referenced.update(m.get('recovery_folders',[]));referenced.update(m.get('superseded_zero_data_recovery_folders',[]))
+            for identity in m.get('recovery_jobs',[]):
+                for plan in (RUN/'jobs').glob('slot??-'+identity+'/plan.json'):referenced.add(plan.parent.name)
         for planfile in sorted((RUN/'jobs').glob('*/plan.json')):
             folder=planfile.parent;plan=read(planfile);spec=plan.get('spec') or {};result=folder/'retrieval.json'
             if spec.get('operation')!='collect' or not result.exists() or folder.name in referenced:continue

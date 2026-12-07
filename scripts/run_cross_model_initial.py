@@ -49,6 +49,9 @@ def main():
             gate=RUN/(model+'-train-gate.json');r1a=[folder(model,s,'collect-r1a') for s in slots];r1b=[folder(model,s,'collect-r1b') for s in expansion_slots]
             if gate.exists() and read(gate)['stop']:
                 phases[model]='stopped_by_predefined_train64_gate';continue
+            dynamic=RUN/(model+'-dynamic-collection.json')
+            if dynamic.exists() and read(dynamic).get('enabled'):
+                phases[model]=read(dynamic)['phase'];continue
             if all(done(p) for p in r1a):
                 flips=set()
                 for p in r1a:
