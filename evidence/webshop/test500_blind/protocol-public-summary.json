@@ -1,0 +1,130 @@
+{
+  "authorization": "User explicitly authorized one-time official test indices 0-499, 2026-12-06",
+  "task_ids_sha256": "90665ea613cd0fbe228814e0eb5e94c0c3446c41b67652cd86fe66d261e77cb1",
+  "manifest_sha256": "e6ac8fb3b90330875efa7ac6eca67e59cd3dd6556d2dafd703308f0a489b014a",
+  "train_unique": 1400,
+  "dev_unique": 100,
+  "test_train_overlap": 0,
+  "test_dev_overlap": 0,
+  "checkpoint_step": 47,
+  "groups": [
+    "bare",
+    "unanchored-kv",
+    "unanchored-lora",
+    "dormant-kv",
+    "dormant-lora",
+    "offline-sft-lora",
+    "gap-kv",
+    "gap-lora"
+  ],
+  "main10": [
+    [
+      "dormant-kv",
+      "unanchored-kv"
+    ],
+    [
+      "dormant-lora",
+      "unanchored-lora"
+    ],
+    [
+      "unanchored-kv",
+      "bare"
+    ],
+    [
+      "unanchored-lora",
+      "bare"
+    ],
+    [
+      "dormant-kv",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "bare"
+    ],
+    [
+      "offline-sft-lora",
+      "bare"
+    ],
+    [
+      "dormant-lora",
+      "offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "offline-sft-lora"
+    ],
+    [
+      "dormant-kv",
+      "dormant-lora"
+    ]
+  ],
+  "supplementary4": [
+    [
+      "gap-kv",
+      "bare"
+    ],
+    [
+      "gap-kv",
+      "dormant-kv"
+    ],
+    [
+      "gap-lora",
+      "bare"
+    ],
+    [
+      "gap-lora",
+      "dormant-lora"
+    ]
+  ],
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "seed": 101,
+  "thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 96,
+  "max_steps": 15,
+  "native_environment": true,
+  "hardware": "MI308X",
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 17,
+  "mcnemar": "two-sided exact",
+  "permutation": "paired sign flip exact if <=18 nonzero, else 200000 +1, seed17",
+  "multiplicity": "Holm10 separately for success/continuous main; Holm4 supplementary separate",
+  "actors_per_group": 117,
+  "concurrent_gpu_target": 936,
+  "no_checkpoint_selection": true,
+  "no_new_training": true,
+  "no_W3": true,
+  "task_ids_redacted": true,
+  "checkpoint_fingerprints": {
+    "unanchored-kv": {
+      "sha256": "33611485b5fc44db7c4f06a492a21049117e1a0913d61579e17d7430f886418d",
+      "size": 4718760
+    },
+    "unanchored-lora": {
+      "sha256": "3b6b591cf3f167668016c107b15911939ad3a88bcf518138b5261db774fd133b",
+      "size": 174647944
+    },
+    "dormant-kv": {
+      "sha256": "b1a9ff84984e6661e24d2b0103abce53e0d8f8c859c2ebcdf6b730d0b0d3b316",
+      "size": 4718760
+    },
+    "dormant-lora": {
+      "sha256": "2853dc2a4f8d110bc963c32eca29d4141a775d929bf26ecd2e020e39c8f863b0",
+      "size": 174647944
+    },
+    "offline-sft-lora": {
+      "sha256": "e30cf8e14d94bc87ad2f78a3e3ffba509aad6d77e3613f7bb6423f8a0cee4094",
+      "size": 174647944
+    },
+    "gap-kv": {
+      "sha256": "4f0e3280b3be5f0e699b74bf53dea2c280e004f6274e61487d4f3f5677013924",
+      "size": 4718760
+    },
+    "gap-lora": {
+      "sha256": "5d861b74b259dc34e2bb9d82f8df901c52659718d091232fe7f73d6e0ba35651",
+      "size": 174647944
+    }
+  },
+  "original_private_protocol_sha256": "277ef930db4ad6259e455b5b6474f36169920f8406d02b3277b9d0cb1b32462e"
+}

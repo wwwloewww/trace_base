@@ -1,4 +1,25 @@
-# TRACE Base · Agent 能力缺失诊断与自迭代
+# TRACE Base
+
+## 最终收口结果（2026-12-07）：ALFWorld 阶段正式封口
+
+WebShop test-500 八组共4,000局已完成并封存，ALFWorld新增27组×92局（2,484局）全部完成，另直接复用9个完整MI308X队列（828局）。18配置单卡多技能部署压测直接复用，未重跑。零新增超参搜索、零付费模型API；不启动下一轮实验。
+
+| H20 同型参照/对照 | seen /92 | unseen /92 |
+|---|---:|---:|
+| Bare | 12 | 14 |
+| M¹ | 39 | 37 |
+| M²-54 | 50 | 46 |
+| Dormant LoRA | 41 | 49 |
+| Offline SFT KV | 31 | 36 |
+| Offline SFT LoRA | 33 | 41 |
+
+M²三种子汇总为seen **45.29% ± 7.63%**、unseen **50.00% ± 5.43%**；Dormant LoRA分别为**34.78% ± 8.63%**、**44.57% ± 8.63%**，均为样本标准差。三种子评测包含已完整回收的MI308X队列与整组H20替代队列，逐组标注硬件，不能将全部差异归因于训练随机种子。
+
+seen支集消融：Same-State KV/LoRA为27/92、33/92，Generic KV/LoRA为18/92、0/92。仅Generic LoRA在CUDA补训，其余复用MI308X训练权重；推理对照同为H20，训练运行栈仍有差异。完整配对统计与跨平台翻转见报告。
+
+WebShop test-500：Bare 33/500，Dormant KV 41/500，Dormant LoRA 67/500，GapDormant LoRA 73/500。GapDormant LoRA均分0.257060，Bare均分0.250309；严格成功改善不代表所有分数指标均显著。原始测试与Retail独立测试继续封存。
+
+[ALFWorld最终报告](reports/alfworld_closure_multiseed_playbook_results.md) · [WebShop test-500报告](reports/webshop_test500_blind_results.md) · [收口复算说明](docs/closure_reproduction.md) · [接手文档](docs/HANDOFF.md)。四个H20任务按用户要求保留，模型服务常驻，不因实验结束释放卡。下方带日期的旧阶段状态为历史记录。
 
 ## 公共底座升级：Qwen3 / Llama-3.1 / Qwen2.5
 
@@ -59,8 +80,6 @@ GapOffline SFT LoRA：成功10/100、均分0.161324，购买20局（W2为23）�
 
 [W1-ext 报告](reports/webshop_stage1_ext_results.md) · [门控](evidence/webshop/stage1_ext/gates.json) · [接手文档](docs/HANDOFF.md)
 
-本项目研究如何让冻结的 Agent 基座从失败交互中学习局部修正，并通过函数级休眠锚定保留正常状态下的原有行为。ALFWorld 正式封口，Retail 暂停；WebShop W2-b三组训练与300条dev评测已完成，完整双指标假说未获支持，当前暂停；封存测试不开放。
-
 ## 已归档：WebShop W1 初始阶段（2026-12-06）
 
 **ALFWorld 阶段正式封口；Retail Stage 4-a 保持暂停。** WebShop W1 完成纯本地确定性环境、100 局 dev 裸基线与 200 个 train 任务的回滚采集，全程零训练、零百炼 API 调用。
@@ -84,51 +103,362 @@ GapOffline SFT LoRA：成功10/100、均分0.161324，购买20局（W2为23）�
 
 [Stage 4-a 报告](reports/retail_stage4a_32b_baseline_and_pools.md) · [最终汇总](evidence/retail/stage4a/summary.json) · [数值结果](evidence/retail/stage4a/cohort-results.json) · [接手说明](docs/HANDOFF.md)
 
-## 已正式封口的 ALFWorld 阶段
+## 已封口的 ALFWorld 主线
 
-**截至 2026-12-05，Stage 3-d-4 已完成，ALFWorld 实验阶段正式封口。** 固定冻结裸教师并逐条匹配触发暴露后，无锚点 LoRA 在 valid_seen 和 valid_unseen 均为 **0/92**，锚定 LoRA 分别为 **41/92、50/92**。两集的锚定提升分别为 +44.57 pp（p=9.09×10⁻¹³）和 +54.35 pp（p=1.78×10⁻¹⁵），配对检验按预设单项报告。[ALFWorld 封口报告](reports/alfworld_stage3d4_lora_anchor_ablation_results.md)
+研究使用冻结的 Qwen3-8B，从 ALFWorld 失败轨迹回退得到反事实修正，再通过在线自蒸馏训练 32 槽 Residual KV。函数级休眠锚点约束正常交互状态下的输出分布。
 
-| 数据集 | KV 无／有锚点 | LoRA 无／有锚点 |
-| --- | --- | --- |
-| valid_seen | 15/92 → 40/92 | 0/92 → 41/92 |
-| valid_unseen | 14/92 → 35/92 | 0/92 → 50/92 |
+截至 2026-12-05，Stage 3-d-4 已完成，ALFWorld 实验阶段正式封口。固定冻结裸教师并匹配 184 次触发暴露后，LoRA 无锚点组在 valid_seen 和 valid_unseen 均为 0/92，锚定组分别为 41/92、50/92。本轮补齐 LoRA 的对称锚定消融。详见 [封口报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d4_lora_anchor_ablation_results.md) 和 [接手文档](https://github.com/wwwloewww/trace_base/blob/main/docs/HANDOFF.md)。
 
-本轮隔离了固定教师下的锚定效应。历史 EMA 组仍有暴露与调度差异，教师切换的独立贡献尚未完全隔离。Retail 独立测试继续封存；最新 Stage 4-a 结果见上节，下一轮训练未启动。
+此前六组冻结模型的 valid_unseen 一次性盲测已完成。官方有效四族全量队列为 92 局，成功数依次为 Bare 15、无锚点 KV 14、M¹ 35、Dormant-LoRA 50、Pooled-280 39、M²-54step 46。七项总体检验经 Holm 校正后，锚定收益仍显著；M² 相对 M¹、Pooled-280 的优势尚未达到显著性门槛。详见 [盲测报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_valid_unseen_blind_results.md)。
 
-**此前六组一次性盲测结果。** 在官方有效四族全量 92 局上，Bare、无锚点 KV、M¹、Dormant-LoRA、Pooled-280、M²-54step 依次成功 **15、14、35、50、39、46** 局。M¹ 相对无锚点组提升 22.83 pp，七项总体 Holm 校正 p=0.000117。M² 相对 M¹ 和 Pooled-280 的优势校正后均未达到显著性，M¹ 显著低于 LoRA。M¹、M² 相对裸学生分别出现 6 局、5 局配对退化。[完整盲测报告](reports/alfworld_valid_unseen_blind_results.md)
+Stage 3-d-3 的开发结果。M²-54step 自动通过全部五项训练门槛，开发成功 49/92，Step 49 与 Step 54 均逐位恢复到 M¹。相对 M¹ 提升 9.78 pp（p=0.02246），相对已归档 Pooled-280 提升 15.22 pp（p=0.00258）。两轮累计 100 步，Pooled-280 为 82 步，比较仍包含预算差异。详见 [Stage 3-d-3 报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d3_results.md)。
 
-四族归档原始条目为 110 个，按官方 TextWorld 资格规则得到 92 个有效任务，资格审计和全归档分区 ID 检查已记录。本轮冻结模型和推理配置，零新增训练。Retail 独立测试继续封存。
+Stage 3-d-2 的结果。M² 降学习率至 5e-4 后，末四步唤醒 KL 为 0.28492，未通过自动门槛，该组停止开发评测。Pooled-280 单轮合并训练通过全部门槛，开发成功 35/92。详见 [Stage 3-d-2 报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d2_results.md)。
 
-**Stage 3-d-3 的开发结果。** M²-54step 自动通过五项门槛，开发成功 **49/92（53.26%）**，Step 49 和 Step 54 均逐位恢复到 M¹。相对 M¹ 为 +9.78 pp，95% CI [+2.17, +17.39] pp，p=0.02246。相对 Pooled-280 为 +15.22 pp，95% CI [+6.52, +25.00] pp，p=0.00258。两轮累计 100 步，Pooled-280 为 82 步，比较包含预算差异。单项 p 值未作多重比较校正。[Stage 3-d-3 报告](reports/alfworld_stage3d3_results.md)
+Stage 3-d-1 的匹配暴露量消融已完成。相同的 184 次触发暴露和 46 步调度下，带锚点组成功 40/92，无锚点组成功 15/92，配对差值 +27.17 pp。完整开发统计与行为分析见 [Stage 3-d-1 实验报告](https://github.com/wwwloewww/trace_base/blob/main/reports/alfworld_stage3d_anchor_ablation_results.md) 和 [研究接手文档](https://github.com/wwwloewww/trace_base/blob/main/docs/HANDOFF.md)。
 
-**Stage 3-d-2 的历史结果。** M² 峰值学习率降至 5e-4 后，合法率为 90.28%，末四步唤醒 KL 为 0.28492，仍未通过自动门槛，因此停止该组开发评测。Step 18 和 Step 36 均可逐位恢复 M¹，例外修补元素为 0。Pooled-280 单轮训练通过全部门槛，Step 82 开发成功 **35/92**，相对 M¹ 的 40/92 差值 −5.43 pp，95% CI [−14.13, +3.26] pp，p=0.3323。本轮尚无法裁决合格 M² 相对单轮合并数据的增量优势。[Stage 3-d-2 报告](reports/alfworld_stage3d2_results.md)
+Stage 3-d-1 实现入口为 `src/dormant_kv/train_lora.py` 的 `--matched-wake`。本地打包与评分脚本位于 `scripts/nebula/`，复算依赖已归档的 Stage 3-b 运行包与开发轨迹。
 
-**Stage 3-d-1 的匹配消融结果。** 匹配 184 次触发暴露、逐条采样种子和 46 步调度后，带休眠锚点的模型在同批开发任务上成功 **40/92**，无锚点组成功 **15/92**。配对 28 胜、3 负、61 平，差值 **+27.17 pp**，95% CI [+16.30, +38.04] pp，双侧精确 McNemar p=4.65×10⁻⁶。无锚点组的 `go` 占比达 94.74%，达到预设导航偏斜判定线。 [Stage 3-d-1 报告](reports/alfworld_stage3d_anchor_ablation_results.md)
+## Retail pilot historical notes
 
-**Stage 3-c 的迭代结果。** 92 局 ALFWorld `valid_seen` 开发评测中，裸学生为 **13/92**，带函数级休眠锚点的第一轮 KV 为 **40/92**，LoRA 为 **41/92**，第二轮 KV **M² Step 36 为 47/92**。M² 相对第一轮 KV 配对 10 胜 3 负，差值 +7.61 pp，精确 McNemar p=0.0923。该检查点未通过自动训练门槛，经人工批准进入这次开发评测。
+Implementation follows [the execution guide](Codex执行指导_TRACE能力诊断与软提示蒸馏.md).
+Independent private repository: https://internal.example/resource
 
-## 阅读顺序
+## Research scope
 
-1. [接手文档](docs/HANDOFF.md) 汇总方法、实验账本、目前可下的结论和代码入口。
-2. [Retail Stage 4-a 报告](reports/retail_stage4a_32b_baseline_and_pools.md) 与 [最终数值汇总](evidence/retail/stage4a/summary.json) 区分严格终局主池和单步辅助池，附 [168 局数值结果](evidence/retail/stage4a/cohort-results.json)。
-3. [Stage 3-d-4 封口报告](reports/alfworld_stage3d4_lora_anchor_ablation_results.md) 汇总 LoRA 匹配消融和 KV × LoRA 锚定总表，附 [训练与配对证据](evidence/alfworld/stage3d4_lora_anchor_ablation/)。
-4. [valid_unseen 盲测](reports/alfworld_valid_unseen_blind_results.md) 汇报总体、四族、行为指标及七项预设比较，附 [队列与配对汇总](evidence/alfworld/valid_unseen_blind_eval/)。
-5. [Stage 3-d-3](reports/alfworld_stage3d3_results.md) 记录自动放行、逐位回退和五组配对结果，附 [机器可读汇总](evidence/alfworld/stage3d3_m2_54step/)。
-6. [Stage 3-d-2](reports/alfworld_stage3d2_results.md) 记录自动门控结果及 Pooled-280 对照，附 [训练和配对汇总](evidence/alfworld/stage3d2_m2_gated_and_pooled/)。
-7. [Stage 3-d-1 消融](reports/alfworld_stage3d_anchor_ablation_results.md) 检验休眠锚点的独立贡献，包含 [训练摘要](evidence/alfworld/stage3d_anchor_ablation/training-summary.json) 和 [配对统计](evidence/alfworld/stage3d_anchor_ablation/paired-summary.json)。
-8. [Stage 3-a](reports/alfworld_stage3a_results.md)、[Stage 3-b](reports/alfworld_stage3b_results.md)、[Stage 3-c](reports/alfworld_stage3c_results.md) 保留实验配方、配对统计和行为变化。机器可读汇总在 [evidence/alfworld](evidence/alfworld/)。
-9. [ALFWorld 执行方案](新主线执行方案_顶会锚点复现与休眠KV门控验证_2026-12-04.md) 和 [论文证据草稿](论文核心进展与证据源汇编_ICML2027_2026-12-04.md) 记录设计演变。阶段报告和接手文档反映较新的实际进度。
-10. [Retail 历史入口](README.retail-history.md) 串联 TRACE 风格的能力诊断、知识包、示范及软提示实验。[D2](reports/diag_d2_summary_2026-12-03.md) 和 [D5-v2 收口](reports/diag_d5_v2_first_checkpoint_results_2026-12-04.md) 记录转向 ALFWorld 前的主要证据。
+This project implements the research scheme in guide §1: diagnose missing
+student capabilities, let teacher A design and revise knowledge packages, let
+executor B collect demonstrations in the real task environment, and distill
+those demonstrations into a frozen student's continuous soft prompt. Validate
+learning gains and regressions before admitting a module. It reuses TRACE-style
+capability diagnosis; it is not a full TRACE reproduction, and does not implement
+TRACE synthetic training environments or GRPO. Internal-mechanism localization
+from other Agent-RSI projects is not part of this guide's first-stage scope.
 
+Soft-prompt training is an explicit method choice in guide §1, not merely an
+infrastructure test or a substitute introduced during implementation. The current
+GPU capacity check is a prerequisite for that method, not evidence of its research
+effectiveness. These historical pilot notes predate the completed ALFWorld and Retail Stage 4-a experiments summarized above; they do not describe the current milestone.
 
-## 本地入口
+## Current runnable milestone
 
-使用项目独立的 Python 3.12 / uv 环境。以下命令读取配置并跑离线模拟。
+Use Python 3.12 and uv (the pinned tau2-bench release requires Python >=3.12). From the repository root:
+
+Every project must have its own uv environment. This project's interpreter is
+`trace_base/.venv/bin/python`, with system site packages disabled; never activate
+or use another project's environment. Keep `pyproject.toml` and `uv.lock` in this
+repository. Remote training must likewise create its own project environment,
+and verify compatibility with the platform runtime before submission.
+
+The official torch 2.6/CUDA 12.4 Rocky 9 image documents Python 3.10.
+`bash scripts/prepare_aispace_environment.sh` prepares a separate Python 3.12.16
+project environment using reviewed uv 0.13.7 (`TRACE_UV_BIN` if not on PATH).
+It snapshots platform package metadata before/after installation and rejects
+system-site-package inheritance. It never installs into the platform interpreter.
+CPU environment preparation passed in task 5137392: the independent project
+Python 3.12.16 environment was installed and platform package metadata remained
+unchanged. The first GPU probe loaded the frozen model on L20 with CUDA 12.4,
+but failed while saving the prompt. After fixes, task 5137851 passed the full
+8192-position training-capacity and exact reload checks on L20. See
+`manifests/capacity_probe_result_c.json`; this does not establish research gains.
+The standard-library entry `scripts/aispace_environment_probe.py` performs this
+CPU-only preparation check with a 900-second bootstrap deadline and a scoped OSS
+return URL. Its Linux uv wheel is pinned in `manifests/uv_linux.json`. Controller
+operations that sign OSS URLs additionally need `uv sync --frozen --extra
+benchmark --extra training --extra infrastructure` in this project's environment.
 
 ```sh
-uv sync --frozen
-uv run --frozen trace-base validate
-uv run --frozen trace-base mock --run-dir runs/offline-smoke
+uv sync --frozen --extra benchmark --extra training
+uv run --frozen --extra benchmark --extra training python scripts/prepare_student_tokenizer.py
+uv run --frozen --extra benchmark --extra training trace-base validate
+uv run --frozen --extra benchmark --extra training trace-base mock --run-dir runs/offline-smoke
+uv run --frozen --extra benchmark --extra training python -m unittest discover -s tests -v
 ```
 
-公开快照包含源码、脚本、测试、配置、研究文档和数值汇总。GPU 复算需要另行取得权重、ALFWorld 数据和经授权的运行资产，并配置自己的平台与存储。内部平台地址、租户及存储标识已替换为示例值。原始运行证据路径可以在报告中查到。ALFWorld `valid_unseen` 已按本轮授权完成盲测，Retail 独立测试继续封存。
+The mock command creates a fixture diagnosis, a teaching package, a tool exchange
+with a local environment, assistant-only training examples, and an explicit mock
+report. Repeating it resumes the same immutable checkpoints; changing config
+requires a new run directory. It makes no paid requests and does not train a model.
+Results under `runs/` are intentionally excluded from Git.
+
+The remote orchestration entry `scripts/aispace_capacity_probe.py` wraps independent
+uv preparation, verified OSS model downloads and the CUDA capacity worker in a
+3,600-second process-group deadline. It returns logs/results through a scoped OSS
+PUT. It requires reviewed asset manifests and ephemeral read capabilities; use it
+only through an audited, budget-reserved submission. Its orchestration tests pass,
+but no real GPU execution is implied.
+
+The CUDA training-capacity entry point is
+`python scripts/smoke_student_training.py --output runs/cuda-capacity-001`,
+using this project's environment after verified model assets are present.
+Run it only in a budgeted job with an external timeout. It checks a synthetic
+single microbatch at the frozen 8192-position limit, prompt gradients/update,
+unchanged backbone, exact prompt/logit reload, throughput and 15% GPU-memory
+headroom. It does not establish four-trajectory overfit, online inference
+capacity or benchmark performance. Each invocation requires a new output path.
+
+After `scripts/prepare_student_weights.py` has produced its complete verification
+manifest, `scripts/stage_student_assets.py` rechecks the official shards, index,
+tokenizer/configuration and frozen model identity, uploads missing files under
+this project's revision-specific OSS prefix, and reads every remote byte back.
+Existing objects are reused only after full hash verification; corruption is
+rejected without overwriting the object. The final `manifests/student_assets_oss.json`
+is written only when every asset passes. This controller entry needs the project's
+`infrastructure` extra and existing local OSS credentials, and does not load a GPU
+model or establish that remote training works.
+
+Use the external POSIX watchdog for a potentially blocked CUDA worker, for example
+from the project root (after reserving the platform job's budget):
+
+```sh
+.venv/bin/python scripts/bounded_worker.py --timeout-seconds 1800 \
+  --output runs/watchdog-capacity-001 -- \
+  .venv/bin/python scripts/smoke_student_training.py --output runs/cuda-capacity-001
+```
+
+The wrapper writes `worker.log` and `watchdog.json`, kills the worker process
+group at timeout and on wrapper termination, and retains nonzero worker status.
+Workers must not daemonize or leave their process group. The timeout does not
+release platform resources: the scheduler must reconcile the actual job terminal
+state and allocated GPU time, including setup and shutdown. A killed watchdog or
+an uninterruptible kernel requires platform-side termination/reconciliation.
+
+`scripts/train_student_prompt.py` connects the admitted demonstration ledger to
+the trainer. It accepts an existing real ledger, persisted package/behavior stage
+names, a JSON list of episode IDs, one frozen seed (17/29/43), and an output path.
+It rebuilds the dataset from original episodes and the native tokenizer before
+loading GPU weights; it does not trust an external dataset's readiness flag.
+Step checkpoints support identity-checked resume. A completed prompt and training
+report remain candidate artifacts until online validation and registration pass.
+Run this entry point through the watchdog in a separately budgeted platform job.
+
+After the worker has stopped, `scripts/archive_outputs.py --source RUN_DIR
+--archive ARCHIVE.tgz` packages the explicit output files with an internal SHA-256
+manifest. Run `--archive READBACK.tgz --verify` after OSS download, and separately
+compare the entire archive SHA against its upload receipt. The utility uses only
+the standard library and works with site packages disabled. It rejects unknown
+files and links, and lists skipped `.pending`/`.lock` files. Never archive a live
+writer's directory. The mock Mac-to-OSS roundtrip is recorded in
+`manifests/oss_archive_roundtrip.json`. Environment probe B also uploaded its
+failure report and worker log from the container; the archive was downloaded and
+its internal hashes verified locally.
+
+Execution logs default to OSS transport: platform entries upload this project's
+`worker.log` and reports under the authorized `trace-base/` OSS prefix; retrieve
+them with OSS CLI and verify archive hashes before reading. Task state and resource
+queries continue through the platform CLI/API. Do not depend on the platform log
+API's Cookie for routine log retrieval. The current environment-probe entry uploads
+after exit/failure, not continuously; absence of an archive during execution does
+not prove an empty log or failed task. Do not upload raw platform environment logs
+or credentials. A failure before the upload handler is reached still requires
+separate recovery and must not be represented as successful log archival.
+
+`trace-base validate --real` currently fails closed: price locks and live episode
+verification remain incomplete. Synthetic remote CUDA training capacity has passed. Full student weights are
+locally hash-verified and all 12 OSS assets passed full readback verification. Source revisions and the
+Retail split manifest are frozen.
+Mock output is never an experimental score. The real TRACE formula aggregator
+has unit checks, but no real diagnosis labels have been collected.
+
+## Safety-critical implementation
+
+- `contracts.py`: task-pool isolation, visible-field allowlist, package task IDs,
+  tool-call pairing, chronological assistant-turn examples and label masking primitive.
+- `storage.py`: SQLite transactions, config identity, immutable hashed stages,
+  persistent per-phase and total budget reservations. Unknown usage remains reserved.
+- `diagnosis.py`: coverage, applicable-only contrastive gap, 8-of-10 consistency.
+  Undefined denominators are marked insufficient instead of imputed as zero.
+- `records.py` and `schemas/`: strict versioned capability, package, trajectory and module contracts.
+- `providers.py`: direct transport, finite retries, persistent unknown-usage reservations,
+  request identity checks and successful response reuse. Requires a verified price lock.
+- `retail.py`: pinned native environment/tool execution, split gating and private-context separation.
+- `native_bridge.py`: official simulator prompts and full native scoring with injected,
+  budgeted models and strict assertion-result validation.
+- `episodes.py`: training-only dialogues, immutable journals and durable pre-evaluation
+  trajectories. Repeating a completed dialogue resumes only unfinished scoring, with at
+  most three evaluation attempts. Mid-dialogue interruption still requires reconciliation.
+- `call_limits.py`: shared executor/simulator HTTP-attempt caps and POSIX main-thread
+  request deadlines. Run concurrent episodes in separate worker processes, not threads.
+- `soft_prompt.py`: frozen causal backbone, seeded non-special embedding initialization,
+  input-space prompt insertion, explicit labels/masks/positions and identity-checked
+  safetensors module save/load. Tiny random Qwen3 tests are engineering fixtures;
+  The pinned 8B weights are now locally hash-verified; real generation and GPU
+  validation remain pending.
+- `tokenization.py`: hash-verified offline Qwen tokenizer loading and per-assistant
+  token masks using the original chat template. Fixed Retail greeting is context only;
+  every model-generated target is checked against the exact generation prefix.
+- `generation.py`: greedy single-sequence decoding, one soft-prompt insertion per
+  turn, incremental KV cache, optional prompt bypass, native stop tokens and strict
+  tool-block parsing. Full context plus output reserve must fit before decoding.
+- `training.py`: single-worker token-normalized gradient accumulation, warmup/cosine
+  schedule and atomic optimizer/prompt checkpoints. Whole-batch training preserves
+  global batch size; shuffled epoch tails are dropped and counted. The single-GPU
+  capacity probe has a remote entry and submission controller. Its first remote
+  run failed at prompt serialization; the third run passed after the byte-write
+  and capacity-only dependency fixes.
+  Distributed training and remote full-experiment orchestration remain incomplete.
+- `student_assets.py`: rechecks official shard hashes and exact tensor-index coverage,
+  matches tokenizer/model revisions to the pilot, and loads locally only into a BF16
+  CUDA worker. Metadata-only manifests cannot authorize model loading.
+- `demo_data.py`: admits scored training demonstrations from the immutable ledger,
+  requires behavior rules stored before collection, deduplicates transcripts and
+  builds student-only token samples with rejection reasons and minimum-data gates.
+- `teaching.py`: teacher-A structured package generation and bounded revisions,
+  selected-capability inputs, training-only task matching, explicit development
+  feedback, immutable parents and unchanged revision task/behavior criteria.
+- `analyst.py`: D-role capability proposals and isolated labeling rounds over
+  scored training-student trajectories, evidence-index checks and TRACE aggregation.
+  Missing labels never become NA; uninformative outcome pools stop before API use.
+- `student_actor.py` and student episode entry: local greedy generation in native
+  train_diagnose/validation episodes, with weight/template/prompt identity tracking
+  and conversion to strict diagnostic trajectory records. Final-test access stays gated.
+- `evaluation.py`: complete-grid paired validation, task-level bootstrap intervals,
+  three-seed mean and deployment-seed regression checks. Statistical thresholds
+  are distinct from final module acceptance and artifact/budget gates.
+- `data_split.py`: 54/20 development split by connected scenario/entity groups;
+  unchanged official 40-task test. See `reports/retail_split_audit.md` for official test overlap.
+- `scripts/probe_bailian.py`: separately runnable real API connectivity probe;
+  this diagnostic currently has its own receipts and is not the production budgeted provider.
+
+Native adapter tests require the inspected official checkout at `work/upstream/tau2-bench`
+at commit `768f3d8fe8528b4f32a5096f9ed008ae50f48ead`; its four Retail data files are
+verified against the manifest before execution. This checkout is separate from the
+locked tau2 package installed in this project's `.venv`. For a fresh checkout:
+
+```sh
+git clone https://github.com/sierra-research/tau2-bench.git work/upstream/tau2-bench
+git -C work/upstream/tau2-bench checkout --detach 768f3d8fe8528b4f32a5096f9ed008ae50f48ead
+uv run --frozen --extra benchmark python -m trace_base.data_split
+```
+
+Next milestones: workspace price verification, live Retail episode verification,
+mid-dialogue recovery, student embedding injection/gradient checks, then the phased GPU experiment.
+No notebook or old project environment is used. Public list-price estimates are recorded
+separately from account-specific billing in `manifests/api_public_prices.json`.
+
+Pinned full student weights can be prepared with
+`uv run --frozen --extra training python scripts/prepare_student_weights.py`.
+This downloads about 16.4 GB into ignored `work/student/Qwen3-8B`, verifies every
+shard against official LFS SHA-256 metadata, and checks the tensor index exactly.
+`student_weights_expected.json` is metadata only; only successful full verification
+creates `student_weights.json`. Do not launch a duplicate preparation while one is running.
+
+A single real B/simulator/judge integration episode can be run with
+`scripts/run_retail_smoke.py` after supplying a verified workspace price lock.
+The lock JSON must contain `status: workspace_prices_verified`, the exact
+`base_url`, `checked_at`, `evidence`, and a `models` mapping keyed by configured
+model names. Each tariff has integer conservative `input_micros_per_token` and
+`output_micros_per_token`, a checked `source`, and `verified: true`. These fields
+must represent actual verification; the public estimate file cannot substitute.
+Use a training task ID, unique episode ID/report path and the shared pilot ledger.
+Invoke through the external watchdog. Completed dialogue scoring can resume with
+the same episode ID; unresolved mid-dialogue interruption still fails closed.
+This command does not establish student performance or learning gains.
+
+Frozen Retail source files are also archived in OSS; exact objects and full
+readback hashes are in `manifests/retail_assets_oss.json`.
+`scripts/download_retail_assets.py --urls PRIVATE_URL_FILE --checkout CHECKOUT`
+restores the original adapter directory layout from scoped GET URLs, checking the
+frozen source/split identities and every file hash. Keep URL files outside output
+archives. The local restore and native-adapter initialization were verified in
+`manifests/retail_worker_restore.json`; task-pool and hidden-context guards still
+apply, and this check produced no benchmark score.
+
+Demand identity/status can be checked without the web form:
+
+```sh
+.venv/bin/python scripts/query_aispace_demand.py --output work/demand-cli-verified.json
+```
+
+This read-only command uses the existing manually imported tasks authentication.
+It verifies internal ID 11021 against demand 89232530 and does not query or change
+GPU quota. Fission quota API access remains separately unverified.
+
+L20 synthetic cached inference also passed for both baseline and prompt paths at
+7,168 input positions plus 1,024 generated tokens. Peak reserved memory was
+20,851,982,336 bytes; see `manifests/inference_probe_result_a.json`. This does not
+validate native online task execution or capacity on other GPU types.
+
+API pricing policy (2026-11-27 user override): workspace tariff verification and
+monetary caps no longer block execution. Pass `--prices
+manifests/api_unpriced_authorization.json` to real entry points. API/token usage
+is still recorded with finite operational limits; monetary totals are null
+(unknown), never a claim of free use. Earlier verified-price instructions describe
+the optional priced mode. GPU budgets remain unchanged.
+
+The bare-student online integration entry is `scripts/run_student_smoke.py`.
+It accepts only training-diagnosis tasks, loads verified frozen CUDA weights,
+disables the soft prompt, and uses the native greedy student actor with the real
+simulator/judge. Run only within a separately budgeted, watchdog-bounded GPU job.
+The API credential must already be supplied through the configured environment
+variable; it is never a CLI argument or artifact. Reports include a strict
+student trajectory with episode-scoped API usage and nullable unknown cost.
+This entry has not yet been validated in a remote native online episode.
+
+Student mailbox transport is implemented in `student_rpc.py` and
+`student_mailbox.py`: exact-object signed OSS URLs, request/response identity
+checks, bounded polling and no automatic replay after an uncertain request.
+A real OSS roundtrip with an explicitly fake actor passed; evidence is
+`manifests/student_rpc_transport.json`. No API credential was transferred.
+Protocol 2 adds an explicit stop acknowledgement and distinguishes invalid student
+actions from infrastructure failures. `scripts/run_student_rpc_worker.py` loads
+the bare student and serves at most 40 generations plus one stop request, with a
+20-minute serving deadline and a 3-minute idle timeout. Scoped URL files must stay
+outside archived output. Use an external watchdog for model load and CUDA stalls.
+`run_student_smoke.py --remote-run-id ... --mailbox ... --student-identity ...`
+keeps simulator/judge calls and the API credential on the Mac and closes the
+remote student on exit. `--ready-url-file` waits for model loading and verifies
+the complete expected identity before starting the episode deadline.
+The transport, episode, budget and archive tests pass (23 total).
+`manifests/student_rpc_transport_v2.json` records a real OSS roundtrip for ready,
+generate and stop, using an explicitly fake actor; this is not GPU evidence.
+
+`submit_capacity_probe.py --mode student --controller-dir work/PRIVATE_SESSION`
+prepares or submits `aispace_student_rpc.py` using the same verified environment,
+model assets and 3600-second process watchdog. The controller directory contains
+0600 scoped mailbox/readiness URLs and the expected student identity; never
+archive it. Pass its `mailbox.json`, `ready-url.txt` and `student-identity.json`
+to the coordinator's corresponding options. Student tasks use the diagnosis
+budget because they collect bare-student training-diagnosis trajectories;
+earlier capacity checks retain their conservative smoke-budget reservations.
+One GPU serves the first end-to-end session; independent episodes can be
+parallelized after this entry is verified. Task logs/results go to the existing
+`capacity-probes/` OSS archive prefix and must be read back through OSS CLI.
+The new CUDA entry is not submitted yet: the latest live-resource query returned
+an authentication redirect, and the manual resources refresh is pending.
+
+The complete bare-student diagnosis schedule is frozen in
+`manifests/diagnosis_bare_schedule_v1.json`: 54 training tasks × seeds
+101/102/103 = 162 episodes. It is a plan, not collected trajectory evidence.
+`scripts/prepare_diagnosis.py` checks the frozen split/config identities and
+generates this schedule; `run_student_smoke.py --seed` supports each scheduled
+seed and accounts simulator/judge calls to diagnosis. D discovery uses 0.7 and
+independent labeling uses the guide's fixed 0.2; the former shared-temperature
+implementation was corrected before collecting any real diagnosis labels.
+
+After the first real 3090 batch, the Mac coordinator uses OSS CLI for mailbox
+requests and readiness reads; GPU workers retain exact-object signed URLs.
+`manifests/student_rpc_cli_transport.json` records a successful real OSS
+ready/generate/stop exchange with a fake actor. This repairs the transport path
+but does not establish a completed native diagnosis episode. The first real
+student reached six successful turns before its next input plus output reserve
+exceeded 8192; the seven other started workers published matching identities but
+processed no generation requests. Their original controller failures were
+masked by cleanup failures, so the exact initial exception is not recoverable.
+
+After capability selection and A's package generation, use
+`run_retail_smoke.py --package-stage teaching:PACKAGE_ID:v1:package --seed 101
+--phase diagnosis --config configs/pilot_16k.toml --ledger runs/pilot16k/state.sqlite`
+with the required task, episode, price-policy and output arguments. B reads the
+persisted real package and executes in the same native Retail environment.
+Its output is still an unadmitted episode: success and frozen behavior checks
+must pass before building training data. No real teaching package has yet been
+generated from the unfinished diagnosis schedule.
+
+`scripts/run_teaching_package.py` connects selected capabilities to A. It builds
+task cards from each training task's observed initial user request (seed 101)
+and native tool names, without passing hidden task scenarios or expected answers.
+These cards describe the observed initial request, not the complete hidden task.
+The entry accepts an existing parent stage and bounded feedback for revisions;
+its 64K conservative input admission accommodates the 54-task card set. It has
+not yet been run against A because capability selection is still pending.

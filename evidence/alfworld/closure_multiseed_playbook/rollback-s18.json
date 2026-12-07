@@ -1,0 +1,11 @@
+{
+  "bitwise_verified": true,
+  "exception_elements": 0,
+  "exceptions_by_tensor": {
+    "keys": 0,
+    "values": 0
+  },
+  "child_sha256": "4d96b1cbd745ff34f8b2d49d5f65c41e940f26d9ef323d20a1876349b0cd992e",
+  "parent_sha256": "758e875e720f3e0830136ed7eefe309ab844be214960342cdefa1b52056ccb23",
+  "rollback_sha256": "3cf2d72f665ac8986cfd3b1caf906a175fed0d752eb313070aa6f793193284e2"
+}

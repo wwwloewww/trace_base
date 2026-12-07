@@ -1,0 +1,18 @@
+{
+  "valid_seen": {
+    "sha256": "4e052d5213cc88dafde62b1e9bf8310c2e5e78fe6164f7d3fbd20b3af7daf5d2",
+    "seed": 101,
+    "greedy": true,
+    "thinking": false,
+    "max_new_tokens": 96,
+    "max_steps": 50
+  },
+  "valid_unseen": {
+    "sha256": "77896e7c57386a18e65a6716824c9a5f738d01c4a87bac15ab5c87a35492675c",
+    "seed": 101,
+    "greedy": true,
+    "thinking": false,
+    "max_new_tokens": 96,
+    "max_steps": 50
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "probes": {
+    "slot01": {
+      "passed": true,
+      "zero_residual_fp32": true,
+      "parent_bitwise_exact": true,
+      "native_forward_exact": true,
+      "generation_six_tokens_exact": true,
+      "generation_tokens": [
+        3346,
+        311,
+        3054,
+        448,
+        4845,
+        323
+      ],
+      "compute_seconds": 0.6393369808793068,
+      "load_and_preflight_seconds": 7.082360681146383,
+      "m1_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "device": "NVIDIA H20-3e",
+      "gpu_kind": "H20-141GB",
+      "memory_bytes": 150110011392,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.2.0",
+      "attention": "native CUDA SDPA",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "resident_model": true
+    },
+    "slot02": {
+      "passed": true,
+      "zero_residual_fp32": true,
+      "parent_bitwise_exact": true,
+      "native_forward_exact": true,
+      "generation_six_tokens_exact": true,
+      "generation_tokens": [
+        3346,
+        311,
+        3054,
+        448,
+        4845,
+        323
+      ],
+      "compute_seconds": 0.6680876687169075,
+      "load_and_preflight_seconds": 6.947891519404948,
+      "m1_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "device": "NVIDIA H20-3e",
+      "gpu_kind": "H20-141GB",
+      "memory_bytes": 150110011392,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.2.0",
+      "attention": "native CUDA SDPA",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "resident_model": true
+    },
+    "slot03": {
+      "passed": true,
+      "zero_residual_fp32": true,
+      "parent_bitwise_exact": true,
+      "native_forward_exact": true,
+      "generation_six_tokens_exact": true,
+      "generation_tokens": [
+        3346,
+        311,
+        3054,
+        448,
+        4845,
+        323
+      ],
+      "compute_seconds": 0.6919185295701027,
+      "load_and_preflight_seconds": 7.895348146557808,
+      "m1_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "device": "NVIDIA H20-3e",
+      "gpu_kind": "H20-141GB",
+      "memory_bytes": 150110011392,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.2.0",
+      "attention": "native CUDA SDPA",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "resident_model": true
+    },
+    "slot04": {
+      "passed": true,
+      "zero_residual_fp32": true,
+      "parent_bitwise_exact": true,
+      "native_forward_exact": true,
+      "generation_six_tokens_exact": true,
+      "generation_tokens": [
+        3346,
+        311,
+        3054,
+        448,
+        4845,
+        323
+      ],
+      "compute_seconds": 0.6539514847099781,
+      "load_and_preflight_seconds": 8.694099672138691,
+      "m1_sha256": "41c8f961b67d4ec5862efdbb9cdecb3b7aa51931f41c16a7835a17b3ddf0703b",
+      "device": "NVIDIA H20-3e",
+      "gpu_kind": "H20-141GB",
+      "memory_bytes": 150110011392,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.2.0",
+      "attention": "native CUDA SDPA",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "resident_model": true
+    }
+  }
+}

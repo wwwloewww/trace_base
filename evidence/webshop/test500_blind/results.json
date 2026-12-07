@@ -1,0 +1,682 @@
+{
+  "protocol_sha256": "277ef930db4ad6259e455b5b6474f36169920f8406d02b3277b9d0cb1b32462e",
+  "groups": {
+    "bare": {
+      "episodes": 500,
+      "successes": 33,
+      "strict_success_rate": 0.066,
+      "mean_score": 0.25030901875901873,
+      "mean_seconds": 8.956943482685833,
+      "mean_wall_seconds": 8.956943482685833,
+      "steps": 5529,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9998191354675349,
+      "action_types": {
+        "search": 585,
+        "click[Back/Next/Prev]": 2978,
+        "click[product]": 814,
+        "click[option]": 425,
+        "click[details]": 481,
+        "click[Buy Now]": 245,
+        "illegal": 1
+      },
+      "repeated_identical_query_episodes": 21,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 255,
+      "generated_tokens": 79278,
+      "truncated_generations": 0,
+      "buy_episodes": 245,
+      "purchase_precision": 0.1346938775510204,
+      "strict_success_ci95": [
+        0.046,
+        0.088
+      ],
+      "mean_score_ci95": [
+        0.2203767536075036,
+        0.28016606240981234
+      ],
+      "action_shares": {
+        "search": 0.1058057514921324,
+        "click[product]": 0.14722372942665943,
+        "click[option]": 0.07686742629770302,
+        "click[Buy Now]": 0.04431181045396998,
+        "click[details]": 0.0869958401157533,
+        "click[Back/Next/Prev]": 0.5386145776813167
+      }
+    },
+    "unanchored-kv": {
+      "episodes": 500,
+      "successes": 1,
+      "strict_success_rate": 0.002,
+      "mean_score": 0.0036,
+      "mean_seconds": 11.709922559110447,
+      "mean_wall_seconds": 11.709922559110447,
+      "steps": 7476,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9994649545211343,
+      "action_types": {
+        "search": 721,
+        "click[Back/Next/Prev]": 4428,
+        "click[product]": 1175,
+        "click[option]": 720,
+        "click[details]": 425,
+        "click[Buy Now]": 3,
+        "illegal": 4
+      },
+      "repeated_identical_query_episodes": 51,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 497,
+      "generated_tokens": 103660,
+      "truncated_generations": 0,
+      "buy_episodes": 3,
+      "purchase_precision": 0.3333333333333333,
+      "strict_success_ci95": [
+        0.0,
+        0.006
+      ],
+      "mean_score_ci95": [
+        0.0,
+        0.0092
+      ],
+      "action_shares": {
+        "search": 0.09644194756554307,
+        "click[product]": 0.15716960941680042,
+        "click[option]": 0.09630818619582665,
+        "click[Buy Now]": 0.0004012841091492777,
+        "click[details]": 0.056848582129481004,
+        "click[Back/Next/Prev]": 0.5922953451043339
+      }
+    },
+    "unanchored-lora": {
+      "episodes": 500,
+      "successes": 0,
+      "strict_success_rate": 0.0,
+      "mean_score": 0.0,
+      "mean_seconds": 18.12345751335472,
+      "mean_wall_seconds": 18.12345751335472,
+      "steps": 7500,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9988,
+      "action_types": {
+        "search": 2067,
+        "click[Back/Next/Prev]": 3278,
+        "click[product]": 926,
+        "click[option]": 1042,
+        "click[details]": 178,
+        "illegal": 9
+      },
+      "repeated_identical_query_episodes": 315,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 500,
+      "generated_tokens": 134346,
+      "truncated_generations": 0,
+      "buy_episodes": 0,
+      "purchase_precision": null,
+      "strict_success_ci95": [
+        0.0,
+        0.0
+      ],
+      "mean_score_ci95": [
+        0.0,
+        0.0
+      ],
+      "action_shares": {
+        "search": 0.2756,
+        "click[product]": 0.12346666666666667,
+        "click[option]": 0.13893333333333333,
+        "click[Buy Now]": 0.0,
+        "click[details]": 0.023733333333333332,
+        "click[Back/Next/Prev]": 0.43706666666666666
+      }
+    },
+    "dormant-kv": {
+      "episodes": 500,
+      "successes": 41,
+      "strict_success_rate": 0.082,
+      "mean_score": 0.10961714285714286,
+      "mean_seconds": 10.636741240901873,
+      "mean_wall_seconds": 10.636741240901873,
+      "steps": 6949,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9979853216290113,
+      "action_types": {
+        "search": 557,
+        "click[product]": 1260,
+        "click[option]": 1078,
+        "click[details]": 616,
+        "click[Back/Next/Prev]": 3360,
+        "click[Buy Now]": 64,
+        "illegal": 14
+      },
+      "repeated_identical_query_episodes": 15,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 436,
+      "generated_tokens": 95957,
+      "truncated_generations": 0,
+      "buy_episodes": 64,
+      "purchase_precision": 0.640625,
+      "strict_success_ci95": [
+        0.06,
+        0.108
+      ],
+      "mean_score_ci95": [
+        0.0843127619047619,
+        0.13687169047619044
+      ],
+      "action_shares": {
+        "search": 0.08015541804576198,
+        "click[product]": 0.18132105338897683,
+        "click[option]": 0.15513023456612463,
+        "click[Buy Now]": 0.0092099582673766,
+        "click[details]": 0.08864584832349978,
+        "click[Back/Next/Prev]": 0.4835228090372716
+      }
+    },
+    "dormant-lora": {
+      "episodes": 500,
+      "successes": 67,
+      "strict_success_rate": 0.134,
+      "mean_score": 0.19031873015873016,
+      "mean_seconds": 13.795304750693962,
+      "mean_wall_seconds": 13.795304750693962,
+      "steps": 6594,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9983318168031544,
+      "action_types": {
+        "search": 569,
+        "click[Back/Next/Prev]": 2786,
+        "click[product]": 1488,
+        "click[option]": 950,
+        "click[details]": 681,
+        "click[Buy Now]": 109,
+        "illegal": 11
+      },
+      "repeated_identical_query_episodes": 21,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 391,
+      "generated_tokens": 93005,
+      "truncated_generations": 0,
+      "buy_episodes": 109,
+      "purchase_precision": 0.6146788990825688,
+      "strict_success_ci95": [
+        0.104,
+        0.164
+      ],
+      "mean_score_ci95": [
+        0.15769507936507934,
+        0.22424490476190473
+      ],
+      "action_shares": {
+        "search": 0.08629056718228693,
+        "click[product]": 0.2256596906278435,
+        "click[option]": 0.14407036700030332,
+        "click[Buy Now]": 0.016530178950561115,
+        "click[details]": 0.10327570518653321,
+        "click[Back/Next/Prev]": 0.42250530785562634
+      }
+    },
+    "offline-sft-lora": {
+      "episodes": 500,
+      "successes": 59,
+      "strict_success_rate": 0.118,
+      "mean_score": 0.15519333333333332,
+      "mean_seconds": 14.68087574989954,
+      "mean_wall_seconds": 14.68087574989954,
+      "steps": 6821,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9992669696525436,
+      "action_types": {
+        "search": 803,
+        "click[Back/Next/Prev]": 3710,
+        "click[product]": 798,
+        "click[option]": 796,
+        "click[details]": 619,
+        "click[Buy Now]": 90,
+        "illegal": 5
+      },
+      "repeated_identical_query_episodes": 68,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 410,
+      "generated_tokens": 98031,
+      "truncated_generations": 0,
+      "buy_episodes": 90,
+      "purchase_precision": 0.6555555555555556,
+      "strict_success_ci95": [
+        0.09,
+        0.148
+      ],
+      "mean_score_ci95": [
+        0.1251310714285714,
+        0.1864525
+      ],
+      "action_shares": {
+        "search": 0.11772467380149539,
+        "click[product]": 0.116991643454039,
+        "click[option]": 0.11669843131505644,
+        "click[Buy Now]": 0.013194546254214925,
+        "click[details]": 0.09074915701510043,
+        "click[Back/Next/Prev]": 0.5439085178126375
+      }
+    },
+    "gap-kv": {
+      "episodes": 500,
+      "successes": 60,
+      "strict_success_rate": 0.12,
+      "mean_score": 0.20056174603174604,
+      "mean_seconds": 10.138070673819632,
+      "mean_wall_seconds": 10.138070673819632,
+      "steps": 6310,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9995245641838352,
+      "action_types": {
+        "search": 568,
+        "click[Back/Next/Prev]": 3803,
+        "click[product]": 895,
+        "click[option]": 638,
+        "click[details]": 270,
+        "click[Buy Now]": 133,
+        "illegal": 3
+      },
+      "repeated_identical_query_episodes": 18,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 367,
+      "generated_tokens": 85137,
+      "truncated_generations": 0,
+      "buy_episodes": 133,
+      "purchase_precision": 0.45112781954887216,
+      "strict_success_ci95": [
+        0.092,
+        0.15
+      ],
+      "mean_score_ci95": [
+        0.16917850396825396,
+        0.23299207539682537
+      ],
+      "action_shares": {
+        "search": 0.09001584786053883,
+        "click[product]": 0.14183835182250396,
+        "click[option]": 0.1011093502377179,
+        "click[Buy Now]": 0.021077654516640253,
+        "click[details]": 0.042789223454833596,
+        "click[Back/Next/Prev]": 0.6026941362916006
+      }
+    },
+    "gap-lora": {
+      "episodes": 500,
+      "successes": 73,
+      "strict_success_rate": 0.146,
+      "mean_score": 0.25705984126984127,
+      "mean_seconds": 12.997575510787778,
+      "mean_wall_seconds": 12.997575510787778,
+      "steps": 6066,
+      "format_compliance": 1.0,
+      "legal_action_rate": 0.9968677876689747,
+      "action_types": {
+        "search": 605,
+        "click[Back/Next/Prev]": 2670,
+        "click[product]": 1107,
+        "click[option]": 743,
+        "click[details]": 749,
+        "click[Buy Now]": 173,
+        "illegal": 19
+      },
+      "repeated_identical_query_episodes": 28,
+      "consecutive_search_episodes": 0,
+      "exhausted_without_purchase_episodes": 327,
+      "generated_tokens": 85388,
+      "truncated_generations": 0,
+      "buy_episodes": 173,
+      "purchase_precision": 0.42196531791907516,
+      "strict_success_ci95": [
+        0.116,
+        0.178
+      ],
+      "mean_score_ci95": [
+        0.22246831746031745,
+        0.2926496468253967
+      ],
+      "action_shares": {
+        "search": 0.09973623475107155,
+        "click[product]": 0.1824925816023739,
+        "click[option]": 0.12248598747115068,
+        "click[Buy Now]": 0.028519617540389054,
+        "click[details]": 0.12347510715463238,
+        "click[Back/Next/Prev]": 0.4401582591493571
+      }
+    }
+  },
+  "paired_tests": {
+    "main10": [
+      {
+        "candidate": "dormant-kv",
+        "reference": "unanchored-kv",
+        "n": 500,
+        "paired_wins": 40,
+        "paired_losses": 0,
+        "ties": 460,
+        "success_difference": 0.08,
+        "success_difference_ci95": [
+          0.058,
+          0.104
+        ],
+        "mcnemar_exact_two_sided_p": 1.8189894035458565e-12,
+        "mean_score_difference": 0.10601714285714285,
+        "mean_score_difference_ci95": [
+          0.08117664285714285,
+          0.13309866666666664
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 1.6370904631912708e-11,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "dormant-lora",
+        "reference": "unanchored-lora",
+        "n": 500,
+        "paired_wins": 67,
+        "paired_losses": 0,
+        "ties": 433,
+        "success_difference": 0.134,
+        "success_difference_ci95": [
+          0.104,
+          0.164
+        ],
+        "mcnemar_exact_two_sided_p": 1.3552527156068805e-20,
+        "mean_score_difference": 0.1903187301587302,
+        "mean_score_difference_ci95": [
+          0.15769507936507934,
+          0.22424490476190473
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 1.3552527156068805e-19,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "unanchored-kv",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 1,
+        "paired_losses": 33,
+        "ties": 466,
+        "success_difference": -0.064,
+        "success_difference_ci95": [
+          -0.086,
+          -0.042
+        ],
+        "mcnemar_exact_two_sided_p": 4.0745362639427185e-09,
+        "mean_score_difference": -0.24670901875901874,
+        "mean_score_difference_ci95": [
+          -0.27689272222222217,
+          -0.21707107792207794
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 2.852175384759903e-08,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "unanchored-lora",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 0,
+        "paired_losses": 33,
+        "ties": 467,
+        "success_difference": -0.066,
+        "success_difference_ci95": [
+          -0.088,
+          -0.046
+        ],
+        "mcnemar_exact_two_sided_p": 2.3283064365386963e-10,
+        "mean_score_difference": -0.25030901875901873,
+        "mean_score_difference_ci95": [
+          -0.28016606240981234,
+          -0.22037675360750367
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 1.862645149230957e-09,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "dormant-kv",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 32,
+        "paired_losses": 24,
+        "ties": 444,
+        "success_difference": 0.016,
+        "success_difference_ci95": [
+          -0.012,
+          0.046
+        ],
+        "mcnemar_exact_two_sided_p": 0.3496819529836849,
+        "mean_score_difference": -0.1406918759018759,
+        "mean_score_difference_ci95": [
+          -0.17304554906204905,
+          -0.10845839646464653
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.5824304730917902,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "dormant-lora",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 54,
+        "paired_losses": 20,
+        "ties": 426,
+        "success_difference": 0.068,
+        "success_difference_ci95": [
+          0.034,
+          0.102
+        ],
+        "mcnemar_exact_two_sided_p": 9.612986582365393e-05,
+        "mean_score_difference": -0.05999028860028859,
+        "mean_score_difference_ci95": [
+          -0.09740791666666668,
+          -0.022202069985569995
+        ],
+        "paired_permutation_two_sided_p": 0.001534992325038375,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.0004806493291182696,
+        "permutation_holm_p": 0.004604976975115124
+      },
+      {
+        "candidate": "offline-sft-lora",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 47,
+        "paired_losses": 21,
+        "ties": 432,
+        "success_difference": 0.052,
+        "success_difference_ci95": [
+          0.02,
+          0.084
+        ],
+        "mcnemar_exact_two_sided_p": 0.0021862431776861705,
+        "mean_score_difference": -0.09511568542568542,
+        "mean_score_difference_ci95": [
+          -0.12971745454545452,
+          -0.06057116919191928
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.008744972710744682,
+        "permutation_holm_p": 4.9999750001249995e-05
+      },
+      {
+        "candidate": "dormant-lora",
+        "reference": "offline-sft-lora",
+        "n": 500,
+        "paired_wins": 26,
+        "paired_losses": 18,
+        "ties": 456,
+        "success_difference": 0.016,
+        "success_difference_ci95": [
+          -0.01,
+          0.042
+        ],
+        "mcnemar_exact_two_sided_p": 0.2912152365458951,
+        "mean_score_difference": 0.035125396825396824,
+        "mean_score_difference_ci95": [
+          0.00692527777777778,
+          0.0636192857142857
+        ],
+        "paired_permutation_two_sided_p": 0.014594927025364874,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.5824304730917902,
+        "permutation_holm_p": 0.014594927025364874
+      },
+      {
+        "candidate": "dormant-kv",
+        "reference": "offline-sft-lora",
+        "n": 500,
+        "paired_wins": 14,
+        "paired_losses": 32,
+        "ties": 454,
+        "success_difference": -0.036,
+        "success_difference_ci95": [
+          -0.062,
+          -0.01
+        ],
+        "mcnemar_exact_two_sided_p": 0.011351591436778108,
+        "mean_score_difference": -0.04557619047619048,
+        "mean_score_difference_ci95": [
+          -0.07426714285714286,
+          -0.017571190476190494
+        ],
+        "paired_permutation_two_sided_p": 0.0018849905750471247,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.034054774310334324,
+        "permutation_holm_p": 0.004604976975115124
+      },
+      {
+        "candidate": "dormant-kv",
+        "reference": "dormant-lora",
+        "n": 500,
+        "paired_wins": 7,
+        "paired_losses": 33,
+        "ties": 460,
+        "success_difference": -0.052,
+        "success_difference_ci95": [
+          -0.076,
+          -0.028
+        ],
+        "mcnemar_exact_two_sided_p": 4.2277022657799534e-05,
+        "mean_score_difference": -0.0807015873015873,
+        "mean_score_difference_ci95": [
+          -0.1095020634920635,
+          -0.05265551587301588
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.0002536621359467972,
+        "permutation_holm_p": 4.9999750001249995e-05
+      }
+    ],
+    "supplementary4": [
+      {
+        "candidate": "gap-kv",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 39,
+        "paired_losses": 12,
+        "ties": 449,
+        "success_difference": 0.054,
+        "success_difference_ci95": [
+          0.028,
+          0.082
+        ],
+        "mcnemar_exact_two_sided_p": 0.0001980394513374506,
+        "mean_score_difference": -0.04974727272727273,
+        "mean_score_difference_ci95": [
+          -0.08286649025974024,
+          -0.015689507215007226
+        ],
+        "paired_permutation_two_sided_p": 0.0037299813500932494,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.0005941183540123518,
+        "permutation_holm_p": 0.007459962700186499
+      },
+      {
+        "candidate": "gap-kv",
+        "reference": "dormant-kv",
+        "n": 500,
+        "paired_wins": 37,
+        "paired_losses": 18,
+        "ties": 445,
+        "success_difference": 0.038,
+        "success_difference_ci95": [
+          0.01,
+          0.066
+        ],
+        "mcnemar_exact_two_sided_p": 0.014453833533827731,
+        "mean_score_difference": 0.09094460317460318,
+        "mean_score_difference_ci95": [
+          0.05900941666666667,
+          0.12290724206349203
+        ],
+        "paired_permutation_two_sided_p": 4.9999750001249995e-06,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.028907667067655463,
+        "permutation_holm_p": 1.9999900000499998e-05
+      },
+      {
+        "candidate": "gap-lora",
+        "reference": "bare",
+        "n": 500,
+        "paired_wins": 52,
+        "paired_losses": 12,
+        "ties": 436,
+        "success_difference": 0.08,
+        "success_difference_ci95": [
+          0.05,
+          0.112
+        ],
+        "mcnemar_exact_two_sided_p": 4.5666107004454105e-07,
+        "mean_score_difference": 0.006750822510822516,
+        "mean_score_difference_ci95": [
+          -0.0282513088023088,
+          0.04252624675324669
+        ],
+        "paired_permutation_two_sided_p": 0.7042064789676051,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 1.8266442801781642e-06,
+        "permutation_holm_p": 0.7042064789676051
+      },
+      {
+        "candidate": "gap-lora",
+        "reference": "dormant-lora",
+        "n": 500,
+        "paired_wins": 26,
+        "paired_losses": 20,
+        "ties": 454,
+        "success_difference": 0.012,
+        "success_difference_ci95": [
+          -0.014,
+          0.038
+        ],
+        "mcnemar_exact_two_sided_p": 0.4613911821367651,
+        "mean_score_difference": 0.06674111111111111,
+        "mean_score_difference_ci95": [
+          0.034679194444444436,
+          0.09941982936507933
+        ],
+        "paired_permutation_two_sided_p": 3.9999800000999996e-05,
+        "permutation_method": "monte_carlo_200000_plus_one",
+        "mcnemar_holm_p": 0.4613911821367651,
+        "permutation_holm_p": 0.00011999940000299999
+      }
+    ]
+  },
+  "unique_episodes": 4000,
+  "external_api_calls": 0,
+  "new_training_runs": 0,
+  "checkpoints_selected_by_test": false,
+  "WebShop_closed": true,
+  "W3_authorized": false
+}

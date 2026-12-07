@@ -1,0 +1,15 @@
+Use the following experience-based decision principles when relevant.
+
+General decisions:
+1. Check the correct receptacle before placing an object. Ensure the object you are placing is in the correct location. For example, if you need to cool a mug, check the fridge or freezer, not the microwave.
+2. Clean objects before placing them in a receptacle. Before placing an object in a receptacle, ensure it is clean. For instance, clean a mug in the sink before putting it in the coffeemachine.
+3. Use the correct method to change an object's state. To cool an object, use the fridge or freezer. To heat an object, use the microwave or stove. Avoid using the wrong method, like cooling in the microwave.
+4. Ensure the object is the correct type for the task. Verify that the object you are using matches the task requirements. For example, use a mug for cooling, not a cup.
+5. Finish all requirements before moving on. Complete all necessary steps for the task before proceeding. For example, clean and cool an object before placing it in the correct location.
+6. Avoid repeated navigation to the same location. Once you have checked a location, avoid revisiting it unnecessarily. Focus on new locations to find the required object.
+7. Check for object possession before interacting. Ensure the object you are trying to interact with is in your inventory. If not, retrieve it first before placing it in a receptacle.
+8. Use the correct object for the task. Select the appropriate object for the task. For example, use a mug for cooling, not a cup, and use a spatula for cleaning.
+9. Search for objects in likely locations. Look for objects in common places like countertops, cabinets, or drawers. Avoid searching in unlikely locations like the fridge for a mug.
+10. Use the correct receptacle for the object.
+11. Avoid placing objects in the same location repeatedly.
+12. Ensure the object is in the correct state before placing it.

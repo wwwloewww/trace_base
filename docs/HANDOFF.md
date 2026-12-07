@@ -1,6 +1,18 @@
-> 当前状态（2026-12-06）：多模型KV/生成公共底座代码升级完成并通过本地测试；四条后续实验线尚未启动。W2-b实验保持完成后暂停，封存测试不开放。
+> 当前状态（2026-12-07）：本轮收口计算全部完成，ALFWorld阶段正式封口。WebShop test-500的4,000局与18配置部署压测均已完成并封存，不重跑。四张H20保留，不启动下一轮实验；以下旧暂停/旧阶段状态仅供历史复算。
 
 # 实验接手说明
+
+## 本轮收口完成后的接手入口
+
+本轮固定27个H20整组92局队列全部完成（2,484局），9个完整MI308X队列直接复用（828局）。仅补训Generic LoRA，46步、r16/alpha32、lr1e-4、seed17、4wake+4generic；其余权重未重训。最终Generic LoRA SHA-256为`53f5025b897fa8f0b227058870b4675cbd9bc0936814dd29a4d5843d19420df4`，已上传并完整回读。
+
+M²的三种子seen/unseen为45.29%±7.63%、50.00%±5.43%；Dormant LoRA为34.78%±8.63%、44.57%±8.63%。1D/1E推理均使用H20同型参照；跨MI308X/CUDA翻转与每个队列实际硬件已单列。Generic LoRA训练平台变化、同卡1/2个独立模型进程的延迟差异均明确披露，不把不同运行负载下的轨迹秒数当作严格提示开销。受控部署开销复用1F原18配置。
+
+[完整ALFWorld收口报告](../reports/alfworld_closure_multiseed_playbook_results.md)包含三种子、Playbook、Offline SFT、支集消融及部署开销。统计证据在`evidence/alfworld/closure_multiseed_playbook/results.json`与`CUDA-execution-status.json`。WebShop最终报告为[已封存test-500结果](../reports/webshop_test500_blind_results.md)。旧`PAUSE_AND_RESUME.md`及Dec6暂停JSON原样保留，仅是历史记录，不能据此恢复旧MI308X队列。
+
+只复算已有结果时使用本项目`.venv/bin/python scripts/summarize_cuda_closure.py`；它不调用模型。`scripts/archive_cuda_closure.py`回收项目日志并归档结果，不重跑测试。源代码、模型/数据指纹、归档SHA与公开脱敏规则见[复算说明](closure_reproduction.md)。不读取Retail独立测试，不启动下一轮训练、采样或评测。
+
+四个既有任务`trace-h20-hold-20261207-slot01`至`slot04`按用户要求继续占卡，平台训练任务ID依次为5191947、5191949、5191948、5191946，不要与TrainingJobId/合约ID混用。GPU模型服务与OSS执行器常驻；原24小时占位子进程已单独挂起，防止自退，回执在`allocation-retention.json`。不要向该占位子进程发送SIGCONT；未来实验仅在用户新授权后派给现有执行器，真正释放卡须由用户明确要求停止平台任务。
 
 ## 多模型公共底座接手入口
 
@@ -110,8 +122,6 @@ train 根成功 **8/200**，2,576 次根/分支尝试后，14 个原失败任务
 严格主池以 `summary.json` 的 `frozen_files.wake/dorm` 为准；`wake_step_verified` 包含严格主池，不能相加或直接作为终局成功数据。原始轨迹、完整思考、权重、平台任务回执与真实 OSS 地址留在授权环境，GitHub 只发布数值结果和轻量证据。208 个 GPU 任务尝试已结束，本地协调器也已退出。后续需要用户另行要求才启动实验。
 
 本轮源码为实验完成后的归档提交；运行时的平台 Git 元数据沿用旧 main，真实 bundle 身份另有哈希，不能将发布提交当作所有尝试运行时的 Git SHA。发布对应关系见 GitHub 的 `evidence/retail/stage4a/publication.json`。
-
-本轮源码归档对应 GitLab 提交 `62579b0259deff9445b56cfd2f7fc14542d4eb2d`，发布关联见 [publication.json](../evidence/retail/stage4a/publication.json)。该提交是完成实验后的源码归档，不代表所有运行时 bundle 的 Git 身份。
 
 以下 ALFWorld 章节保留已封口阶段的方法与结果；历史“未启动／封存”描述是当时状态，最新状态以本节为准。
 

@@ -1,0 +1,13 @@
+{
+  "time": 1796629368.660285,
+  "CUDA_cohorts_completed": 27,
+  "CUDA_cohorts_expected": 27,
+  "CUDA_episodes_completed": 2484,
+  "reused_MI308X_whole_cohorts": 9,
+  "assigned_cohorts": 27,
+  "failed_cohorts": [],
+  "generic_lora_final_weight_verified": true,
+  "GPU_hold_jobs_released": false,
+  "scientific_evaluation_complete": true,
+  "old_MI308X_pause_records": "historical Dec 6 records retained unchanged; do not resume the old MI308X queue"
+}

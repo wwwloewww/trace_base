@@ -1,0 +1,17 @@
+{
+  "round1": {
+    "path": "stage3a/mixed-182.jsonl",
+    "sha256": "c3b1d8bd8456d6f4b281ec4de30ca3fc8011e52973dbd858defc3add9d376724",
+    "rows": 182
+  },
+  "dorm": {
+    "path": "stage3b/anchor-182.jsonl",
+    "sha256": "269ffae90e8236bf37ea4a2be7356caf16876d4e63ac47b7376cf011253249aa",
+    "rows": 182
+  },
+  "round2": {
+    "path": "stage3c/round2-triggers.jsonl",
+    "sha256": "59e3b12e8ae389a3383a175c5136a5bfbcfd2b54ef7c17d300201f6eeb88a464",
+    "rows": 98
+  }
+}
