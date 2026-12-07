@@ -90,6 +90,8 @@ def train(slot,model,group,round_id,protocol):
             entry=manifest['assets'][label];path=f'pools/{model}/{label}_r{r}.jsonl'
             pools[f'{label}_r{r}']={'path':path,'sha256':entry['sha256']};extra['cross/'+path]=entry
     spec={'id':identity,'stage':'train','model':model,'model_revision':protocol['models'][model]['revision'],'group':group,'round':round_id,'pools':pools}
+    r1=read(RUN/'pools'/model/'r1/manifest.json')
+    spec['round1_pool_policy']={k:r1[k] for k in ('exhausted_fallback_used','all_available_R1_exhausted','source_train_tasks','authorized_R1_game_count','extension_protocol_sha256')}
     if round_id==2:
         parent=checkpoint(model,'m1')['asset'];path=f'checkpoints/{model}-m1.safetensors';extra['cross/'+path]=parent;spec['parent']={'path':path,'sha256':parent['sha256']}
     return submit(slot,identity,spec,['cross_model_train.py','cross_model_policy.py'],extra,client='cross_model_train.py')
@@ -138,6 +140,10 @@ def phase(model,protocol):
     if gate.exists() and read(gate)['stop']:return 'stopped_by_predefined_train64_gate',None
     initial=read(RUN/'initial-status.json')['phases'].get(model,'pending')
     if not initial.startswith('R1_collection_complete'):return 'initial_collection',None
+    from cross_model_extension import extension
+    if extension(model,protocol):
+        state=RUN/(model+'-r1-extension-status.json')
+        if not state.exists() or read(state)['phase']!='collection_complete':return 'extended_R1_collection',None
     manifest=RUN/'pools'/model/'r1/manifest.json'
     if not manifest.exists():build(model,1)
     missing=[group for group in GROUPS if find(f'cross-{model.lower()}-train-{group}-v1') is None]

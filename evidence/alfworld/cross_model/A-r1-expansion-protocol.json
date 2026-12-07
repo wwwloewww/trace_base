@@ -1,0 +1,26 @@
+{
+  "model": "A",
+  "enabled": true,
+  "authorization": "2026-12-07 user: exhaust remaining official four-family train; target160; accept100..159 only after exhaustion",
+  "original_R1_count": 512,
+  "extra_R1_count": 1687,
+  "all_R1_count": 2199,
+  "R2_reserved_count": 256,
+  "R1_R2_overlap": 0,
+  "train_eval_overlap": 0,
+  "target_flips": 160,
+  "exhausted_minimum": 100,
+  "max_selected_wake": 200,
+  "seed": 101,
+  "scientific_collection_parameters_changed": false,
+  "games_asset": {
+    "sha256": "fbc04fb4140e3bf4a508ce6d3d61b0b4bf58b11a82e641bbe4d97916ba283c1b",
+    "size": 15327453,
+    "full_readback_verified": true
+  },
+  "frozen_protocol_asset": {
+    "sha256": "e36e8d1c24de24010fced56d630ad956620625d3838d0119cdfb7b2d9410d990",
+    "size": 370325,
+    "full_readback_verified": true
+  }
+}

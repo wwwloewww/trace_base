@@ -11,6 +11,9 @@ def sha(text):return hashlib.sha256(text.encode()).hexdigest()
 
 def candidates(model,round_id):
     protocol=json.loads((RUN/'protocol.json').read_text());allowed=set(protocol['train_r1_order'] if round_id==1 else protocol['train_r2_order']);forbidden=set(protocol['eval']['valid_seen']['task_ids'])|set(protocol['eval']['valid_unseen']['task_ids'])
+    from cross_model_extension import extension
+    expanded=extension(model,protocol) if round_id==1 else None
+    if expanded:allowed=set(expanded['train_r1_order'])
     assert not allowed&forbidden;wakes={};anchors={};sources=[];tasks=set()
     prefix=f'cross-{model.lower()}-collect-r{round_id}'
     for planfile in sorted((RUN/'jobs').glob('*/plan.json')):
@@ -76,8 +79,14 @@ def build(model,round_id):
     out=RUN/'pools'/model/f'r{round_id}';out.mkdir(parents=True,exist_ok=True);receipt=out/'manifest.json'
     if receipt.exists():return json.loads(receipt.read_text())
     wakes,anchors,sources,tasks=candidates(model,round_id);minimum,maximum,width=(160,200,4) if round_id==1 else (60,96,2)
-    n=min(maximum,len(wakes))//width*width
-    if n<minimum:raise PoolInsufficientError(f'{model} round{round_id}: {len(wakes)} verified unique flips below required{minimum}')
+    fallback=False;expanded=None
+    if round_id==1:
+        from cross_model_extension import extension,selection_count
+        expanded=extension(model,json.loads((RUN/'protocol.json').read_text()))
+        exhausted=expanded is not None and tasks==set(expanded['train_r1_order'])
+        n,fallback=selection_count(len(wakes),exhausted=exhausted,authorized=expanded is not None)
+    else:n=min(maximum,len(wakes))//width*width
+    if n is None or n<minimum and not fallback:raise PoolInsufficientError(f'{model} round{round_id}: {len(wakes)} verified unique flips below required{minimum}')
     order=sorted(wakes);random.Random(17).shuffle(order);wake=[wakes[k] for k in order[:n]]
     # Match the frozen protocol's selected successful rewind branches, rather
     # than allowing anchors from successful branches outside the selected wake.
@@ -90,6 +99,9 @@ def build(model,round_id):
     for label,rows in [('wake',wake),('dorm',dorm)]:
         file=out/(label+f'_r{round_id}.jsonl');file.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows));assets[label]=asset(file,file.name)
     result={'model':model,'round':round_id,'examples':n,'source_train_tasks':len(tasks),'eligible_unique_flips':len(wakes),
+        'exhausted_fallback_used':fallback,'all_available_R1_exhausted':bool(expanded and tasks==set(expanded['train_r1_order'])),
+        'authorized_R1_game_count':len(expanded['train_r1_order']) if expanded else None,
+        'extension_protocol_sha256':expanded['frozen_protocol_asset']['sha256'] if expanded else None,
         'eligible_anchor_states':len(anchor_candidates),'same_flip_branch_only':True,'selected_wake_branches_only':True,'root_success_anchors':0,'wake_anchor_state_overlap':0,
         'family_labels_in_training':False,'anchor_verb_counts':dict(Counter(r['action'].split()[0] for r in dorm)),
         'selection_seed':17,'anchor_selection':'same-source non-navigation continuation, deterministic verb-stratified seed17',

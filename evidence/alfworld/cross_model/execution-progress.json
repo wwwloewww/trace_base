@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796651850.310754,
+    "time": 1796653031.109997,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,7 +10,7 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796651848.661906,
+    "time": 1796653023.9473338,
     "phases": {
       "A": "needs_protocol_decision",
       "B": "initial_collection"

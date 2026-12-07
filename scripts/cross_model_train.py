@@ -6,15 +6,16 @@ def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def average_logical_gradients(parameters,count):
-    assert count in (4,8)
+    assert 1<=count<=8
     for param in parameters:
         assert param.grad is not None;param.grad.div_(count)
 
 def logical_draws(round_id,group,n1,n2,seed=17):
     from dormant_kv.train_lora import balanced_batches,rotating_batches
     if round_id==1:
-        assert 160<=n1<=200 and n1%4==0;updates=n1//4
+        assert 100<=n1<=200;updates=math.ceil(n1/4)
         for step,(wake,dorm) in enumerate(balanced_batches(n1,n1,seed,updates),1):
+            active=min(4,n1-(step-1)*4);wake=wake[:active];dorm=dorm[:active]
             yield step,[(rank,'wake_r1',idx) for rank,idx in enumerate(wake)]+([] if group.startswith('unanchored') else [(rank+4,'dorm_r1',idx) for rank,idx in enumerate(dorm)])
     else:
         assert 60<=n2<=96;updates=max(40,math.ceil(1.1*n2/2));assert updates<=54
@@ -42,6 +43,10 @@ def main():
     for name,entry in spec['pools'].items():
         file=root/entry['path'];assert digest(file)==entry['sha256'];pools[name]=[json.loads(line) for line in file.read_text().splitlines()]
     n1=len(pools['wake_r1']);n2=len(pools.get('wake_r2',[]));round_id=spec['round'];group=spec['group'];sequence=list(logical_draws(round_id,group,n1,n2))
+    if n1<160:
+        proof=spec['round1_pool_policy']
+        assert spec['model']=='A' and proof['exhausted_fallback_used'] and proof['all_available_R1_exhausted']
+        assert proof['source_train_tasks']==proof['authorized_R1_game_count'] and proof['extension_protocol_sha256'] and 100<=n1<160
     updates=len(sequence)
     assert (round_id==1 and group in ('unanchored-kv','m1','unanchored-lora','dormant-lora')) or (round_id==2 and group=='m2')
     if not group.startswith('unanchored'):assert len(pools['dorm_r1'])==n1
@@ -66,7 +71,8 @@ def main():
     optimizer=torch.optim.AdamW(params,lr=lr,weight_decay=0)
     config={**spec,'updates':updates,'learning_rate':lr,'seed':17,'teacher':'frozen_bare','ema_alpha':0,'skip_tokens':0,
         'warmup_steps':4,'min_lr_ratio':.1,'gradient_clip':1.,'logical_rank_seed_stride':8,'physical_world_size':1,
-        'logical_global_batch':len(sequence[0][1]),'gradient_accumulation':'sum all logical sample gradients, divide by active count, clip once, update once',
+        'logical_global_batch':len(sequence[0][1]),'final_logical_batch':len(sequence[-1][1]),'exact_one_epoch_R1':round_id==1,
+        'gradient_accumulation':'sum all logical sample gradients, divide by active count, clip once, update once; final R1 batch uses only remaining rows, no wrap/repeat/drop',
         'trainable_parameters':sum(p.numel() for p in params),'gradient_checkpointing':True,'rank':16 if carrier=='lora' else None,'alpha':32 if carrier=='lora' else None,
         'slots':32 if carrier=='kv' else None,'torch':torch.__version__,'transformers':__import__('transformers').__version__,'hardware':torch.cuda.get_device_name(0)}
     write(out/'training.json',config)

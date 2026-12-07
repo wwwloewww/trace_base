@@ -27,8 +27,21 @@ class CrossModelProtocolTests(unittest.TestCase):
                 r2.extend(r[2] for r in rows[:2])
             self.assertEqual(set(r2),set(range(n2)))
 
+    def test_exhausted_small_pool_uses_every_row_once_with_matched_partial_batches(self):
+        for n in (100,101,102,103,157,158,159):
+            traces=[]
+            for group in ('unanchored-kv','m1','unanchored-lora','dormant-lora'):
+                draws=list(logical_draws(1,group,n,0));self.assertEqual(len(draws),(n+3)//4)
+                wake=[(step,rank,index,17+step*8+rank) for step,rows in draws for rank,label,index in rows if label=='wake_r1']
+                self.assertEqual(sorted(r[2] for r in wake),list(range(n)));traces.append(wake)
+                if not group.startswith('unanchored'):
+                    dorm=[index for _,rows in draws for _,label,index in rows if label=='dorm_r1']
+                    self.assertEqual(sorted(dorm),list(range(n)))
+                    for _,rows in draws:self.assertEqual(sum(label=='wake_r1' for _,label,_ in rows),sum(label=='dorm_r1' for _,label,_ in rows))
+            self.assertTrue(all(t==traces[0] for t in traces))
+
     def test_accumulated_four_and_eight_rank_gradients_match_global_mean(self):
-        for n in (4,8):
+        for n in (1,2,3,4,6,8):
             torch.manual_seed(17);x=torch.randn(n,3,dtype=torch.float64);y=torch.randn(n,2,dtype=torch.float64)
             a=torch.nn.Linear(3,2).double();b=torch.nn.Linear(3,2).double();b.load_state_dict(a.state_dict())
             ((a(x)-y)**2).mean().backward()

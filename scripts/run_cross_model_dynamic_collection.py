@@ -72,6 +72,11 @@ def main():
         current=plans();assigned={task for _,p in current if '-dyn-' in p['id'] for task in (p.get('spec') or {}).get('items',[])}
         pending=[i for i in cohort if i not in rows and i not in assigned]
         slots=read(RUN/'compute-policy.json')['slots'];assert set(slots)<=set(range(1,6))
+        # A's explicitly authorized expansion keeps its two resident home slots;
+        # slot5 remains shared. No extra physical GPUs are requested.
+        extension=RUN/'A-r1-extension.json';extension_state=RUN/'A-r1-extension-status.json'
+        if extension.exists() and (not extension_state.exists() or read(extension_state)['phase']!='collection_complete'):
+            slots=[s for s in slots if s not in (1,2)]
         for slot in slots:
             if not pending:break
             if any(p['slot']==slot and not (file.parent/'retrieval.json').exists() for file,p in plans()):continue
