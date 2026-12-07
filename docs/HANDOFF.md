@@ -278,3 +278,6 @@ valid_unseen 上，支持锚定提高成功率，差值 +54.35 pp，p=1.77636e-1
 ### A线扩采修订（2026-12-07 用户授权）
 
 保留冻结协议的原512个R1及256个R2身份；新独立扩采清单覆盖剩余1,687个官方四族train，A的R1最多2,199个游戏，R2仍严格保留256个，seen/unseen均零交集。清单与附加游戏包先上传OSS完整回读，再派发逐游戏任务。`cross_model_extension.py`验证冻结清单SHA，`run_cross_model_extension_collection.py`使用已有slot01/02及共享slot05，不申请GPU。目标160；未耗尽全部R1时不得以小池开训。若耗尽后100–159条，则全数保留，用ceil(n/4)步跑完整1epoch，最后部分批次不重复、不丢样，wake/dorm仍1:1，四组wake行号/种子一致。B线原协议不变。当前实现检查21项通过，远端扩采是否已开始以实际任务回执为准。
+
+
+扩采实际运行快照：A在slot01/02/05逐游戏采集，当前归档并完整OSS回读557局、严格去重翻盘46条；256个R2游戏仍保留，尚未开训。B在slot03/04继续原采集。该快照对应`evidence/alfworld/cross_model/A-r1-extension-progress.json`中的时间戳，不代表扩采已经完成。

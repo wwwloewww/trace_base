@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796653031.109997,
+    "time": 1796655550.5662699,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,9 +10,9 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796653023.9473338,
+    "time": 1796655529.605501,
     "phases": {
-      "A": "needs_protocol_decision",
+      "A": "extended_R1_collection",
       "B": "initial_collection"
     },
     "physical_GPU_cap": 5,
@@ -46,6 +46,19 @@
     "additional_H20_queries_or_submissions": false,
     "expand_only_after_user_new_card_notice": true,
     "source": "User explicitly reports one free H20-141GB and requests occupying one more; submit exactly one"
+  },
+  "A-r1-extension-status.json": {
+    "model": "A",
+    "phase": "collecting",
+    "completed_train_games": 558,
+    "verified_unique_flips": 46,
+    "all_available_R1_games": 2199,
+    "all_available_R1_exhausted": false,
+    "R2_reserved_count": 256,
+    "target_flips": 160,
+    "fallback_minimum_only_after_exhaustion": 100,
+    "time": 1796655547.722155,
+    "new_GPU_submissions": 0
   },
   "publication_status": "IN_PROGRESS",
   "raw_trajectories_or_training_pools_released": false,

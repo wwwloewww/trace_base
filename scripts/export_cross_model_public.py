@@ -43,13 +43,13 @@ def main():
         target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redact(source.read_text()))
     evidence=['protocol.json','model-assets.json','preflight.json','temporary-storage-recovery.json']
     evidence += [name for name in ('A-r1-initial256.json','B-r1-initial256.json','A-r1-max512.json','B-r1-max512.json') if (EV/name).exists()]
-    evidence += [name for name in ('A-r1-expansion-protocol.json',) if (EV/name).exists()]
+    evidence += [name for name in ('A-r1-expansion-protocol.json','A-r1-extension-progress.json') if (EV/name).exists()]
     evidence += [name for name in ('results.json','training-summary.json','pool-summary.json') if (EV/name).exists()]
     for name in evidence:
         value=json.loads((EV/name).read_text());value=redact_values(anonymize(strip_storage(value)))
         target=dst/'evidence/alfworld/cross_model'/name;write(target,value);copied.append(str(target.relative_to(dst)))
     run=ROOT/'runs/alfworld/cross_model';progress={}
-    for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json'):
+    for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json','A-r1-extension-status.json','B-dynamic-collection.json'):
         if (run/name).exists():progress[name]=json.loads((run/name).read_text())
     progress['publication_status']='IN_PROGRESS' if not (EV/'results.json').exists() else 'fixed_results_available'
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False

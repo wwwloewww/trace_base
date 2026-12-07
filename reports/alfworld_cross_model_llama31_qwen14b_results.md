@@ -22,3 +22,6 @@ B逐任务动态队列已完成本地实现与检查，协调器已启动等待�
 基础设施恢复：A在slot02完成54/128个采集任务后触发64GiB容器本地盘配额，原始回执与54条完整任务均保留。TextWorld每次环境创建复制约42MB的动态库，删除后仍被ctypes映射的文件继续占用本地盘。Jindo上提前删除已映射文件又会引发清理错误或SIGBUS，因此改为每个本轮actor的独立PID目录保留动态库文件至该进程结束；三份独立库加载及完整进程退出冒烟为0。只重启本轮失败/空闲A actor，不操作历史Qwen3-8B服务、缓存或平台任务。原缺失74条分为37+37在slot02/05继续采集，已有实际完成进度；不重跑已完成任务、不更改科学参数。详见`temporary-storage-recovery.json`，尚不能把恢复进度当成完整R1结果。
 
 工作路径是平台原有JindoFS上的新目录`/jindofs_temp/users/PROJECT_USER_ID/trace-cross-model-20261207/A`与`B`；显式OSS归档位于本项目`cross-model-20261207/model-assets/`。JindoFS的底层bucket映射尚未确认，两者不得混为同一路径。原先请求停止旧模型服务及删除缓存被自动审批拒绝，改用独立JindoFS目录后无需执行这两项操作，旧缓存、服务和四个GPU平台任务均保留。
+
+
+扩采实际运行快照：A在slot01/02/05逐游戏采集，当前归档并完整OSS回读557局、严格去重翻盘46条；256个R2游戏仍保留，尚未开训。B在slot03/04继续原采集。该快照对应`evidence/alfworld/cross_model/A-r1-extension-progress.json`中的时间戳，不代表扩采已经完成。
