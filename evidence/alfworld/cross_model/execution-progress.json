@@ -1,0 +1,53 @@
+{
+  "initial-status.json": {
+    "time": 1796642662.4778738,
+    "phases": {
+      "A": "baseline_or_R1_collection",
+      "B": "baseline_or_R1_collection"
+    },
+    "old_workers_stopped": false,
+    "old_archives_modified": false,
+    "blind_scores_used_for_decisions": false
+  },
+  "pipeline-status.json": {
+    "time": 1796642626.719959,
+    "phases": {
+      "A": "initial_collection",
+      "B": "initial_collection"
+    },
+    "physical_GPU_cap": 5,
+    "new_GPU_submissions": 0,
+    "old_processes_stopped": false,
+    "blind_scores_used_for_decisions": false
+  },
+  "archived-training-progress.json": {
+    "A": {
+      "complete_train_tasks_archived": 190,
+      "raw_unique_flips_archived": 21,
+      "fully_readback_archives": 6,
+      "data_role": "official train only; not full cohort yet; no adaptive recipe changes"
+    },
+    "B": {
+      "complete_train_tasks_archived": 0,
+      "raw_unique_flips_archived": 0,
+      "fully_readback_archives": 0,
+      "data_role": "official train only; not full cohort yet; no adaptive recipe changes"
+    }
+  },
+  "compute-policy.json": {
+    "maximum_physical_GPUs": 5,
+    "slots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "additional_H20_queries_or_submissions": false,
+    "expand_only_after_user_new_card_notice": true,
+    "source": "User explicitly reports one free H20-141GB and requests occupying one more; submit exactly one"
+  },
+  "publication_status": "IN_PROGRESS",
+  "raw_trajectories_or_training_pools_released": false,
+  "signed_capabilities_released": false
+}

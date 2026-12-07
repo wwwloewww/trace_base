@@ -1,0 +1,61 @@
+"""Publish an explicit cross-model code/record allowlist, never private runs."""
+import argparse,hashlib,json,re
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];EV=ROOT/'evidence/alfworld/cross_model'
+
+def redact(text):
+    text=text.replace('/path/to/trace_base','/path/to/trace_base').replace('/home/user','/home/user')
+    text=text.replace('oss://PROJECT_BUCKET/trace-base/','oss://PROJECT_BUCKET/trace-base/')
+    text=text.replace('PROJECT_BUCKET','PROJECT_BUCKET').replace('PROJECT_USER','PROJECT_USER')
+    text=re.sub(r'(?<![\d.])PROJECT_USER_ID(?![\d.])','PROJECT_USER_ID',text)
+    text=re.sub(r'https?://[^\s<>\)\]"\']*(?:alibaba-inc\.com|aliyun-inc\.com)[^\s<>\)\]"\']*','https://internal.example/resource',text)
+    assert not re.search('OSSAccessKeyId'+'=|Signature'+'=|sk-[A-Za-z0-9]{20,}|BEGIN '+'PRIVATE KEY',text)
+    return text
+
+def redact_values(value):
+    if isinstance(value,dict):return {k:redact_values(v) for k,v in value.items()}
+    if isinstance(value,list):return [redact_values(v) for v in value]
+    return redact(value) if isinstance(value,str) else value
+
+def anonymize(value):
+    if isinstance(value,dict):
+        return {k:hashlib.sha256(v.encode()).hexdigest() if k=='task_id' else [hashlib.sha256(i.encode()).hexdigest() for i in v] if k.endswith('task_ids') else anonymize(v) for k,v in value.items()}
+    if isinstance(value,list):return [anonymize(v) for v in value]
+    return value
+
+def names():
+    code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
+    return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','scripts/cuda_closure_control.py']+code
+
+def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
+
+def strip_storage(value):
+    if isinstance(value,dict):return {k:strip_storage(v) for k,v in value.items() if k not in ('object_key','archive_object','result_object','producer_result_object','temporary_root')}
+    if isinstance(value,list):return [strip_storage(v) for v in value]
+    return value
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--destination',type=Path,required=True);p.add_argument('--source-commit',required=True);a=p.parse_args();dst=a.destination.resolve()
+    assert dst!=ROOT and (dst/'.git').exists()
+    copied=names()
+    for name in copied:
+        source=ROOT/name;assert source.is_file() and source.stat().st_size<1024*1024
+        target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redact(source.read_text()))
+    evidence=['protocol.json','model-assets.json','preflight.json','temporary-storage-recovery.json']
+    evidence += [name for name in ('results.json','training-summary.json','pool-summary.json') if (EV/name).exists()]
+    for name in evidence:
+        value=json.loads((EV/name).read_text());value=redact_values(anonymize(strip_storage(value)))
+        target=dst/'evidence/alfworld/cross_model'/name;write(target,value);copied.append(str(target.relative_to(dst)))
+    run=ROOT/'runs/alfworld/cross_model';progress={}
+    for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json'):
+        if (run/name).exists():progress[name]=json.loads((run/name).read_text())
+    progress['publication_status']='IN_PROGRESS' if not (EV/'results.json').exists() else 'fixed_results_available'
+    progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
+    target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))
+    record={'gitlab_code_commit':a.source_commit,'scientific_base_commit':'6000047624e87b607bf351655671505ae180ccf6','github_repository':'https://github.com/wwwloewww/trace_base',
+        'status':progress['publication_status'],'files':sorted(copied),'weights_raw_data_credentials_or_signed_links_released':False,
+        'publication_fingerprints':{name:hashlib.sha256((dst/name).read_bytes()).hexdigest() for name in copied}}
+    write(dst/'docs/cross_model_source.json',record)
+    print(json.dumps({'copied_files':len(copied)+1,'status':record['status'],'source_commit':a.source_commit}))
+
+if __name__=='__main__':main()

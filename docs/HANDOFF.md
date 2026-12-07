@@ -1,6 +1,20 @@
-> 当前状态（2026-12-07）：本轮收口计算全部完成，ALFWorld阶段正式封口。WebShop test-500的4,000局与18配置部署压测均已完成并封存，不重跑。四张H20保留，不启动下一轮实验；以下旧暂停/旧阶段状态仅供历史复算。
+> 当前状态（2026-12-07）：旧Qwen3-8B ALFWorld收口与WebShop test-500保持封存；用户已另行授权下述跨模型固定协议，新实验正在执行。当前保留五张H20，禁止额外申请直到用户通知有新卡。下方旧“本轮收口/不启动下一轮”描述仅适用于旧阶段。
 
 # 实验接手说明
+
+## 当前跨模型实验入口
+
+模型A为预设回退Qwen2.5-7B-Instruct（HF Llama下载不可用，不等于已证明门控拒绝），revision `a09a35458c702b33eeacc393d103063234e8bc28`；B为Qwen3-14B no-think，revision `40c069824f4251a91eefaf281ebe4c544efd3e18`。统一H20、Torch2.6.0+cu124、Transformers5.2.0、原生CUDA SDPA，零付费API。两套资产已离线入库并完整回读；原四卡和第5卡的双模型零残差/连续6-token KV与非零LoRA预检均通过。
+
+完整固定协议在本地`runs/alfworld/cross_model/protocol.json`，公开数值和摘要在`evidence/alfworld/cross_model/`。两个模型的Bare seen/unseen均已回收；unseen只做完成性核对，不查看其成绩作决策。train64门控A 6/64、B 12/64，均继续。原四卡正进行R1首批256个官方train游戏，若有效翻盘不足160条才扩至512。当前未冻结池、未训练新适配器。后续2×2四组共享同一wake顺序和逻辑rank种子；物理卡不足用严格全局batch梯度累积，最后检查点固定。M2只用新train cohort；seen/unseen各92局与Retail边界保持既定隔离。
+
+运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过14项CPU协议/统计/恢复/派发检查，尚待实际GPU训练与最终评测验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
+
+R1采集的slot02在54/128任务后触发本地64GiB盘配额。临时动态库被ctypes映射后，即使文件名已删仍占空间；Jindo上也不能提前删除映射库（已实测清理ENOTEMPTY和退出SIGBUS）。修复为`cross_model_temp.py`给每个本轮actor分配独立Jindo PID目录，映射库保留至进程结束。纯基础设施三库冒烟完整退出0，本轮A actor重载并通过原预检后，将缺失74条分为37+37在slot02/05恢复。历史模型服务、缓存、平台占卡任务未变，原失败回执不改写。`partial-recovery.json`表达逻辑完成来源；训练池只采纳完整保存的任务，严格排除重复ID，零数据基础设施失败不计为模型失败。恢复助手仅处理已核实的临时存储故障，不新增GPU、不改变采集边界、不给失败模型补成功标签。恢复尚在进行。
+
+只使用已保留slot01–05。第5张任务名`trace-h20-hold-20261207-slot05`，TrainingJobId为4602728（不是门户训练任务ID）；原四张名称/门户ID见下方。第5卡已接入OSS执行器，临时127.0.0.1启动面板及其本机进程已关闭。首次保留脚本因同时匹配torchrun父进程而拒绝发送信号，后续只读核实父子关系后沿用原四卡的直接脚本匹配方式，仅挂起PID105的24小时占位子进程，回执已完整回收；torchrun父进程与模型进程未被操作，平台GPU任务仍运行。不要向该占位子进程发送SIGCONT。各卡日志使用本项目OSS CLI读取，不依赖logs Cookie。旧执行器控制链接约Dec9中午到期，须在到期前通过追加独立执行器续接，不停止旧进程；新任务产物链接已使用7日限期。
+
+[当前报告](../reports/alfworld_cross_model_llama31_qwen14b_results.md)。完成后再复算七项精确McNemar、任务级20,000次配对Bootstrap与分模型/分区Holm7，归档回读并同步GitLab与TRACE Base自身GitHub。原始轨迹、模型权重、私有控制链接与封存测试资料不得进入GitHub。
 
 ## 本轮收口完成后的接手入口
 

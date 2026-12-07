@@ -1,0 +1,74 @@
+{
+  "status": "missing-task recovery active; not yet complete",
+  "original_completed_tasks_preserved": 54,
+  "original_missing_tasks": 74,
+  "recovery_partition": {
+    "slot02": 37,
+    "slot05": 37
+  },
+  "parameters_changed": false,
+  "original_receipts_rewritten": false,
+  "historical_actors_or_cache_touched": false,
+  "root_disk_bytes": 68719476736,
+  "root_free_bytes_at_failure": 12013568,
+  "copied_shared_library_bytes": 43595368,
+  "root_cause": "deleted-but-mapped ctypes library copies pin POSIX blocks; FUSE unlink is unsafe while mapped",
+  "fix": "distinct library copies retained under per-pod per-actor PID Jindo scratch until process exit; no game dynamics changed",
+  "attempts": {
+    "slot02-cross-a-collect-r1a-s2-v1": {
+      "exit_code": 1,
+      "archive_sha256": "b415c0b430f07a5fb2a9259ce91b690381abdeb6bde85ece6ac1d24b39c84bad",
+      "full_oss_readback_verified": true
+    },
+    "slot02-cross-a-jindo-temp-recovery-v1": {
+      "exit_code": 0,
+      "archive_sha256": "a7d1373462f3b570bf7c256c62408fbee50aa41ff5feb63e7c25e3c22a62c2ef",
+      "full_oss_readback_verified": true
+    },
+    "slot05-cross-a-jindo-temp-recovery-v1": {
+      "exit_code": 0,
+      "archive_sha256": "6e47610fc30043d549a194fa0555e3eb30739a159652a16e5c58aee448b0dba4",
+      "full_oss_readback_verified": true
+    },
+    "slot05-cross-jindo-temp-smoke-v1": {
+      "exit_code": -7,
+      "archive_sha256": "2e9b4f6f8b2d2c0697e52d6e10992ad08e4f18a69ead56e72d1610b71693005d",
+      "full_oss_readback_verified": true
+    },
+    "slot05-cross-jindo-temp-smoke-v2": {
+      "exit_code": 0,
+      "archive_sha256": "80f15fd31ffb9f17713aae74adaf74f1e3ff3551a61835e6498f51ba7fdb57aa",
+      "full_oss_readback_verified": true
+    },
+    "slot02-cross-a-jindo-temp-recovery-v2": {
+      "exit_code": 0,
+      "archive_sha256": "f379f1211e0b490631a91043135670a88f66590f476508fadf7bde5ee07af1aa",
+      "full_oss_readback_verified": true
+    },
+    "slot05-cross-a-jindo-temp-recovery-v2": {
+      "exit_code": 0,
+      "archive_sha256": "e3dd6d0b65dcb06bc7337679e1201eccbbe8fe9b3976531ca37140e1c6defecd",
+      "full_oss_readback_verified": true
+    }
+  },
+  "CPU_protocol_statistics_recovery_tests_passed": 12,
+  "post_recovery_read_only_telemetry": {
+    "observed_at_epoch": 1796639650.0801332,
+    "method": "ASI container terminal; read-only shutil.disk_usage and nvidia-smi; no Cookie read",
+    "slot02": {
+      "root_free_bytes": 17408004096,
+      "root_total_bytes": 68719476736,
+      "GPU_used_MiB": 51108,
+      "GPU_free_MiB": 92049,
+      "GPU_utilization_percent_instantaneous": 98
+    },
+    "slot05": {
+      "root_free_bytes": 62337871872,
+      "root_total_bytes": 68719476736,
+      "GPU_used_MiB": 45303,
+      "GPU_free_MiB": 97854,
+      "GPU_utilization_percent_instantaneous": 0
+    },
+    "old_models_or_platform_tasks_stopped": false
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "source_commit": "6000047624e87b607bf351655671505ae180ccf6",
+  "hardware": "H20-141GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.2.0",
+  "attention": "native CUDA SDPA",
+  "paid_API_calls": 0,
+  "model_A_fallback": "HF Llama acquisition unavailable after bounded direct and default-network probes; use Qwen2.5-7B-Instruct as preauthorized",
+  "train_baseline_gate": {
+    "first_n": 64,
+    "stop_if_success_rate_gt": 0.85,
+    "stop_if_success_rate_lt": 0.02
+  },
+  "round1": {
+    "initial_tasks": 256,
+    "max_tasks": 512,
+    "expand_if_verified_flips_lt": 160,
+    "wake_min": 160,
+    "wake_max": 200,
+    "selection": "deterministic seed17 selection; choose largest multiple of4 up to200; never use dev signals",
+    "dorm": "same selected successful rewind branches, skip reflected trigger step, admissible non-navigation continuation as existing anchor_rows; task/prompt dedup; no wake state overlap",
+    "dorm_count": "exactly wake count",
+    "updates": "wake_count / 4 exactly one epoch"
+  },
+  "collection": {
+    "seed": 101,
+    "thinking": false,
+    "max_steps": 50,
+    "max_new_tokens": 96,
+    "environment_feedback": true,
+    "max_depth": 3,
+    "max_branches": 100,
+    "max_solutions": 3,
+    "period": 10,
+    "sample_branches": false
+  },
+  "training": {
+    "seed": 17,
+    "teacher": "frozen_bare",
+    "ema_alpha": 0,
+    "skip_tokens": 0,
+    "loss": "full completion forward KL",
+    "warmup_steps": 4,
+    "min_lr_ratio": 0.1,
+    "gradient_clip": 1.0,
+    "slots": 32,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "KV_learning_rate": 0.002,
+    "LoRA_learning_rate": 0.0001,
+    "wake_seed_stride": 8,
+    "final_checkpoints_only": true,
+    "logical_batch_unanchored": 4,
+    "logical_batch_dormant": 8
+  },
+  "round2": {
+    "initial_tasks": 160,
+    "max_tasks": 256,
+    "wake_min": 60,
+    "wake_max": 96,
+    "dorm_count": "exactly wake count",
+    "updates": "max(40,ceil(1.1*wake_count/2)), capped54",
+    "batch": "2 wake_r2 + 2 wake_r1_replay + 2 dorm_r1 + 2 dorm_r2",
+    "learning_rate": 0.00075,
+    "zero_FP32_delta_over_frozen_BF16_M1": true,
+    "rollback": "float64 effective difference payload; restore final child to parent bitwise, exceptions keys=values=0"
+  },
+  "groups": [
+    "bare",
+    "unanchored-kv",
+    "m1",
+    "m2",
+    "unanchored-lora",
+    "dormant-lora"
+  ],
+  "comparisons": [
+    [
+      "m1",
+      "unanchored-kv"
+    ],
+    [
+      "dormant-lora",
+      "unanchored-lora"
+    ],
+    [
+      "m1",
+      "bare"
+    ],
+    [
+      "m2",
+      "bare"
+    ],
+    [
+      "m2",
+      "m1"
+    ],
+    [
+      "m1",
+      "dormant-lora"
+    ],
+    [
+      "m2",
+      "dormant-lora"
+    ]
+  ],
+  "statistics": {
+    "bootstrap_resamples": 20000,
+    "bootstrap_seed": 17,
+    "CI": 0.95,
+    "exact_McNemar": "two-sided",
+    "Holm": "7 overall tests per model and split"
+  },
+  "blind_test": "Bare unseen is collected once in Step1 and reused; no unseen feedback enters collection/training; remaining groups evaluated only at fixed final checkpoints",
+  "historical_archives": "read only; no Qwen3-8B/WebShop mutation; forbidden Retail independent test is never accessed",
+  "models": {
+    "A": {
+      "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+    },
+    "B": {
+      "repo_id": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+    }
+  },
+  "cohorts": {
+    "valid_seen": {
+      "sha256": "4e052d5213cc88dafde62b1e9bf8310c2e5e78fe6164f7d3fbd20b3af7daf5d2",
+      "seed": 101,
+      "greedy": true,
+      "thinking": false,
+      "max_new_tokens": 96,
+      "max_steps": 50
+    },
+    "valid_unseen": {
+      "sha256": "77896e7c57386a18e65a6716824c9a5f738d01c4a87bac15ab5c87a35492675c",
+      "seed": 101,
+      "greedy": true,
+      "thinking": false,
+      "max_new_tokens": 96,
+      "max_steps": 50
+    }
+  },
+  "reserved_train_tasks": {
+    "R1": 512,
+    "R2": 256
+  },
+  "original_protocol_sha256": "8cc2277e6e668f2075368c85becd95e6fb7e7ce1dc4204a7ac9770621e41df47"
+}

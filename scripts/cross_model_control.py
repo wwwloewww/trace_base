@@ -1,0 +1,83 @@
+"""New cross-model records, using only the retained H20s' operational mailboxes."""
+import hashlib,json,os,subprocess,sys,tarfile,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts/nebula'))
+from prepare_webshop_job import bucket,sha,write
+from cuda_closure_control import oss_json
+RUN=ROOT/'runs/alfworld/cross_model';PREFIX='visual-intelligence/PROJECT_USER/trace-base/cross-model-20261207/'
+
+class SlotBusyError(RuntimeError):pass
+
+def mailboxes():
+    file=RUN/'mailboxes.json'
+    return json.loads((file if file.exists() else ROOT/'runs/alfworld/closure_cuda/resident-mailboxes.json').read_text())
+
+def asset(file,name=None):
+    import oss2
+    digest=sha(file);key=PREFIX+'assets/'+digest+'/'+(name or file.name)
+    for attempt in range(3):
+        try:
+            b=bucket();b.timeout=25
+            if not b.object_exists(key):oss2.resumable_upload(b,key,str(file),multipart_threshold=32*1024*1024,part_size=16*1024*1024,num_threads=4)
+            h=hashlib.sha256();size=0;source=b.get_object(key)
+            for block in iter(lambda:source.read(8*1024*1024),b''):h.update(block);size+=len(block)
+            assert h.hexdigest()==digest and size==file.stat().st_size
+            return {'object_key':key,'sha256':digest,'size':size,'full_readback_verified':True}
+        except oss2.exceptions.RequestError:
+            if attempt==2:raise
+            time.sleep(2)
+
+def ensure_published(planfile):
+    folder=planfile.parent;marker=folder/'published.json'
+    if marker.exists():return True
+    plan=json.loads(planfile.read_text());request=RUN/'private'/(folder.name+'.json')
+    boxes=mailboxes();b=bucket();b.timeout=20
+    b.put_object(boxes[f"slot{plan['slot']:02d}"]['request_object'],request.read_bytes(),headers={'Content-Type':'application/json'})
+    write(marker,{'published':True});return True
+
+def publish(slot,identity,assets,argv,*,env=None,timeout=86400,spec=None):
+    import fcntl
+    locks=RUN/'dispatch-locks';locks.mkdir(parents=True,exist_ok=True)
+    with (locks/f'slot{slot:02d}.lock').open('a') as handle:
+        fcntl.flock(handle,fcntl.LOCK_EX)
+        for file in (RUN/'jobs').glob(f'slot{slot:02d}-*/plan.json'):
+            other=json.loads(file.read_text())
+            if other['id']!=identity and not (file.parent/'retrieval.json').exists():raise SlotBusyError(f'slot{slot:02d} has an outstanding command')
+        return _publish_locked(slot,identity,assets,argv,env=env,timeout=timeout,spec=spec)
+
+def _publish_locked(slot,identity,assets,argv,*,env=None,timeout=86400,spec=None):
+    folder=RUN/'jobs'/f'slot{slot:02d}-{identity}';planfile=folder/'plan.json';private=RUN/'private';private.mkdir(parents=True,exist_ok=True,mode=0o700)
+    requestfile=private/(folder.name+'.json');b=bucket()
+    if not planfile.exists():
+        folder.mkdir(parents=True,exist_ok=True);prefix=PREFIX+'jobs/'+folder.name+'/'
+        command={'id':identity,'assets':[{'path':p,'url':b.sign_url('GET',a['object_key'],604800),**{k:a[k] for k in ('size','sha256')}} for p,a in assets.items()],
+            'argv':argv,'env':env or {},'timeout_seconds':timeout,
+            'archive_put':b.sign_url('PUT',prefix+'output.tar.gz',604800,headers={'Content-Type':'application/octet-stream'}),
+            'result_put':b.sign_url('PUT',prefix+'result.json',604800,headers={'Content-Type':'application/json'})}
+        write(requestfile,command);requestfile.chmod(0o600)
+        write(planfile,{'id':identity,'slot':slot,'archive_object':'oss://PROJECT_BUCKET/'+prefix+'output.tar.gz',
+            'result_object':'oss://PROJECT_BUCKET/'+prefix+'result.json','assets':assets,'argv':argv,'spec':spec})
+    ensure_published(planfile)
+    return folder
+
+def collect(file):
+    import fcntl
+    with (file.parent/'retrieval.lock').open('a') as handle:
+        try:fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return None
+        return _collect_locked(file)
+
+def _collect_locked(file):
+    plan=json.loads(file.read_text());folder=file.parent
+    if (folder/'retrieval.json').exists():return json.loads((folder/'retrieval.json').read_text())
+    result=oss_json(plan['result_object'])
+    if result is None:return None
+    write(folder/'result.json',result);archive=folder/'output.tar.gz'
+    if not archive.exists():
+        pending=folder/'output.tar.gz.downloading';env={k:v for k,v in os.environ.items() if k.lower() not in ('http_proxy','https_proxy','all_proxy')}
+        try:subprocess.run(['/usr/local/bin/ossutil','cp','-f',plan['archive_object'],str(pending)],check=True,capture_output=True,timeout=600,env=env)
+        except (subprocess.TimeoutExpired,subprocess.CalledProcessError):return None
+        assert sha(pending)==result['archive_sha256'] and pending.stat().st_size==result['archive_size'];pending.replace(archive)
+    assert sha(archive)==result['archive_sha256'] and archive.stat().st_size==result['archive_size']
+    with tarfile.open(archive) as tar:tar.extractall(folder/'retrieved',filter='data')
+    result['full_oss_readback_verified']=True;write(folder/'retrieval.json',result);return result

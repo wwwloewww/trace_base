@@ -1,5 +1,11 @@
 # TRACE Base
 
+## 执行中：H20 跨模型固定协议（2026-12-07）
+
+在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop收口归档保持封存。五张已保留H20上的模型预检通过；两个模型各自的seen/unseen Bare已完成，盲测成绩暂不用于决策。train前64局为A 6/64、B 12/64，均通过预设学习区间检查，正在采集R1自反思反事实池。尚无新适配器训练结果。
+
+[执行进展与固定设计](reports/alfworld_cross_model_llama31_qwen14b_results.md) · [固定协议与复算入口](docs/cross_model_reproduction.md) · [接手说明](docs/HANDOFF.md) · [轻量证据](evidence/alfworld/cross_model/)。后续固定为载体×休眠2×2、M¹→M²自举与六组配对评测，零付费API，不按dev调参。
+
 ## 最终收口结果（2026-12-07）：ALFWorld 阶段正式封口
 
 WebShop test-500 八组共4,000局已完成并封存，ALFWorld新增27组×92局（2,484局）全部完成，另直接复用9个完整MI308X队列（828局）。18配置单卡多技能部署压测直接复用，未重跑。零新增超参搜索、零付费模型API；不启动下一轮实验。
