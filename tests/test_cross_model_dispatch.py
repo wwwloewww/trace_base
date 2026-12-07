@@ -7,6 +7,21 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 import cross_model_control as control
 
 class DispatchTests(unittest.TestCase):
+    def test_verified_completion_admits_next_job_without_waiting_for_idle_heartbeat(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory);file=folder/'plan.json';entries=[(file,{'slot':1,'id':'finished-job'})]
+            state={'stage':'running','command_id':'finished-job','time':100}
+            self.assertFalse(control.slot_ready(1,state,entries,now=101))
+            receipt=folder/'retrieval.json';receipt.write_text('{}')
+            self.assertFalse(control.slot_ready(1,state,entries,now=101))
+            receipt.write_text('{"full_oss_readback_verified": true}')
+            self.assertTrue(control.slot_ready(1,state,entries,now=101))
+            self.assertFalse(control.slot_ready(1,state,entries,now=221))
+            self.assertFalse(control.slot_ready(1,{**state,'command_id':'unknown-job'},entries,now=101))
+            self.assertFalse(control.slot_ready(1,{**state,'stage':'result_upload_failed'},entries,now=101))
+            pending=folder/'pending'/'plan.json';pending.parent.mkdir()
+            self.assertFalse(control.slot_ready(1,state,entries+[(pending,{'slot':1,'id':'pending-job'})],now=101))
+
     def test_two_coordinators_only_admit_one_pending_command_per_slot(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);barrier=threading.Barrier(2)

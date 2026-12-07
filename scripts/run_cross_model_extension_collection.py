@@ -2,7 +2,7 @@
 import fcntl,hashlib,json,os,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from cross_model_control import RUN,asset,publish,collect,mailboxes,oss_json,SlotBusyError
+from cross_model_control import RUN,asset,publish,collect,mailboxes,oss_json,SlotBusyError,slot_ready
 from cross_model_extension import extension
 from build_cross_model_pools import candidates
 
@@ -28,11 +28,13 @@ def install(slot,manifest):
 def main():
     handle=(RUN/'extension-collection.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'extension-collection-pid.json',{'pid':os.getpid()})
     protocol=read(RUN/'protocol.json');manifest=extension('A',protocol);assert manifest
-    cached_count=None;last=None
+    cached_receipts=None;snapshot=None;last=None
     while True:
         for file,plan in plans():
             if not (file.parent/'retrieval.json').exists():collect(file)
-        wakes,anchors,sources,tasks=candidates('A',1);assert tasks<=set(manifest['train_r1_order'])
+        signature=tuple(sorted(f.parent.name for f,p in plans() if p['id'].startswith('cross-a-collect-r1') and (f.parent/'retrieval.json').exists()))
+        if signature!=cached_receipts:snapshot=candidates('A',1);cached_receipts=signature
+        wakes,anchors,sources,tasks=snapshot;assert tasks<=set(manifest['train_r1_order'])
         entries=plans();active=[p for f,p in entries if p['id'].startswith('cross-a-collect-r1x-') and not (f.parent/'retrieval.json').exists()]
         exhausted=tasks==set(manifest['train_r1_order']);target=len(wakes)>=160
         complete=(target or exhausted) and not active
@@ -50,7 +52,7 @@ def main():
                 if not pending:break
                 if any(p['slot']==slot and not (f.parent/'retrieval.json').exists() for f,p in plans()):continue
                 state=oss_json(mailboxes()[f'slot{slot:02d}']['status_object'])
-                if not state or state['stage']!='idle' or time.time()-state['time']>120:continue
+                if not slot_ready(slot,state,plans()):continue
                 try:
                     if not install(slot,manifest):continue
                     task=pending[0];identity='cross-a-collect-r1x-dyn-'+hashlib.sha256(task.encode()).hexdigest()[:20]+'-v1'
@@ -60,6 +62,6 @@ def main():
                     publish(slot,identity,{'cross/specs/'+file.name:asset(file)},[REMOTE+'/.venv/bin/python',CROSS+'/runtime/cross_model_client.py','--root',CROSS,'--model','A','--spec',CROSS+'/specs/'+file.name],timeout=172800,spec=spec)
                     pending.pop(0);print(json.dumps({'model':'A','slot':slot,'one_game_dispatched':identity}),flush=True)
                 except (SlotBusyError,__import__('oss2').exceptions.RequestError):continue
-        time.sleep(30)
+        time.sleep(5)
 
 if __name__=='__main__':main()

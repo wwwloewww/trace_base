@@ -8,6 +8,18 @@ RUN=ROOT/'runs/alfworld/cross_model';PREFIX='visual-intelligence/PROJECT_USER/tr
 
 class SlotBusyError(RuntimeError):pass
 
+def slot_ready(slot,state,entries,now=None):
+    """A verified completion can precede the next idle heartbeat by 30s."""
+    if not state or not -60<=(time.time() if now is None else now)-state.get('time',0)<=120:return False
+    own=[(f,p) for f,p in entries if p['slot']==slot]
+    if any(not (f.parent/'retrieval.json').exists() for f,p in own):return False
+    if state.get('stage')=='idle':return True
+    if state.get('stage') not in ('running','preparing'):return False
+    for file,plan in own:
+        if plan['id']==state.get('command_id'):
+            return json.loads((file.parent/'retrieval.json').read_text()).get('full_oss_readback_verified') is True
+    return False
+
 def mailboxes():
     file=RUN/'mailboxes.json'
     return json.loads((file if file.exists() else ROOT/'runs/alfworld/closure_cuda/resident-mailboxes.json').read_text())

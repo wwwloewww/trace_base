@@ -6,7 +6,7 @@ is submitted/cancelled, and no completed game or trajectory is rerun.
 import fcntl,hashlib,json,os,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from cross_model_control import RUN,asset,publish,collect,mailboxes,oss_json,SlotBusyError
+from cross_model_control import RUN,asset,publish,collect,mailboxes,oss_json,SlotBusyError,slot_ready
 from cross_model_recovery import task_files,logical_done
 from build_cross_model_pools import candidates
 from dispatch_cross_preflight import dispatch
@@ -81,7 +81,7 @@ def main():
             if not pending:break
             if any(p['slot']==slot and not (file.parent/'retrieval.json').exists() for file,p in plans()):continue
             heartbeat=oss_json(mailboxes()[f'slot{slot:02d}']['status_object'])
-            if heartbeat is None or heartbeat.get('stage')!='idle' or time.time()-heartbeat['time']>120:continue
+            if not slot_ready(slot,heartbeat,plans()):continue
             pre=RUN/f'jobs/slot{slot:02d}-cross-b-preflight-v1'
             if not (pre/'plan.json').exists():
                 try:dispatch('B',[slot])
