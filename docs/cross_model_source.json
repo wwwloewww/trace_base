@@ -1,5 +1,5 @@
 {
-  "gitlab_code_commit": "4ecc30cfcc15f6a6d5f2b44256d1dd494e4e9ed1",
+  "gitlab_code_commit": "5fe8da9e7ed07680bf5c0db267fd563b6aae0e1c",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
   "status": "IN_PROGRESS",
@@ -8,6 +8,7 @@
     "docs/HANDOFF.md",
     "docs/cross_model_reproduction.md",
     "evidence/alfworld/cross_model/A-r1-initial256.json",
+    "evidence/alfworld/cross_model/A-r1-max512.json",
     "evidence/alfworld/cross_model/execution-progress.json",
     "evidence/alfworld/cross_model/model-assets.json",
     "evidence/alfworld/cross_model/preflight.json",
@@ -50,10 +51,10 @@
   ],
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
-    "README.md": "45ebac284a10f43516d8e0915203ae9a6e7eefed247937a075e604bc8854c78e",
-    "docs/HANDOFF.md": "64125ce77efc7f247c7262942178612594ecec21b3d43a8194e6a1f2ffab10cd",
+    "README.md": "f9a2aeff725e97b9c321d76ffd225fb49995779e614f0532f0cb3cfe18e04d6e",
+    "docs/HANDOFF.md": "9b3ff38828b2c46d285619f5ea98775b101edffd2fcf460c80964b0ac0bc995d",
     "docs/cross_model_reproduction.md": "036186fe194bc336f0154baa3e3524433864ef11420dd9b7e00907daa3ca987a",
-    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "8cff1d9d7641058a3ba976fd6265b8b41f13866e03c756ef2535cf78b81e027b",
+    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "d5888ec7edc6ba49a0facf768609e9b6f01470d2ce6055e7b4368af5076b455e",
     "scripts/cuda_closure_control.py": "9c112a6ffdf5b7ba88970adfffc894d2b43cdaddb3d3fbb897032ccaa30adaa1",
     "scripts/archive_cross_model.py": "09cab6cbafcf5acf4119da6234e5539f3d576a1c111fcd7b8533285febc5611f",
     "scripts/build_cross_model_pools.py": "7393ab3515680fcd569d1fec885f6fe74fbbc27751a66bcadc7d9924f4350728",
@@ -92,6 +93,7 @@
     "evidence/alfworld/cross_model/preflight.json": "7170f3fb4a1b57461905faee63c48095d9652b5964aef3bda218c2f1a108d790",
     "evidence/alfworld/cross_model/temporary-storage-recovery.json": "b36d5291a3a969ef626e8d2b9e51480431423361fe7b564208c9bb81c6e3ad26",
     "evidence/alfworld/cross_model/A-r1-initial256.json": "76eb80f8cdad8fec2da2e5a30a25deb7640dc43873482827fac2ca096baf640a",
-    "evidence/alfworld/cross_model/execution-progress.json": "a5f584e4c9bacccd938a1e07f2ebb4c367da3928b61127a076e8a732943e3f23"
+    "evidence/alfworld/cross_model/A-r1-max512.json": "6a34c1815397358b2973caa935a590421daf7b6c75de6c21eace35fdea821499",
+    "evidence/alfworld/cross_model/execution-progress.json": "85874d766219dc6444a8ce36601cb8dffbacff6d0a589661d0b483e28001d83d"
   }
 }

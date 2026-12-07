@@ -1,0 +1,57 @@
+{
+  "model": "A",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "complete_distinct_train_games": 512,
+  "verified_unique_0_to_1_trigger_states": 45,
+  "required_minimum": 160,
+  "predefined_maximum_train_games": 512,
+  "status": "needs_protocol_decision",
+  "training_started": false,
+  "scientific_thresholds_changed": false,
+  "source_archives": [
+    {
+      "archive_sha256": "81f3fe07fd7bd8c2ca7742a404c2d311f5ecd2e7119243823e16b84d60b839e4",
+      "worker_exit_code": 1,
+      "partial_infrastructure_attempt": true
+    },
+    {
+      "archive_sha256": "a85619afe33a0c16928d16dd0bfb3713a9843b792641be7bc55b99ada48e2049",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "50c1e406b2a37a7e2b22f2687e36071bb9749333558e168f97ef056d1255dedc",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "2e31f91da46b01134aedc74023f47d413b67520880e3a8ce843b0b38d09ced75",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "b415c0b430f07a5fb2a9259ce91b690381abdeb6bde85ece6ac1d24b39c84bad",
+      "worker_exit_code": 1,
+      "partial_infrastructure_attempt": true
+    },
+    {
+      "archive_sha256": "80c2bb76b318a08ce935476da66baaf9ab44def7938017b45fd796cc3806e164",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "19ed1af641a6ae7eff5938c1c75815c3a192283c1ce9ff28f3805b2d00eb9ad7",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "b8bf5e493adf5593b9f1e330ea784c8301313bd614785993e5d7289f3444142f",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    }
+  ],
+  "all_sources_full_OSS_readback_verified": true,
+  "seen_or_unseen_scores_used_for_decision": false,
+  "time": 1796651782.2884429
+}

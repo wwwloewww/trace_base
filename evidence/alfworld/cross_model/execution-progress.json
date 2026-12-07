@@ -1,8 +1,8 @@
 {
   "initial-status.json": {
-    "time": 1796651559.951564,
+    "time": 1796651850.310754,
     "phases": {
-      "A": "R1_expansion_512_in_progress",
+      "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
     },
     "old_workers_stopped": false,
@@ -10,9 +10,9 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796651540.5158179,
+    "time": 1796651848.661906,
     "phases": {
-      "A": "initial_collection",
+      "A": "needs_protocol_decision",
       "B": "initial_collection"
     },
     "physical_GPU_cap": 5,
