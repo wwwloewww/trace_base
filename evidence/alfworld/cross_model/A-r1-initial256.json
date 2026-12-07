@@ -1,0 +1,57 @@
+{
+  "model": "A",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "first_cohort_complete_train_games": 256,
+  "verified_unique_0_to_1_trigger_states": 26,
+  "train_pool_required_minimum": 160,
+  "expand_to_fixed_total_train_games": 512,
+  "reason": "full predefined first256 complete and verified flips below160",
+  "source_archive_count": 5,
+  "source_archives": [
+    {
+      "archive_sha256": "81f3fe07fd7bd8c2ca7742a404c2d311f5ecd2e7119243823e16b84d60b839e4",
+      "worker_exit_code": 1,
+      "partial_infrastructure_attempt": true
+    },
+    {
+      "archive_sha256": "a85619afe33a0c16928d16dd0bfb3713a9843b792641be7bc55b99ada48e2049",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "2e31f91da46b01134aedc74023f47d413b67520880e3a8ce843b0b38d09ced75",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "b415c0b430f07a5fb2a9259ce91b690381abdeb6bde85ece6ac1d24b39c84bad",
+      "worker_exit_code": 1,
+      "partial_infrastructure_attempt": true
+    },
+    {
+      "archive_sha256": "19ed1af641a6ae7eff5938c1c75815c3a192283c1ce9ff28f3805b2d00eb9ad7",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    }
+  ],
+  "all_sources_full_OSS_readback_verified": true,
+  "raw_task_content_released": false,
+  "hyperparameters_changed": false,
+  "selection_used_seen_or_unseen_scores": false,
+  "time": 1796645192.3745222,
+  "additional_sharding": {
+    "slots": [
+      1,
+      2,
+      5
+    ],
+    "items_per_slot": [
+      86,
+      85,
+      85
+    ],
+    "total_distinct_new_train_games": 256,
+    "scientific_parameters_changed": false
+  }
+}

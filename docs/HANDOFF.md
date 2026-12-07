@@ -6,7 +6,9 @@
 
 模型A为预设回退Qwen2.5-7B-Instruct（HF Llama下载不可用，不等于已证明门控拒绝），revision `a09a35458c702b33eeacc393d103063234e8bc28`；B为Qwen3-14B no-think，revision `40c069824f4251a91eefaf281ebe4c544efd3e18`。统一H20、Torch2.6.0+cu124、Transformers5.2.0、原生CUDA SDPA，零付费API。两套资产已离线入库并完整回读；原四卡和第5卡的双模型零残差/连续6-token KV与非零LoRA预检均通过。
 
-完整固定协议在本地`runs/alfworld/cross_model/protocol.json`，公开数值和摘要在`evidence/alfworld/cross_model/`。两个模型的Bare seen/unseen均已回收；unseen只做完成性核对，不查看其成绩作决策。train64门控A 6/64、B 12/64，均继续。原四卡正进行R1首批256个官方train游戏，若有效翻盘不足160条才扩至512。当前未冻结池、未训练新适配器。后续2×2四组共享同一wake顺序和逻辑rank种子；物理卡不足用严格全局batch梯度累积，最后检查点固定。M2只用新train cohort；seen/unseen各92局与Retail边界保持既定隔离。
+完整固定协议在本地`runs/alfworld/cross_model/protocol.json`，公开数值和摘要在`evidence/alfworld/cross_model/`。两个模型的Bare seen/unseen均已回收；unseen只做完成性核对，不查看其成绩作决策。train64门控A 6/64、B 12/64，均继续。R1先采256个官方train游戏，有效翻盘不足160条才扩至512。当前未冻结池、未训练新适配器。后续2×2四组共享同一wake顺序和逻辑rank种子；物理卡不足用严格全局batch梯度累积，最后检查点固定。M2只用新train cohort；seen/unseen各92局与Retail边界保持既定隔离。
+
+最新采集里程碑：A首批256/256已完成并全量OSS回读，严格去重翻盘状态为26；因低于预设160条，已在slot01/02/05按86/85/85追加固定下256个游戏，总上限512不变。证据在`evidence/alfworld/cross_model/A-r1-initial256.json`。B仍在首批采集；slot04保留6个已完成游戏后，临时盘故障恢复仅继续缺失122个，预检与恢复启动退出0。不能把部分游戏数当作完整256队列，也不能提前降低训练池门槛。
 
 运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过14项CPU协议/统计/恢复/派发检查，尚待实际GPU训练与最终评测验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
 

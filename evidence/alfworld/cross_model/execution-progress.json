@@ -1,8 +1,8 @@
 {
   "initial-status.json": {
-    "time": 1796642662.4778738,
+    "time": 1796645426.956197,
     "phases": {
-      "A": "baseline_or_R1_collection",
+      "A": "R1_expansion_512_in_progress",
       "B": "baseline_or_R1_collection"
     },
     "old_workers_stopped": false,
@@ -10,7 +10,7 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796642626.719959,
+    "time": 1796645421.454648,
     "phases": {
       "A": "initial_collection",
       "B": "initial_collection"
