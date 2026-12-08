@@ -1,6 +1,6 @@
 """Repartition B's unchanged train cohort into one-game resident-actor jobs.
 
-Only start after the explicit current-game handover on slots03/04. No GPU job
+Admit each legacy queue only after its own explicit game-boundary handover. No GPU job
 is submitted/cancelled, and no completed game or trajectory is rerun.
 """
 import fcntl,hashlib,json,os,sys,time
@@ -32,27 +32,48 @@ def known_tasks(protocol):
 
 def register_handover(protocol):
     state=RUN/'B-dynamic-collection.json'
-    if state.exists():return True
+    previous=read(state) if state.exists() else None
+    if previous and set(previous.get('registered_handover_slots',[]))=={3,4}:return True
     parents=[]
     for slot in (3,4):
         file=RUN/f'jobs/slot{slot:02d}-cross-b-collect-r1a-s{slot}-v1-qfix-v1/plan.json';folder=file.parent
-        if not (folder/'retrieval.json').exists():return False
+        if not (folder/'retrieval.json').exists():continue
         receipt=read(folder/'retrieval.json')
         assert receipt['full_oss_readback_verified']
         if receipt['exit_code']!=0:
             marker=read(folder/'retrieved/output/yielded-for-repartition.json');assert marker['failure_class']=='planned_repartition'
-        parents.append((folder,read(file),receipt))
-    all_rows=known_tasks(protocol);assert set(all_rows)<=set(protocol['train_r1_order'][:256])
-    for folder,plan,receipt in parents:
+        parents.append((slot,folder,read(file),receipt))
+    if not parents:return False
+    all_rows=known_tasks(protocol);assert set(all_rows)<=set(protocol['train_r1_order'])
+    for slot,folder,plan,receipt in parents:
         if receipt['exit_code']==0:continue
         complete={read(p)['task_id'] for p in task_files(folder)};missing=[i for i in plan['spec']['items'] if i not in complete]
         write(folder/'partial-recovery.json',{'failure_class':'planned_repartition','original_archive_sha256':receipt['archive_sha256'],
             'completed_tasks_preserved':len(complete),'missing_tasks':len(missing),'recovery_jobs':[identity(i,'a') for i in missing],
             'original_receipt_unmodified':True,'scientific_parameters_changed':False})
-    write(state,{'enabled':True,'model':'B','phase':'R1_dynamic_first256_in_progress','target_games':256,
+    previous_slots=list(previous.get('registered_handover_slots',[])) if previous else []
+    value=previous or {'enabled':True,'model':'B','phase':'R1_dynamic_first256_in_progress','target_games':256,
         'all_initial_completed_games_preserved':len(all_rows),'max_physical_GPUs':5,'new_GPU_submissions':0,'game_shard_size':1,
-        'sampling_parameters_changed':False,'same_task_local_seed':101,'model_loaded_once_per_resident_actor':True})
-    print(json.dumps({'handover_registered':True,'completed_preserved':len(all_rows),'missing_first256':256-len(all_rows)}),flush=True);return True
+        'sampling_parameters_changed':False,'same_task_local_seed':101,'model_loaded_once_per_resident_actor':True}
+    value['registered_handover_slots']=[slot for slot,_,_,_ in parents]
+    value['completed_games_preserved_by_legacy_slot']={str(slot):len(task_files(folder)) for slot,folder,_,_ in parents}
+    write(state,value)
+    if previous_slots!=value['registered_handover_slots']:
+        print(json.dumps({'handover_registered_slots':value['registered_handover_slots'],'completed_preserved':len(all_rows)}),flush=True)
+    return True
+
+def blocked_legacy_tasks(registered_slots):
+    """Never steal any item from a queue whose actor is still finishing a game."""
+    blocked=set()
+    for slot in (3,4):
+        if slot not in registered_slots:
+            plan=read(RUN/f'jobs/slot{slot:02d}-cross-b-collect-r1a-s{slot}-v1-qfix-v1/plan.json')
+            blocked.update(plan['spec']['items'])
+    return blocked
+
+def assigned_B_tasks(entries):
+    return {task for _,plan in entries if plan['id'].startswith('cross-b-collect-r1') and '-dyn-' in plan['id']
+            for task in (plan.get('spec') or {}).get('items',[])}
 
 def main():
     handle=(RUN/'dynamic-collection.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'dynamic-collection-pid.json',{'pid':os.getpid()})
@@ -69,8 +90,9 @@ def main():
             else:
                 state.update(phase=f'R1_collection_complete_{target}',verified_unique_flips=len(wakes),completed_games=len(rows));write(RUN/'B-dynamic-collection.json',state)
                 print(json.dumps({'fixed_collection_complete':True,'games':len(rows),'flips':len(wakes)}),flush=True);return
-        current=plans();assigned={task for _,p in current if '-dyn-' in p['id'] for task in (p.get('spec') or {}).get('items',[])}
-        pending=[i for i in cohort if i not in rows and i not in assigned]
+        current=plans();assigned=assigned_B_tasks(current)
+        blocked=blocked_legacy_tasks(state.get('registered_handover_slots',[]))
+        pending=[i for i in cohort if i not in rows and i not in assigned and i not in blocked]
         slots=read(RUN/'compute-policy.json')['slots'];assert set(slots)<=set(range(1,6))
         # A's explicitly authorized expansion keeps its two resident home slots;
         # slot5 remains shared. No extra physical GPUs are requested.
@@ -98,6 +120,6 @@ def main():
                 '--spec','/workspace/trace-base-closure-cuda/cross/specs/'+file.name],timeout=172800,spec=spec)
             except (SlotBusyError,__import__('oss2').exceptions.RequestError):continue
             pending.pop(0);print(json.dumps({'model':'B','slot':slot,'one_game_dispatched':job,'model_reused_after_first_load':True}),flush=True)
-        state.update(completed_games=len(rows),time=time.time());write(RUN/'B-dynamic-collection.json',state);time.sleep(30)
+        state.update(completed_games=len(rows),time=time.time());write(RUN/'B-dynamic-collection.json',state);time.sleep(5)
 
 if __name__=='__main__':main()

@@ -1,5 +1,5 @@
 {
-  "gitlab_code_commit": "004e41722b9939ddbe7ba258c49606f3df9693db",
+  "gitlab_code_commit": "6746663cf539a67f967d1cfacaf1850e46004f78",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
   "status": "IN_PROGRESS",
@@ -20,6 +20,7 @@
     "evidence/alfworld/cross_model/A-r2-initial160.json",
     "evidence/alfworld/cross_model/A-r2-max256.json",
     "evidence/alfworld/cross_model/A-results.json",
+    "evidence/alfworld/cross_model/B-five-card-handover.json",
     "evidence/alfworld/cross_model/control-renewal.json",
     "evidence/alfworld/cross_model/dispatch-latency.json",
     "evidence/alfworld/cross_model/execution-progress.json",
@@ -76,8 +77,8 @@
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
     "README.md": "543ec5675a30de9a5b8342ab815c85be844e057ea3daeee380abfe4637a6c737",
-    "docs/HANDOFF.md": "b1b239ba434d7c3416ac0e464253a6620405f3401030104f1fa76f2be1706258",
-    "docs/cross_model_reproduction.md": "da93843f5b86a1f1573510f0ebf1c943462b80b50c388ce0e38615f367a7d546",
+    "docs/HANDOFF.md": "bf676a181a913384634bf796ee1c1d19d2f2c82415b5fe74806b6c82580e2a79",
+    "docs/cross_model_reproduction.md": "a7677ff7276c08fe8833b24876defcb1d8589c986495e81870f1205098fb66e6",
     "reports/alfworld_cross_model_llama31_qwen14b_results.md": "171d02ae704af095064e5624b57a7e71be1bded3594e61503f06a8bc9ded8fbe",
     "scripts/cuda_closure_control.py": "9c112a6ffdf5b7ba88970adfffc894d2b43cdaddb3d3fbb897032ccaa30adaa1",
     "scripts/archive_cross_model.py": "09cab6cbafcf5acf4119da6234e5539f3d576a1c111fcd7b8533285febc5611f",
@@ -105,10 +106,10 @@
     "scripts/cross_model_train.py": "fb134b01d6e195125aceaf994332aa3ab131465c765f2334a76fe4d9fbdc0502",
     "scripts/cross_model_yield_after_game.py": "4ec25014f96d99f860be37c3e50787df8f5df53e561dcc0821d94bff3be63da0",
     "scripts/dispatch_cross_preflight.py": "c1b34163dfadd918e5018239173fb52c5115037b653a64c87dd28456e8517016",
-    "scripts/export_cross_model_public.py": "8f819426c22cde2eef487c42ee1a4a2f9cbe208ba5eb5933d1feb6b53e1d529d",
+    "scripts/export_cross_model_public.py": "52fc4b5f6ec44cf5708f68a6117cfdc25885f44e099821a3d5ae69191404ccea",
     "scripts/prepare_cross_model.py": "4146cd121fab3e36de67f9922ac24237b43eee35c6078b909d4af86ef2462707",
     "scripts/prepare_cross_model_control_renewal.py": "18e741ca50189add4f2673400de2b5549b3266a19d1fab0314e35c76df4ba37e",
-    "scripts/run_cross_model_dynamic_collection.py": "ce1a0422caf321bbc9bfd5a9d0007178644d2cb13128d5446c61d7d54189b5a6",
+    "scripts/run_cross_model_dynamic_collection.py": "d518c44e2f79c720f67f81a6c74d4a49868f1b3757c1b04ff8288d4563be49f0",
     "scripts/run_cross_model_extension_collection.py": "330698b020000195f5bb475cf94f2511d919fbe13d0a71e4e0aade17088675ce",
     "scripts/run_cross_model_infra_recovery.py": "4174883fa458d5e244b2691262a100b34d388541f62e2d3a85aba4f8ed17ddec",
     "scripts/run_cross_model_initial.py": "e87ad3a519fddfd3ec5e3fb4a4e9ea994be310d876681b7a9789cc0a1a65cd60",
@@ -117,7 +118,7 @@
     "scripts/summarize_cross_model.py": "3f6bb629f0bf0820ab463cca5d217eaae40b50f3a3324c59a75e7e485b28290e",
     "tests/test_cross_model_control_renewal.py": "8245d363b77d82bf77630ad57090b2c18a39185275db40c76d8b0c154e5a4fd6",
     "tests/test_cross_model_dispatch.py": "0a7b112aa1d3bd6376a407e0041061a8cc2a22053002a58b01ef43326a68261f",
-    "tests/test_cross_model_dynamic_collection.py": "ac67d26e63a0cf62e1c5f6932f3c467128fdd3b87a8bbbf64826a8f38fd5687a",
+    "tests/test_cross_model_dynamic_collection.py": "ed2715870d36bcc15410e429ff237680860fec374a31a58d4fc46536e965df76",
     "tests/test_cross_model_extension.py": "74a45be4666bf5fa78e33e1391ea10bb6b347c251b84ba9b6de734884a6e7841",
     "tests/test_cross_model_protocol.py": "b43f967cbfcdd3ef28275e501c21bd68a26cfcd2b73ca20fadd5742b27371d6f",
     "tests/test_cross_model_r2_extension.py": "59abfefd62a04d05fc962eea0f143e1fc2c0430d6f3318e2ecae8d7622a8ef1d",
@@ -138,10 +139,11 @@
     "evidence/alfworld/cross_model/A-r2-extension-progress.json": "7e2d67c9e7d83180ef004516016f27c3e3e801a46ff32b1c7723cffd6340d8ac",
     "evidence/alfworld/cross_model/A-m2-training-progress.json": "bcc1fbc4f49b561b8e557dbb2cc4326ee5f634b44e19f19809c72fcaf68a4772",
     "evidence/alfworld/cross_model/A-fixed-evaluation-completion.json": "a57971eb1bf7d22774115b1f695a5cb46a96849350eb0b09baccb5c381854b02",
+    "evidence/alfworld/cross_model/B-five-card-handover.json": "13163439a1058249367086e04e8dc8062860ec91a7737397be4ba4ffa53bc8c2",
     "evidence/alfworld/cross_model/control-renewal.json": "4eae8307efaec9db7b0705db84948e21f847ce5440b6f1bdf1892ca8973452b1",
     "evidence/alfworld/cross_model/dispatch-latency.json": "6f841024ca1a9bf3394a9b38741a0427a514d5c62292f58e8cab0a4f74e39ebf",
     "evidence/alfworld/cross_model/A-results.json": "a255abec4db63a41c966a45f69c28964c539f078338fc14b45195cb20540e294",
     "evidence/alfworld/cross_model/A-analysis-archive.json": "8640f4422c1f83c5877c2a316a7f00c7f8178bbe2dfc82a778a60573bd7aef74",
-    "evidence/alfworld/cross_model/execution-progress.json": "419fd8c9bafd5e4980f71bf366440438495e3685a1cc6b9c5140c4025e9a00bc"
+    "evidence/alfworld/cross_model/execution-progress.json": "d66f653e0fe86d2beff042a726bb218812ef987bea59caed2eb1bf2cadbae434"
   }
 }

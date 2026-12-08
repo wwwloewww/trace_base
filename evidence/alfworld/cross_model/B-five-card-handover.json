@@ -1,0 +1,30 @@
+{
+  "time": 1796744488.9709399,
+  "authorization": "2026-12-08 explicit user \u6388\u6743 after exact B actor/client handover explanation",
+  "scope": "only current-goal B actor/client on slots03/04 after a complete game; preserve historical services/executors/GPU jobs",
+  "helper_sha256": "4ec25014f96d99f860be37c3e50787df8f5df53e561dcc0821d94bff3be63da0",
+  "watchers_started": {
+    "slot03": {
+      "pid": 460,
+      "actor_pid_verified": 332,
+      "client_pid_verified": 342,
+      "complete_games_before": 50
+    },
+    "slot04": {
+      "pid": 442,
+      "actor_pid_verified": 359,
+      "client_pid_verified": 369,
+      "complete_games_before": 50
+    }
+  },
+  "handover_complete": false,
+  "new_GPU_submissions": 0,
+  "status": "explicitly_authorized_watchers_started_at_game_boundaries",
+  "dynamic_queue_mode": "admit each legacy slot after its own full OSS receipt; block the other still-running queue",
+  "coordinator_update": "prepared, not yet reloaded",
+  "fixed_cohort_policy": "first256, conditional512 only if verified flips below160",
+  "logical_seed": 101,
+  "max_physical_GPUs": 5,
+  "local_dispatch_poll_seconds": 5,
+  "focused_dispatch_checks_passed": 6
+}

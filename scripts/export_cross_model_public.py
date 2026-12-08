@@ -43,7 +43,7 @@ def main():
         target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redact(source.read_text()))
     evidence=['protocol.json','model-assets.json','preflight.json','temporary-storage-recovery.json']
     evidence += [name for name in ('A-r1-initial256.json','B-r1-initial256.json','A-r1-max512.json','B-r1-max512.json') if (EV/name).exists()]
-    evidence += [name for name in ('A-r1-expansion-protocol.json','A-r1-extension-progress.json','A-r1-training-progress.json','A-r2-initial160.json','A-r2-max256.json','A-r2-expansion-protocol.json','A-r2-extension-progress.json','A-m2-training-progress.json','A-fixed-evaluation-completion.json','control-renewal.json','dispatch-latency.json') if (EV/name).exists()]
+    evidence += [name for name in ('A-r1-expansion-protocol.json','A-r1-extension-progress.json','A-r1-training-progress.json','A-r2-initial160.json','A-r2-max256.json','A-r2-expansion-protocol.json','A-r2-extension-progress.json','A-m2-training-progress.json','A-fixed-evaluation-completion.json','B-five-card-handover.json','control-renewal.json','dispatch-latency.json') if (EV/name).exists()]
     evidence += [name for name in ('results.json','A-results.json','B-results.json','A-analysis-archive.json','B-analysis-archive.json','training-summary.json','pool-summary.json') if (EV/name).exists()]
     for name in evidence:
         value=json.loads((EV/name).read_text());value=redact_values(anonymize(strip_storage(value)))
