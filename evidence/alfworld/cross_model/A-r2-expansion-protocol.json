@@ -1,0 +1,33 @@
+{
+  "model": "A",
+  "enabled": true,
+  "authorization": "2026-12-08 explicit user: reassign remaining unused R1 candidates to R2 and continue to target60",
+  "effective_R1_count": 1778,
+  "original_R2_count": 256,
+  "extra_R2_count": 421,
+  "all_R2_count": 677,
+  "R1_R2_overlap": 0,
+  "train_eval_overlap": 0,
+  "target_flips": 60,
+  "training_minimum_unchanged": 60,
+  "collection_seed": 101,
+  "R1_pool_frozen_no_further_R1_collection": true,
+  "extra_order": "unchanged order of unused games in the frozen original R1 candidate manifest",
+  "B_protocol_changed": false,
+  "frozen_R1_pool_manifest_sha256": "07f26ca6dd048c89f3a8cd4b87a79807dd063087dba0c54c1cb14a3f6f71c5b8",
+  "official_extra_games_asset": {
+    "sha256": "fbc04fb4140e3bf4a508ce6d3d61b0b4bf58b11a82e641bbe4d97916ba283c1b",
+    "size": 15327453,
+    "full_readback_verified": true
+  },
+  "prior_official_games_install_archive_sha256": {
+    "slot01": "fe274832ec31153fbadaf55627a7f92de9859dbb528bd8e454617347f988b40d",
+    "slot02": "fe5495069d3243e2f5888955b324a76edfbcdfddc42283eb0e78c6d51c6edfba",
+    "slot05": "c6f190a3c05c6cd6b6c12852cb7b7460087a06ef7f629888be628f9cc24803c0"
+  },
+  "frozen_protocol_asset": {
+    "sha256": "fc6ece7cef07a5a12cb65a1d5a597b6ca5825a3ed363aab501b8af96598db3cb",
+    "size": 257444,
+    "full_readback_verified": true
+  }
+}

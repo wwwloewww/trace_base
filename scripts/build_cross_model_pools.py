@@ -14,6 +14,9 @@ def candidates(model,round_id):
     from cross_model_extension import extension
     expanded=extension(model,protocol) if round_id==1 else None
     if expanded:allowed=set(expanded['train_r1_order'])
+    from cross_model_r2_extension import extension as r2_extension
+    reassigned=r2_extension(model,protocol)
+    if reassigned:allowed=set(reassigned['effective_train_r1_order'] if round_id==1 else reassigned['train_r2_order'])
     assert not allowed&forbidden;wakes={};anchors={};sources=[];tasks=set()
     prefix=f'cross-{model.lower()}-collect-r{round_id}'
     for planfile in sorted((RUN/'jobs').glob('*/plan.json')):
@@ -106,6 +109,11 @@ def build(model,round_id):
         'family_labels_in_training':False,'anchor_verb_counts':dict(Counter(r['action'].split()[0] for r in dorm)),
         'selection_seed':17,'anchor_selection':'same-source non-navigation continuation, deterministic verb-stratified seed17',
         'source_archives':sources,'assets':assets}
+    if round_id==2:
+        from cross_model_r2_extension import extension as r2_extension
+        r2_plan=r2_extension(model,json.loads((RUN/'protocol.json').read_text()))
+        result['authorized_R2_game_count']=r2_plan['all_R2_count'] if r2_plan else len(json.loads((RUN/'protocol.json').read_text())['train_r2_order'])
+        result['round2_extension_protocol_sha256']=r2_plan['frozen_protocol_asset']['sha256'] if r2_plan else None
     receipt.write_text(json.dumps(result,indent=2)+'\n');return result
 
 if __name__=='__main__':

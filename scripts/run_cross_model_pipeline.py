@@ -93,6 +93,8 @@ def train(slot,model,group,round_id,protocol):
     r1=read(RUN/'pools'/model/'r1/manifest.json')
     spec['round1_pool_policy']={k:r1[k] for k in ('exhausted_fallback_used','all_available_R1_exhausted','source_train_tasks','authorized_R1_game_count','extension_protocol_sha256')}
     if round_id==2:
+        r2=read(RUN/'pools'/model/'r2/manifest.json')
+        spec['round2_pool_policy']={k:r2[k] for k in ('source_train_tasks','authorized_R2_game_count','round2_extension_protocol_sha256')}
         parent=checkpoint(model,'m1')['asset'];path=f'checkpoints/{model}-m1.safetensors';extra['cross/'+path]=parent;spec['parent']={'path':path,'sha256':parent['sha256']}
     return submit(slot,identity,spec,['cross_model_train.py','cross_model_policy.py'],extra,client='cross_model_train.py')
 
@@ -150,6 +152,10 @@ def phase(model,protocol):
     if missing:return 'train_r1',missing[0]
     # M1 immediately opens R2, while the other matched groups finish.
     if checkpoint(model,'m1') is None:return 'waiting_m1',None
+    from cross_model_r2_extension import extension as r2_extension
+    if r2_extension(model,protocol):
+        state=RUN/(model+'-r2-extension-status.json')
+        if not state.exists() or read(state)['phase']!='collection_complete':return 'extended_R2_collection',None
     job,complete=r2_work(model,protocol)
     if job:return 'collect_r2',job
     if not complete:return 'waiting_r2',None
