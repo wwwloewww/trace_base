@@ -1,5 +1,5 @@
 {
-  "gitlab_code_commit": "0d8bfb44c5a1935254d74d1008c64c8e154da645",
+  "gitlab_code_commit": "b23262aa7373bd1896407b47800d88c153d5808e",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
   "status": "IN_PROGRESS",
@@ -7,6 +7,7 @@
     "README.md",
     "docs/HANDOFF.md",
     "docs/cross_model_reproduction.md",
+    "evidence/alfworld/cross_model/A-m2-training-progress.json",
     "evidence/alfworld/cross_model/A-r1-expansion-protocol.json",
     "evidence/alfworld/cross_model/A-r1-extension-progress.json",
     "evidence/alfworld/cross_model/A-r1-initial256.json",
@@ -71,10 +72,10 @@
   ],
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
-    "README.md": "e170ee36ef8417d42b41517494b20fd26f8652c431fdf3a61f7b87199c9d5eed",
-    "docs/HANDOFF.md": "f6cdf430b2b4dcdc8a44a8221dfe180238ba12677ac532f72af8eb82b514c27c",
+    "README.md": "65c561903692b32028eb61d5c4c555883d8cadef89ec8799d271c616b055fb1a",
+    "docs/HANDOFF.md": "8310f9009177fe4fd73f069f833c3b19fecde8a6155016ed50972ac70f1ddc11",
     "docs/cross_model_reproduction.md": "178f7123b4790a95256a62d5c0fedcaeb8dd6a6c90477875434a20074759df1a",
-    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "5d182e64ce56dfc73467d1d318cfff8568e707bceab496d1a71b63347b84f68d",
+    "reports/alfworld_cross_model_llama31_qwen14b_results.md": "a57948ebf3cb0ad82aae23ddede6f46b68dbc43b6cb8e71382b7973850b0ae73",
     "scripts/cuda_closure_control.py": "9c112a6ffdf5b7ba88970adfffc894d2b43cdaddb3d3fbb897032ccaa30adaa1",
     "scripts/archive_cross_model.py": "09cab6cbafcf5acf4119da6234e5539f3d576a1c111fcd7b8533285febc5611f",
     "scripts/build_cross_model_pools.py": "844604f201085082734d3eff3e370943df95e9f70ead3c55505d0335f8286602",
@@ -101,7 +102,7 @@
     "scripts/cross_model_train.py": "fb134b01d6e195125aceaf994332aa3ab131465c765f2334a76fe4d9fbdc0502",
     "scripts/cross_model_yield_after_game.py": "4ec25014f96d99f860be37c3e50787df8f5df53e561dcc0821d94bff3be63da0",
     "scripts/dispatch_cross_preflight.py": "c1b34163dfadd918e5018239173fb52c5115037b653a64c87dd28456e8517016",
-    "scripts/export_cross_model_public.py": "2d99eb1a91daeed4797f510307282a5adcbfecd51232552eb21622a3e1c76367",
+    "scripts/export_cross_model_public.py": "625c4e21aa4f5619dca0b5b217cb5a862ee59b8358b7c8c85c8ed4efe36e8ed8",
     "scripts/prepare_cross_model.py": "4146cd121fab3e36de67f9922ac24237b43eee35c6078b909d4af86ef2462707",
     "scripts/prepare_cross_model_control_renewal.py": "18e741ca50189add4f2673400de2b5549b3266a19d1fab0314e35c76df4ba37e",
     "scripts/run_cross_model_dynamic_collection.py": "ce1a0422caf321bbc9bfd5a9d0007178644d2cb13128d5446c61d7d54189b5a6",
@@ -131,9 +132,10 @@
     "evidence/alfworld/cross_model/A-r2-initial160.json": "9bc0010ed8e37fc8f84da74522e5737733538a1872aacec5d00ff1f39a9bb264",
     "evidence/alfworld/cross_model/A-r2-max256.json": "bf83c073641a1ae71c5b9df186cc6614725716283c3d9adc56c47dd9b2bc5afa",
     "evidence/alfworld/cross_model/A-r2-expansion-protocol.json": "c302ec238f9ea25dcc3e573f03b57381ff5b767790cd4fdf9c4300413dc23e74",
-    "evidence/alfworld/cross_model/A-r2-extension-progress.json": "8c8583530dade6fe103cdc565e2a41ffeb288f6bd946c4bfb19256eae9a93ad3",
+    "evidence/alfworld/cross_model/A-r2-extension-progress.json": "7e2d67c9e7d83180ef004516016f27c3e3e801a46ff32b1c7723cffd6340d8ac",
+    "evidence/alfworld/cross_model/A-m2-training-progress.json": "bcc1fbc4f49b561b8e557dbb2cc4326ee5f634b44e19f19809c72fcaf68a4772",
     "evidence/alfworld/cross_model/control-renewal.json": "4eae8307efaec9db7b0705db84948e21f847ce5440b6f1bdf1892ca8973452b1",
     "evidence/alfworld/cross_model/dispatch-latency.json": "6f841024ca1a9bf3394a9b38741a0427a514d5c62292f58e8cab0a4f74e39ebf",
-    "evidence/alfworld/cross_model/execution-progress.json": "5f6ebb1249dd6661f122b6d8fef3da5650f6fe078b434b9690bde09066372962"
+    "evidence/alfworld/cross_model/execution-progress.json": "2dfbd2a0e1609af89f03bb47a7dea3457e4cd08b7ced4f92673d9a2c438f21f4"
   }
 }
