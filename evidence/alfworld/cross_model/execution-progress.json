@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796669211.92673,
+    "time": 1796691182.6242821,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,9 +10,9 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796669170.04029,
+    "time": 1796691158.678278,
     "phases": {
-      "A": "extended_R1_collection",
+      "A": "train_r1",
       "B": "initial_collection"
     },
     "physical_GPU_cap": 5,
@@ -49,15 +49,15 @@
   },
   "A-r1-extension-status.json": {
     "model": "A",
-    "phase": "collecting",
-    "completed_train_games": 1019,
-    "verified_unique_flips": 90,
+    "phase": "collection_complete",
+    "completed_train_games": 1778,
+    "verified_unique_flips": 160,
     "all_available_R1_games": 2199,
     "all_available_R1_exhausted": false,
     "R2_reserved_count": 256,
     "target_flips": 160,
     "fallback_minimum_only_after_exhaustion": 100,
-    "time": 1796669223.513749,
+    "time": 1796690934.2896461,
     "new_GPU_submissions": 0
   },
   "publication_status": "IN_PROGRESS",

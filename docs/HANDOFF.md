@@ -6,13 +6,13 @@
 
 模型A为预设回退Qwen2.5-7B-Instruct（HF Llama下载不可用，不等于已证明门控拒绝），revision `a09a35458c702b33eeacc393d103063234e8bc28`；B为Qwen3-14B no-think，revision `40c069824f4251a91eefaf281ebe4c544efd3e18`。统一H20、Torch2.6.0+cu124、Transformers5.2.0、原生CUDA SDPA，零付费API。两套资产已离线入库并完整回读；原四卡和第5卡的双模型零残差/连续6-token KV与非零LoRA预检均通过。
 
-完整固定协议在本地`runs/alfworld/cross_model/protocol.json`，公开数值和摘要在`evidence/alfworld/cross_model/`。两个模型的Bare seen/unseen均已回收；unseen只做完成性核对，不查看其成绩作决策。train64门控A 6/64、B 12/64，均继续。R1先采256个官方train游戏，有效翻盘不足160条才扩至512。当前未冻结池、未训练新适配器。后续2×2四组共享同一wake顺序和逻辑rank种子；物理卡不足用严格全局batch梯度累积，最后检查点固定。M2只用新train cohort；seen/unseen各92局与Retail边界保持既定隔离。
+完整固定协议在本地`runs/alfworld/cross_model/protocol.json`，公开数值和摘要在`evidence/alfworld/cross_model/`。两个模型的Bare seen/unseen均已回收；unseen只做完成性核对，不查看其成绩作决策。train64门控A 6/64、B 12/64，均继续。R1先采256个官方train游戏，有效翻盘不足160条才扩至512。A已在授权扩采后冻结160/160池并启动四组匹配训练调度；B仍在采集。后续2×2四组共享同一wake顺序和逻辑rank种子；物理卡不足用严格全局batch梯度累积，最后检查点固定。M2只用新train cohort；seen/unseen各92局与Retail边界保持既定隔离。
 
-最新采集里程碑：A完整512/512游戏已回收，8个来源归档均已全量OSS回读；严格去重翻盘状态为45，未达到160条训练门槛。未降低门槛、未启动适配器训练，用户随后已授权A继续扩采全部未使用官方四族train，保留原256个R2游戏；目标160条，只有扫完其余全部可用R1游戏后才允许100–159条按实际样本完整1epoch训练。另一模型继续。证据在`evidence/alfworld/cross_model/A-r1-max512.json`。首批256局的26条结果保留在`A-r1-initial256.json`，不能与全512局45条相加。B仍在首批采集。
+最新里程碑：A经授权扩采最终归档1,778局，145局成功翻盘（8.16%），提供160个去重触发状态（每局状态产出率9.00%）。wake160/dorm160已冻结并完整OSS回读，dorm仅取选中成功分支，wake/dorm状态交集0。原256个R2身份保持隔离。三张卡已实际进行M¹、Unanchored KV、Dormant LoRA梯度更新，第四组接续，固定40步1epoch；尚无最终效果结论。证据在`evidence/alfworld/cross_model/A-r1-extension-progress.json`；原512局45条与首256局26条为历史累计子集，不可相加。B继续原采集，B交接授权仍待明确回复。
 
 动态采集交接代码已准备，本地协调器已启动并等待归档，远端交接尚未执行：B的剩余任务可在已有五卡上逐游戏排队，当前游戏结束后保留所有完整结果，只重载本轮两张B actor/client，旧服务及平台任务不动。脚本`cross_model_yield_after_game.py`默认需先用`--dry-run`核实目标；`run_cross_model_dynamic_collection.py`仅在两张卡的交接回执回收后启用动态派发。浏览器已恢复；实际交接启动被自动审批拒绝，要求明确授权结束这两个本轮B actor/client，已向用户请求；尚未发出交接信号，原采集继续。动态队列保持原256→条件512、全部任务局部种子及回滚配置。一个模型池不足时只记`needs_protocol_decision`，另一模型继续；不把缺数据报告为实验完成。嵌套覆盖、共享槽位、统计与固定训练协议共18项本地检查通过。
 
-运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过18项CPU协议/统计/恢复/派发检查，尚待实际GPU训练与最终评测验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
+运行入口为`scripts/run_cross_model_initial.py`与`scripts/run_cross_model_pipeline.py`，另有`run_cross_model_infra_recovery.py`处理本轮临时存储故障。初始协调器与恢复助手均可回收OSS，现已使用逐job文件锁避免重复下载；后续协调器在初始阶段只调度。PID及状态在本地运行目录，继续前核实PID和OSS心跳，不能因单次读取超时重启或重复派发。后续调度代码已通过18项CPU协议/统计/恢复/派发检查，GPU训练已实际启动，最终训练产物与评测仍待验证。最终评测入口`cross_model_final_client.py`复用独立常驻模型，不终止旧模型服务。
 
 R1采集的slot02在54/128任务后触发本地64GiB盘配额。临时动态库被ctypes映射后，即使文件名已删仍占空间；Jindo上也不能提前删除映射库（已实测清理ENOTEMPTY和退出SIGBUS）。修复为`cross_model_temp.py`给每个本轮actor分配独立Jindo PID目录，映射库保留至进程结束。纯基础设施三库冒烟完整退出0，本轮A actor重载并通过原预检后，将缺失74条分为37+37在slot02/05恢复。历史模型服务、缓存、平台占卡任务未变，原失败回执不改写。`partial-recovery.json`表达逻辑完成来源；训练池只采纳完整保存的任务，严格排除重复ID，零数据基础设施失败不计为模型失败。恢复助手仅处理已核实的临时存储故障，不新增GPU、不改变采集边界、不给失败模型补成功标签。恢复尚在进行。
 
@@ -277,10 +277,10 @@ valid_unseen 上，支持锚定提高成功率，差值 +54.35 pp，p=1.77636e-1
 
 ### A线扩采修订（2026-12-07 用户授权）
 
-保留冻结协议的原512个R1及256个R2身份；新独立扩采清单覆盖剩余1,687个官方四族train，A的R1最多2,199个游戏，R2仍严格保留256个，seen/unseen均零交集。清单与附加游戏包先上传OSS完整回读，再派发逐游戏任务。`cross_model_extension.py`验证冻结清单SHA，`run_cross_model_extension_collection.py`使用已有slot01/02及共享slot05，不申请GPU。目标160；未耗尽全部R1时不得以小池开训。若耗尽后100–159条，则全数保留，用ceil(n/4)步跑完整1epoch，最后部分批次不重复、不丢样，wake/dorm仍1:1，四组wake行号/种子一致。B线原协议不变。当前实现检查21项通过，远端扩采是否已开始以实际任务回执为准。
+保留冻结协议的原512个R1及256个R2身份；新独立扩采清单覆盖剩余1,687个官方四族train，A的R1最多2,199个游戏，R2仍严格保留256个，seen/unseen均零交集。清单与附加游戏包先上传OSS完整回读，再派发逐游戏任务。`cross_model_extension.py`验证冻结清单SHA，`run_cross_model_extension_collection.py`使用已有slot01/02及共享slot05，不申请GPU。目标160；未耗尽全部R1时不得以小池开训。若耗尽后100–159条，则全数保留，用ceil(n/4)步跑完整1epoch，最后部分批次不重复、不丢样，wake/dorm仍1:1，四组wake行号/种子一致。B线原协议不变。当前相关检查22项通过；远端扩采已完成并实际进入训练，见最新里程碑。
 
 
-扩采实际运行快照（2026-12-08）：A在slot01/02/05逐游戏采集，当前归档并完整OSS回读1019局、严格去重翻盘90条；256个R2游戏仍保留，尚未开训。B在slot03/04继续原采集。该快照对应`evidence/alfworld/cross_model/A-r1-extension-progress.json`中的时间戳，不代表扩采已经完成。
+扩采已完成（2026-12-08）：1,778局、145个翻盘游戏、160个触发状态；160条wake与160条dorm已冻结，三卡实际训练中。详细数字、文件SHA和来源归档见上述最新里程碑及`A-r1-extension-progress.json`；256个R2游戏未参与R1。
 
 
 逐游戏派发优化已通过22项本地协议、覆盖及并发检查：仅在上条作业已经OSS归档并完整回读、没有其他待完成命令且心跳仍新鲜时，允许不等待陈旧的running心跳刷新为idle即派发下一条；A扩采派发循环缩短到5秒，并仅在新增归档回执时重新解析训练候选，人工检查仍为10分钟。改动前，三张A卡最近20次作业的计算结束至下次派发间隔中位数约32–34秒。部署后已实测三张A卡的等待中位数约6秒（原约32–34秒），原始配对间隔与样本数见`dispatch-latency.json`；仅指任务之间的派发等待，不把它当成模型推理吞吐或实验效果提升。不改变游戏集合、局部种子、模型、回滚或训练配方。
