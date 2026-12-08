@@ -1,16 +1,16 @@
 {
   "initial-status.json": {
-    "time": 1796744782.6473,
+    "time": 1796747561.691204,
     "phases": {
       "A": "R1_collection_complete_512",
-      "B": "baseline_or_R1_collection"
+      "B": "R1_dynamic_first256_in_progress"
     },
     "old_workers_stopped": false,
     "old_archives_modified": false,
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796744745.353315,
+    "time": 1796747561.801056,
     "phases": {
       "A": "experiments_complete",
       "B": "initial_collection"
@@ -73,6 +73,29 @@
     "train_eval_overlap": 0,
     "time": 1796733973.793122,
     "new_GPU_submissions": 0
+  },
+  "B-dynamic-collection.json": {
+    "enabled": true,
+    "model": "B",
+    "phase": "R1_dynamic_first256_in_progress",
+    "target_games": 256,
+    "all_initial_completed_games_preserved": 66,
+    "max_physical_GPUs": 5,
+    "new_GPU_submissions": 0,
+    "game_shard_size": 1,
+    "sampling_parameters_changed": false,
+    "same_task_local_seed": 101,
+    "model_loaded_once_per_resident_actor": true,
+    "registered_handover_slots": [
+      3,
+      4
+    ],
+    "completed_games_preserved_by_legacy_slot": {
+      "3": 51,
+      "4": 51
+    },
+    "completed_games": 122,
+    "time": 1796747570.473398
   },
   "publication_status": "IN_PROGRESS",
   "completed_independent_model_analyses": [

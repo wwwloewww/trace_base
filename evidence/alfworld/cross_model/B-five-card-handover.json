@@ -1,5 +1,5 @@
 {
-  "time": 1796744488.9709399,
+  "time": 1796747492.93388,
   "authorization": "2026-12-08 explicit user \u6388\u6743 after exact B actor/client handover explanation",
   "scope": "only current-goal B actor/client on slots03/04 after a complete game; preserve historical services/executors/GPU jobs",
   "helper_sha256": "4ec25014f96d99f860be37c3e50787df8f5df53e561dcc0821d94bff3be63da0",
@@ -17,14 +17,83 @@
       "complete_games_before": 50
     }
   },
-  "handover_complete": false,
+  "handover_complete": true,
   "new_GPU_submissions": 0,
-  "status": "explicitly_authorized_watchers_started_at_game_boundaries",
+  "status": "handover_complete_five_dynamic_cards_collecting",
   "dynamic_queue_mode": "admit each legacy slot after its own full OSS receipt; block the other still-running queue",
-  "coordinator_update": "prepared, not yet reloaded",
+  "coordinator_update": "reloaded and five-card dispatch verified",
   "fixed_cohort_policy": "first256, conditional512 only if verified flips below160",
   "logical_seed": 101,
   "max_physical_GPUs": 5,
   "local_dispatch_poll_seconds": 5,
-  "focused_dispatch_checks_passed": 6
+  "focused_dispatch_checks_passed": 6,
+  "registered_handover_slots": [
+    3,
+    4
+  ],
+  "all_five_collecting_verified": true,
+  "active_dynamic_slots": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "legacy_game_finishing_slots": [],
+  "completed_games_archived": 122,
+  "active_collection_heartbeats": [
+    {
+      "slot": 1,
+      "stage": "running",
+      "command_id": "cross-b-collect-r1a-dyn-de5a848b6b6de6e3bf69-v1",
+      "heartbeat_time": 1796747470.484247,
+      "last_log_line": "{\"completed\": 0, \"expected\": 1, \"task_hash\": \"de5a848b6b6de6e3bf6953e97ab4002619e3c20e970fdd61e8537b2647756d7f\", \"branch\": 9}"
+    },
+    {
+      "slot": 2,
+      "stage": "running",
+      "command_id": "cross-b-collect-r1a-dyn-df091c5a346a2e1ddc8c-v1",
+      "heartbeat_time": 1796747481.1525314,
+      "last_log_line": "{\"completed\": 0, \"expected\": 1, \"task_hash\": \"df091c5a346a2e1ddc8c8b39a6ebf85fbe423a7f85f97ef62897e932a9e67553\", \"branch\": 60}"
+    },
+    {
+      "slot": 3,
+      "stage": "running",
+      "command_id": "cross-b-collect-r1a-dyn-121c2ae40af50e7427d6-v1",
+      "heartbeat_time": 1796747473.9250715,
+      "last_log_line": "{\"completed\": 0, \"expected\": 1, \"task_hash\": \"121c2ae40af50e7427d6a9224774bedc54204d270786a535287021ed9925a66b\", \"branch\": 54}"
+    },
+    {
+      "slot": 4,
+      "stage": "running",
+      "command_id": "cross-b-collect-r1a-dyn-43bc84f019e83aba7383-v1",
+      "heartbeat_time": 1796747475.6850872,
+      "last_log_line": "{\"completed\": 0, \"expected\": 1, \"task_hash\": \"43bc84f019e83aba7383e52667af8a5e65930b75df6455c890a3a43812605c66\", \"branch\": 3}"
+    },
+    {
+      "slot": 5,
+      "stage": "running",
+      "command_id": "cross-b-collect-r1a-dyn-a49151eae55cc411edcb-v1",
+      "heartbeat_time": 1796747463.2104437,
+      "last_log_line": "{\"completed\": 0, \"expected\": 1, \"task_hash\": \"a49151eae55cc411edcb5fc1991ea0bfd3d3d8216bb5b2957e6d3696562d8f54\", \"branch\": 71}"
+    }
+  ],
+  "handover_receipts": {
+    "slot03": {
+      "complete_games_preserved": 51,
+      "full_oss_readback_verified": true,
+      "archive_sha256": "6cff47baaca47181c45f82fcde6dfd9d6a3e2e26358bfb37bd49424fac89357f",
+      "receipt_exit_code": -15,
+      "classification": "planned_repartition, not a model failure",
+      "historical_actors_cache_platform_jobs_or_executors_touched": false
+    },
+    "slot04": {
+      "complete_games_preserved": 51,
+      "full_oss_readback_verified": true,
+      "archive_sha256": "1cc1bbdb08830fafc473640a245dbeb30855925d2a807e3ffa7b3dea01f61f46",
+      "receipt_exit_code": -15,
+      "classification": "planned_repartition, not a model failure",
+      "historical_actors_cache_platform_jobs_or_executors_touched": false
+    }
+  }
 }
