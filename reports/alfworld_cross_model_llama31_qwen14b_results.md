@@ -6,7 +6,7 @@
 
 | 模型 | 固定revision | 架构/32槽参数 | 当前阶段 |
 |---|---|---|---|
-| A: Qwen2.5-7B-Instruct | a09a35458c702b33eeacc393d103063234e8bc28 | 无QK-Norm，28层、4KV头，917,504 | R1四组及M²训练完成，六组固定评测中 |
+| A: Qwen2.5-7B-Instruct | a09a35458c702b33eeacc393d103063234e8bc28 | 无QK-Norm，28层、4KV头，917,504 | R1四组、M²训练及六组固定评测均完成；统一统计待B收尾 |
 | B: Qwen3-14B | 40c069824f4251a91eefaf281ebe4c544efd3e18 | no-think，40层、8KV头，2,621,440 | 原首批R1采集中，尚未开训 |
 
 两套离线权重已OSS完整回读。合法32-token中性chat、零残差分段前向logit误差0、KV与非零LoRA的6-token贪婪/完整前缀逐token对齐均通过。两个模型的Bare seen/unseen各92局已回收，只核对完成性，不用盲测成绩作决策；最终统计直接复用该Bare。train64门控为A 6/64（9.375%）、B 12/64（18.75%），均未触发>85%或<2%的预设止损。
@@ -45,9 +45,9 @@ M²以冻结BF16 M¹为底座、全零FP32残差初始化，lr=7.5e-4、seed17�
 
 ## 固定评测与剩余工作
 
-A正完成Bare、Unanchored KV、M¹、M²、Unanchored LoRA、Dormant LoRA六组seen/unseen各92局配对评测。空档提前执行了已冻结检查点的原定分片，沿用相同ID、任务、种子与硬件；不读取分数改变训练或采集。Bare不重跑。B原R1仍在采集，其主动actor/client交接授权尚未得到回复，未终止原B进程。
+A已完成Bare、Unanchored KV、M¹、M²、Unanchored LoRA、Dormant LoRA六组seen/unseen各92局配对评测，共1,104局。非Bare共40个分片均完整OSS回读；各组实际任务身份与冻结92局队列完全一致。空档提前执行了已冻结检查点的原定分片，沿用相同ID、任务、种子与硬件；不读取分数改变训练或采集。Bare不重跑。B原R1仍在采集，其主动actor/client交接授权尚未得到回复，未终止原B进程。
 
-最终才汇报总体/四族成功率、动作合法率与首动词/循环行为；固定七项配对比较采用双侧精确McNemar、任务级20,000次Bootstrap（seed17）95%CI及各模型各split的总体七项Holm校正。当前不报告最终效果结论；B后续阶段、全部配对统计、正式总表与最终归档仍未完成。
+最终才汇报总体/四族成功率、动作合法率与首动词/循环行为；固定七项配对比较采用双侧精确McNemar、任务级20,000次Bootstrap（seed17）95%CI及各模型各split的总体七项Holm校正。当前统一分析入口保持“两个模型固定实验均完成后才开分”的程序屏障，尚未汇总A的成绩。A完成执行不等于整个目标完成；B后续阶段、全部配对统计、正式总表与最终归档仍未完成。
 
 ## 运行恢复与证据
 
@@ -55,4 +55,4 @@ TextWorld反复创建环境产生的映射动态库曾耗尽64GiB本地盘。完
 
 五卡已追加独立锁的新控制侧进程与七日签名通道。B长作业期间仅镜像日志，等旧作业完整上传receipt后才接受新命令；首卡真实回传探针确认旧执行器和模型actor仍存活。旧控制、GPU占位及原B采集未停止。28项相关CPU协议/曝光/覆盖/并发检查通过；本段为工程证据，不是性能结论。
 
-轻量证据均在`evidence/alfworld/cross_model/`：`A-r1-training-progress.json`、`A-r2-max256.json`、`A-r2-expansion-protocol.json`、`A-r2-extension-progress.json`、`A-m2-training-progress.json`、`control-renewal.json`。日志、原始轨迹和权重留在授权项目OSS；公开仓库只同步脱敏代码、报告与哈希。
+轻量证据均在`evidence/alfworld/cross_model/`：`A-r1-training-progress.json`、`A-r2-max256.json`、`A-r2-expansion-protocol.json`、`A-r2-extension-progress.json`、`A-m2-training-progress.json`、`A-fixed-evaluation-completion.json`、`control-renewal.json`。日志、原始轨迹和权重留在授权项目OSS；公开仓库只同步脱敏代码、报告与哈希。
