@@ -2,7 +2,7 @@
 
 ## 执行中：H20 跨模型固定协议（2026-12-07）
 
-在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop归档保持封存。两个模型各自的seen/unseen Bare已完成，盲测成绩不用于决策；train64门控为A 6/64、B 12/64。A经用户授权扩采，最终归档1,778个官方train游戏，145局成功翻盘（8.16%），提供160个去重触发状态（每局状态产出率9.00%）；已冻结160条wake与同成功分支160条dorm，原256个R2游戏严格隔离。四组匹配训练均完成固定40步、完整1epoch，实际wake行号/顺序/提示/种子逐条一致；三张H20现并行采集M¹的Round-2数据。尚无最终效果结论。B继续原首批采集。
+在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop归档保持封存。两个模型各自的seen/unseen Bare已完成，盲测成绩不用于决策；train64门控为A 6/64、B 12/64。A经用户授权扩采，最终归档1,778个官方train游戏，145局成功翻盘（8.16%），提供160个去重触发状态（每局状态产出率9.00%）；已冻结160条wake与同成功分支160条dorm，原256个R2游戏严格隔离。四组匹配训练均完成固定40步、完整1epoch，实际wake行号/顺序/提示/种子逐条一致；Round-2首160局获得11条严格去重翻盘，按原协议扩至预留256局；三卡继续采集。空档已完成M¹及Unanchored KV的seen固定评测，成绩不用于调整配方。尚无最终效果结论。B继续原首批采集。
 
 [执行进展与固定设计](reports/alfworld_cross_model_llama31_qwen14b_results.md) · [固定协议与复算入口](docs/cross_model_reproduction.md) · [接手说明](docs/HANDOFF.md) · [轻量证据](evidence/alfworld/cross_model/)。后续固定为载体×休眠2×2、M¹→M²自举与六组配对评测，零付费API，不按dev调参。
 
