@@ -2,7 +2,9 @@
 
 ## 执行中：H20 跨模型固定协议（2026-12-07）
 
-在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop归档保持封存。两模型Bare seen/unseen均已回收，分数不用于决策。A在1,778个官方train游戏上冻结160条wake/160条dorm，四组匹配训练均完成40步；经两次明确授权扩展并隔离R2角色后，在588局上冻结60条二阶wake/60条dorm，M²已完成40步训练。真实最终权重独立回滚校验keys/values异常元素均为0；FP32学习残差与FP64有效回滚载荷均已归档回读。A六组seen/unseen各92局均已完整回收，共1,104局（含复用Bare），当前统一统计入口待B固定实验完成后开分，尚无最终效果结论。B继续原首批R1采集。五张保留H20已续接新七日控制通道，原模型进程与GPU任务保留。
+在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop归档保持封存。两模型Bare seen/unseen均已回收，分数不用于决策。A在1,778个官方train游戏上冻结160条wake/160条dorm，四组匹配训练均完成40步；经两次明确授权扩展并隔离R2角色后，在588局上冻结60条二阶wake/60条dorm，M²已完成40步训练。真实最终权重独立回滚校验keys/values异常元素均为0；FP32学习残差与FP64有效回滚载荷均已归档回读。A六组seen/unseen各92局均已完整回收，共1,104局（含复用Bare），按两条线独立推进的要求，A完整矩阵已完成预设统计，B未完成结果不读取。B继续原首批R1采集。五张保留H20已续接新七日控制通道，原模型进程与GPU任务保留。
+
+A独立固定结果（seen / unseen，均/92）：Bare **11 /14**，Unanchored KV **10 /16**，M¹ **15 /21**，M² **22 /28**，Unanchored LoRA **0 /0**，Dormant LoRA **18 /44**。LoRA锚定收益两分区Holm7校正显著；KV首轮锚定及M²相对M¹均未显著。M²相对Bare在seen显著（Holm7 p=0.0443），unseen未达校正显著（p=0.0645）；unseen显著低于Dormant LoRA（p=0.0186）。逐比特可逆性通过，不等同于KV性能规律全面成立。B仍在采集，不根据A结果改变其预设协议，整个双模型目标未完成。
 
 [执行进展与固定设计](reports/alfworld_cross_model_llama31_qwen14b_results.md) · [固定协议与复算入口](docs/cross_model_reproduction.md) · [接手说明](docs/HANDOFF.md) · [轻量证据](evidence/alfworld/cross_model/)。后续固定为载体×休眠2×2、M¹→M²自举与六组配对评测，零付费API，不按dev调参。
 

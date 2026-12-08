@@ -2,12 +2,22 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from summarize_cross_model import holm,metrics,paired
+from summarize_cross_model import holm,metrics,paired,require_complete_models
 
 def episode(actions,success=False):
     return {'success':success,'turns':[{'action':a,'admissible':a is not None,'state':{'initial':1}} for a in actions]}
 
 class SummaryTests(unittest.TestCase):
+    def test_independently_completed_A_can_be_analyzed_without_opening_B(self):
+        status={'phases':{'A':'experiments_complete','B':'initial_collection'}}
+        require_complete_models(status,['A'])
+        with self.assertRaises(AssertionError):require_complete_models(status,['B'])
+        with self.assertRaises(AssertionError):require_complete_models(status,['A','B'])
+
+    def test_all_model_analysis_still_requires_both_fixed_matrices(self):
+        for phase in ('final_eval','waiting_final','needs_protocol_decision'):
+            with self.assertRaises(AssertionError):require_complete_models({'phases':{'A':phase,'B':'experiments_complete'}},['A'])
+        require_complete_models({'phases':{'A':'experiments_complete','B':'experiments_complete'}},['A','B'])
     def test_holm_monotonic_in_sorted_p_and_returned_in_original_order(self):
         self.assertEqual(holm([.04,.001,.2,.01]),[.08,.004,.2,.03])
 

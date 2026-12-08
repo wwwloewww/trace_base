@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796737849.802388,
+    "time": 1796741914.3091269,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,7 +10,7 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796737781.38691,
+    "time": 1796741882.5532641,
     "phases": {
       "A": "experiments_complete",
       "B": "initial_collection"
@@ -75,6 +75,9 @@
     "new_GPU_submissions": 0
   },
   "publication_status": "IN_PROGRESS",
+  "completed_independent_model_analyses": [
+    "A"
+  ],
   "raw_trajectories_or_training_pools_released": false,
   "signed_capabilities_released": false
 }

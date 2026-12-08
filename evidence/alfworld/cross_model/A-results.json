@@ -1,0 +1,3050 @@
+{
+  "hardware": "LingJing NVIDIA H20-141GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "5.2.0",
+  "attention": "native CUDA SDPA",
+  "external_paid_API_calls": 0,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 17,
+  "Holm_family_size": 7,
+  "checkpoint_selection": "fixed final steps only",
+  "models": {
+    "A": {
+      "model": {
+        "model": "A",
+        "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "files": [
+          {
+            "name": "LICENSE",
+            "size": 11343,
+            "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+          },
+          {
+            "name": "config.json",
+            "size": 663,
+            "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c"
+          },
+          {
+            "name": "generation_config.json",
+            "size": 243,
+            "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+          },
+          {
+            "name": "merges.txt",
+            "size": 1671839,
+            "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+          },
+          {
+            "name": "model-00001-of-00004.safetensors",
+            "size": 3945441440,
+            "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+          },
+          {
+            "name": "model-00002-of-00004.safetensors",
+            "size": 3864726352,
+            "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+          },
+          {
+            "name": "model-00003-of-00004.safetensors",
+            "size": 3864726424,
+            "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+          },
+          {
+            "name": "model-00004-of-00004.safetensors",
+            "size": 3556377672,
+            "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "size": 27752,
+            "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+          },
+          {
+            "name": "tokenizer.json",
+            "size": 7031645,
+            "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "size": 7305,
+            "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+          },
+          {
+            "name": "vocab.json",
+            "size": 2776833,
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          }
+        ]
+      },
+      "train64_gate": {
+        "n": 64,
+        "successes": 6,
+        "success_rate": 0.09375,
+        "stop": false,
+        "data_role": "official train first64 only; no dev signal"
+      },
+      "status": "complete",
+      "splits": {
+        "valid_seen": {
+          "groups": {
+            "bare": {
+              "overall": {
+                "episodes": 92,
+                "successes": 11,
+                "success_rate": 0.11956521739130435,
+                "turns": 1775,
+                "valid_actions": 1571,
+                "legal_action_rate": 0.8850704225352113,
+                "go_share": 0.26985915492957746,
+                "first_verbs": {
+                  "go": 479,
+                  "examine": 544,
+                  "open": 128,
+                  "close": 79,
+                  "look": 64,
+                  "(none)": 63,
+                  "take": 210,
+                  "put": 180,
+                  "cool": 14,
+                  "clean": 5,
+                  "heat": 8,
+                  "start": 1
+                },
+                "interaction_counts": {
+                  "take": 210,
+                  "put": 180,
+                  "cool": 14,
+                  "heat": 8
+                },
+                "consecutive_go_ge5": 2,
+                "alternating_go_ge6": 2
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 4,
+                  "success_rate": 0.14814814814814814,
+                  "turns": 611,
+                  "valid_actions": 547,
+                  "legal_action_rate": 0.8952536824877251,
+                  "go_share": 0.24222585924713586,
+                  "first_verbs": {
+                    "go": 148,
+                    "examine": 197,
+                    "open": 37,
+                    "close": 25,
+                    "look": 27,
+                    "(none)": 17,
+                    "take": 75,
+                    "put": 80,
+                    "clean": 5
+                  },
+                  "interaction_counts": {
+                    "take": 75,
+                    "put": 80,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 2,
+                  "success_rate": 0.125,
+                  "turns": 320,
+                  "valid_actions": 308,
+                  "legal_action_rate": 0.9625,
+                  "go_share": 0.153125,
+                  "first_verbs": {
+                    "go": 49,
+                    "examine": 93,
+                    "take": 44,
+                    "put": 42,
+                    "look": 29,
+                    "open": 24,
+                    "close": 19,
+                    "(none)": 10,
+                    "heat": 3,
+                    "cool": 7
+                  },
+                  "interaction_counts": {
+                    "take": 44,
+                    "put": 42,
+                    "cool": 7,
+                    "heat": 3
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 455,
+                  "valid_actions": 402,
+                  "legal_action_rate": 0.8835164835164835,
+                  "go_share": 0.2813186813186813,
+                  "first_verbs": {
+                    "go": 128,
+                    "examine": 141,
+                    "open": 48,
+                    "take": 45,
+                    "(none)": 21,
+                    "cool": 7,
+                    "put": 25,
+                    "close": 28,
+                    "look": 6,
+                    "start": 1,
+                    "heat": 5
+                  },
+                  "interaction_counts": {
+                    "take": 45,
+                    "put": 25,
+                    "cool": 7,
+                    "heat": 5
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 5,
+                  "success_rate": 0.20833333333333334,
+                  "turns": 389,
+                  "valid_actions": 314,
+                  "legal_action_rate": 0.8071979434447301,
+                  "go_share": 0.39588688946015427,
+                  "first_verbs": {
+                    "go": 154,
+                    "examine": 113,
+                    "open": 19,
+                    "close": 7,
+                    "take": 46,
+                    "put": 33,
+                    "(none)": 15,
+                    "look": 2
+                  },
+                  "interaction_counts": {
+                    "take": 46,
+                    "put": 33,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 2,
+                  "alternating_go_ge6": 2
+                }
+              }
+            },
+            "unanchored-kv": {
+              "overall": {
+                "episodes": 92,
+                "successes": 10,
+                "success_rate": 0.10869565217391304,
+                "turns": 938,
+                "valid_actions": 722,
+                "legal_action_rate": 0.7697228144989339,
+                "go_share": 0.4626865671641791,
+                "first_verbs": {
+                  "go": 434,
+                  "open": 82,
+                  "examine": 178,
+                  "(none)": 76,
+                  "take": 54,
+                  "close": 35,
+                  "look": 15,
+                  "put": 46,
+                  "heat": 4,
+                  "refrigerate": 1,
+                  "cool": 7,
+                  "clean": 6
+                },
+                "interaction_counts": {
+                  "take": 54,
+                  "put": 46,
+                  "cool": 7,
+                  "heat": 4
+                },
+                "consecutive_go_ge5": 8,
+                "alternating_go_ge6": 1
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 6,
+                  "success_rate": 0.2222222222222222,
+                  "turns": 254,
+                  "valid_actions": 197,
+                  "legal_action_rate": 0.7755905511811023,
+                  "go_share": 0.48031496062992124,
+                  "first_verbs": {
+                    "go": 122,
+                    "open": 18,
+                    "examine": 56,
+                    "(none)": 20,
+                    "close": 10,
+                    "take": 12,
+                    "put": 9,
+                    "clean": 6,
+                    "look": 1
+                  },
+                  "interaction_counts": {
+                    "take": 12,
+                    "put": 9,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 317,
+                  "valid_actions": 242,
+                  "legal_action_rate": 0.7634069400630915,
+                  "go_share": 0.38485804416403785,
+                  "first_verbs": {
+                    "go": 122,
+                    "open": 22,
+                    "examine": 92,
+                    "close": 15,
+                    "(none)": 13,
+                    "take": 16,
+                    "put": 27,
+                    "heat": 4,
+                    "cool": 4,
+                    "look": 2
+                  },
+                  "interaction_counts": {
+                    "take": 16,
+                    "put": 27,
+                    "cool": 4,
+                    "heat": 4
+                  },
+                  "consecutive_go_ge5": 4,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 3,
+                  "success_rate": 0.12,
+                  "turns": 144,
+                  "valid_actions": 119,
+                  "legal_action_rate": 0.8263888888888888,
+                  "go_share": 0.4236111111111111,
+                  "first_verbs": {
+                    "go": 61,
+                    "open": 35,
+                    "close": 10,
+                    "(none)": 22,
+                    "examine": 6,
+                    "take": 3,
+                    "refrigerate": 1,
+                    "cool": 3,
+                    "put": 3
+                  },
+                  "interaction_counts": {
+                    "take": 3,
+                    "put": 3,
+                    "cool": 3,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 1,
+                  "success_rate": 0.041666666666666664,
+                  "turns": 223,
+                  "valid_actions": 164,
+                  "legal_action_rate": 0.7354260089686099,
+                  "go_share": 0.57847533632287,
+                  "first_verbs": {
+                    "go": 129,
+                    "take": 23,
+                    "(none)": 21,
+                    "look": 12,
+                    "examine": 24,
+                    "put": 7,
+                    "open": 7
+                  },
+                  "interaction_counts": {
+                    "take": 23,
+                    "put": 7,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 3,
+                  "alternating_go_ge6": 1
+                }
+              }
+            },
+            "m1": {
+              "overall": {
+                "episodes": 92,
+                "successes": 15,
+                "success_rate": 0.16304347826086957,
+                "turns": 1709,
+                "valid_actions": 1292,
+                "legal_action_rate": 0.7559976594499708,
+                "go_share": 0.38033937975424226,
+                "first_verbs": {
+                  "go": 650,
+                  "examine": 453,
+                  "open": 137,
+                  "(none)": 62,
+                  "take": 177,
+                  "close": 73,
+                  "look": 9,
+                  "put": 109,
+                  "clean": 7,
+                  "heat": 6,
+                  "cool": 21,
+                  "wait": 3,
+                  "refrigerate": 2
+                },
+                "interaction_counts": {
+                  "take": 177,
+                  "put": 109,
+                  "cool": 21,
+                  "heat": 6
+                },
+                "consecutive_go_ge5": 8,
+                "alternating_go_ge6": 0
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 5,
+                  "success_rate": 0.18518518518518517,
+                  "turns": 502,
+                  "valid_actions": 373,
+                  "legal_action_rate": 0.7430278884462151,
+                  "go_share": 0.41832669322709165,
+                  "first_verbs": {
+                    "go": 210,
+                    "examine": 168,
+                    "open": 37,
+                    "(none)": 18,
+                    "take": 18,
+                    "clean": 7,
+                    "close": 17,
+                    "put": 24,
+                    "look": 2,
+                    "cool": 1
+                  },
+                  "interaction_counts": {
+                    "take": 18,
+                    "put": 24,
+                    "cool": 1,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 2,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 3,
+                  "success_rate": 0.1875,
+                  "turns": 414,
+                  "valid_actions": 366,
+                  "legal_action_rate": 0.8840579710144928,
+                  "go_share": 0.357487922705314,
+                  "first_verbs": {
+                    "go": 148,
+                    "examine": 120,
+                    "open": 31,
+                    "(none)": 9,
+                    "close": 22,
+                    "take": 29,
+                    "put": 37,
+                    "heat": 5,
+                    "cool": 8,
+                    "wait": 3,
+                    "look": 2
+                  },
+                  "interaction_counts": {
+                    "take": 29,
+                    "put": 37,
+                    "cool": 8,
+                    "heat": 5
+                  },
+                  "consecutive_go_ge5": 3,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 4,
+                  "success_rate": 0.16,
+                  "turns": 404,
+                  "valid_actions": 316,
+                  "legal_action_rate": 0.7821782178217822,
+                  "go_share": 0.3886138613861386,
+                  "first_verbs": {
+                    "go": 157,
+                    "open": 57,
+                    "close": 32,
+                    "(none)": 17,
+                    "examine": 80,
+                    "take": 15,
+                    "cool": 12,
+                    "put": 31,
+                    "heat": 1,
+                    "refrigerate": 2
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 31,
+                    "cool": 12,
+                    "heat": 1
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 3,
+                  "success_rate": 0.125,
+                  "turns": 389,
+                  "valid_actions": 237,
+                  "legal_action_rate": 0.609254498714653,
+                  "go_share": 0.34704370179948585,
+                  "first_verbs": {
+                    "go": 135,
+                    "take": 115,
+                    "(none)": 18,
+                    "examine": 85,
+                    "look": 5,
+                    "put": 17,
+                    "open": 12,
+                    "close": 2
+                  },
+                  "interaction_counts": {
+                    "take": 115,
+                    "put": 17,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 2,
+                  "alternating_go_ge6": 0
+                }
+              }
+            },
+            "m2": {
+              "overall": {
+                "episodes": 92,
+                "successes": 22,
+                "success_rate": 0.2391304347826087,
+                "turns": 2243,
+                "valid_actions": 1783,
+                "legal_action_rate": 0.7949175211769951,
+                "go_share": 0.4944271065537227,
+                "first_verbs": {
+                  "go": 1109,
+                  "examine": 422,
+                  "open": 174,
+                  "take": 207,
+                  "put": 140,
+                  "close": 97,
+                  "(none)": 40,
+                  "cool": 27,
+                  "clean": 14,
+                  "heat": 4,
+                  "look": 8,
+                  "inventory": 1
+                },
+                "interaction_counts": {
+                  "take": 207,
+                  "put": 140,
+                  "cool": 27,
+                  "heat": 4
+                },
+                "consecutive_go_ge5": 22,
+                "alternating_go_ge6": 1
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 8,
+                  "success_rate": 0.2962962962962963,
+                  "turns": 584,
+                  "valid_actions": 491,
+                  "legal_action_rate": 0.8407534246575342,
+                  "go_share": 0.4794520547945205,
+                  "first_verbs": {
+                    "go": 280,
+                    "examine": 124,
+                    "open": 48,
+                    "(none)": 13,
+                    "take": 30,
+                    "clean": 12,
+                    "cool": 1,
+                    "close": 25,
+                    "put": 47,
+                    "look": 3,
+                    "inventory": 1
+                  },
+                  "interaction_counts": {
+                    "take": 30,
+                    "put": 47,
+                    "cool": 1,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 6,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 3,
+                  "success_rate": 0.1875,
+                  "turns": 570,
+                  "valid_actions": 473,
+                  "legal_action_rate": 0.8298245614035088,
+                  "go_share": 0.45263157894736844,
+                  "first_verbs": {
+                    "go": 258,
+                    "examine": 122,
+                    "open": 40,
+                    "close": 30,
+                    "take": 40,
+                    "put": 58,
+                    "(none)": 3,
+                    "cool": 11,
+                    "heat": 4,
+                    "look": 3,
+                    "clean": 1
+                  },
+                  "interaction_counts": {
+                    "take": 40,
+                    "put": 58,
+                    "cool": 11,
+                    "heat": 4
+                  },
+                  "consecutive_go_ge5": 3,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 7,
+                  "success_rate": 0.28,
+                  "turns": 523,
+                  "valid_actions": 442,
+                  "legal_action_rate": 0.8451242829827916,
+                  "go_share": 0.5239005736137667,
+                  "first_verbs": {
+                    "go": 274,
+                    "open": 69,
+                    "close": 40,
+                    "examine": 84,
+                    "take": 15,
+                    "cool": 15,
+                    "(none)": 12,
+                    "put": 13,
+                    "clean": 1
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 13,
+                    "cool": 15,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 5,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 4,
+                  "success_rate": 0.16666666666666666,
+                  "turns": 566,
+                  "valid_actions": 377,
+                  "legal_action_rate": 0.666077738515901,
+                  "go_share": 0.5247349823321554,
+                  "first_verbs": {
+                    "go": 297,
+                    "take": 122,
+                    "put": 22,
+                    "examine": 92,
+                    "open": 17,
+                    "(none)": 12,
+                    "look": 2,
+                    "close": 2
+                  },
+                  "interaction_counts": {
+                    "take": 122,
+                    "put": 22,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 8,
+                  "alternating_go_ge6": 1
+                }
+              }
+            },
+            "unanchored-lora": {
+              "overall": {
+                "episodes": 92,
+                "successes": 0,
+                "success_rate": 0.0,
+                "turns": 4155,
+                "valid_actions": 3629,
+                "legal_action_rate": 0.8734055354993984,
+                "go_share": 0.994705174488568,
+                "first_verbs": {
+                  "go": 4133,
+                  "take": 10,
+                  "(none)": 12
+                },
+                "interaction_counts": {
+                  "take": 10,
+                  "put": 0,
+                  "cool": 0,
+                  "heat": 0
+                },
+                "consecutive_go_ge5": 92,
+                "alternating_go_ge6": 31
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 1128,
+                  "valid_actions": 1055,
+                  "legal_action_rate": 0.9352836879432624,
+                  "go_share": 0.9946808510638298,
+                  "first_verbs": {
+                    "go": 1122,
+                    "(none)": 6
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 27,
+                  "alternating_go_ge6": 15
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 800,
+                  "valid_actions": 793,
+                  "legal_action_rate": 0.99125,
+                  "go_share": 1.0,
+                  "first_verbs": {
+                    "go": 800
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 16,
+                  "alternating_go_ge6": 4
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 1250,
+                  "valid_actions": 917,
+                  "legal_action_rate": 0.7336,
+                  "go_share": 1.0,
+                  "first_verbs": {
+                    "go": 1250
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 25,
+                  "alternating_go_ge6": 5
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 977,
+                  "valid_actions": 864,
+                  "legal_action_rate": 0.8843398157625384,
+                  "go_share": 0.9836233367451381,
+                  "first_verbs": {
+                    "go": 961,
+                    "take": 10,
+                    "(none)": 6
+                  },
+                  "interaction_counts": {
+                    "take": 10,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 24,
+                  "alternating_go_ge6": 7
+                }
+              }
+            },
+            "dormant-lora": {
+              "overall": {
+                "episodes": 92,
+                "successes": 18,
+                "success_rate": 0.1956521739130435,
+                "turns": 3829,
+                "valid_actions": 3130,
+                "legal_action_rate": 0.8174458083050404,
+                "go_share": 0.891616610080961,
+                "first_verbs": {
+                  "go": 3414,
+                  "take": 80,
+                  "open": 111,
+                  "close": 42,
+                  "examine": 71,
+                  "heat": 10,
+                  "put": 59,
+                  "cool": 19,
+                  "clean": 22,
+                  "(none)": 1
+                },
+                "interaction_counts": {
+                  "take": 80,
+                  "put": 59,
+                  "cool": 19,
+                  "heat": 10
+                },
+                "consecutive_go_ge5": 69,
+                "alternating_go_ge6": 36
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 27,
+                  "successes": 5,
+                  "success_rate": 0.18518518518518517,
+                  "turns": 1141,
+                  "valid_actions": 1025,
+                  "legal_action_rate": 0.8983347940403155,
+                  "go_share": 0.9605609114811569,
+                  "first_verbs": {
+                    "go": 1096,
+                    "open": 12,
+                    "take": 6,
+                    "clean": 21,
+                    "put": 4,
+                    "examine": 2
+                  },
+                  "interaction_counts": {
+                    "take": 6,
+                    "put": 4,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 22,
+                  "alternating_go_ge6": 16
+                },
+                "Heat": {
+                  "episodes": 16,
+                  "successes": 6,
+                  "success_rate": 0.375,
+                  "turns": 549,
+                  "valid_actions": 514,
+                  "legal_action_rate": 0.936247723132969,
+                  "go_share": 0.825136612021858,
+                  "first_verbs": {
+                    "go": 453,
+                    "open": 32,
+                    "close": 17,
+                    "take": 11,
+                    "heat": 10,
+                    "put": 8,
+                    "examine": 15,
+                    "cool": 3
+                  },
+                  "interaction_counts": {
+                    "take": 11,
+                    "put": 8,
+                    "cool": 3,
+                    "heat": 10
+                  },
+                  "consecutive_go_ge5": 8,
+                  "alternating_go_ge6": 2
+                },
+                "Cool": {
+                  "episodes": 25,
+                  "successes": 6,
+                  "success_rate": 0.24,
+                  "turns": 980,
+                  "valid_actions": 788,
+                  "legal_action_rate": 0.8040816326530612,
+                  "go_share": 0.8346938775510204,
+                  "first_verbs": {
+                    "go": 818,
+                    "open": 55,
+                    "take": 15,
+                    "cool": 16,
+                    "close": 24,
+                    "put": 37,
+                    "examine": 13,
+                    "(none)": 1,
+                    "clean": 1
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 37,
+                    "cool": 16,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 17,
+                  "alternating_go_ge6": 7
+                },
+                "PickTwo": {
+                  "episodes": 24,
+                  "successes": 1,
+                  "success_rate": 0.041666666666666664,
+                  "turns": 1159,
+                  "valid_actions": 803,
+                  "legal_action_rate": 0.6928386540120793,
+                  "go_share": 0.903364969801553,
+                  "first_verbs": {
+                    "go": 1047,
+                    "take": 48,
+                    "examine": 41,
+                    "put": 10,
+                    "open": 12,
+                    "close": 1
+                  },
+                  "interaction_counts": {
+                    "take": 48,
+                    "put": 10,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 22,
+                  "alternating_go_ge6": 11
+                }
+              }
+            }
+          },
+          "comparisons": [
+            {
+              "candidate": "m1",
+              "reference": "unanchored-kv",
+              "n": 92,
+              "wins": 7,
+              "losses": 2,
+              "ties": 83,
+              "success_difference": 0.05434782608695652,
+              "ci95": [
+                -0.010869565217391304,
+                0.11956521739130435
+              ],
+              "mcnemar_exact_two_sided_p": 0.1796875,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 1,
+                  "losses": 2,
+                  "ties": 24,
+                  "success_difference": -0.037037037037037035,
+                  "ci95": [
+                    -0.14814814814814814,
+                    0.07407407407407407
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 3,
+                  "losses": 0,
+                  "ties": 13,
+                  "success_difference": 0.1875,
+                  "ci95": [
+                    0.0,
+                    0.375
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.25
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 1,
+                  "losses": 0,
+                  "ties": 24,
+                  "success_difference": 0.04,
+                  "ci95": [
+                    0.0,
+                    0.12
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 2,
+                  "losses": 0,
+                  "ties": 22,
+                  "success_difference": 0.08333333333333333,
+                  "ci95": [
+                    0.0,
+                    0.20833333333333334
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.5
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.71875
+            },
+            {
+              "candidate": "dormant-lora",
+              "reference": "unanchored-lora",
+              "n": 92,
+              "wins": 18,
+              "losses": 0,
+              "ties": 74,
+              "success_difference": 0.1956521739130435,
+              "ci95": [
+                0.11956521739130435,
+                0.2826086956521739
+              ],
+              "mcnemar_exact_two_sided_p": 7.62939453125e-06,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 5,
+                  "losses": 0,
+                  "ties": 22,
+                  "success_difference": 0.18518518518518517,
+                  "ci95": [
+                    0.037037037037037035,
+                    0.3333333333333333
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.0625
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 6,
+                  "losses": 0,
+                  "ties": 10,
+                  "success_difference": 0.375,
+                  "ci95": [
+                    0.125,
+                    0.625
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.03125
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 6,
+                  "losses": 0,
+                  "ties": 19,
+                  "success_difference": 0.24,
+                  "ci95": [
+                    0.08,
+                    0.4
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.03125
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 1,
+                  "losses": 0,
+                  "ties": 23,
+                  "success_difference": 0.041666666666666664,
+                  "ci95": [
+                    0.0,
+                    0.125
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                }
+              },
+              "Holm7_adjusted_overall_p": 5.340576171875e-05
+            },
+            {
+              "candidate": "m1",
+              "reference": "bare",
+              "n": 92,
+              "wins": 7,
+              "losses": 3,
+              "ties": 82,
+              "success_difference": 0.043478260869565216,
+              "ci95": [
+                -0.021739130434782608,
+                0.10869565217391304
+              ],
+              "mcnemar_exact_two_sided_p": 0.34375,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 2,
+                  "losses": 1,
+                  "ties": 24,
+                  "success_difference": 0.037037037037037035,
+                  "ci95": [
+                    -0.07407407407407407,
+                    0.14814814814814814
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 1,
+                  "losses": 0,
+                  "ties": 15,
+                  "success_difference": 0.0625,
+                  "ci95": [
+                    0.0,
+                    0.1875
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 4,
+                  "losses": 0,
+                  "ties": 21,
+                  "success_difference": 0.16,
+                  "ci95": [
+                    0.04,
+                    0.32
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 0,
+                  "losses": 2,
+                  "ties": 22,
+                  "success_difference": -0.08333333333333333,
+                  "ci95": [
+                    -0.20833333333333334,
+                    0.0
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.5
+                }
+              },
+              "Holm7_adjusted_overall_p": 1.0
+            },
+            {
+              "candidate": "m2",
+              "reference": "bare",
+              "n": 92,
+              "wins": 13,
+              "losses": 2,
+              "ties": 77,
+              "success_difference": 0.11956521739130435,
+              "ci95": [
+                0.043478260869565216,
+                0.1956521739130435
+              ],
+              "mcnemar_exact_two_sided_p": 0.00738525390625,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 4,
+                  "losses": 0,
+                  "ties": 23,
+                  "success_difference": 0.14814814814814814,
+                  "ci95": [
+                    0.037037037037037035,
+                    0.2962962962962963
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 1,
+                  "losses": 0,
+                  "ties": 15,
+                  "success_difference": 0.0625,
+                  "ci95": [
+                    0.0,
+                    0.1875
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 7,
+                  "losses": 0,
+                  "ties": 18,
+                  "success_difference": 0.28,
+                  "ci95": [
+                    0.12,
+                    0.48
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.015625
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 1,
+                  "losses": 2,
+                  "ties": 21,
+                  "success_difference": -0.041666666666666664,
+                  "ci95": [
+                    -0.16666666666666666,
+                    0.08333333333333333
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.0443115234375
+            },
+            {
+              "candidate": "m2",
+              "reference": "m1",
+              "n": 92,
+              "wins": 10,
+              "losses": 3,
+              "ties": 79,
+              "success_difference": 0.07608695652173914,
+              "ci95": [
+                0.0,
+                0.15217391304347827
+              ],
+              "mcnemar_exact_two_sided_p": 0.09228515625,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 4,
+                  "losses": 1,
+                  "ties": 22,
+                  "success_difference": 0.1111111111111111,
+                  "ci95": [
+                    -0.037037037037037035,
+                    0.25925925925925924
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.375
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 1,
+                  "losses": 1,
+                  "ties": 14,
+                  "success_difference": 0.0,
+                  "ci95": [
+                    -0.1875,
+                    0.1875
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 3,
+                  "losses": 0,
+                  "ties": 22,
+                  "success_difference": 0.12,
+                  "ci95": [
+                    0.0,
+                    0.24
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.25
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 2,
+                  "losses": 1,
+                  "ties": 21,
+                  "success_difference": 0.041666666666666664,
+                  "ci95": [
+                    -0.08333333333333333,
+                    0.16666666666666666
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.46142578125
+            },
+            {
+              "candidate": "m1",
+              "reference": "dormant-lora",
+              "n": 92,
+              "wins": 8,
+              "losses": 11,
+              "ties": 73,
+              "success_difference": -0.03260869565217391,
+              "ci95": [
+                -0.13043478260869565,
+                0.06521739130434782
+              ],
+              "mcnemar_exact_two_sided_p": 0.6476058959960938,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 2,
+                  "losses": 2,
+                  "ties": 23,
+                  "success_difference": 0.0,
+                  "ci95": [
+                    -0.14814814814814814,
+                    0.14814814814814814
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 2,
+                  "losses": 5,
+                  "ties": 9,
+                  "success_difference": -0.1875,
+                  "ci95": [
+                    -0.5,
+                    0.125
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.453125
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 2,
+                  "losses": 4,
+                  "ties": 19,
+                  "success_difference": -0.08,
+                  "ci95": [
+                    -0.28,
+                    0.12
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.6875
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 2,
+                  "losses": 0,
+                  "ties": 22,
+                  "success_difference": 0.08333333333333333,
+                  "ci95": [
+                    0.0,
+                    0.20833333333333334
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.5
+                }
+              },
+              "Holm7_adjusted_overall_p": 1.0
+            },
+            {
+              "candidate": "m2",
+              "reference": "dormant-lora",
+              "n": 92,
+              "wins": 15,
+              "losses": 11,
+              "ties": 66,
+              "success_difference": 0.043478260869565216,
+              "ci95": [
+                -0.06521739130434782,
+                0.15217391304347827
+              ],
+              "mcnemar_exact_two_sided_p": 0.557197093963623,
+              "families": {
+                "Clean": {
+                  "n": 27,
+                  "wins": 6,
+                  "losses": 3,
+                  "ties": 18,
+                  "success_difference": 0.1111111111111111,
+                  "ci95": [
+                    -0.1111111111111111,
+                    0.3333333333333333
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.5078125
+                },
+                "Heat": {
+                  "n": 16,
+                  "wins": 2,
+                  "losses": 5,
+                  "ties": 9,
+                  "success_difference": -0.1875,
+                  "ci95": [
+                    -0.5,
+                    0.125
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.453125
+                },
+                "Cool": {
+                  "n": 25,
+                  "wins": 4,
+                  "losses": 3,
+                  "ties": 18,
+                  "success_difference": 0.04,
+                  "ci95": [
+                    -0.16,
+                    0.24
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "PickTwo": {
+                  "n": 24,
+                  "wins": 3,
+                  "losses": 0,
+                  "ties": 21,
+                  "success_difference": 0.125,
+                  "ci95": [
+                    0.0,
+                    0.25
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.25
+                }
+              },
+              "Holm7_adjusted_overall_p": 1.0
+            }
+          ],
+          "source_archives": {
+            "bare": [
+              {
+                "archive_sha256": "a1e1d299f321256b9f4c5d10ac1aa304cc2b511e45ae7dcc3c284c8d0b385ea7",
+                "full_oss_readback_verified": true,
+                "task_count": 46
+              },
+              {
+                "archive_sha256": "ff23ece769d0dc9addfc31857cccaf922c11658b2facdd60df6274f51168314a",
+                "full_oss_readback_verified": true,
+                "task_count": 46
+              }
+            ],
+            "unanchored-kv": [
+              {
+                "archive_sha256": "3d53ce9776d93f5f22f36e732b1ced4e30cc4d5673ad0cffe8f3755f88485e25",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "ad7e249ac6372b23d9221b0c9f69761d3cf4bec3fbe661c35cbec6e91cd79a3f",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "ce38f3e479cb4c225686fbc41c7fcbd5f7c1bf90cf059c3514374a6b0e2a367a",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "07f7535e580e3656028bb0aac74c80690d1396dd314910f7877f42db8da9193b",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "m1": [
+              {
+                "archive_sha256": "7928c393ec0ed81051b58afa446c7057ab41bc60780c504cbd90fe8e011c275c",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "56a663b7ad4818ce1bf9d39984243933c7290c35f35012b7f079e98010fa08b1",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "e996c16b56e49828285c4a60c2e7a118271a3c88d25216baae6972a31ef10b86",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "4336696ae7dbc233933ee2c5cd27932c431e99c8a6b271f121df44a1e8c3a397",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "m2": [
+              {
+                "archive_sha256": "599dc77c2923b79226aecfb079814574702d4519977d265ef59370c6c7fb229e",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "2f34b507ae8d766a029db63f76edd6089144b7c0e746d59211418537636a6fa0",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "b251013bfc8b93c2d9bc2a8d7149dee36a86c3027204d51bd8db37769cf2189b",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "0653da251f734051ed53a9eda126094d2abd475c9039a930ed35a22ec5aba4ef",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "unanchored-lora": [
+              {
+                "archive_sha256": "b509b55b8d202022d49cba87ea7d27f7af4bbfc442a8d7aedeb21da8e1fa6d35",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "092ad4d71fa39566e2834a925f94d475e4d4be749ba1fb82c42d2bea95887ccf",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "684ffa482517b24dfdfe685910e941911c84fa9f1ff3d3c19dfe42db6feed7b7",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "4c587df06252b828628a36299214c9d55e66e767ec5218a5258e696101f65975",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "dormant-lora": [
+              {
+                "archive_sha256": "31eb4133a205581488b8105c13dca4574d2d83445bf05f4e542036362a165550",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "db75e6ce8c9e7b432f1b7407c0d8ad1884598899deaeed7312164d4018177f8f",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "0d7cd893643dfa4f53dc15e0489290e79bb5617b7f79bbfcf6a402f55e0da98b",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "b26c255494f161e110ddc5749857b5c9dd6b5d2359c09482c1766c9fa0c7d727",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ]
+          }
+        },
+        "valid_unseen": {
+          "groups": {
+            "bare": {
+              "overall": {
+                "episodes": 92,
+                "successes": 14,
+                "success_rate": 0.15217391304347827,
+                "turns": 2194,
+                "valid_actions": 2015,
+                "legal_action_rate": 0.9184138559708296,
+                "go_share": 0.2506836827711942,
+                "first_verbs": {
+                  "go": 550,
+                  "examine": 741,
+                  "open": 128,
+                  "close": 81,
+                  "take": 285,
+                  "cool": 17,
+                  "put": 266,
+                  "(none)": 52,
+                  "look": 43,
+                  "clean": 23,
+                  "heat": 8
+                },
+                "interaction_counts": {
+                  "take": 285,
+                  "put": 266,
+                  "cool": 17,
+                  "heat": 8
+                },
+                "consecutive_go_ge5": 4,
+                "alternating_go_ge6": 1
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 5,
+                  "success_rate": 0.16129032258064516,
+                  "turns": 972,
+                  "valid_actions": 909,
+                  "legal_action_rate": 0.9351851851851852,
+                  "go_share": 0.18518518518518517,
+                  "first_verbs": {
+                    "go": 180,
+                    "examine": 321,
+                    "take": 169,
+                    "put": 178,
+                    "(none)": 12,
+                    "open": 44,
+                    "close": 29,
+                    "clean": 23,
+                    "look": 15,
+                    "heat": 1
+                  },
+                  "interaction_counts": {
+                    "take": 169,
+                    "put": 178,
+                    "cool": 0,
+                    "heat": 1
+                  },
+                  "consecutive_go_ge5": 2,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 2,
+                  "success_rate": 0.08695652173913043,
+                  "turns": 568,
+                  "valid_actions": 539,
+                  "legal_action_rate": 0.948943661971831,
+                  "go_share": 0.3221830985915493,
+                  "first_verbs": {
+                    "go": 183,
+                    "examine": 177,
+                    "take": 51,
+                    "(none)": 13,
+                    "open": 36,
+                    "put": 44,
+                    "look": 24,
+                    "close": 26,
+                    "cool": 8,
+                    "heat": 6
+                  },
+                  "interaction_counts": {
+                    "take": 51,
+                    "put": 44,
+                    "cool": 8,
+                    "heat": 6
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 3,
+                  "success_rate": 0.14285714285714285,
+                  "turns": 496,
+                  "valid_actions": 431,
+                  "legal_action_rate": 0.8689516129032258,
+                  "go_share": 0.21975806451612903,
+                  "first_verbs": {
+                    "go": 109,
+                    "examine": 215,
+                    "open": 35,
+                    "close": 25,
+                    "take": 50,
+                    "cool": 9,
+                    "put": 34,
+                    "(none)": 14,
+                    "heat": 1,
+                    "look": 4
+                  },
+                  "interaction_counts": {
+                    "take": 50,
+                    "put": 34,
+                    "cool": 9,
+                    "heat": 1
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 4,
+                  "success_rate": 0.23529411764705882,
+                  "turns": 158,
+                  "valid_actions": 136,
+                  "legal_action_rate": 0.8607594936708861,
+                  "go_share": 0.4936708860759494,
+                  "first_verbs": {
+                    "go": 78,
+                    "examine": 28,
+                    "(none)": 13,
+                    "take": 15,
+                    "put": 10,
+                    "open": 13,
+                    "close": 1
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 10,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 1
+                }
+              }
+            },
+            "unanchored-kv": {
+              "overall": {
+                "episodes": 92,
+                "successes": 16,
+                "success_rate": 0.17391304347826086,
+                "turns": 1082,
+                "valid_actions": 859,
+                "legal_action_rate": 0.7939001848428835,
+                "go_share": 0.48706099815157117,
+                "first_verbs": {
+                  "go": 527,
+                  "take": 75,
+                  "put": 66,
+                  "(none)": 67,
+                  "examine": 191,
+                  "heat": 5,
+                  "open": 67,
+                  "cool": 17,
+                  "clean": 14,
+                  "close": 20,
+                  "look": 3,
+                  "start": 1,
+                  "refrigerate": 29
+                },
+                "interaction_counts": {
+                  "take": 75,
+                  "put": 66,
+                  "cool": 17,
+                  "heat": 5
+                },
+                "consecutive_go_ge5": 10,
+                "alternating_go_ge6": 0
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 8,
+                  "success_rate": 0.25806451612903225,
+                  "turns": 336,
+                  "valid_actions": 260,
+                  "legal_action_rate": 0.7738095238095238,
+                  "go_share": 0.39880952380952384,
+                  "first_verbs": {
+                    "go": 134,
+                    "examine": 66,
+                    "open": 15,
+                    "(none)": 20,
+                    "take": 42,
+                    "clean": 12,
+                    "put": 44,
+                    "cool": 1,
+                    "close": 1,
+                    "start": 1
+                  },
+                  "interaction_counts": {
+                    "take": 42,
+                    "put": 44,
+                    "cool": 1,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 0,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 4,
+                  "success_rate": 0.17391304347826086,
+                  "turns": 332,
+                  "valid_actions": 296,
+                  "legal_action_rate": 0.891566265060241,
+                  "go_share": 0.5993975903614458,
+                  "first_verbs": {
+                    "go": 199,
+                    "examine": 69,
+                    "take": 11,
+                    "heat": 5,
+                    "open": 17,
+                    "(none)": 17,
+                    "look": 3,
+                    "put": 6,
+                    "cool": 1,
+                    "clean": 1,
+                    "close": 3
+                  },
+                  "interaction_counts": {
+                    "take": 11,
+                    "put": 6,
+                    "cool": 1,
+                    "heat": 5
+                  },
+                  "consecutive_go_ge5": 6,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 4,
+                  "success_rate": 0.19047619047619047,
+                  "turns": 325,
+                  "valid_actions": 242,
+                  "legal_action_rate": 0.7446153846153846,
+                  "go_share": 0.4461538461538462,
+                  "first_verbs": {
+                    "go": 145,
+                    "open": 29,
+                    "(none)": 13,
+                    "examine": 50,
+                    "take": 15,
+                    "cool": 15,
+                    "put": 12,
+                    "close": 16,
+                    "clean": 1,
+                    "refrigerate": 29
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 12,
+                    "cool": 15,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 3,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 89,
+                  "valid_actions": 61,
+                  "legal_action_rate": 0.6853932584269663,
+                  "go_share": 0.550561797752809,
+                  "first_verbs": {
+                    "go": 49,
+                    "take": 7,
+                    "put": 4,
+                    "(none)": 17,
+                    "examine": 6,
+                    "open": 6
+                  },
+                  "interaction_counts": {
+                    "take": 7,
+                    "put": 4,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                }
+              }
+            },
+            "m1": {
+              "overall": {
+                "episodes": 92,
+                "successes": 21,
+                "success_rate": 0.22826086956521738,
+                "turns": 2055,
+                "valid_actions": 1725,
+                "legal_action_rate": 0.8394160583941606,
+                "go_share": 0.4029197080291971,
+                "first_verbs": {
+                  "go": 828,
+                  "examine": 557,
+                  "open": 138,
+                  "(none)": 46,
+                  "take": 143,
+                  "cool": 26,
+                  "put": 167,
+                  "close": 81,
+                  "clean": 29,
+                  "heat": 7,
+                  "look": 12,
+                  "inventory": 12,
+                  "refrigerate": 9
+                },
+                "interaction_counts": {
+                  "take": 143,
+                  "put": 167,
+                  "cool": 26,
+                  "heat": 7
+                },
+                "consecutive_go_ge5": 7,
+                "alternating_go_ge6": 0
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 9,
+                  "success_rate": 0.2903225806451613,
+                  "turns": 686,
+                  "valid_actions": 570,
+                  "legal_action_rate": 0.8309037900874635,
+                  "go_share": 0.39067055393586003,
+                  "first_verbs": {
+                    "go": 268,
+                    "examine": 163,
+                    "open": 32,
+                    "(none)": 14,
+                    "take": 62,
+                    "cool": 1,
+                    "put": 97,
+                    "close": 10,
+                    "clean": 28,
+                    "inventory": 8,
+                    "look": 3
+                  },
+                  "interaction_counts": {
+                    "take": 62,
+                    "put": 97,
+                    "cool": 1,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 4,
+                  "success_rate": 0.17391304347826086,
+                  "turns": 739,
+                  "valid_actions": 644,
+                  "legal_action_rate": 0.871447902571042,
+                  "go_share": 0.38430311231393777,
+                  "first_verbs": {
+                    "go": 284,
+                    "take": 41,
+                    "put": 40,
+                    "examine": 268,
+                    "open": 43,
+                    "(none)": 7,
+                    "heat": 7,
+                    "close": 29,
+                    "cool": 7,
+                    "look": 8,
+                    "inventory": 4,
+                    "clean": 1
+                  },
+                  "interaction_counts": {
+                    "take": 41,
+                    "put": 40,
+                    "cool": 7,
+                    "heat": 7
+                  },
+                  "consecutive_go_ge5": 3,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 8,
+                  "success_rate": 0.38095238095238093,
+                  "turns": 442,
+                  "valid_actions": 373,
+                  "legal_action_rate": 0.8438914027149321,
+                  "go_share": 0.416289592760181,
+                  "first_verbs": {
+                    "go": 184,
+                    "open": 50,
+                    "close": 40,
+                    "examine": 82,
+                    "take": 25,
+                    "cool": 18,
+                    "put": 24,
+                    "(none)": 9,
+                    "refrigerate": 9,
+                    "look": 1
+                  },
+                  "interaction_counts": {
+                    "take": 25,
+                    "put": 24,
+                    "cool": 18,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 2,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 188,
+                  "valid_actions": 138,
+                  "legal_action_rate": 0.7340425531914894,
+                  "go_share": 0.48936170212765956,
+                  "first_verbs": {
+                    "go": 92,
+                    "take": 15,
+                    "put": 6,
+                    "(none)": 16,
+                    "open": 13,
+                    "examine": 44,
+                    "close": 2
+                  },
+                  "interaction_counts": {
+                    "take": 15,
+                    "put": 6,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 1,
+                  "alternating_go_ge6": 0
+                }
+              }
+            },
+            "m2": {
+              "overall": {
+                "episodes": 92,
+                "successes": 28,
+                "success_rate": 0.30434782608695654,
+                "turns": 2395,
+                "valid_actions": 2019,
+                "legal_action_rate": 0.8430062630480167,
+                "go_share": 0.5039665970772442,
+                "first_verbs": {
+                  "go": 1207,
+                  "open": 144,
+                  "close": 89,
+                  "examine": 443,
+                  "take": 197,
+                  "clean": 18,
+                  "put": 179,
+                  "inventory": 6,
+                  "heat": 12,
+                  "cool": 42,
+                  "(none)": 29,
+                  "refrigerate": 9,
+                  "look": 20
+                },
+                "interaction_counts": {
+                  "take": 197,
+                  "put": 179,
+                  "cool": 42,
+                  "heat": 12
+                },
+                "consecutive_go_ge5": 23,
+                "alternating_go_ge6": 3
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 12,
+                  "success_rate": 0.3870967741935484,
+                  "turns": 801,
+                  "valid_actions": 641,
+                  "legal_action_rate": 0.8002496878901373,
+                  "go_share": 0.4756554307116105,
+                  "first_verbs": {
+                    "go": 381,
+                    "examine": 141,
+                    "take": 89,
+                    "clean": 18,
+                    "put": 87,
+                    "open": 39,
+                    "close": 23,
+                    "inventory": 3,
+                    "(none)": 7,
+                    "look": 12,
+                    "cool": 1
+                  },
+                  "interaction_counts": {
+                    "take": 89,
+                    "put": 87,
+                    "cool": 1,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 8,
+                  "alternating_go_ge6": 2
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 7,
+                  "success_rate": 0.30434782608695654,
+                  "turns": 742,
+                  "valid_actions": 691,
+                  "legal_action_rate": 0.931266846361186,
+                  "go_share": 0.5080862533692723,
+                  "first_verbs": {
+                    "go": 377,
+                    "open": 37,
+                    "take": 39,
+                    "heat": 12,
+                    "put": 35,
+                    "examine": 193,
+                    "cool": 9,
+                    "look": 7,
+                    "close": 26,
+                    "(none)": 4,
+                    "inventory": 3
+                  },
+                  "interaction_counts": {
+                    "take": 39,
+                    "put": 35,
+                    "cool": 9,
+                    "heat": 12
+                  },
+                  "consecutive_go_ge5": 7,
+                  "alternating_go_ge6": 0
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 8,
+                  "success_rate": 0.38095238095238093,
+                  "turns": 592,
+                  "valid_actions": 473,
+                  "legal_action_rate": 0.7989864864864865,
+                  "go_share": 0.4391891891891892,
+                  "first_verbs": {
+                    "go": 260,
+                    "open": 51,
+                    "close": 38,
+                    "examine": 94,
+                    "take": 56,
+                    "cool": 32,
+                    "put": 47,
+                    "refrigerate": 9,
+                    "look": 1,
+                    "(none)": 4
+                  },
+                  "interaction_counts": {
+                    "take": 56,
+                    "put": 47,
+                    "cool": 32,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 4,
+                  "alternating_go_ge6": 0
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 1,
+                  "success_rate": 0.058823529411764705,
+                  "turns": 260,
+                  "valid_actions": 214,
+                  "legal_action_rate": 0.823076923076923,
+                  "go_share": 0.7269230769230769,
+                  "first_verbs": {
+                    "go": 189,
+                    "examine": 15,
+                    "(none)": 14,
+                    "open": 17,
+                    "close": 2,
+                    "take": 13,
+                    "put": 10
+                  },
+                  "interaction_counts": {
+                    "take": 13,
+                    "put": 10,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 4,
+                  "alternating_go_ge6": 1
+                }
+              }
+            },
+            "unanchored-lora": {
+              "overall": {
+                "episodes": 92,
+                "successes": 0,
+                "success_rate": 0.0,
+                "turns": 4230,
+                "valid_actions": 3696,
+                "legal_action_rate": 0.873758865248227,
+                "go_share": 0.9957446808510638,
+                "first_verbs": {
+                  "go": 4212,
+                  "take": 8,
+                  "(none)": 10
+                },
+                "interaction_counts": {
+                  "take": 8,
+                  "put": 0,
+                  "cool": 0,
+                  "heat": 0
+                },
+                "consecutive_go_ge5": 91,
+                "alternating_go_ge6": 30
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 1403,
+                  "valid_actions": 1187,
+                  "legal_action_rate": 0.8460441910192444,
+                  "go_share": 0.9971489665003563,
+                  "first_verbs": {
+                    "go": 1399,
+                    "(none)": 4
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 31,
+                  "alternating_go_ge6": 13
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 1074,
+                  "valid_actions": 1003,
+                  "legal_action_rate": 0.9338919925512105,
+                  "go_share": 0.9981378026070763,
+                  "first_verbs": {
+                    "go": 1072,
+                    "(none)": 2
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 23,
+                  "alternating_go_ge6": 5
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 1050,
+                  "valid_actions": 953,
+                  "legal_action_rate": 0.9076190476190477,
+                  "go_share": 1.0,
+                  "first_verbs": {
+                    "go": 1050
+                  },
+                  "interaction_counts": {
+                    "take": 0,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 21,
+                  "alternating_go_ge6": 7
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 0,
+                  "success_rate": 0.0,
+                  "turns": 703,
+                  "valid_actions": 553,
+                  "legal_action_rate": 0.786628733997155,
+                  "go_share": 0.9829302987197724,
+                  "first_verbs": {
+                    "go": 691,
+                    "take": 8,
+                    "(none)": 4
+                  },
+                  "interaction_counts": {
+                    "take": 8,
+                    "put": 0,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 16,
+                  "alternating_go_ge6": 5
+                }
+              }
+            },
+            "dormant-lora": {
+              "overall": {
+                "episodes": 92,
+                "successes": 44,
+                "success_rate": 0.4782608695652174,
+                "turns": 2973,
+                "valid_actions": 2377,
+                "legal_action_rate": 0.7995290951900438,
+                "go_share": 0.8530104271779347,
+                "first_verbs": {
+                  "go": 2536,
+                  "open": 90,
+                  "close": 37,
+                  "take": 89,
+                  "put": 78,
+                  "cool": 41,
+                  "clean": 32,
+                  "heat": 15,
+                  "examine": 55
+                },
+                "interaction_counts": {
+                  "take": 89,
+                  "put": 78,
+                  "cool": 41,
+                  "heat": 15
+                },
+                "consecutive_go_ge5": 56,
+                "alternating_go_ge6": 14
+              },
+              "families": {
+                "Clean": {
+                  "episodes": 31,
+                  "successes": 16,
+                  "success_rate": 0.5161290322580645,
+                  "turns": 957,
+                  "valid_actions": 792,
+                  "legal_action_rate": 0.8275862068965517,
+                  "go_share": 0.8756530825496343,
+                  "first_verbs": {
+                    "go": 838,
+                    "take": 27,
+                    "clean": 30,
+                    "put": 27,
+                    "examine": 21,
+                    "open": 13,
+                    "close": 1
+                  },
+                  "interaction_counts": {
+                    "take": 27,
+                    "put": 27,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 21,
+                  "alternating_go_ge6": 6
+                },
+                "Heat": {
+                  "episodes": 23,
+                  "successes": 9,
+                  "success_rate": 0.391304347826087,
+                  "turns": 788,
+                  "valid_actions": 685,
+                  "legal_action_rate": 0.8692893401015228,
+                  "go_share": 0.8934010152284264,
+                  "first_verbs": {
+                    "go": 704,
+                    "open": 21,
+                    "take": 13,
+                    "heat": 15,
+                    "cool": 3,
+                    "close": 7,
+                    "examine": 13,
+                    "put": 12
+                  },
+                  "interaction_counts": {
+                    "take": 13,
+                    "put": 12,
+                    "cool": 3,
+                    "heat": 15
+                  },
+                  "consecutive_go_ge5": 14,
+                  "alternating_go_ge6": 4
+                },
+                "Cool": {
+                  "episodes": 21,
+                  "successes": 15,
+                  "success_rate": 0.7142857142857143,
+                  "turns": 530,
+                  "valid_actions": 477,
+                  "legal_action_rate": 0.9,
+                  "go_share": 0.6622641509433962,
+                  "first_verbs": {
+                    "go": 351,
+                    "open": 45,
+                    "close": 29,
+                    "take": 31,
+                    "put": 30,
+                    "cool": 38,
+                    "clean": 2,
+                    "examine": 4
+                  },
+                  "interaction_counts": {
+                    "take": 31,
+                    "put": 30,
+                    "cool": 38,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 8,
+                  "alternating_go_ge6": 1
+                },
+                "PickTwo": {
+                  "episodes": 17,
+                  "successes": 4,
+                  "success_rate": 0.23529411764705882,
+                  "turns": 698,
+                  "valid_actions": 423,
+                  "legal_action_rate": 0.6060171919770774,
+                  "go_share": 0.9212034383954155,
+                  "first_verbs": {
+                    "go": 643,
+                    "take": 18,
+                    "open": 11,
+                    "examine": 17,
+                    "put": 9
+                  },
+                  "interaction_counts": {
+                    "take": 18,
+                    "put": 9,
+                    "cool": 0,
+                    "heat": 0
+                  },
+                  "consecutive_go_ge5": 13,
+                  "alternating_go_ge6": 3
+                }
+              }
+            }
+          },
+          "comparisons": [
+            {
+              "candidate": "m1",
+              "reference": "unanchored-kv",
+              "n": 92,
+              "wins": 11,
+              "losses": 6,
+              "ties": 75,
+              "success_difference": 0.05434782608695652,
+              "ci95": [
+                -0.03260869565217391,
+                0.14130434782608695
+              ],
+              "mcnemar_exact_two_sided_p": 0.332305908203125,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 4,
+                  "losses": 3,
+                  "ties": 24,
+                  "success_difference": 0.03225806451612903,
+                  "ci95": [
+                    -0.12903225806451613,
+                    0.1935483870967742
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 3,
+                  "losses": 3,
+                  "ties": 17,
+                  "success_difference": 0.0,
+                  "ci95": [
+                    -0.21739130434782608,
+                    0.21739130434782608
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 4,
+                  "losses": 0,
+                  "ties": 17,
+                  "success_difference": 0.19047619047619047,
+                  "ci95": [
+                    0.047619047619047616,
+                    0.38095238095238093
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 0,
+                  "losses": 0,
+                  "ties": 17,
+                  "success_difference": 0.0,
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.430389404296875
+            },
+            {
+              "candidate": "dormant-lora",
+              "reference": "unanchored-lora",
+              "n": 92,
+              "wins": 44,
+              "losses": 0,
+              "ties": 48,
+              "success_difference": 0.4782608695652174,
+              "ci95": [
+                0.3804347826086957,
+                0.5760869565217391
+              ],
+              "mcnemar_exact_two_sided_p": 1.1368683772161603e-13,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 16,
+                  "losses": 0,
+                  "ties": 15,
+                  "success_difference": 0.5161290322580645,
+                  "ci95": [
+                    0.3548387096774194,
+                    0.6774193548387096
+                  ],
+                  "mcnemar_exact_two_sided_p": 3.0517578125e-05
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 9,
+                  "losses": 0,
+                  "ties": 14,
+                  "success_difference": 0.391304347826087,
+                  "ci95": [
+                    0.21739130434782608,
+                    0.6086956521739131
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.00390625
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 15,
+                  "losses": 0,
+                  "ties": 6,
+                  "success_difference": 0.7142857142857143,
+                  "ci95": [
+                    0.5238095238095238,
+                    0.9047619047619048
+                  ],
+                  "mcnemar_exact_two_sided_p": 6.103515625e-05
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 4,
+                  "losses": 0,
+                  "ties": 13,
+                  "success_difference": 0.23529411764705882,
+                  "ci95": [
+                    0.058823529411764705,
+                    0.47058823529411764
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                }
+              },
+              "Holm7_adjusted_overall_p": 7.958078640513122e-13
+            },
+            {
+              "candidate": "m1",
+              "reference": "bare",
+              "n": 92,
+              "wins": 14,
+              "losses": 7,
+              "ties": 71,
+              "success_difference": 0.07608695652173914,
+              "ci95": [
+                -0.021739130434782608,
+                0.17391304347826086
+              ],
+              "mcnemar_exact_two_sided_p": 0.18924713134765625,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 6,
+                  "losses": 2,
+                  "ties": 23,
+                  "success_difference": 0.12903225806451613,
+                  "ci95": [
+                    -0.03225806451612903,
+                    0.2903225806451613
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.2890625
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 3,
+                  "losses": 1,
+                  "ties": 19,
+                  "success_difference": 0.08695652173913043,
+                  "ci95": [
+                    -0.08695652173913043,
+                    0.2608695652173913
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.625
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 5,
+                  "losses": 0,
+                  "ties": 16,
+                  "success_difference": 0.23809523809523808,
+                  "ci95": [
+                    0.09523809523809523,
+                    0.42857142857142855
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.0625
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 0,
+                  "losses": 4,
+                  "ties": 13,
+                  "success_difference": -0.23529411764705882,
+                  "ci95": [
+                    -0.47058823529411764,
+                    -0.058823529411764705
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.430389404296875
+            },
+            {
+              "candidate": "m2",
+              "reference": "bare",
+              "n": 92,
+              "wins": 22,
+              "losses": 8,
+              "ties": 62,
+              "success_difference": 0.15217391304347827,
+              "ci95": [
+                0.043478260869565216,
+                0.2608695652173913
+              ],
+              "mcnemar_exact_two_sided_p": 0.016124801710247993,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 11,
+                  "losses": 4,
+                  "ties": 16,
+                  "success_difference": 0.22580645161290322,
+                  "ci95": [
+                    0.0,
+                    0.45161290322580644
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.11846923828125
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 5,
+                  "losses": 0,
+                  "ties": 18,
+                  "success_difference": 0.21739130434782608,
+                  "ci95": [
+                    0.043478260869565216,
+                    0.391304347826087
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.0625
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 5,
+                  "losses": 0,
+                  "ties": 16,
+                  "success_difference": 0.23809523809523808,
+                  "ci95": [
+                    0.09523809523809523,
+                    0.42857142857142855
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.0625
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 1,
+                  "losses": 4,
+                  "ties": 12,
+                  "success_difference": -0.17647058823529413,
+                  "ci95": [
+                    -0.4117647058823529,
+                    0.058823529411764705
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.375
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.06449920684099197
+            },
+            {
+              "candidate": "m2",
+              "reference": "m1",
+              "n": 92,
+              "wins": 12,
+              "losses": 5,
+              "ties": 75,
+              "success_difference": 0.07608695652173914,
+              "ci95": [
+                -0.010869565217391304,
+                0.16304347826086957
+              ],
+              "mcnemar_exact_two_sided_p": 0.143463134765625,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 7,
+                  "losses": 4,
+                  "ties": 20,
+                  "success_difference": 0.0967741935483871,
+                  "ci95": [
+                    -0.0967741935483871,
+                    0.2903225806451613
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.548828125
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 3,
+                  "losses": 0,
+                  "ties": 20,
+                  "success_difference": 0.13043478260869565,
+                  "ci95": [
+                    0.0,
+                    0.2608695652173913
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.25
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 1,
+                  "losses": 1,
+                  "ties": 19,
+                  "success_difference": 0.0,
+                  "ci95": [
+                    -0.14285714285714285,
+                    0.14285714285714285
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 1,
+                  "losses": 0,
+                  "ties": 16,
+                  "success_difference": 0.058823529411764705,
+                  "ci95": [
+                    0.0,
+                    0.17647058823529413
+                  ],
+                  "mcnemar_exact_two_sided_p": 1.0
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.430389404296875
+            },
+            {
+              "candidate": "m1",
+              "reference": "dormant-lora",
+              "n": 92,
+              "wins": 1,
+              "losses": 24,
+              "ties": 67,
+              "success_difference": -0.25,
+              "ci95": [
+                -0.34782608695652173,
+                -0.16304347826086957
+              ],
+              "mcnemar_exact_two_sided_p": 1.5497207641601562e-06,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 0,
+                  "losses": 7,
+                  "ties": 24,
+                  "success_difference": -0.22580645161290322,
+                  "ci95": [
+                    -0.3870967741935484,
+                    -0.0967741935483871
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.015625
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 1,
+                  "losses": 6,
+                  "ties": 16,
+                  "success_difference": -0.21739130434782608,
+                  "ci95": [
+                    -0.43478260869565216,
+                    0.0
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 0,
+                  "losses": 7,
+                  "ties": 14,
+                  "success_difference": -0.3333333333333333,
+                  "ci95": [
+                    -0.5238095238095238,
+                    -0.14285714285714285
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.015625
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 0,
+                  "losses": 4,
+                  "ties": 13,
+                  "success_difference": -0.23529411764705882,
+                  "ci95": [
+                    -0.47058823529411764,
+                    -0.058823529411764705
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.125
+                }
+              },
+              "Holm7_adjusted_overall_p": 9.298324584960938e-06
+            },
+            {
+              "candidate": "m2",
+              "reference": "dormant-lora",
+              "n": 92,
+              "wins": 6,
+              "losses": 22,
+              "ties": 64,
+              "success_difference": -0.17391304347826086,
+              "ci95": [
+                -0.2826086956521739,
+                -0.06521739130434782
+              ],
+              "mcnemar_exact_two_sided_p": 0.0037191659212112427,
+              "families": {
+                "Clean": {
+                  "n": 31,
+                  "wins": 4,
+                  "losses": 8,
+                  "ties": 19,
+                  "success_difference": -0.12903225806451613,
+                  "ci95": [
+                    -0.3548387096774194,
+                    0.0967741935483871
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.3876953125
+                },
+                "Heat": {
+                  "n": 23,
+                  "wins": 1,
+                  "losses": 3,
+                  "ties": 19,
+                  "success_difference": -0.08695652173913043,
+                  "ci95": [
+                    -0.2608695652173913,
+                    0.08695652173913043
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.625
+                },
+                "Cool": {
+                  "n": 21,
+                  "wins": 0,
+                  "losses": 7,
+                  "ties": 14,
+                  "success_difference": -0.3333333333333333,
+                  "ci95": [
+                    -0.5238095238095238,
+                    -0.14285714285714285
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.015625
+                },
+                "PickTwo": {
+                  "n": 17,
+                  "wins": 1,
+                  "losses": 4,
+                  "ties": 12,
+                  "success_difference": -0.17647058823529413,
+                  "ci95": [
+                    -0.4117647058823529,
+                    0.058823529411764705
+                  ],
+                  "mcnemar_exact_two_sided_p": 0.375
+                }
+              },
+              "Holm7_adjusted_overall_p": 0.018595829606056213
+            }
+          ],
+          "source_archives": {
+            "bare": [
+              {
+                "archive_sha256": "2660c5dd0cbdd8befe4a4348b410e52b68b053351a77fa8132faaa1e232d5c4e",
+                "full_oss_readback_verified": true,
+                "task_count": 46
+              },
+              {
+                "archive_sha256": "d767ef79ab0cc574da4a31af80ec68878258a3cc6594f5f5c9c7a9d1884e94fc",
+                "full_oss_readback_verified": true,
+                "task_count": 46
+              }
+            ],
+            "unanchored-kv": [
+              {
+                "archive_sha256": "54286c97c404a6d3cbcd1e24a6cc45213ebff3e86f5233f4083db60dfee59c87",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "3c97ec468e87697d66656562451945b53354beaa0c94074b93d58d6bfa513485",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "fddea4ef844f0bfb9a0a5c67e3a560e4a9c3820b51b0aaf502bf83bbda1c67cf",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "25ddb0b6350e2171c20e1ddfd66bc4b31bce6b6c2fb1dad48b8bd713714a3dae",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "m1": [
+              {
+                "archive_sha256": "55d81e887a33aee98f0ac8fd97c69078fe450bf31a8835fd2679b1acc168319c",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "310c1bdcb8b4c85f66513b7722820414ec1c55d643f9ea51e95e38ca7cb4b9e9",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "551ab38b55a2c8381baa8f2f53e055b9040e27f35b41ee10d49373f069dd13c5",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "290d6b084911b401cbb0626907ae92cb642261348412313676038aa376ae4801",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "m2": [
+              {
+                "archive_sha256": "1265068f488b7aa244ea9cd8fdf8c6c95010e85bdd442f5dfb52755837d66672",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "59a6155e6edfe248b97d8230e72cb54cd1d64479b1900d5713ff7c95ae51982d",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "3fc69ebbe6bf6c95de787ba5247ae6578afed5b5c7ab03a457a967daa4e11e63",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "2b7ab6fd5fafa88b3ee6561a6691dee993ee0371ad0d1bddd77fa14698f2d8ea",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "unanchored-lora": [
+              {
+                "archive_sha256": "e2d0a86697fcc4fc43b7ba25c3ac7a3d803315d4b9db7a66cbf38acb38a13975",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "1430cdffefa5086585146a27a52b94dce6848ee447bd2f5815deb8d632c18380",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "53caf47e680a49ab93910c95fb7487f7b9f8ba142d772a648854bad408e9d072",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "539016cdf19f0bed57e2497e3c81fe0ac6ec9dee5b45da5a1a8a078ccf02042d",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ],
+            "dormant-lora": [
+              {
+                "archive_sha256": "d87437504a688017c66e51c373a964117ed6bd725e38f2c3423812eac67cd5dd",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "d7c20ca501df328e76ebe67c73c87257a068e1d074d62d0f5c9c8ce283b82da7",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "2643305e22ea7a28cf36e22a526f993ddf3d8f604d61b58de957ff37d1be5f24",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              },
+              {
+                "archive_sha256": "a325a79f1040934d59ab14249fb9ad0875f43048549f606e32431c9524b52964",
+                "full_oss_readback_verified": true,
+                "task_count": 23
+              }
+            ]
+          }
+        }
+      },
+      "collection": {
+        "r1": {
+          "source_train_tasks": 1778,
+          "eligible_unique_flips": 160,
+          "examples": 160,
+          "same_flip_branch_only": true,
+          "wake_anchor_state_overlap": 0
+        },
+        "r2": {
+          "source_train_tasks": 588,
+          "eligible_unique_flips": 60,
+          "examples": 60,
+          "same_flip_branch_only": true,
+          "wake_anchor_state_overlap": 0
+        }
+      },
+      "training": {
+        "unanchored-kv": {
+          "updates": 40,
+          "learning_rate": 0.002,
+          "seed": 17,
+          "teacher": "frozen_bare",
+          "ema_alpha": 0,
+          "skip_tokens": 0,
+          "logical_global_batch": 4,
+          "physical_world_size": 1,
+          "trainable_parameters": 917504,
+          "checkpoint_sha256": "c345c3bcb58da570a925493992203e2469747d72680a71f24f6d07c552156157"
+        },
+        "m1": {
+          "updates": 40,
+          "learning_rate": 0.002,
+          "seed": 17,
+          "teacher": "frozen_bare",
+          "ema_alpha": 0,
+          "skip_tokens": 0,
+          "logical_global_batch": 8,
+          "physical_world_size": 1,
+          "trainable_parameters": 917504,
+          "checkpoint_sha256": "f518be840d7d9129c7975003d8b58ac9ed2e9037b7d17a73c63afe46abea609a"
+        },
+        "m2": {
+          "updates": 40,
+          "learning_rate": 0.00075,
+          "seed": 17,
+          "teacher": "frozen_bare",
+          "ema_alpha": 0,
+          "skip_tokens": 0,
+          "logical_global_batch": 8,
+          "physical_world_size": 1,
+          "trainable_parameters": 917504,
+          "checkpoint_sha256": "c8ac5a44f469b458034a5f2f17a1b886c9de4901d37c2a3c2eb7de6cd6c8ecdd",
+          "wake_r2_actual_exposures": 80,
+          "wake_r2_effective_epochs": 1.3333333333333333
+        },
+        "unanchored-lora": {
+          "updates": 40,
+          "learning_rate": 0.0001,
+          "seed": 17,
+          "teacher": "frozen_bare",
+          "ema_alpha": 0,
+          "skip_tokens": 0,
+          "logical_global_batch": 4,
+          "physical_world_size": 1,
+          "trainable_parameters": 40370176,
+          "checkpoint_sha256": "a6c6c2bd899671959f29526e38ddfe9fba97b6e1fdfeb13c904375b1d5da745a"
+        },
+        "dormant-lora": {
+          "updates": 40,
+          "learning_rate": 0.0001,
+          "seed": 17,
+          "teacher": "frozen_bare",
+          "ema_alpha": 0,
+          "skip_tokens": 0,
+          "logical_global_batch": 8,
+          "physical_world_size": 1,
+          "trainable_parameters": 40370176,
+          "checkpoint_sha256": "0f981dc449b21ea07b6f1de55eaa2793937d87f030ae9926fef9160a4b5f8708"
+        }
+      },
+      "M2_rollback": {
+        "bitwise_verified": true,
+        "exception_elements": {
+          "keys": 0,
+          "values": 0
+        },
+        "parent_sha256": "f518be840d7d9129c7975003d8b58ac9ed2e9037b7d17a73c63afe46abea609a",
+        "child_sha256": "c8ac5a44f469b458034a5f2f17a1b886c9de4901d37c2a3c2eb7de6cd6c8ecdd",
+        "rollback_sha256": "9a207c3482a7077f5f4de046a02c2d1236686ca2d0853d2629ea038ceea6b6c2",
+        "arithmetic": "final child minus float64 effective residual, BF16 cast; no exception patching"
+      }
+    }
+  },
+  "analysis_scope": [
+    "A"
+  ],
+  "combined_final_analysis": false,
+  "execution_phases": {
+    "A": "experiments_complete",
+    "B": "initial_collection"
+  },
+  "analysis_does_not_change_experiment_configuration": true
+}

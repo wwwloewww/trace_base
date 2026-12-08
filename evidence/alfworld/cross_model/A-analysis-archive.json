@@ -1,0 +1,21 @@
+{
+  "model": "A",
+  "analysis_scope": [
+    "A"
+  ],
+  "combined_final_analysis": false,
+  "analysis_after_full_fixed_matrix_only": true,
+  "B_outputs_inspected": false,
+  "B_configuration_changed": false,
+  "algorithm": "prespecified7pairs;exactMcNemar;20k-task-bootstrap seed17;Holm7 per split",
+  "results": {
+    "sha256": "7d73c4bbf0ec90a50eecd30803eabff16ac50b1ec34375f561ef89365fae9288",
+    "size": 114166,
+    "full_readback_verified": true
+  },
+  "complete_execution_evidence_sha256": "f3840875fafc7970c25e086d97c453263e0e2452cff716464311ab506c72cf4f",
+  "whole_goal_complete": false,
+  "time": 1796741833.841593,
+  "summary_script_sha256": "3f6bb629f0bf0820ab463cca5d217eaae40b50f3a3324c59a75e7e485b28290e",
+  "focused_statistics_and_release_gate_checks_passed": 6
+}
