@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796708359.721239,
+    "time": 1796715109.29114,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "baseline_or_R1_collection"
@@ -10,9 +10,9 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796708329.099691,
+    "time": 1796715120.3744051,
     "phases": {
-      "A": "collect_r2",
+      "A": "needs_protocol_decision",
       "B": "initial_collection"
     },
     "physical_GPU_cap": 5,

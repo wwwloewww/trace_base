@@ -1,0 +1,99 @@
+{
+  "model": "A",
+  "round": 2,
+  "status": "needs_protocol_decision",
+  "complete_archived_train_games": 256,
+  "strict_unique_flips": 23,
+  "games_with_verified_flip": 21,
+  "game_flip_rate": 0.08203125,
+  "required_flips": 60,
+  "selected_branch_anchor_candidates": 150,
+  "M2_training_started": false,
+  "original_round2_cohort_exhausted": true,
+  "scientific_threshold_changed": false,
+  "source_archives": [
+    {
+      "archive_sha256": "e9980efdc56f57a6d95befac927b28bd79b3eacaf8c3c46535a6a30feae37929",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "ad4ce6a0d6c136d8b614c0ab1c128a1825ec246c39208aed3f33a6623188cdba",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "35f2df88e85e7f612624d0352fbe12f6c1f3940f6443ba21d322719ea32ae72f",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "2911d61d14e0d717f1497ff763f909bf57f1749b292a179cf06a5dcd4484e433",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "673f61ba8cfb9e6f9de2d10c3d3d6ed6fc9fb0c3279706401e9c444f8faa47a9",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "ecdada413a79626d911cfcb7d85d81f346d79b066518d5b885aac0c18faaddc6",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "a5e7a9d80904eb227d72c170edeaaa67180fe7ee6584ecf71401a07a6a25c4f5",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "e218ab392b7ac21159612890c22996e8cdf683df772717ebb59920d848447380",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "1ba4e042551ab8bd5d64340a2a8dfc63147b0a61ad85170edb7515d6c9b41bb8",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "ce7f261cb20993296f50e54336b6afe6923042b13231e45c542fba823e39700a",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "453c48b72cc7232a9f0b3f98fdffe542a1097d1f7f3f6a942e80654933a0b79c",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "2c7a0f7eab9fe5f7e3bc5b8831e54f68c93ea21901155dd02428275783d40aaf",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "f87da643b7e0997908837350c627e37b735a0e8a2831dd05a73c95b2be58acb7",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "313a65d086cf61999cc63ed6111622d2cc8e34ccfe7789d9e66b816b1c59e1aa",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "231fc180e3494d5c53d0dfe15b26cfa9a18bdbafff211f8a943077855a402efd",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    },
+    {
+      "archive_sha256": "ebb6607abb4bc4ba7a203d4ef3914c7f77058d23bba20a54a13bf0b87aeaa204",
+      "worker_exit_code": 0,
+      "partial_infrastructure_attempt": false
+    }
+  ],
+  "all_sources_full_OSS_readback_verified": true,
+  "unseen_scores_used_for_decisions": false,
+  "time": 1796714956.701229
+}

@@ -1,0 +1,97 @@
+{
+  "status": "all_five_new_control_channels_activated",
+  "time": 1796715026.2422159,
+  "slots": {
+    "slot01": {
+      "executor_pid": 945,
+      "generation": 2,
+      "time": 1796711250.104322
+    },
+    "slot03": {
+      "executor_pid": 434,
+      "generation": 2,
+      "time": 1796711558.8302028,
+      "legacy_job": "cross-b-collect-r1a-s3-v1-qfix-v1",
+      "receipt_gated": true
+    },
+    "slot04": {
+      "executor_pid": 416,
+      "generation": 2,
+      "time": 1796711559.08394,
+      "legacy_job": "cross-b-collect-r1a-s4-v1-qfix-v1",
+      "receipt_gated": true
+    },
+    "slot05": {
+      "executor_pid": 810,
+      "generation": 2,
+      "time": 1796713284.193125,
+      "deployment_archive_sha256": "9e8c4ea3c0cbc2f5dd062a414f5a7867c6290e18b3769090703e183d9132474b"
+    },
+    "slot02": {
+      "executor_pid": 900,
+      "generation": 2,
+      "time": 1796714948.944742,
+      "deployment_archive_sha256": "a1138ebab5bc5198d3e8097e4890e0789427c0385b53edaf6f866a05bda73a1f"
+    }
+  },
+  "fresh_heartbeat_snapshots": {
+    "slot01": {
+      "slot": 1,
+      "pid": 945,
+      "executor_generation": 2,
+      "stage": "running",
+      "time": 1796715022.3168
+    },
+    "slot02": {
+      "slot": 2,
+      "pid": 900,
+      "executor_generation": 2,
+      "stage": "idle",
+      "time": 1796715002.4337647
+    },
+    "slot03": {
+      "slot": 3,
+      "pid": 434,
+      "executor_generation": 2,
+      "stage": "running",
+      "time": 1796715003.2004461,
+      "waiting_for_legacy_receipt": true
+    },
+    "slot04": {
+      "slot": 4,
+      "pid": 416,
+      "executor_generation": 2,
+      "stage": "running",
+      "time": 1796715008.0466514,
+      "waiting_for_legacy_receipt": true
+    },
+    "slot05": {
+      "slot": 5,
+      "pid": 810,
+      "executor_generation": 2,
+      "stage": "running",
+      "time": 1796715020.4515328
+    }
+  },
+  "control_expiry_epoch": {
+    "slot01": 1797313094,
+    "slot02": 1797313094,
+    "slot03": 1797313094,
+    "slot04": 1797313094,
+    "slot05": 1797313094
+  },
+  "capabilities_in_git": false,
+  "separate_executor_lock": true,
+  "legacy_job_durable_receipt_required_before_new_commands": true,
+  "legacy_executor_pids_observed_by_roundtrip_probe": [
+    155
+  ],
+  "probe_archive_sha256": "c587d271ae11ec184ac5e97e890d62f11a557375c290294ad44ef89cc2558567",
+  "new_channel_roundtrip_probe_passed": true,
+  "old_processes_signalled": false,
+  "GPU_jobs_stopped": false,
+  "new_GPU_submissions": 0,
+  "control_bundle_sha256": "eb1944a7d4cbb5a7b76aea4eed8db68624126d99d451e4de84db17e2fa89f381",
+  "CPU_boundary_and_dispatch_checks_passed": 5,
+  "not_a_model_performance_result": true
+}
