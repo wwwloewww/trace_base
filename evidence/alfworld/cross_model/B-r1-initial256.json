@@ -1,0 +1,879 @@
+{
+  "time": 1796793488.027346,
+  "model": "B",
+  "model_name": "Qwen/Qwen3-14B",
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "completed_games": 256,
+  "eligible_unique_flips": 105,
+  "games_with_verified_flips": 75,
+  "training_minimum_flips": 160,
+  "gate_passed": false,
+  "decision": "continue unchanged preauthorized train cohort to512",
+  "new_authorization_required": false,
+  "data_role": "official train R1 first256 only",
+  "round2_or_eval_game_overlap": 0,
+  "blind_scores_used_for_decision": false,
+  "logical_seed": 101,
+  "new_GPU_submissions": 0,
+  "max_physical_GPUs": 5,
+  "source_archives": [
+    {
+      "job": "cross-b-collect-r1a-dyn-056e181b694d6582c744-v1",
+      "archive_sha256": "3d70b28139c0abcbd88291413a156ec8b98ab8b30a7ba64c6ee85d257125f5ac",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-168b2cb4e8d96fd74ad7-v1",
+      "archive_sha256": "422a422298fc153cae87bdaac55a26f599ed5fd128eca2ee5079b3a0459240fe",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-1916d1a508a530487a03-v1",
+      "archive_sha256": "3753a1782ffe31681b33aa3e8277614ac0d22a39386fafe872a9a2c4caf98cd5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-2a154214694c385fb468-v1",
+      "archive_sha256": "0a876f41a660d44dbdc4dd36f2a678b0be1e1613cf4fa3857104a910355ed7c0",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-2ea4423e5024b8434dce-v1",
+      "archive_sha256": "902d3fdc0ec6f871e972574823281cd378d4ea6b0f3c7bf189160ab9b9d64f1c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3673d495f079a093baf7-v1",
+      "archive_sha256": "ad1990fcdd3027d1c35fb39124613a8267b7e7875af1f1fe44e5bb216954bea7",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3a08f13d6d882fae598f-v1",
+      "archive_sha256": "347f445285ff84fdfa73bc8c06b2791874a9ce10c306359f7791c09033148d40",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-45c3596e07b177273e27-v1",
+      "archive_sha256": "c78915ab896dbf2953c96adf3dcdca295c3df465981f5f684998cc44668dce3f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-4c2f097ae94e13579c39-v1",
+      "archive_sha256": "39aa535fc7d901afadc7f1e8a534ed03ea02a5a142bc49958e8c71f6086cec32",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-518d0763995da096a81e-v1",
+      "archive_sha256": "b76ef957b1a47c67e53bbc0233f7d11c0db2e42fc91755a90e839a4f430e48cd",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-588621c3a56e8aeb8aab-v1",
+      "archive_sha256": "206cf989664e74ce62fe66ca86eac910197ab8e39a422d81ea4df4ff4d7b7e3b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-61082a6fd9cda9499ec6-v1",
+      "archive_sha256": "4f51ea35b878c1598f3fc3ac53b272cdc7a10ab60108d65947a1a7316ceb2022",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-62ba2eb2d3a33112d470-v1",
+      "archive_sha256": "22b2024dc62b03695ac7ff79d780239c1fe411cc5129a09c2bc75b5ce3afffdc",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-68934b3c0bebd9cc389c-v1",
+      "archive_sha256": "db8635e6c89374b6c640b63597638cde265d5d9c0839cbe53ae66c20bd5492ab",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6fedbe669ea4868c06b5-v1",
+      "archive_sha256": "476bc4094ee103f39337ab701e0400371a4a75210fa0d3385be18a5a894bb852",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-74266a1516459a74a591-v1",
+      "archive_sha256": "a8a1c65605b8779512e618f9341d4b99a35922c54ad6555ad170ed60851b3738",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-84a37068781fc94fbfc3-v1",
+      "archive_sha256": "332ee2ee97ac9b347488c4567c74811c3bbda9f90a123163489a5f6c8c63f1ed",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-8aeccbb386c5a33215c7-v1",
+      "archive_sha256": "12f9b440b19a00410684c2017567b2f9d78400e03363453a04b7da4459530071",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-8b0e6fec2be125810066-v1",
+      "archive_sha256": "dc60aecae4a525f54f2f0b998fc40493404df7c45cd4f700caa64c435cdbbc11",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-966bf74bfb482fcf38bf-v1",
+      "archive_sha256": "2d7fe77a963e93bfd4ed5a5aa40f54e8a1b860a3d5a0089180ef0274c131c7c4",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-99916f3dc764aaed62f2-v1",
+      "archive_sha256": "8887db5469f05f62014c809713cf5f37030c1411ffffed86d3021690e9ed19b5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9ebd65aea481fa635f84-v1",
+      "archive_sha256": "d13385a2c1151272a77a47dce5b8bae4c105c926fc584ba791f773f0c04e79a5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-ad7c819624cfc6ec55e9-v1",
+      "archive_sha256": "493ff9d20920337092eefc6ae73254e0aebfee46e1203dc28bce498a0b9f7aa0",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-c6c28716bc90ecc8a035-v1",
+      "archive_sha256": "5ec6c2d541411182e55b76baa5df250c42fba5ccf73fd955a431d2a992dcff2b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d31a4ea659fe25e38ed4-v1",
+      "archive_sha256": "ff00784b99cd739198be6d9834c4ea996e3f418ec24a81e4c4a67e32b73d975c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d35f1a56152c5384bbee-v1",
+      "archive_sha256": "55ae658121bdfb574db23a83d789ca9f19b1c32e73f3816960ebba4fddb1fa03",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d38a628e4d857f9ca8f3-v1",
+      "archive_sha256": "e9242e0820ae1d277546767fccfa5de0a0e1a5ac5f1d33bb2348435d9a2a8581",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d83578b9018ff744b407-v1",
+      "archive_sha256": "b936b219510577e140724c84f697859d89c02a655e9d43c85db9782720f33f47",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-dd673ad006954041e7e6-v1",
+      "archive_sha256": "9d3ae1d05c0172f6ce24c068dd9901ddc87d5dc96683fd8ec2fa6dc43689862d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-de5a848b6b6de6e3bf69-v1",
+      "archive_sha256": "111094f3dcebfbf71a1f1ecc0be15f395c66675815ef37874dd2b8a5553e14ff",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-e7e20d0c8d44327a7157-v1",
+      "archive_sha256": "61851d0e31d3d6e3275490dd46aafb3c89c236f6d26b45d0ab469d228cceef12",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-e89a43a043e9c11b16be-v1",
+      "archive_sha256": "b8a4e97f266636ef57737989cd685634414f3dcdba722b0f409f8069494d51e9",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f6c331dcb9a808646155-v1",
+      "archive_sha256": "bad0f500dd736db22bfed79d09b50e37fef7ac94b8067c97a2762029e77090b7",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-fd554f35a393e8c18caf-v1",
+      "archive_sha256": "6be338115df80ccbca77b875f7b24f584eb8ef1ad0fa64fca3f97ff7a046e40a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-fe55e4ca2faa86d55db9-v1",
+      "archive_sha256": "424e9aef432ae20479442933096e55b0046b44a6acd7b2788ea5b01b95b58a58",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-0d7522f788187f3345fd-v1",
+      "archive_sha256": "be1cdb302cb9cb546ddefccbe1e60cc4d5f7f8b4bfa9b554443fcf00d3a0570a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-21d8561efef9d9bd735f-v1",
+      "archive_sha256": "50987cfe1d41f7796cb80a9213a27cf889e45da4c50065dc56ba56a9f1d9e7c0",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-35ecb7d9b1233176217c-v1",
+      "archive_sha256": "bb4c20b3790a8ddee4ea80e82457e9402da6415af4112dc5e4ab5d33bb1aa212",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3a083252ad1e1ded9d4a-v1",
+      "archive_sha256": "7ff6f97d8a93160ad98b88d125ce58d88c1919baa4a504ebd9f54b7cebe8b356",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3edc648136f35bef4b99-v1",
+      "archive_sha256": "17b421523055533ae816b2fb26acfddef1a94a920b6cb84fe923af11e0250d65",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-62fd14bdc3c3efbdf4af-v1",
+      "archive_sha256": "040d3f4cbf70363ac6a1549e154701a7b2681da350e3f1a0354d3f0f00d0c35f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-66547e9c4da65f2123ea-v1",
+      "archive_sha256": "fed1c5b6eb88bcfa056d757858c1cc4596abbd033c08e72c33f824b574627a25",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6aaadc6704c66b4ee87f-v1",
+      "archive_sha256": "569033bbc3e8f8bea5dc9a59509c14340b226ee5836d837badf8ee4eb43455c6",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-750965f5619324a68d50-v1",
+      "archive_sha256": "39243ef7414053d5cfafd26bc94f2bb7614e840bbb5a9c050b6399fbf4844112",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-82c0bfd5276bf6a15618-v1",
+      "archive_sha256": "3ae0af46d29ef8814c2e7f0da0e90591b9499214d66ce2ef2e10f34f61f2cbdb",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-91d36e353eef79fc0f7e-v1",
+      "archive_sha256": "018e02b6f7bb010b64a12ad7d911afd67ccb4bec532ecc3935664e1ef4df822e",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-998aa9f2a1e48299f941-v1",
+      "archive_sha256": "0f59793469d632076b109280562f32b0aaec3483b6423289fd8dc2a2e9771ddd",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9b453a43d3536fd9b783-v1",
+      "archive_sha256": "2c229a7d282ff96fdc438fa7466b9d31d39ad03a0db2171ec4720ce45ae0139a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9cf5070b38ef582fba65-v1",
+      "archive_sha256": "267045b192452925344c627583c4072cf535d6542d5d453c59ded076bd6bf77c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9ea150de30800095342b-v1",
+      "archive_sha256": "785f4bc0f718ab2ad645c2386acc5b7a8793b59eeb1fcdd6797a8673cbdb4911",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-aa3e031ee031465d805e-v1",
+      "archive_sha256": "7f7f4dd2c8a81b1bbc45b1aa3d6c87ee05f7ad89c277251b45b47a478f18fa3c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-ad08bf4222274da483c5-v1",
+      "archive_sha256": "affe6a7b0dc0f77945fe55914c6cc8723c3ae1f6dd88f2ebcd679f579b9c55a4",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-b41006c8cb0ceffa834a-v1",
+      "archive_sha256": "672ba92c623e6732f52b28db158f35562b9f88d6fd3f01643b23ef41df627eb2",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-be3d04e74d5799188f0c-v1",
+      "archive_sha256": "a34651667d623796ab364b7541285787b139bd7501e9fdecfcf9663edfc84f21",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-bf5362f1488a0b90e59e-v1",
+      "archive_sha256": "d859e26854dbff9266ba37fa68fb98a11f41504e7209b8b09eb7733c3ef7ddec",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-c53445586f6d6079ea11-v1",
+      "archive_sha256": "7539df3345a5f4b20777f0128d18d2fdb100f4e303a8bc59aa6b9482de98cfe5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-cb5d02371eb55b4049b2-v1",
+      "archive_sha256": "a73a41ce092e976242c00e28e8e2f62a236557c262261b1ff7ff1e25ccd5c8df",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-df091c5a346a2e1ddc8c-v1",
+      "archive_sha256": "3fdc71e4dd2494d2528f58485a46f7efcd9f280a88fed0fb75921b62c485d77b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-e1ca9f97869c859dcb80-v1",
+      "archive_sha256": "9f994185b09040872a0ad03de4e5d3281972c2417528cfe2bdbc29814d4ab359",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-eaa1f0684c133f79bc48-v1",
+      "archive_sha256": "b2233725d3cc740179de229cfa042dc2029e168a5d051a9e7904fbd22877c840",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f099a76826a4bf10fc04-v1",
+      "archive_sha256": "bdbe98cc9231b2e42b6c28514fc2a3e9276ff0d14fed1146413be69447f3f166",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-fc5172c8e7d07c4544ae-v1",
+      "archive_sha256": "a00b1c868fa539acac567b1f32d792824a772d587c2dc144a094b76aa00b04c3",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-ffeb4e51a819d700c942-v1",
+      "archive_sha256": "72f0cae59023cac2e96eef6fd434f8f4a618c41d48b711bb83c3e491b59d009f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-071544660fb10cb6a862-v1",
+      "archive_sha256": "bceaacad69258463aaabd55f931cf25675967baa29d81a38a1328e33ce440e0e",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-100272cde1c7c049445c-v1",
+      "archive_sha256": "784e205df4eb911a31582d67210707a10157bbd6a875e94d6ead7c813de01785",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-111375d6700b8a968734-v1",
+      "archive_sha256": "21c04b7aba81f8c6854e92a48ce2e7c03edc83748075de8693a377df80fac034",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-121c2ae40af50e7427d6-v1",
+      "archive_sha256": "04fd7ed6ac576006f8b4bd0c5ddac2b8b1ae23e8bbeb589a573312f869f2420d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-24dda45c9f6947c2b930-v1",
+      "archive_sha256": "c46f46c939f253f7fa5d6a863ee0995cb2dbd62741b208ab28c4f7955b8707dd",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-2cef3dc7d63053e0008a-v1",
+      "archive_sha256": "613b37f45e6600c7dd9c6997faa9ad81a127f8da8b97163fb2d716152cd23c3e",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-34b1851c19e2c64e86c6-v1",
+      "archive_sha256": "7f8ff814569934ce462b8f50806aeef1b61a4c9ca2630ded46539def63130545",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3c1b286b05f46400d3e1-v1",
+      "archive_sha256": "c3d71fd0ab0940068eaaaeb4a90f544910be980ae45b6f5c6feb091e20ae8384",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3c50a6d68ee7c6815eb1-v1",
+      "archive_sha256": "1531c5215cb24ecca0f9696a3b76cf058fe9a265f83f0286d6f1a306375295d7",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-466aa0e22b869e070877-v1",
+      "archive_sha256": "148faa7badbc87e94a1e29a6c6cfaaf9e8b2fd922f34da020d49b0cf918cfdf4",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-4f01bcd04494dc16d38e-v1",
+      "archive_sha256": "b18b7efdfe7037495e3c3f6cfaca6582c264eccb2423eb4e2ccb78e6d79ccda7",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-5258b86e4677664ce178-v1",
+      "archive_sha256": "9365cc3b476d011130d8d9feb4312df8f34855a04ee88299c95b552cc20186c8",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-54f3fcadbacaeff24f54-v1",
+      "archive_sha256": "4ba7d7460815a6bdbeb7326e80f58796087c50fcaad4ff87f74c1798b0c425ce",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-59122279ba47c6ffb453-v1",
+      "archive_sha256": "56db3faba904fceae290a0124135a6d4eaa4fdfc78e15658707ad976d1688017",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-5ddb8cd2c1da91dce5a6-v1",
+      "archive_sha256": "fe55edc3b38733e933037075c462658df0e7b1442f13b855df2aec7f17483c3f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-5fed1516c3b227ca9f57-v1",
+      "archive_sha256": "c8989c754a62735488c1e63969d0cf2f3906c2728f7185017900b778731da269",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6ebf78617a8788df497a-v1",
+      "archive_sha256": "877a647b1216f06693ed5e2d4459903996e3394001d5f340983f0865de263319",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-7d8b679ba85326d564b5-v1",
+      "archive_sha256": "8fb4af4ec4b47e6a81e1fcbd2aeb7e73e8402f8e7b37d470c27765c711bd62f5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-84688f94947192871e29-v1",
+      "archive_sha256": "5cc4e458caeae2c17e6258be43132da4487bbc51fcf30dff0657ce9d4c938fa3",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-84b99adc69ac5d0dac7c-v1",
+      "archive_sha256": "f9671864a2ffbd2ecb5f09e6d166a70391884d9bc2c6cbe5ba6b916522c0308b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-925dbecee5b3fc0f6ce2-v1",
+      "archive_sha256": "691f9035f80e0ce8e8a93a030cdc1cc78bc3dd665aa90fb6d8fc3234e3266c6b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-94989adfb49159890ce8-v1",
+      "archive_sha256": "a0dd236c5473584105a0b93632cd69fcabffbcc1160539b13f7166dc4ba0c64d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9760f277b37a25f197a8-v1",
+      "archive_sha256": "4ed3797a95ef45d7d5ab946f1ee09ce45a2efb30ccf755770384678ab6072959",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-a0551a63dcc942ac1c3b-v1",
+      "archive_sha256": "e86d7de4aaa32f8e471c3d23c6762b11714efec6cb795b8abf28fad16a854a2f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-b0fd6ab27f810afb4776-v1",
+      "archive_sha256": "9dd203c6b8973c4bf5bf885c9aa16314129f4798c731a7233fdfb1366bf72117",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-bdb131939c6985d2cc0f-v1",
+      "archive_sha256": "26b930521401c60bb5d72bf117bc456307b05744cc045f35ed26f41dbe232619",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-e38198471275c26b41da-v1",
+      "archive_sha256": "387c69e6f31dcdc426f4d76614546b937a0e738b8333bd9223ba2adc2ee9e064",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-ed190a90d013dea615a0-v1",
+      "archive_sha256": "28daff9af19c01fb830cecc8bd81b016917b0419b4f304f39d70d21611b8795d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f7b0c9a747607bbc478b-v1",
+      "archive_sha256": "830a9f613107219d5526b24cc6eacdaafffd89f8dfebe9bae76d3367517de068",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-s3-v1",
+      "archive_sha256": "1c35231bda257474c168cdc3cb3312dc6abc6a6699c9efcf201611dfa04248bc",
+      "completed_first256_games": 9,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-s3-v1-qfix-v1",
+      "archive_sha256": "6cff47baaca47181c45f82fcde6dfd9d6a3e2e26358bfb37bd49424fac89357f",
+      "completed_first256_games": 51,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-0827e1c0224ce78976d4-v1",
+      "archive_sha256": "77317a0a99d3c9a49db76d538898c170203293c5f417ccf3d1fa165cda16203d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-290ec7ae1b0cde622153-v1",
+      "archive_sha256": "344c360288e1fe418b7a6c1c339e372af1b5f9100fa80c5f6378e167a642be0b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-2b60684650cb9bda9b40-v1",
+      "archive_sha256": "e4d3102a950dc053ff7a18081bf62b222459f59e0efaf666985f405fd86007dc",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-31f454866fe17e7400c3-v1",
+      "archive_sha256": "ad14b611af3f77933359c2b49560b2cb62ae9ca1249e24d075b1179e284d9ead",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3367ee8762723144f142-v1",
+      "archive_sha256": "40ab66e8b63cfe287489b301c38e67d4e6f8c2c3340e603afd416572804a727d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-34101afc25ae7e75a2bd-v1",
+      "archive_sha256": "62cdc7e65fd70ff6fea09f220cb72cb99f8d257a85f5b7fa14f391cd5c2bfe3a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-43bc84f019e83aba7383-v1",
+      "archive_sha256": "2076314cafaa05061546221ea467c9e05fea268c027e1717e4e36755107c4406",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-5f9b4cf4475d4b688416-v1",
+      "archive_sha256": "777cad74cb2dc666618d4ac6017c4121ed409caa3bd48790793633592cc7f05c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-61125bdada88913b3dea-v1",
+      "archive_sha256": "e5fe5d9f578107dddf75aa639954f68613183d5cf642b6ed5f98117e01a619ff",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-714c35636f787af1f7ab-v1",
+      "archive_sha256": "24b7b25c99b4e6d230d1263c6f9a79449bfe2f2a1325c3b3d5c762a752a3a083",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-735ea23f40f910338f64-v1",
+      "archive_sha256": "165360e54d46ce28f9b6cdff13095734ec320946e4768b67b56e6ffb36011daa",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-7886ab08846217083842-v1",
+      "archive_sha256": "98aee04353380b3285a278ee202b31ecb9d3895c67dba22774c9e41f45397de2",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-7f2b0f44833391bcb906-v1",
+      "archive_sha256": "a288cb6c403d319f73434e46b37a1b3fccca8c0f4de78216f29d9a8b7db5aa0f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-86b91a99f4a86f6992bb-v1",
+      "archive_sha256": "82e30c8f302eac0ec80d0b6a2fe0a72515d776ff62337a7562d02fe5fa881a1d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-90a03a6639729a1b5e52-v1",
+      "archive_sha256": "79d551814ca5eea899b50c4a70ec6d8473e8db1bec7bf8badff93ed68e0f8a53",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-aca67c54fe53d00c87dd-v1",
+      "archive_sha256": "b5551ca619ce02c6593fe6d509614da37eac335eb779ebbc3b26206489e08a87",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-af020662b8eadaf821d7-v1",
+      "archive_sha256": "d20b96b18ca2dc10b45adb0c34256e5ef607b774f651e70b6b831af77f595f97",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-b37989ba7199d131ec72-v1",
+      "archive_sha256": "85775011c744fc3f7e680f3d2104d61064b0e8bda3130a3c4221e0c35da2270c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-bf331c68f99a3badda7c-v1",
+      "archive_sha256": "1c61b30e73f21ecb2e115f70dfc6d03b1bc86219f80cdeb03c2f4408756e4013",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-c5150608460cc8c7808d-v1",
+      "archive_sha256": "5a64e7b1cfd8e1764c1d6181270490aad798ac1c67cb41a5b81ba5fd1f80854a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d1769dd5045db8e5e0fc-v1",
+      "archive_sha256": "bc1dfd7e40466ac8a5f8df0ce10a798fffbac7e9e98cba7d05e1ee1ff20e1726",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f00c417b630e0d004e54-v1",
+      "archive_sha256": "23d114596ab98c417c5c4f085222ab8abe6fde3f10d527ea7080ce77ea79e94d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f3a54b43bef1c65b35d8-v1",
+      "archive_sha256": "77097d6fc7ce99d93486a98777bfbfa35d73915893ca32e644bb3a9cdb0c4aa2",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f620cf7b022e2792df67-v1",
+      "archive_sha256": "b1704c468f99515b2229b83f2c97f88870e5fea604743ed0de75dad0aa176b4b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-s4-v1",
+      "archive_sha256": "563490c539758fe227606150eee3ed9f10dfe29bbbcddeb7b7045f35e75f3a1e",
+      "completed_first256_games": 6,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-s4-v1-qfix-v1",
+      "archive_sha256": "1cc1bbdb08830fafc473640a245dbeb30855925d2a807e3ffa7b3dea01f61f46",
+      "completed_first256_games": 51,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-01271bca9a1795a9777a-v1",
+      "archive_sha256": "8dcd90ec1f814d7fe3623ca4bdc06c37fe059b09be8c01cb1207fa6c38112782",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-37189b7e699f18b959c4-v1",
+      "archive_sha256": "9eebe69d8770a3440d2536beb1c136d94f02e8e344f727c2f99dc09bfa875c9d",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-3f6bf4bad40a80ae0c8a-v1",
+      "archive_sha256": "1cced955045eb103a5659836081aed96b69d390dcca659417aa59b13be4beb10",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-5589e0c40d5bfa045f0a-v1",
+      "archive_sha256": "f14d4d7b9eb2651e04bd77cd57be2612096d5f9ae77401170c7fa804cf04bcee",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-694a64e3b8b518ea42ab-v1",
+      "archive_sha256": "5711fc9fb88d9132396edd3a2de4156bb633d16dc7c02354450c4eac8cd29e68",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6a651fed3380063fd354-v1",
+      "archive_sha256": "f996c40151df9f24e9018aec9230145baf9c6b1c3676b6ad00e91d28e51240e7",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6c7ae8e9644dae734168-v1",
+      "archive_sha256": "4cb3bff369de999e8e3857267ad81d2d4625ac3530414d1061506683ec9aae7a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-6ec6c08eda73e46fe250-v1",
+      "archive_sha256": "5b9c061c51749151d94f6921cf10a16e182ab57984d7090b65e553a2fce8cc5c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-7259071a2deed53dd342-v1",
+      "archive_sha256": "8f78a3ec69d0b4417072417cbb12b9d89456be4d0cde2c8affa56580a77b3d0f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-7588b85e0c25b8728bbd-v1",
+      "archive_sha256": "bdfbc17edec38598e6b2b90a8c36b1c12453a628b898ceaa0a8c4fad067a0e39",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-956ee5ca8e8a8bbf60fc-v1",
+      "archive_sha256": "1952a1b639f98503193f5521d3a672d02e1c36e1f90dd9600eb7cdf423a781b6",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-9d0190c24ce0c6f92af1-v1",
+      "archive_sha256": "db7d47147b3ed1d7db56c2093a786f46687dd01bd2cc7f183fc24b4115aebff1",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-a49151eae55cc411edcb-v1",
+      "archive_sha256": "4c8d1d8637baabd7284b384ecf80a4abf378a92892d490073254020c6536c85b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-a8e31515f6fc98441962-v1",
+      "archive_sha256": "fb3444d877de7c199888dc1c4000da58e67b8f674ad7be40c7a88da2a2019c9a",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-b5fd7485dcfb05fbc5dc-v1",
+      "archive_sha256": "8fff388586183e94c1122561c6653af72a385eea8c4ef6b814f82e6c1345fb3f",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-bc039e8da2220fe6bd65-v1",
+      "archive_sha256": "3cb724a74638ab276c38ceb9faad4890de7295430f1dbd610ffbc371c29a4912",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-c3d7546cf831fa041c58-v1",
+      "archive_sha256": "4f04b9e50bb84876f0db95cf6835659e1b5174eb8ef372aff82481104de30cd5",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d274452ce9231ea2e8b1-v1",
+      "archive_sha256": "e52b81b3cbcc55176ce6934642594321c107f52672cb34e2f22e5a55b8d0bd4b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-d844aa8491b527ed9bdf-v1",
+      "archive_sha256": "dbcec2b48aded158798d8c8226120daa23a0d38cce4d90e154df6760446c8d6b",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f2c43fef0444128cefd9-v1",
+      "archive_sha256": "ee176696a5244d69c2e416566fa178e58e89e6aa9c7e16e0f7e104674185082c",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f52a7266e6ccaf10ddbc-v1",
+      "archive_sha256": "78e1aaf3dfba051374ca95e992441d8091dc5ff036346324f416593610688367",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-f8ddab18919926d2d973-v1",
+      "archive_sha256": "b83c6930aee565bdfb4e8a052a2408709692b52a2884fa39a1f794b992e03582",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-b-collect-r1a-dyn-fc04f5e7ab6cf6292074-v1",
+      "archive_sha256": "1ea72c0d72d769fe8f90a4554dccd8ca1743d2bf8b01efbde3f2514456309e64",
+      "completed_first256_games": 1,
+      "full_oss_readback_verified": true
+    }
+  ]
+}

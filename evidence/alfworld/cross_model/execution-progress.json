@@ -1,16 +1,16 @@
 {
   "initial-status.json": {
-    "time": 1796747561.691204,
+    "time": 1796793553.668564,
     "phases": {
       "A": "R1_collection_complete_512",
-      "B": "R1_dynamic_first256_in_progress"
+      "B": "R1_dynamic_expansion512_in_progress"
     },
     "old_workers_stopped": false,
     "old_archives_modified": false,
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796747561.801056,
+    "time": 1796793533.386527,
     "phases": {
       "A": "experiments_complete",
       "B": "initial_collection"
@@ -77,8 +77,8 @@
   "B-dynamic-collection.json": {
     "enabled": true,
     "model": "B",
-    "phase": "R1_dynamic_first256_in_progress",
-    "target_games": 256,
+    "phase": "R1_dynamic_expansion512_in_progress",
+    "target_games": 512,
     "all_initial_completed_games_preserved": 66,
     "max_physical_GPUs": 5,
     "new_GPU_submissions": 0,
@@ -94,8 +94,9 @@
       "3": 51,
       "4": 51
     },
-    "completed_games": 122,
-    "time": 1796747570.473398
+    "completed_games": 256,
+    "time": 1796793576.049626,
+    "first256_verified_flips": 105
   },
   "publication_status": "IN_PROGRESS",
   "completed_independent_model_analyses": [
