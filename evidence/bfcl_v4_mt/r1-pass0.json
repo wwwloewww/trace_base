@@ -1,0 +1,60 @@
+{
+  "all_requested_passes_complete": true,
+  "through_pass": 0,
+  "round": 1,
+  "source_role": "train_r1",
+  "original_training_tasks": 400,
+  "task_seed_cases_completed": 400,
+  "missing_cases": 0,
+  "strict_flipped_tasks": 20,
+  "remaining_failed_tasks": 333,
+  "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
+  "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "status_indices_rebuilt_from_completed_cases": [
+    {
+      "task_id": "9c7bfaeeaf5184d313660064afdef5b62c837462a1e919f19bf66ecec01e0f21",
+      "reflection_pass": 0,
+      "completed_case_sha256": "a2b5d20181a6d0a9a5232930cbf9d19afb00960e996c39ee39c70f5d263ad275",
+      "model_calls": 0
+    }
+  ],
+  "unique_wake_candidates": 21,
+  "unique_dorm_candidates": 124,
+  "dorm_candidate_classes": {
+    "tool": 72,
+    "clarification_or_final": 52
+  },
+  "training_pool_target_unmet": true,
+  "status": "initial_pass_complete_additional_seed_1_published",
+  "next_pass_proof": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r1/b968826d9c46dd6066d109eabc6255188de91218/9122be615714f446/pass1-proof.json",
+  "source_control_archive_sha256": "7b11ab58db374b9ed2ce7f288d5843b92de9a755b750d10713bc222cecc00da2",
+  "source_control_archive_full_readback_verified": true,
+  "new_model_calls_for_index_recovery": 0,
+  "candidate_counts_are_not_frozen_training_rows": true,
+  "shards": [
+    {
+      "shard": 0,
+      "tasks": 134,
+      "control_archive_sha256": "922e9bdc80fb9df4501b3753203340d227a51fb1de9d9e478bd9661b392cc508",
+      "chunks": 27,
+      "chunks_full_OSS_readback_verified": true
+    },
+    {
+      "shard": 1,
+      "tasks": 133,
+      "control_archive_sha256": "df78c1765901fae587deedb0bcc80d223ee434bf478e24caad4bdbf057fd51fd",
+      "chunks": 27,
+      "chunks_full_OSS_readback_verified": true
+    },
+    {
+      "shard": 2,
+      "tasks": 133,
+      "control_archive_sha256": "f90b958f99e4fd2cdfdbbd048a0587a1e8f16a0a9398f098f6ffaf25438ff9c5",
+      "chunks": 27,
+      "chunks_full_OSS_readback_verified": true
+    }
+  ]
+}

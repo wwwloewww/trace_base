@@ -1,11 +1,11 @@
 {
-  "all_requested_passes_complete": false,
+  "all_requested_passes_complete": true,
   "through_pass": 0,
   "round": 1,
   "source_role": "train_r1",
   "original_training_tasks": 400,
-  "task_seed_cases_completed": 399,
-  "missing_cases": 1,
+  "task_seed_cases_completed": 400,
+  "missing_cases": 0,
   "strict_flipped_tasks": 20,
   "remaining_failed_tasks": 333,
   "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
@@ -13,5 +13,21 @@
   "test_tasks_read": 0,
   "dev_tasks_read": 0,
   "paid_API_requests": 0,
-  "status": "collection_running"
+  "status_indices_rebuilt_from_completed_cases": [
+    {
+      "task_id": "9c7bfaeeaf5184d313660064afdef5b62c837462a1e919f19bf66ecec01e0f21",
+      "reflection_pass": 0,
+      "completed_case_sha256": "a2b5d20181a6d0a9a5232930cbf9d19afb00960e996c39ee39c70f5d263ad275",
+      "model_calls": 0
+    }
+  ],
+  "unique_wake_candidates": 21,
+  "unique_dorm_candidates": 124,
+  "dorm_candidate_classes": {
+    "tool": 72,
+    "clarification_or_final": 52
+  },
+  "training_pool_target_unmet": true,
+  "status": "additional_seed_pass_required",
+  "next_pass_proof": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r1/b968826d9c46dd6066d109eabc6255188de91218/9122be615714f446/pass1-proof.json"
 }

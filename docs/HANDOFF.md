@@ -370,3 +370,5 @@ A正式封口；B因主实验转向现代多模态/Agent基准，于第一轮扩
 - 新增R1训练调度：`run_modern_bfcl_training.py`先等待Step 1状态为frozen且池归档完整回读；`modern_prepare_bfcl_training.py`生成不可变的六组spec。现有五槽按空闲动态分配六组训练和一次Playbook，固定逻辑batch不变。失败科学训练不自动重跑；该调度器不启动R2或盲测。
 
 - pass0三分片400条及81块OSS归档已结束。第一次池汇总读到399条状态索引；只读诊断确认缺失项已有唯一completed.json（a2b5d201…），属于索引缺失。池汇总入口现在仅允许从身份严格匹配的现存completed记录恢复缺失索引，不新增模型采样、不合成结果，保留来源SHA。另已分离failed_episode与parent_manifest变量，防止后续反思覆盖R2检查点身份。
+
+- pass0恢复汇总完成，证据`r1-pass0.json`：20翻盘任务、21W/124D候选，未达160W，剩余333个失败任务。第一追加种子pass1已发布5个分片（`bfcl-r1-pass1-shard0..4-job.json`），不得提前把候选计作冻结池。采集协调器原实例因索引不一致自行退出后，新实例PID记录仍以`bfcl-step1-coordinator-process.json`为准；稳定GPU600秒检查，短池汇总30秒交接。
