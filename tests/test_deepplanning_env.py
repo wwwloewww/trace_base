@@ -70,6 +70,10 @@ class DeepPlanningIsolationTests(unittest.TestCase):
         self.assertFalse(first['steps'][1]['trigger'])
         self.assertNotIn('private corrective strategy',str(first['steps'][1]['messages']))
         self.assertIn('private corrective strategy',str(first['steps'][0]['teacher_messages']))
+        # Native templates render structured calls once; raw markup must not
+        # also be duplicated in assistant content.
+        self.assertEqual(first['messages'][1]['content'],'')
+        self.assertIn('tool_calls',first['messages'][1])
         replayed=run_planning_episode(Session(),Policy(),prefix_steps=first['steps'][:1])
         self.assertTrue(replayed['success']);self.assertTrue(replayed['steps'][0]['replayed'])
         broken=first['steps'][:1];broken[0]={**broken[0],'environment_sha256':'different'}
@@ -95,7 +99,9 @@ class DeepPlanningIsolationTests(unittest.TestCase):
             thinking=True
             def generate(self,*args,**kwargs):return {'text':'<think>unfinished','token_ids':[1],
                 'thinking':True,'think_closed':False,'truncated':True}
-        self.assertFalse(run_planning_episode(Session(),BrokenPolicy())['success'])
+        broken=run_planning_episode(Session(),BrokenPolicy())
+        self.assertFalse(broken['success'])
+        self.assertNotIn('<think>',str(broken['messages']))
 
 
 if __name__=='__main__':unittest.main()

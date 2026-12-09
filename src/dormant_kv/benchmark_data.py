@@ -86,4 +86,11 @@ class SealedTaskStore:
                 raise PermissionError('Invalid blind-test release receipt')
         # This file is never opened on a denied request.
         path = self.root / (role + '.jsonl')
-        return [json.loads(line) for line in path.read_text().splitlines() if line]
+        rows=[json.loads(line) for line in path.read_text().splitlines() if line]
+        actual=[r.get('id',r.get('task',{}).get('id')) for r in rows]
+        if actual!=[r['id'] for r in roles[role]]:
+            raise ValueError('Task partition identities/order differ from its frozen role')
+        expected={r['id']:r['category'] for r in roles[role]}
+        if any('category' in r and r['category']!=expected[r['id']] for r in rows):
+            raise ValueError('Task category differs from its frozen role')
+        return rows

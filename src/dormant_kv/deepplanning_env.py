@@ -12,6 +12,7 @@ import copy
 import hashlib
 import re
 import shutil
+import contextlib
 from pathlib import Path
 
 
@@ -148,22 +149,35 @@ class PlanningSession:
         self.shopping=row['category']=='Shopping-EN';self.language='zh' if row['category']=='Travel-ZH' else 'en'
         if row['category'] not in {'Shopping-EN','Travel-EN','Travel-ZH'}:raise ValueError('Unknown planning category')
         self.domain='shoppingplanning' if self.shopping else 'travelplanning'
+        inventory=json.loads((self.source/'scenario-inventory.json').read_text())
+        if inventory['task_id']!=row['id']:raise ValueError('Scenario inventory belongs to a different task')
         if self.work.exists() and any(self.work.iterdir()):raise FileExistsError('Scenario work directory must be fresh')
         self.work.mkdir(parents=True,exist_ok=True)
         self.tool_dir=self.work/'tools';self.tool_dir.mkdir()
         registry=load_tools(self.vendor,self.domain,language=self.language)
         schema_file=self.vendor/self.domain/'tools'/('shopping_tool_schema.json' if self.shopping else f'tool_schema_{self.language}.json')
-        self.tools=json.loads(schema_file.read_text());self.instances={}
+        raw_tools=json.loads(schema_file.read_text())
+        self.tools=[tool if tool.get('type')=='function' and isinstance(tool.get('function'),dict)
+                    else {'type':'function','function':tool} for tool in raw_tools]
+        self.instances={}
         if self.shopping:
             for name in ('products.jsonl','user_info.json','cart.json'):
                 shutil.copyfile(self.source/name,self.tool_dir/name)
             cfg={'database_path':str(self.tool_dir)}
-            for name,cls in registry.items():self.instances[name]=cls(cfg=cfg)
+            with (self.work/'official-tools.log').open('w') as log,contextlib.redirect_stdout(log):
+                for name,cls in registry.items():self.instances[name]=cls(cfg=cfg)
         else:
-            for name,cls in registry.items():
-                file=self.source/self.travel_files[name]
-                if not file.is_file():raise FileNotFoundError('Required authorized-scenario database is missing')
-                self.instances[name]=cls(cfg={'language':self.language,'database_path':str(file)})
+            with (self.work/'official-tools.log').open('w') as log,contextlib.redirect_stdout(log):
+                for name,cls in registry.items():
+                    relative=self.travel_files[name];file=self.source/relative;cfg={'language':self.language}
+                    if file.is_file():cfg['database_path']=str(file)
+                    elif relative not in inventory['official_absent_files']:
+                        raise FileNotFoundError('Extracted authorized-scenario database is unexpectedly missing')
+                    # Match upstream _build_tool_config: absent files leave
+                    # database_path unset; the unchanged tool returns no DB.
+                    self.instances[name]=cls(cfg=cfg)
+        if {tool['function']['name'] for tool in self.tools}!=set(self.instances):
+            raise ValueError('Official tool schemas and implementations disagree')
         prompts=load_file_module('modern_dp_'+self.domain+'_prompts',self.vendor/self.domain/'agent/prompts.py')
         if self.shopping:system=getattr(prompts,f'SYSTEM_PROMPT_level{row["level"]}')
         else:
@@ -187,19 +201,22 @@ class PlanningSession:
         return hashlib.sha256(data).hexdigest()
 
     def grade(self,messages,final_text):
+        directory=self.work/'evaluation';directory.mkdir(exist_ok=True)
         if self.shopping:
-            directory=self.work/'evaluation';directory.mkdir(exist_ok=True)
             shutil.copyfile(self.source/'validation_cases.json',directory/'validation_cases.json')
             shutil.copyfile(self.tool_dir/'cart.json',directory/'cart.json')
             (directory/'messages.json').write_text(json.dumps({'messages':messages},ensure_ascii=False)+'\n')
-            return shopping_grade(self.vendor,directory)
+            with (directory/'official-grader.log').open('w') as log,contextlib.redirect_stdout(log):
+                return shopping_grade(self.vendor,directory)
         match=re.search(r'<JSON>\s*(.*?)\s*</JSON>',final_text,re.S)
         raw=match.group(1) if match else final_text
         try:plan=json.loads(raw)
         except (ValueError,TypeError):return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_JSON'}
         if not isinstance(plan,dict) or not isinstance(plan.get('daily_plans'),list):
             return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_structure'}
-        try:return travel_grade(self.vendor,self.row['task'],plan,self.source)
+        try:
+            with (directory/'official-grader.log').open('w') as log,contextlib.redirect_stdout(log):
+                return travel_grade(self.vendor,self.row['task'],plan,self.source)
         except (KeyError,TypeError,ValueError,IndexError) as exc:
             return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_fields','error_class':type(exc).__name__}
 
@@ -232,7 +249,7 @@ def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=N
                     extended=policy.generate(teacher,session.tools,seed=seed+index,max_new_tokens=1024)
                     if '<tool_call>' in extended['text']:raise RuntimeError('Output kind changed after deterministic extension')
                     generated=extended
-            visible=visible_reply(generated['text']);calls=[];error=None
+            visible=visible_reply(generated['text']) if generated.get('think_closed',True) else '';calls=[];error=None
             attempts+=visible.count('<tool_call>')
             try:
                 if not generated.get('think_closed',True):raise ValueError('Incomplete thinking')
@@ -241,7 +258,9 @@ def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=N
             record={'messages':normal,'teacher_messages':teacher,'environment_sha256':state,'phase':phase,
                     'tools':session.tools,'trigger':trigger,'replayed':replay,'calls':calls,'parse_error':error,
                     **{k:generated[k] for k in ('text','token_ids','thinking','think_closed')}}
-            assistant={'role':'assistant','content':visible}
+            # Structured calls are rendered by the native chat template. Keep
+            # the raw generated call in steps only, or history duplicates it.
+            assistant={'role':'assistant','content':'' if calls else visible}
             if calls:
                 assistant['tool_calls']=[{'id':f'call_{index}_{j}','type':'function','function':{
                     'name':call['name'],'arguments':json.dumps(call['arguments'],ensure_ascii=False)}} for j,call in enumerate(calls)]

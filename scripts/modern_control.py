@@ -27,6 +27,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
         'src/dormant_kv/__init__.py','src/dormant_kv/residual_kv.py','src/dormant_kv/generation.py',
         'src/dormant_kv/online_distill.py','src/dormant_kv/benchmark_data.py','src/dormant_kv/benchmark_policy.py',
         'src/dormant_kv/benchmark_pools.py','src/dormant_kv/benchmark_training.py',
+        'src/dormant_kv/benchmark_planning_data.py',
         'src/dormant_kv/benchmark_final.py',
         'src/dormant_kv/benchmark_playbook.py',
         'src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py']

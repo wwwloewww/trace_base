@@ -1,0 +1,32 @@
+{
+  "status": "implemented_not_real_GPU_or_task_executed",
+  "actual_planning_rollouts": 0,
+  "entry": "scripts/modern_planning_step0.py",
+  "scenario_store": "src/dormant_kv/benchmark_planning_data.py",
+  "pending": "existing explicit shared-scene split decision",
+  "real_task_payloads_read": 0,
+  "real_database_payloads_read": 0,
+  "official_source_inspection": "pinned implementation and archive member names only",
+  "protocol": {
+    "sweetspot_tasks_per_model": 24,
+    "sweetspot_per_category": 8,
+    "determinism_tasks": 15,
+    "determinism_repeats": 2,
+    "task_selection": "frozen R1 role only; first 8/category for sweetspot, first 15 role entries for determinism",
+    "no_think_tool_cap": 256,
+    "no_think_final_cap": 1024,
+    "short_think_total_cap": 1536,
+    "short_think_admission": "completed no-think 8B <8% and 14B <5% on the same approved split",
+    "model_deployments_per_attempt_maximum": 1,
+    "new_model_downloads": 0,
+    "paid_API_requests": 0,
+    "scene_extraction": "only selected authorized scene; pinned original archive SHA; no sealed payload extraction",
+    "official_absent_database_files": "preserved with unchanged official tool no-database behavior",
+    "raw_logs_and_trajectories": "Jindo and full-readback verified OSS chunks only"
+  },
+  "validation": {
+    "related_CPU_tests_passed": 58,
+    "new_synthetic_planning_data_tests": 6,
+    "real_GPU_validation": false
+  }
+}

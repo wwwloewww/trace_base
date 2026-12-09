@@ -13,7 +13,8 @@
     "nine_group_fixed_final_evaluation": "scripts/modern_eval_bfcl_final.py",
     "paired_statistics": "scripts/modern_summarize_results.py",
     "R1_training_plan": "scripts/modern_prepare_bfcl_training.py",
-    "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py"
+    "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py",
+    "DeepPlanning_real_step0": "scripts/modern_planning_step0.py"
   },
   "protocol": {
     "R2_tasks": 200,
@@ -41,7 +42,7 @@
     "R1_dynamic_scheduling": "six fixed matched runs and one playbook use idle retained workers only after verified full-scan pool admission; fixed logical batches; no automatic repeat of failed scientific training"
   },
   "validation": {
-    "CPU_tests_passed": 52,
+    "CPU_tests_passed": 58,
     "GPU_training_or_final_eval_validated": false
   }
 }
