@@ -1,0 +1,57 @@
+"""Dispatch immutable committed modern-benchmark code to the retained H20s only."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from cross_model_control import asset,publish,bucket
+
+LOCAL=ROOT/'runs/modern_benchmarks'
+REMOTE='/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210'
+
+
+def capability(key):
+    b=bucket()
+    return {'object':key,'put':b.sign_url('PUT',key,604800,headers={'Content-Type':'application/octet-stream'}),
+            'get':b.sign_url('GET',key,604800)}
+
+
+def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeout=21600):
+    if slot not in range(1,6):raise ValueError('Only the five retained H20s are authorized')
+    commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
+    source=LOCAL/'code'/commit;source.mkdir(parents=True,exist_ok=True)
+    bundle=source/'src.tar'
+    if not bundle.exists():subprocess.run(['git','-C',str(ROOT),'archive','--format=tar','--output',str(bundle),commit,'src'],check=True)
+    assets={'cross/modern/src-'+commit+'.tar':asset(bundle)}
+    for name in {script,'modern_collect_bfcl.py'}:
+        contents=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':scripts/'+name])
+        file=source/name
+        if file.exists() and file.read_bytes()!=contents:raise ValueError('Committed source snapshot changed')
+        if not file.exists():file.write_bytes(contents)
+        assets['cross/modern/'+name]=asset(file)
+    code=REMOTE+'/code/'+commit
+    bootstrap=("import os,sys,tarfile,runpy\nfrom pathlib import Path\n"
+        "for key in ['TMPDIR','HF_HOME','UV_CACHE_DIR','PIP_CACHE_DIR','CUDA_CACHE_PATH','TORCH_EXTENSIONS_DIR','TRITON_CACHE_DIR']: Path(os.environ[key]).mkdir(parents=True,exist_ok=True)\n"
+        +f"root=Path({code!r});root.mkdir(parents=True,exist_ok=True)\n"
+        +f"with tarfile.open('/workspace/trace-base-closure-cuda/cross/modern/src-{commit}.tar') as archive:\n"
+        +" for member in archive:\n"
+        +"  name=Path(member.name)\n"
+        +"  assert not name.is_absolute() and '..' not in name.parts and name.parts[0]=='src'\n"
+        +"  if member.isdir(): continue\n"
+        +"  assert member.isfile()\n"
+        +"  dest=root/name;data=archive.extractfile(member).read();dest.parent.mkdir(parents=True,exist_ok=True)\n"
+        +"  if dest.exists():\n"
+        +"   assert dest.read_bytes()==data\n"
+        +"  else:\n"
+        +"   pending=dest.with_name(dest.name+'.'+os.environ.get('HOSTNAME','worker')+'.'+str(os.getpid())+'.staging');pending.write_bytes(data);pending.replace(dest)\n"
+        +f"sys.argv={[script,'--code-root',code,*arguments]!r}\n"
+        +f"runpy.run_path('/workspace/trace-base-closure-cuda/cross/modern/{script}',run_name='__main__')")
+    env={'TMPDIR':REMOTE+f'/tmp/slot{slot:02d}','HF_HOME':REMOTE+'/cache/hf','UV_CACHE_DIR':REMOTE+'/cache/uv',
+        'PIP_CACHE_DIR':REMOTE+'/cache/pip','CUDA_CACHE_PATH':REMOTE+'/cache/cuda','TORCH_EXTENSIONS_DIR':REMOTE+'/cache/torch-extensions',
+        'TRITON_CACHE_DIR':REMOTE+'/cache/triton','HF_HUB_OFFLINE':'1','TOKENIZERS_PARALLELISM':'false','PYTHONDONTWRITEBYTECODE':'1',
+        **(extra_env or {})}
+    folder=publish(slot,identity,assets,['/workspace/trace-base-closure-cuda/.venv/bin/python','-c',bootstrap],
+        env=env,timeout=timeout,spec={'phase':'modern benchmark execution','code_commit':commit,**(spec or {})})
+    return folder/'plan.json'
