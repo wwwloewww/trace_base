@@ -22,10 +22,11 @@
 - dev Bare分片入口为 `scripts/modern_eval_bfcl_bare.py`，同样先检查Step 0门控，只能读取dev，不提供test选项。两卡各75条；剩余执行槽可用于R1试运行及其后采集。所有原始数据直接回传OSS，控制回执只包含计数与哈希。
 - DeepPlanning 官方源与五份数据库已归档，依赖与工具注册已通过（Travel EN/ZH各9、Shopping15）；本地规划循环已实现并通过合成任务检查，真实提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
 - DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
+- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。33项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
 - Step 1的150条dev Bare已完成8/150，五类4/0/2/0/2，工具解析率819/836；轨迹分块完整OSS回读，证据`dev-bare.json`。slot03/02/05依次负责R1逻辑分片0/1/2；slot01/04可从R1清单末端预采裸根缓存（不额外反思），入口`modern_prefill_bfcl_roots.py`。slot05缓存缺失在模型执行前失败，已从现有OSS恢复到Jindo并逐文件SHA校验，分片2使用v2新尝试续跑；不要重复下载HF模型。
 - 数据池汇总/冻结入口为`scripts/modern_finalize_bfcl_pool.py`；不完整的全局扫描不能批准追加种子。训练准备为`scripts/modern_train_benchmark.py`和`benchmark_training.py`，尚未运行；六组匹配wake、固定逻辑batch、完整EOS CE与全词表Forward KL，不继承旧40步M²下限。
-- 新的Step 1协调器为`scripts/run_modern_bfcl_step1.py`：默认每600秒回收本轮回执，首次完整400题扫描结束且池仍不足时，按授权自动用五张保留H20执行下一反思种子，最多两次；冻结池或三轮耗尽后结束，不自动改门槛。它不重启旧后台进程、不操作旧科学归档。`modern_control.py`按Git提交和执行槽隔离最小运行源码（13个必要模块），避免Jindo多卡共享目标文件的重命名冲突。首次slot01预采在源码安装时退出，未执行模型案例；保留失败回执后用独立槽目录恢复。
+- 新的Step 1协调器为`scripts/run_modern_bfcl_step1.py`：默认每600秒回收本轮回执，首次完整400题扫描结束且池仍不足时，按授权自动用五张保留H20执行下一反思种子，最多两次；冻结池或三轮耗尽后结束，不自动改门槛。它不重启旧后台进程、不操作旧科学归档。`modern_control.py`按Git提交和执行槽隔离最小运行源码（按当前提交显式列出必要模块），避免Jindo多卡共享目标文件的重命名冲突。首次slot01预采在源码安装时退出，未执行模型案例；保留失败回执后用独立槽目录恢复。
 - 运维仍使用五张保留 H20 的 OSS mailbox；本机 `runs/modern_benchmarks/*-job.json` 指向具体计划。旧 ALFWorld 路径下仅追加新运维命令记录，不重启 A/B 历史科学流水线。
 
 先读取两份新报告与 Step 0 状态，再通过 OSS 回收对应新任务回执；不要因单次超时重复启动。所有权重、数据库、原始轨迹及池只驻留 Jindo/OSS；Mac 仅保留代码、配置、轻量证据与恢复索引。清理后必须保留 `retrieval.json` 等下载回执；显式恢复旧缓存时 `collect(plan)` 根据 `local-cache-evicted.json` 回读，不能批量恢复历史原始数据。

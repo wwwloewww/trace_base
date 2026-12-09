@@ -6,6 +6,8 @@
 
 BFCL 五类共 1,000 条，R1/R2/dev/test 为 400/200/150/250；DeepPlanning 三类共 360 条，为 150/60/60/90。仅身份与哈希进入本地记录，题目、答案、数据库和轨迹保留在 Jindo/OSS。新阶段零付费外部 API，不重复下载已有 8B/14B 模型；测试集仍封存。
 
+后续R2采集、Text Playbook、固定九组评测及盲测放行入口已补齐，尚未执行GPU训练或最终评测；[实现状态](evidence/modern_benchmarks/later-stage-implementation.json)与实际结果分开记录。
+
 [BFCL 进度](reports/bfcl_v4_multiturn_results.md) · [DeepPlanning 进度](reports/deepplanning_results.md) · [Step 0 证据](evidence/modern_benchmarks/step0-status.json) · [预设统计协议](evidence/modern_benchmarks/statistical-protocol.json) · [接手说明](docs/HANDOFF.md)。本机已清理约 57.15 GiB 原缓存，必要时按 OSS 索引显式恢复。
 
 > 当前状态（2026-12-10）：**A 线 Qwen2.5-7B-Instruct 已完成并封口。B 线 Qwen3-14B 因主实验转向最新多模态/现代基准的策略调整，于 R1 扩采阶段主动暂停收尾，不启动后续训练与评测。** 已保存365局完整采集、184局Bare评测与64局train门控；280份源归档均已回收校验并纳入OSS收尾索引。五卡B actor/client均已退出；按用户最新指令，五张H20平台占卡任务保留，不释放。此前“继续B原协议”的段落仅为历史执行记录。

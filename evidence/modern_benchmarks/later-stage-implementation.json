@@ -1,0 +1,33 @@
+{
+  "status": "implemented_not_GPU_executed",
+  "date": "2026-12-10",
+  "actual_training_runs": 0,
+  "actual_final_group_evaluations": 0,
+  "test_tasks_read": 0,
+  "entries": {
+    "R2_collection": "scripts/modern_collect_bfcl.py --round 2 --parent-manifest ...",
+    "R2_pool": "scripts/modern_finalize_bfcl_pool.py --round 2",
+    "matched_training": "scripts/modern_train_benchmark.py",
+    "Text_Playbook": "scripts/modern_build_playbook.py",
+    "frozen_final_registry_and_release": "scripts/modern_freeze_bfcl_finals.py",
+    "nine_group_fixed_final_evaluation": "scripts/modern_eval_bfcl_final.py"
+  },
+  "protocol": {
+    "R2_tasks": 200,
+    "R2_min_wake": 40,
+    "M2_slots": 32,
+    "M2_logical_batch": [
+      2,
+      2,
+      4
+    ],
+    "R2_borrows_R1_or_dev_or_test_cases": false,
+    "Playbook_source": "frozen R1 wake only, one generation, 10\u201315 whole rules, 400\u2013600 final tokens",
+    "blind_test_release": "immutable complete final registry plus complete dev acceptance; fixed split and exact per-group artifacts",
+    "intermediate_checkpoint_selection": false
+  },
+  "validation": {
+    "CPU_tests_passed": 33,
+    "GPU_training_or_final_eval_validated": false
+  }
+}

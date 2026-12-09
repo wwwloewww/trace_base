@@ -24,6 +24,18 @@ class PoolIsolationTests(unittest.TestCase):
         for role in ['dev','test']:
             with self.assertRaises(PermissionError):branch_candidates({},None,source_split=role,root_success=False,source_sha256='x')
 
+    def test_round_two_cannot_borrow_round_one_caches_or_unapproved_seed_passes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);gate=root/'gate.json'
+            gate.write_text(json.dumps({'passed':True,'history_protocol':'history-clean-v1',
+                'actual_rollout_determinism':{'passed':True,'run_tag':'history-clean-v1','real_model_rollouts':40,'grading_flips':0}}))
+            script=Path(__file__).resolve().parents[1]/'scripts/modern_collect_bfcl.py'
+            for extra in [[],['--smoke-cache',directory],['--reflection-pass','1']]:
+                result=subprocess.run([sys.executable,str(script),'--prerequisites',str(gate),'--code-root',directory,
+                    '--shard','0','--shards','5','--round','2',*extra],capture_output=True,text=True)
+                self.assertNotEqual(result.returncode,0)
+                self.assertIn('R2 needs its fixed M1 parent',result.stderr)
+
     def test_dorm_is_exact_balanced_and_disjoint(self):
         def row(task,label):return {'task_id':task,'prompt_sha256':task,'action_class':label,
             'teacher_input_ids':[1],'student_input_ids':[1],'teacher_prompt':'same','student_prompt':'same',

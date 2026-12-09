@@ -47,6 +47,8 @@ def main():
     p.add_argument('--code-root',type=Path,required=True);p.add_argument('--shard',type=int,required=True)
     p.add_argument('--shards',type=int,required=True);p.add_argument('--smoke-cache',type=Path)
     p.add_argument('--limit',type=int)
+    p.add_argument('--round',dest='round_id',type=int,choices=[1,2],default=1)
+    p.add_argument('--parent-manifest',type=Path)
     p.add_argument('--reflection-pass',type=int,choices=[0,1,2],default=0)
     p.add_argument('--seed-pass-proof',type=Path)
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
@@ -57,6 +59,17 @@ def main():
             or check.get('grading_flips')!=0 or check.get('real_model_rollouts')!=40):
         raise PermissionError('A full valid Step 0 gate is required before R1 collection')
     if not 0<=a.shard<a.shards:raise ValueError('Invalid shard')
+    parent=None
+    if a.round_id==2:
+        if a.reflection_pass or a.smoke_cache or a.parent_manifest is None:
+            raise PermissionError('R2 needs its fixed M1 parent and cannot borrow R1 caches or extra seeds')
+        parent=json.loads(a.parent_manifest.read_text())
+        if (parent.get('group')!='m1' or parent.get('passed') is not True or parent.get('final_checkpoint_only') is not True
+                or parent.get('base_selection_sha256')!=sha(a.prerequisites)):
+            raise PermissionError('R2 needs a verified final M1 training receipt')
+        checkpoint=Path(parent['checkpoint'])
+        if (not checkpoint.is_relative_to(base) or checkpoint.name!='final.safetensors'
+                or sha(checkpoint)!=parent['checkpoint_sha256']):raise ValueError('Frozen M1 parent changed')
     if a.reflection_pass:
         proof=json.loads(a.seed_pass_proof.read_text()) if a.seed_pass_proof else {}
         if (proof.get('previous_full_scan_complete') is not True or proof.get('training_pool_target_unmet') is not True
@@ -73,8 +86,10 @@ def main():
     torch.set_num_threads(2)
     root=base/'data/bfcl_v4_mt';manifest=root/'bfcl_v4_mt_split.json'
     if sha(manifest)!=gate['split_sha256']:raise ValueError('Frozen split changed')
-    rows=SealedTaskStore(root,manifest).load('train_r1')[a.shard::a.shards]
-    scope=base/'results/bfcl_r1'/gate['model_revision']/sha(a.prerequisites)[:16]
+    role='train_r1' if a.round_id==1 else 'train_r2'
+    rows=SealedTaskStore(root,manifest).load(role)[a.shard::a.shards]
+    scope=base/'results'/f'bfcl_r{a.round_id}'/gate['model_revision']/sha(a.prerequisites)[:16]
+    if parent:scope=scope/parent['checkpoint_sha256'][:16]
     if a.reflection_pass:
         pending_rows=[]
         for row in rows:
@@ -95,6 +110,17 @@ def main():
             'model_revision':gate['model_revision'],'reason':'No still-failed tasks in this shard'})
         return
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    if parent:
+        from safetensors.torch import load_file
+        from trace_base.kv_prefix import FrozenKVPrefix
+        state=load_file(parent['checkpoint']);adapter=FrozenKVPrefix(policy.model,slots=32,seed=17)
+        params=adapter.adapter_state()
+        if params.keys()!=state.keys():raise ValueError('M1 carrier keys changed')
+        with torch.no_grad():
+            for key,value in params.items():
+                if value.shape!=state[key].shape:raise ValueError('M1 carrier shape changed')
+                value.copy_(state[key])
+        policy.prefix=adapter;policy.model.eval().requires_grad_(False)
     directory=scope/f'pass{a.reflection_pass}'/f'shard{a.shard:02d}-of-{a.shards:02d}'
     directory.mkdir(parents=True,exist_ok=True);output=Path(os.environ['TRACE_JOB_OUTPUT'])
     chunks=json.loads(os.environ['MODERN_COLLECTION_CHUNKS']);receipts=[];pending=[];summaries=[]
@@ -143,15 +169,18 @@ def main():
                             prefix_steps=parent['steps'][:start],reflection=guidance))
                         file=case/f'branch-{trial}-{depth}.json';write(file,branch)
                         if branch['success']:
-                            candidates_w,candidates_d=branch_candidates(branch,policy,source_split='train_r1',
+                            candidates_w,candidates_d=branch_candidates(branch,policy,source_split=role,
                                 root_success=False,source_sha256=sha(file))
+                            if parent:
+                                for sample in candidates_w+candidates_d:sample['parent_artifact_sha256']=parent['checkpoint_sha256']
                             flipped=True;break
                         parent=branch
                     if flipped:break
             write(case/'pool-candidates.json',{'wake':candidates_w,'dorm':candidates_d})
             summary={'task_id':task['id'],'root_success':episode['success'],'root_source':root_source,
                 'strict_flip':flipped,'branches_attempted':attempted,'wake_candidates':len(candidates_w),
-                'dorm_candidates':len(candidates_d),'source_split':'train_r1','model_revision':gate['model_revision']}
+                'dorm_candidates':len(candidates_d),'source_split':role,'model_revision':gate['model_revision']}
+            if parent:summary['parent_artifact_sha256']=parent['checkpoint_sha256']
             summary.update(reflection_pass=a.reflection_pass,reflection_seed=(17,100017,200017)[a.reflection_pass])
             write(complete,summary)
         write(scope/'status'/f'pass{a.reflection_pass}'/(task['id']+'.json'),summary)
@@ -164,7 +193,8 @@ def main():
                 'wake_candidates':sum(r['wake_candidates'] for r in summaries),'dorm_candidates':sum(r['dorm_candidates'] for r in summaries),
                 'chunks':receipts,'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0})
     write(output/'collection-complete.json',{'passed':True,'tasks':len(rows),'shard':a.shard,
-        'shards':a.shards,'reflection_pass':a.reflection_pass,'chunks':receipts,'rows':summaries,'model_revision':gate['model_revision']})
+        'shards':a.shards,'round':a.round_id,'reflection_pass':a.reflection_pass,'chunks':receipts,'rows':summaries,'model_revision':gate['model_revision'],
+        'parent_artifact_sha256':parent['checkpoint_sha256'] if parent else None})
 
 
 if __name__=='__main__':main()
