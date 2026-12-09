@@ -96,7 +96,7 @@ def main():
         validate_registry(final,benchmark='bfcl',base_sha=gate_sha,split_sha=gate['split_sha256'])
         fingerprint=freeze_manifest(root/'final-groups.json',final)
         write(Path(os.environ['TRACE_JOB_OUTPUT'])/'final-groups-frozen.json',{'passed':True,'final_manifest_sha256':fingerprint,
-            'groups':{k:v['sha256'] for k,v in groups.items()},'m2_skip':skip,'test_released':False})
+            'groups':{k:v['sha256'] for k,v in groups.items()},'registry':final,'m2_skip':skip,'test_released':False})
         return
     finalfile=root/'final-groups.json';final=json.loads(finalfile.read_text())
     groups=validate_registry(final,benchmark='bfcl',base_sha=gate_sha,split_sha=gate['split_sha256'])
@@ -122,7 +122,7 @@ def main():
     validate_release(release,final,registry_sha=sha(finalfile),split_sha=gate['split_sha256'])
     fingerprint=freeze_manifest(root/'test-release.json',release)
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'test-release-frozen.json',{'passed':True,'sha256':fingerprint,
-        'final_manifest_sha256':sha(finalfile),'groups':len(groups),'test_tasks_read':0,'authorized_paired_test_passes':1})
+        'release':release,'final_manifest_sha256':sha(finalfile),'groups':len(groups),'test_tasks_read':0,'authorized_paired_test_passes':1})
 
 
 if __name__=='__main__':main()

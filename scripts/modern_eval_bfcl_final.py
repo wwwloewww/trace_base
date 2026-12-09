@@ -105,6 +105,7 @@ def main():
     report={'passed':True,'group':a.group,'role':a.role,'shard':a.shard,'shards':a.shards,
         'tasks':len(results),'successes':sum(r['success'] for r in results),'rows':results,'chunks':receipts,
         'artifact_sha256':artifact_sha,'final_manifest_sha256':final_sha,'split_sha256':gate['split_sha256'],
+        'model_revision':gate['model_revision'],'thinking':gate['thinking'],
         'paid_API_requests':0,'hardware':torch.cuda.get_device_name(0),
         'behavior_definition':'Counts relative to official reference call counts; not semantic claims of unnecessary action.'}
     summaries=directory/'summaries';summaries.mkdir(exist_ok=True)

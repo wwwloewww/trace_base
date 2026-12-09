@@ -10,7 +10,8 @@
     "matched_training": "scripts/modern_train_benchmark.py",
     "Text_Playbook": "scripts/modern_build_playbook.py",
     "frozen_final_registry_and_release": "scripts/modern_freeze_bfcl_finals.py",
-    "nine_group_fixed_final_evaluation": "scripts/modern_eval_bfcl_final.py"
+    "nine_group_fixed_final_evaluation": "scripts/modern_eval_bfcl_final.py",
+    "paired_statistics": "scripts/modern_summarize_results.py"
   },
   "protocol": {
     "R2_tasks": 200,
@@ -24,10 +25,19 @@
     "R2_borrows_R1_or_dev_or_test_cases": false,
     "Playbook_source": "frozen R1 wake only, one generation, 10\u201315 whole rules, 400\u2013600 final tokens",
     "blind_test_release": "immutable complete final registry plus complete dev acceptance; fixed split and exact per-group artifacts",
-    "intermediate_checkpoint_selection": false
+    "intermediate_checkpoint_selection": false,
+    "statistics": {
+      "binary": "two-sided exact McNemar",
+      "continuous": "paired sign permutation; exact for <=16 nonzero differences, otherwise seeded Monte Carlo plus-one",
+      "bootstrap_replicates": 20000,
+      "seed": 17,
+      "Holm_family_size": 36,
+      "partial_matrix_analysis": false,
+      "predefined_M2_skip_comparisons": "conservative untested slots remain in the frozen family"
+    }
   },
   "validation": {
-    "CPU_tests_passed": 33,
+    "CPU_tests_passed": 38,
     "GPU_training_or_final_eval_validated": false
   }
 }
