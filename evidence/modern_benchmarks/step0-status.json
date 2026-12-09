@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "stage": "Step 0 in progress",
+  "stage": "BFCL Step 1 running; DeepPlanning Step 0 blocked on split approval",
   "new_GPU_submissions": 0,
   "retained_H20": 5,
   "paid_API_requests": 0,
@@ -26,7 +26,7 @@
         "sweetspot_qualified": true
       },
       "base_locked": true,
-      "stage": "Step 0 passed; Step 1 authorized",
+      "stage": "Step 1: dev Bare and R1 pass0 running",
       "selected_model": "Qwen3-8B no-think",
       "grading_flips": 0,
       "actual_model_determinism_tasks": 40
@@ -44,7 +44,9 @@
       "test_payload_accessed_for_research": false,
       "task_execution": "waiting for explicit shared-scene split decision",
       "shared_travel_scene_ids": 120,
-      "train_test_crossing_scene_ids": 38
+      "train_test_crossing_scene_ids": 38,
+      "dependencies_ready": true,
+      "pure_software_tool_registration_passed": true
     }
   },
   "carrier_preflight": {

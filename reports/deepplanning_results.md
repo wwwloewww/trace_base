@@ -22,7 +22,11 @@ DeepPlanning 任务正文，仅继续工具软件适配。BFCL 独立推进。
 DeepPlanning 中性完整对话前缀已补充。8B、14B 均通过 32 槽零残差
 分段 logit 精确一致及 KV / 非零 LoRA 六 token 生成一致性检查。
 
-工具适配与纯代码判分尚在接通，未运行 24 条真实模型甜区、15 条双次确定性验收，
+依赖安装和工具注册已实际通过：Travel EN/ZH 各9个工具、Shopping 15个工具，语言注册表隔离。
+Jindo的小文件安装耗时过长，现使用容器已有8 GiB可执行内存工作盘安装小型软件依赖，
+完整依赖归档至OSS并回读校验，未替换CUDA/PyTorch/Transformers。模型和数据库不放入内存工作盘。
+[依赖证据](../evidence/deepplanning/dependencies.json) · [工具注册证据](../evidence/deepplanning/runtime.json)。
+完整规划提交与判分循环已实现并通过合成任务回放/特权隔离检查，尚未在真实任务上验收；未运行 24 条真实模型甜区、15 条双次确定性验收，
 未锁定基座，也未开始 dev、训练或盲测。官方 Travel 默认流程的 LLM 格式转换
 不符合本目标零付费 API 约束；适配将直接要求本地模型提交官方结构化计划并调用确定性验证器，
 不能静默调用 `qwen-plus` 转换服务。

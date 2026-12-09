@@ -7,9 +7,10 @@ def prompt_hash(ids):
     return hashlib.sha256(json.dumps(ids,separators=(',',':')).encode()).hexdigest()
 
 
-def branch_candidates(branch,policy,*,source_split,root_success,source_sha256):
+def branch_candidates(branch,policy,*,source_split,root_success,source_sha256,benchmark='bfcl'):
     if source_split not in {'train_r1','train_r2'}:
         raise PermissionError('Only frozen training roles may supply training pairs')
+    if benchmark not in {'bfcl','deepplanning'}:raise ValueError('Unknown benchmark pool domain')
     if root_success or not branch['success']:return [],[]
     triggers=[i for i,step in enumerate(branch['steps']) if step.get('trigger')]
     if not triggers:return [],[]
@@ -26,9 +27,10 @@ def branch_candidates(branch,policy,*,source_split,root_success,source_sha256):
         student=policy.encode(step['messages'],step['tools']).input_ids[0].tolist()
         teacher_messages=step['teacher_messages'] if step.get('trigger') else step['messages']
         teacher=policy.encode(teacher_messages,step['tools']).input_ids[0].tolist()
+        labels=('query','submission') if benchmark=='deepplanning' else ('tool','clarification_or_final')
         row={'task_id':branch['task_id'],'source_split':source_split,'source_branch_sha256':source_sha256,
              'strict_branch_success':True,'root_success':False,'step_index':index,
-             'action_class':'tool' if step['calls'] else 'clarification_or_final',
+             'action_class':labels[0] if step['calls'] else labels[1],
              'student_input_ids':student,'teacher_input_ids':teacher,
              'student_prompt':policy.tokenizer.decode(student,skip_special_tokens=False),
              'teacher_prompt':policy.tokenizer.decode(teacher,skip_special_tokens=False),

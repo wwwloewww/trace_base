@@ -8,6 +8,10 @@ import importlib.util
 import json
 import sys
 import types
+import copy
+import hashlib
+import re
+import shutil
 from pathlib import Path
 
 
@@ -120,3 +124,141 @@ def shopping_grade(vendor,case_dir):
             and result['extra_products_count']==0 and actual_coupons<=expected_coupons)
     return {'all_constraints':int(strict),'score':result['score'],
             'official_case_score':result['case_score'],'official_result':result}
+
+
+class PlanningSession:
+    """One role-authorized scenario, isolated mutable cart, unchanged official tools.
+
+    The caller must load the row through SealedTaskStore after the scene split
+    approval. This object never reads aggregate query files or other scenarios.
+    Validation answers are copied only to the separate evaluator directory.
+    """
+    travel_files={'query_train_info':'trains/trains.csv','query_flight_info':'flights/flights.csv',
+        'query_hotel_info':'hotels/hotels.csv','query_attraction_details':'attractions/attractions.csv',
+        'recommend_attractions':'attractions/attractions.csv','search_location':'locations/locations_coords.csv',
+        'query_road_route_info':'transportation/distance_matrix.csv','recommend_restaurants':'restaurants/restaurants.csv',
+        'query_restaurant_details':'restaurants/restaurants.csv'}
+    cart_check=('Check whether the items in the shopping cart meet the requirements. '
+        'If not, add the required items to the cart. If there are multiple possible solutions, '
+        'choose the optimal one. The final result should be based on the items in the cart. '
+        'If the task is already complete, then stop.')
+
+    def __init__(self,row,vendor,scenario_dir,workdir):
+        self.row=row;self.vendor=Path(vendor);self.source=Path(scenario_dir);self.work=Path(workdir)
+        self.shopping=row['category']=='Shopping-EN';self.language='zh' if row['category']=='Travel-ZH' else 'en'
+        if row['category'] not in {'Shopping-EN','Travel-EN','Travel-ZH'}:raise ValueError('Unknown planning category')
+        self.domain='shoppingplanning' if self.shopping else 'travelplanning'
+        if self.work.exists() and any(self.work.iterdir()):raise FileExistsError('Scenario work directory must be fresh')
+        self.work.mkdir(parents=True,exist_ok=True)
+        self.tool_dir=self.work/'tools';self.tool_dir.mkdir()
+        registry=load_tools(self.vendor,self.domain,language=self.language)
+        schema_file=self.vendor/self.domain/'tools'/('shopping_tool_schema.json' if self.shopping else f'tool_schema_{self.language}.json')
+        self.tools=json.loads(schema_file.read_text());self.instances={}
+        if self.shopping:
+            for name in ('products.jsonl','user_info.json','cart.json'):
+                shutil.copyfile(self.source/name,self.tool_dir/name)
+            cfg={'database_path':str(self.tool_dir)}
+            for name,cls in registry.items():self.instances[name]=cls(cfg=cfg)
+        else:
+            for name,cls in registry.items():
+                file=self.source/self.travel_files[name]
+                if not file.is_file():raise FileNotFoundError('Required authorized-scenario database is missing')
+                self.instances[name]=cls(cfg={'language':self.language,'database_path':str(file)})
+        prompts=load_file_module('modern_dp_'+self.domain+'_prompts',self.vendor/self.domain/'agent/prompts.py')
+        if self.shopping:system=getattr(prompts,f'SYSTEM_PROMPT_level{row["level"]}')
+        else:
+            system=prompts.get_system_prompt(self.language)
+            # Use the official converter's schema/rules directly. No converter
+            # client, additional model, hidden meta_info or answer is supplied.
+            format_prompt=prompts.get_format_convert_prompt('en')
+            schema=format_prompt.split('JSON Output Schema Definition',1)[1].split('Complete Example',1)[0]
+            system+='\nFinal output override: submit the plan directly as a JSON object inside <JSON>...</JSON>; '
+            system+='do not output Markdown or call a conversion service. Use the following official schema and field rules:\n'+schema
+        self.initial_messages=[{'role':'system','content':system},{'role':'user','content':row['task']['query']}]
+        self.max_calls=400 if self.shopping else 150
+
+    def execute(self,call):
+        # Instances were built only from the official fixed registry.
+        value=self.instances[call['name']].call(json.dumps(call['arguments'],ensure_ascii=False))
+        return value if isinstance(value,str) else json.dumps(value,ensure_ascii=False,sort_keys=True)
+
+    def state_digest(self):
+        data=(self.tool_dir/'cart.json').read_bytes() if self.shopping else b'read-only-travel-database'
+        return hashlib.sha256(data).hexdigest()
+
+    def grade(self,messages,final_text):
+        if self.shopping:
+            directory=self.work/'evaluation';directory.mkdir(exist_ok=True)
+            shutil.copyfile(self.source/'validation_cases.json',directory/'validation_cases.json')
+            shutil.copyfile(self.tool_dir/'cart.json',directory/'cart.json')
+            (directory/'messages.json').write_text(json.dumps({'messages':messages},ensure_ascii=False)+'\n')
+            return shopping_grade(self.vendor,directory)
+        match=re.search(r'<JSON>\s*(.*?)\s*</JSON>',final_text,re.S)
+        raw=match.group(1) if match else final_text
+        try:plan=json.loads(raw)
+        except (ValueError,TypeError):return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_JSON'}
+        if not isinstance(plan,dict) or not isinstance(plan.get('daily_plans'),list):
+            return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_structure'}
+        try:return travel_grade(self.vendor,self.row['task'],plan,self.source)
+        except (KeyError,TypeError,ValueError,IndexError) as exc:
+            return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_fields','error_class':type(exc).__name__}
+
+
+def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=None):
+    """Local native-tool loop, replaying exact state and hiding transient guidance."""
+    from .bfcl_env import parse_calls,visible_reply
+    messages=copy.deepcopy(session.initial_messages);steps=[];prefix_steps=prefix_steps or []
+    allowed=set(session.instances);attempts=legal=0;forced=False;final='';index=0
+    phases=2 if session.shopping else 1
+    for phase in range(phases):
+        if phase:messages.append({'role':'user','content':session.cart_check})
+        for _ in range(session.max_calls):
+            replay=index<len(prefix_steps);normal=copy.deepcopy(messages);state=session.state_digest()
+            teacher=copy.deepcopy(normal)
+            if replay:
+                old=prefix_steps[index]
+                if old['messages']!=normal or old['environment_sha256']!=state:
+                    raise ValueError('Planning replay did not reach the exact observed state')
+                generated={k:old[k] for k in ('text','token_ids','thinking','think_closed')}
+                trigger=old.get('trigger',False);teacher=copy.deepcopy(old.get('teacher_messages',normal))
+            else:
+                trigger=bool(reflection) and index==len(prefix_steps)
+                if trigger:teacher.append({'role':'user','content':'Corrective strategy for this decision only:\n'+reflection})
+                generated=policy.generate(teacher,session.tools,seed=seed+index,max_new_tokens=1536 if policy.thinking else 256)
+                # Determine output kind from the same prefix, without feedback.
+                # Greedy final replies may extend to the separately frozen
+                # 1024-token final cap; tool actions remain capped at 256.
+                if not policy.thinking and '<tool_call>' not in generated['text'] and generated.get('truncated'):
+                    extended=policy.generate(teacher,session.tools,seed=seed+index,max_new_tokens=1024)
+                    if '<tool_call>' in extended['text']:raise RuntimeError('Output kind changed after deterministic extension')
+                    generated=extended
+            visible=visible_reply(generated['text']);calls=[];error=None
+            attempts+=visible.count('<tool_call>')
+            try:
+                if not generated.get('think_closed',True):raise ValueError('Incomplete thinking')
+                calls=parse_calls(visible,allowed);legal+=len(calls)
+            except (ValueError,KeyError,TypeError) as exc:error=str(exc)
+            record={'messages':normal,'teacher_messages':teacher,'environment_sha256':state,'phase':phase,
+                    'tools':session.tools,'trigger':trigger,'replayed':replay,'calls':calls,'parse_error':error,
+                    **{k:generated[k] for k in ('text','token_ids','thinking','think_closed')}}
+            assistant={'role':'assistant','content':visible}
+            if calls:
+                assistant['tool_calls']=[{'id':f'call_{index}_{j}','type':'function','function':{
+                    'name':call['name'],'arguments':json.dumps(call['arguments'],ensure_ascii=False)}} for j,call in enumerate(calls)]
+            messages.append(assistant);results=[]
+            for j,call in enumerate(calls):
+                try:result=session.execute(call)
+                except (ValueError,KeyError,TypeError) as exc:result='Error during execution: '+type(exc).__name__+': '+str(exc)
+                results.append(result);messages.append({'role':'tool','tool_call_id':f'call_{index}_{j}','content':result})
+            record['execution_results']=results;steps.append(record);index+=1
+            if replay and results!=old['execution_results']:raise ValueError('Planning tool replay mismatch')
+            if error:forced=True;break
+            if not calls:final=visible;break
+        else:forced=True
+        if forced:break
+    if index<len(prefix_steps):raise ValueError('Replay terminated before the requested prefix')
+    grade=session.grade(messages,final)
+    if forced:grade={**grade,'all_constraints':0,'failure_type':'invalid_or_incomplete_trajectory'}
+    return {'task_id':session.row['id'],'success':bool(grade['all_constraints']),'grade':grade,
+            'steps':steps,'messages':messages,'final_text':final,'forced_quit':forced,
+            'tool_call_attempts':attempts,'legal_tool_calls':legal}

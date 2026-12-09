@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "packages": [
+    "pandas==2.2.3",
+    "json5==0.12.1",
+    "jsonschema==4.25.1",
+    "rank-bm25==0.2.2",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2025.2",
+    "tzdata==2025.2",
+    "six==1.17.0",
+    "attrs==25.4.0",
+    "referencing==0.36.2",
+    "jsonschema-specifications==2025.9.1",
+    "rpds-py==0.27.1",
+    "typing-extensions==4.15.0"
+  ],
+  "work_disk": "/dev/shm/trace-modern-benchmarks-20261210",
+  "archive_sha256": "449a3ca38025b5b3b2ec1dc57bf17381847f6efc3f5dfb7d730e35fdd6e0897d",
+  "full_oss_readback_verified": true,
+  "torch_or_transformers_replaced": false,
+  "benchmark_payloads_read": 0
+}

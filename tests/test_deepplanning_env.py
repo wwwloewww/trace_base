@@ -49,5 +49,53 @@ class DeepPlanningIsolationTests(unittest.TestCase):
             self.assertNotIn('query',other.TOOL_REGISTRY)
             self.assertIn('query',module.TOOL_REGISTRY)
 
+    def test_local_episode_replays_state_and_keeps_guidance_out_of_normal_history(self):
+        from dormant_kv.deepplanning_env import run_planning_episode
+        class Session:
+            shopping=False;max_calls=3;tools=[];instances={'query':object()};row={'id':'synthetic-train'}
+            initial_messages=[{'role':'user','content':'Synthetic task'}]
+            def __init__(self):self.count=0
+            def state_digest(self):return str(self.count)
+            def execute(self,call):self.count+=1;return 'one'
+            def grade(self,messages,text):return {'all_constraints':int(text=='done'),'score':float(text=='done')}
+        class Policy:
+            thinking=False
+            def __init__(self):self.inputs=[]
+            def generate(self,messages,tools,**kwargs):
+                self.inputs.append(messages)
+                text='done' if any(m['role']=='tool' for m in messages) else '<tool_call>{"name":"query","arguments":{}}</tool_call>'
+                return {'text':text,'token_ids':[1,2],'thinking':False,'think_closed':True,'truncated':False}
+        policy=Policy();first=run_planning_episode(Session(),policy,reflection='private corrective strategy')
+        self.assertTrue(first['success']);self.assertTrue(first['steps'][0]['trigger'])
+        self.assertFalse(first['steps'][1]['trigger'])
+        self.assertNotIn('private corrective strategy',str(first['steps'][1]['messages']))
+        self.assertIn('private corrective strategy',str(first['steps'][0]['teacher_messages']))
+        replayed=run_planning_episode(Session(),Policy(),prefix_steps=first['steps'][:1])
+        self.assertTrue(replayed['success']);self.assertTrue(replayed['steps'][0]['replayed'])
+        broken=first['steps'][:1];broken[0]={**broken[0],'environment_sha256':'different'}
+        with self.assertRaises(ValueError):run_planning_episode(Session(),Policy(),prefix_steps=broken)
+
+    def test_final_cap_extension_is_deterministic_and_incomplete_thinking_cannot_execute(self):
+        from dormant_kv.deepplanning_env import run_planning_episode
+        class Session:
+            shopping=False;max_calls=1;tools=[];instances={};row={'id':'synthetic-train'}
+            initial_messages=[{'role':'user','content':'Synthetic planning task'}]
+            def state_digest(self):return 'same'
+            def grade(self,messages,text):return {'all_constraints':int(text=='final'),'score':float(text=='final')}
+        class Policy:
+            thinking=False
+            def __init__(self):self.caps=[]
+            def generate(self,messages,tools,**kwargs):
+                cap=kwargs['max_new_tokens'];self.caps.append(cap)
+                return {'text':'partial' if cap==256 else 'final','token_ids':[1],
+                    'thinking':False,'think_closed':True,'truncated':cap==256}
+        p=Policy();result=run_planning_episode(Session(),p)
+        self.assertEqual(p.caps,[256,1024]);self.assertTrue(result['success'])
+        class BrokenPolicy(Policy):
+            thinking=True
+            def generate(self,*args,**kwargs):return {'text':'<think>unfinished','token_ids':[1],
+                'thinking':True,'think_closed':False,'truncated':True}
+        self.assertFalse(run_planning_episode(Session(),BrokenPolicy())['success'])
+
 
 if __name__=='__main__':unittest.main()

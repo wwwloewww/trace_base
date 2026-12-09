@@ -25,7 +25,7 @@ def anonymize(value):
 
 def names():
     code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
-    modern=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/modern_*.py','tests/test_bfcl_v4_env.py','tests/test_deepplanning_env.py','tests/test_benchmark_pools.py','src/dormant_kv/benchmark_*.py') for p in ROOT.glob(pattern)})
+    modern=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/modern_*.py','tests/test_bfcl_v4_env.py','tests/test_deepplanning_env.py','tests/test_benchmark*.py','src/dormant_kv/benchmark_*.py') for p in ROOT.glob(pattern)})
     return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','docs/storage_policy.md','reports/oss_storage_check_2026-12-10.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py','reports/bfcl_v4_multiturn_results.md','reports/deepplanning_results.md','src/dormant_kv/benchmark_data.py','src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py','src/dormant_kv/residual_kv.py']+code+modern
 
 def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')

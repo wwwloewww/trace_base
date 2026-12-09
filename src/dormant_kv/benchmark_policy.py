@@ -23,11 +23,13 @@ class LocalBenchmarkPolicy:
             enable_thinking=self.thinking,add_generation_prompt=True,return_dict=True,
             return_tensors='pt').to('cuda')
 
-    def generate(self,messages,tools=None,*,seed=17,sample=False,max_new_tokens=None,temperature=None):
+    def generate(self,messages,tools=None,*,seed=17,sample=False,max_new_tokens=None,temperature=None,training_sample=False):
         from dormant_kv.generation import generate_with_cache,prepare_generation_inputs
         torch=self.torch;inputs=self.encode(messages,tools)
         maximum=max_new_tokens or (1536 if self.thinking else self.max_new_tokens)
-        if self.thinking:
+        if training_sample:
+            config={'do_sample':True,'temperature':1.,'top_p':1.,'top_k':0}
+        elif self.thinking:
             config={'do_sample':True,'temperature':.6,'top_p':.95,'top_k':20}
         elif sample:
             config={'do_sample':True,'temperature':.7,'top_p':.95,'top_k':0}

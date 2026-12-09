@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "tasks": 1,
+  "shard": 0,
+  "shards": 3,
+  "reflection_pass": 0,
+  "chunks": [
+    {
+      "sha256": "52ff150c79b09b94c477a6ff6e5142c1f3617cb2431d704a26a05e97a320958d",
+      "bytes": 99853,
+      "full_oss_readback_verified": true,
+      "cases": 1
+    }
+  ],
+  "rows": [
+    {
+      "task_id": "9b70451041b50df1e13cd677876faeb244a1f024957d9dfef8cdf10817134f40",
+      "root_success": false,
+      "root_source": "matching_train_smoke",
+      "strict_flip": false,
+      "branches_attempted": 2,
+      "wake_candidates": 0,
+      "dorm_candidates": 0,
+      "source_split": "train_r1",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "reflection_pass": 0,
+      "reflection_seed": 17
+    }
+  ],
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+}

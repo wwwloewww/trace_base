@@ -1,0 +1,59 @@
+{
+  "dependency_available": {
+    "pandas": true,
+    "numpy": true,
+    "rank_bm25": true,
+    "json5": true,
+    "jsonschema": true,
+    "pydantic": true
+  },
+  "uv_binary": null,
+  "task_payloads_read": 0,
+  "database_payloads_read": 0,
+  "paid_API_requests": 0,
+  "travelplanning": {
+    "registered_tools": [
+      "query_attraction_details",
+      "query_flight_info",
+      "query_hotel_info",
+      "query_restaurant_details",
+      "query_road_route_info",
+      "query_train_info",
+      "recommend_attractions",
+      "recommend_restaurants",
+      "search_location"
+    ]
+  },
+  "shoppingplanning": {
+    "registered_tools": [
+      "add_coupon_to_cart",
+      "add_product_to_cart",
+      "calculate_transport_time",
+      "delete_coupon_from_cart",
+      "delete_product_from_cart",
+      "filter_by_applicable_coupons",
+      "filter_by_brand",
+      "filter_by_color",
+      "filter_by_range",
+      "filter_by_size",
+      "get_cart_info",
+      "get_product_details",
+      "get_user_info",
+      "search_products",
+      "sort_products"
+    ]
+  },
+  "travel_language_registries_separate": true,
+  "travel_zh_registered_tools": [
+    "query_attraction_details",
+    "query_flight_info",
+    "query_hotel_info",
+    "query_restaurant_details",
+    "query_road_route_info",
+    "query_train_info",
+    "recommend_attractions",
+    "recommend_restaurants",
+    "search_location"
+  ],
+  "passed": true
+}

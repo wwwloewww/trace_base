@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前目标（2026-12-10）：BFCL-V4 Step 0 已通过，锁定 Qwen3-8B no-think：训练集冒烟3/25，20条双次重跑0翻转且全部token一致，进入Step 1。DeepPlanning完成来源归档与载体验收，任务执行等待共享场景切分确认及依赖落地。尚无新基准训练收益；五张H20持续保留。
+> 当前目标（2026-12-10）：BFCL-V4 Step 0 已通过，锁定 Qwen3-8B no-think：训练集冒烟3/25，20条双次重跑0翻转且全部token一致，两卡dev Bare和三卡R1采集正在运行。DeepPlanning完成来源归档与载体验收，依赖与工具注册已通过，任务执行等待共享场景切分确认。尚无新基准训练收益；五张H20持续保留。
 
 ## 当前：BFCL-V4 与 DeepPlanning
 
