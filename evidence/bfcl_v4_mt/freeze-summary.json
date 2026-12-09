@@ -1,0 +1,71 @@
+{
+  "counts": {
+    "dev": 150,
+    "test": 250,
+    "train_r1": 400,
+    "train_r2": 200
+  },
+  "full_oss_readback_verified": true,
+  "package_install": "pure-Python wheel expanded to isolated Jindo target, no dependency replacement",
+  "partition_archive_bytes": 484266,
+  "partition_archive_object": "visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/data/bfcl-frozen-partitions.tar.gz",
+  "partition_archive_sha256": "6da0d3d2c68cdda11b39f77c393abbcfd47c60d32eae818b64fe214465207276",
+  "passed": true,
+  "remote_data_root": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/data/bfcl_v4_mt",
+  "source_files": [
+    {
+      "bytes": 390425,
+      "path": "bfcl_eval/data/BFCL_v4_multi_turn_base.json",
+      "sha256": "1a21a995d06fd6f20ba55de7bced30ef953ec35e998f502ec2ecf4d66ef1c43a"
+    },
+    {
+      "bytes": 78931,
+      "path": "bfcl_eval/data/possible_answer/BFCL_v4_multi_turn_base.json",
+      "sha256": "1fee67823b317571649177dd89d63969feaae4e810cc7448ee55ba797fb7c8fc"
+    },
+    {
+      "bytes": 402974,
+      "path": "bfcl_eval/data/BFCL_v4_multi_turn_miss_param.json",
+      "sha256": "f0c66dda3795f5f53e3e1c0cc8ba0246b6761c8f58bdba8317203bf451ab8838"
+    },
+    {
+      "bytes": 80816,
+      "path": "bfcl_eval/data/possible_answer/BFCL_v4_multi_turn_miss_param.json",
+      "sha256": "59c442901779e2c31c33abcd566d032e03736e5ad8069de2fe05489873046ecf"
+    },
+    {
+      "bytes": 401159,
+      "path": "bfcl_eval/data/BFCL_v4_multi_turn_miss_func.json",
+      "sha256": "87d28ce10e37d864b72de85d5732eef2a867b241d6c1c99b4ae682c9e3ea921c"
+    },
+    {
+      "bytes": 80589,
+      "path": "bfcl_eval/data/possible_answer/BFCL_v4_multi_turn_miss_func.json",
+      "sha256": "69e679b806d1c871b05393a4b95583bb973248e5b8d96c2d7f4ca05e29fc32e6"
+    },
+    {
+      "bytes": 392016,
+      "path": "bfcl_eval/data/BFCL_v4_multi_turn_long_context.json",
+      "sha256": "78c3268c5cc8e97c0f4ec6c811b3b9a2bba14323b1830b7a874b06d822749324"
+    },
+    {
+      "bytes": 114439,
+      "path": "bfcl_eval/data/possible_answer/BFCL_v4_multi_turn_long_context.json",
+      "sha256": "e82aa0e839c39d23c64a05834f7ae024d7c9738ec21738ecee78dc876e3d0d18"
+    },
+    {
+      "bytes": 404501,
+      "path": "bfcl_eval/data/unused_datasets/question/BFCL_v4_multi_turn_composite.json",
+      "sha256": "1fda0310e176317af7184132ff5fb5daa8ee7984b1cfbf69ce4bfb58c3151ae1"
+    },
+    {
+      "bytes": 115938,
+      "path": "bfcl_eval/data/unused_datasets/possible_answer/BFCL_v4_multi_turn_composite.json",
+      "sha256": "c832f27baaa589b15e1612c7f48d6de169b9cee4cce7ec6c32e78f20c4be6f25"
+    }
+  ],
+  "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+  "test_payload_returned": false,
+  "test_used_for_research": false,
+  "vendor": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/vendor/bfcl-2026.3.23"
+}

@@ -85,7 +85,7 @@ def _collect_locked(file):
     if (folder/'retrieval.json').exists() and not evicted.exists():return json.loads((folder/'retrieval.json').read_text())
     # A durable OSS receipt remains valid after deliberate cache eviction.
     # Explicitly collecting that job again restores and verifies its cache.
-    result=json.loads((folder/'retrieval.json').read_text()) if evicted.exists() else oss_json(plan['result_object'])
+    result=json.loads((folder/'retrieval.json').read_text()) if evicted.exists() and (folder/'retrieval.json').exists() else oss_json(plan['result_object'])
     if result is None:return None
     write(folder/'result.json',result);archive=folder/'output.tar.gz'
     if not archive.exists():

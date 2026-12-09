@@ -6,6 +6,22 @@
 
 # 实验接手说明
 
+## 当前新基准入口（2026-12-10）
+
+目标为 BFCL-V4 / DeepPlanning 两线各九组匹配对照与 M¹→M² 自举；当前仅完成 Step 0 的资产、切分和载体验收部分，不能宣称已完成基座门控或训练。完整目标在本轮 Codex goal 附件，优先遵从用户最新目标。
+
+- 两线冻结清单：`manifests/bfcl_v4_mt_split.json`、`manifests/deepplanning_split.json`，只读，数量分别 400/200/150/250 与 150/60/60/90。身份/哈希允许检查，测试正文/答案禁止研究访问。
+- 来源归档：`scripts/modern_stage_sources.py`，全部新资产在 Jindo/OSS，原模型只复用。HF 直连超时可用公共镜像，必须匹配官方 SHA-256，不向公共镜像发送凭据。
+- 冻结入口：`scripts/modern_freeze_bfcl.py`、`scripts/modern_freeze_deepplanning.py`，仅返回身份与校验摘要，原始分区另存私有 OSS。`dormant_kv.benchmark_data.SealedTaskStore` 默认禁止打开 test；最终冻结全部检查点并通过 dev 工程检查后才能显式放行唯一盲测。
+- 载体验收：`scripts/modern_model_preflight.py`，8B/14B 两领域均通过：零残差原生分段最大 logit 差 0，KV 与非零 LoRA 六 token 完整前缀对齐；实际证据在 `evidence/modern_benchmarks/`。
+- 当前 BFCL 入口：`scripts/modern_bfcl_smoke.py`、`src/dormant_kv/bfcl_env.py`，8B/14B 各 25 条 train_r1 已提交至 slot04/05。`checker-sanity.json` 只是官方已知答案重复判分自检，不能作为真实模型 20 条两次重跑验收。
+- DeepPlanning 官方源与五份数据库已归档；工具适配、结构化本地提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
+- DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
+- 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
+- 运维仍使用五张保留 H20 的 OSS mailbox；本机 `runs/modern_benchmarks/*-job.json` 指向具体计划。旧 ALFWorld 路径下仅追加新运维命令记录，不重启 A/B 历史科学流水线。
+
+先读取两份新报告与 Step 0 状态，再通过 OSS 回收对应新任务回执；不要因单次超时重复启动。所有权重、数据库、原始轨迹及池只驻留 Jindo/OSS；Mac 仅保留代码、配置、轻量证据与恢复索引。清理后必须保留 `retrieval.json` 等下载回执；显式恢复旧缓存时 `collect(plan)` 根据 `local-cache-evicted.json` 回读，不能批量恢复历史原始数据。
+
 ## 跨模型实验历史入口（当前禁止重启）
 
 模型A为预设回退Qwen2.5-7B-Instruct（HF Llama下载不可用，不等于已证明门控拒绝），revision `a09a35458c702b33eeacc393d103063234e8bc28`；B为Qwen3-14B no-think，revision `40c069824f4251a91eefaf281ebe4c544efd3e18`。统一H20、Torch2.6.0+cu124、Transformers5.2.0、原生CUDA SDPA，零付费API。两套资产已离线入库并完整回读；原四卡和第5卡的双模型零残差/连续6-token KV与非零LoRA预检均通过。

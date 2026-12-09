@@ -1,0 +1,175 @@
+{
+  "binary_test": "two-sided exact McNemar",
+  "bootstrap": {
+    "confidence": 0.95,
+    "replicates": 20000,
+    "seed": 17,
+    "unit": "task"
+  },
+  "checkpoint_selection": "prespecified final step, no dev selection",
+  "comparison_family": [
+    [
+      "Bare",
+      "Text Playbook"
+    ],
+    [
+      "Bare",
+      "Unanchored KV"
+    ],
+    [
+      "Bare",
+      "Unanchored LoRA"
+    ],
+    [
+      "Bare",
+      "Offline SFT KV"
+    ],
+    [
+      "Bare",
+      "Offline SFT LoRA"
+    ],
+    [
+      "Bare",
+      "Dormant LoRA"
+    ],
+    [
+      "Bare",
+      "Dormant KV M1"
+    ],
+    [
+      "Bare",
+      "Dormant KV M2"
+    ],
+    [
+      "Text Playbook",
+      "Unanchored KV"
+    ],
+    [
+      "Text Playbook",
+      "Unanchored LoRA"
+    ],
+    [
+      "Text Playbook",
+      "Offline SFT KV"
+    ],
+    [
+      "Text Playbook",
+      "Offline SFT LoRA"
+    ],
+    [
+      "Text Playbook",
+      "Dormant LoRA"
+    ],
+    [
+      "Text Playbook",
+      "Dormant KV M1"
+    ],
+    [
+      "Text Playbook",
+      "Dormant KV M2"
+    ],
+    [
+      "Unanchored KV",
+      "Unanchored LoRA"
+    ],
+    [
+      "Unanchored KV",
+      "Offline SFT KV"
+    ],
+    [
+      "Unanchored KV",
+      "Offline SFT LoRA"
+    ],
+    [
+      "Unanchored KV",
+      "Dormant LoRA"
+    ],
+    [
+      "Unanchored KV",
+      "Dormant KV M1"
+    ],
+    [
+      "Unanchored KV",
+      "Dormant KV M2"
+    ],
+    [
+      "Unanchored LoRA",
+      "Offline SFT KV"
+    ],
+    [
+      "Unanchored LoRA",
+      "Offline SFT LoRA"
+    ],
+    [
+      "Unanchored LoRA",
+      "Dormant LoRA"
+    ],
+    [
+      "Unanchored LoRA",
+      "Dormant KV M1"
+    ],
+    [
+      "Unanchored LoRA",
+      "Dormant KV M2"
+    ],
+    [
+      "Offline SFT KV",
+      "Offline SFT LoRA"
+    ],
+    [
+      "Offline SFT KV",
+      "Dormant LoRA"
+    ],
+    [
+      "Offline SFT KV",
+      "Dormant KV M1"
+    ],
+    [
+      "Offline SFT KV",
+      "Dormant KV M2"
+    ],
+    [
+      "Offline SFT LoRA",
+      "Dormant LoRA"
+    ],
+    [
+      "Offline SFT LoRA",
+      "Dormant KV M1"
+    ],
+    [
+      "Offline SFT LoRA",
+      "Dormant KV M2"
+    ],
+    [
+      "Dormant LoRA",
+      "Dormant KV M1"
+    ],
+    [
+      "Dormant LoRA",
+      "Dormant KV M2"
+    ],
+    [
+      "Dormant KV M1",
+      "Dormant KV M2"
+    ]
+  ],
+  "continuous_test": "paired permutation",
+  "family_size": 36,
+  "frozen_before_first_dev_access": true,
+  "groups": [
+    "Bare",
+    "Text Playbook",
+    "Unanchored KV",
+    "Unanchored LoRA",
+    "Offline SFT KV",
+    "Offline SFT LoRA",
+    "Dormant LoRA",
+    "Dormant KV M1",
+    "Dormant KV M2"
+  ],
+  "multiplicity": "Holm across all 36 pairwise comparisons within each benchmark and metric",
+  "no_v2b": true,
+  "seed": 17,
+  "test_release": "all final checkpoints frozen and dev engineering checks passed, one paired blind evaluation",
+  "version": 1
+}

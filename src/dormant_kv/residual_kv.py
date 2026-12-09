@@ -22,6 +22,8 @@ _DOMAIN_TEXT = {
                 'Complete the shopping task.', 'Shopping'),
     'bfcl': ('Complete the tool-use task. Choose valid functions and arguments using the supplied schemas.',
              'Use the supplied tools.', 'Tools'),
+    'deepplanning': ('Complete the planning task. Query available evidence and satisfy the user constraints.',
+                     'Complete the planning task.', 'Planning'),
     'scienceworld': ('Complete the science task. Use observations and available actions to follow the instructions.',
                      'Complete the science task.', 'Science'),
 }

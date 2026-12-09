@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "dev": 60,
+    "test": 90,
+    "train_r1": 150,
+    "train_r2": 60
+  },
+  "databases_not_yet_extracted": true,
+  "full_oss_readback_verified": true,
+  "partition_archive_bytes": 172245,
+  "partition_archive_object": "visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/data/deepplanning-frozen-partitions.tar.gz",
+  "partition_archive_sha256": "9fae3dc3726e2dff890ce77bcb6a56379f1c112369a78e7e899512cfa43dc492",
+  "passed": true,
+  "remote_data_root": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/data/deepplanning",
+  "source_files": [
+    {
+      "count": 50,
+      "path": "shoppingplanning/data/level_1_query_meta.json",
+      "sha256": "e2e583212e73036755e3dff82883e85cd47530227a57ddc39db40f78708dcc70"
+    },
+    {
+      "count": 50,
+      "path": "shoppingplanning/data/level_2_query_meta.json",
+      "sha256": "d11650af34c5015cb9c8561bbc05c47100c552d1062eaf1dd5ae84c9b4f513b6"
+    },
+    {
+      "count": 20,
+      "path": "shoppingplanning/data/level_3_query_meta.json",
+      "sha256": "a1db687a7f4b1252222a6043e0f0d11ca67b39fbb488b819be6943597c4a6fcc"
+    },
+    {
+      "count": 120,
+      "path": "travelplanning/data/travelplanning_query_en.json",
+      "sha256": "60455bb30bd624b7b2faf436431203ad3df5a16f42a064e70f48e195c5c993c0"
+    },
+    {
+      "count": 120,
+      "path": "travelplanning/data/travelplanning_query_zh.json",
+      "sha256": "c9ecc754851db6a42e376b2720ae07a9711e6f6ff4d8b235d5de71932e066e97"
+    }
+  ],
+  "split_sha256": "e5a1784f7e5cc197c340b0511ef1fad28dd679ca26f738d173964d3c4a525a4b",
+  "test_payload_returned": false,
+  "test_used_for_research": false
+}

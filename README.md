@@ -1,12 +1,18 @@
 # TRACE Base
 
-> 当前目标（2026-12-10）：按新授权推进BFCL-V4离线多轮与DeepPlanning双线，当前进入Step 0，尚无新基准实验结果。四套模型权重持久保存在OSS；已校验的本机缓存已清理，恢复依赖OSS索引。五张H20持续保留。
+> 当前目标（2026-12-10）：BFCL-V4 与 DeepPlanning 双线 Step 0 进行中。两套分层切分已冻结并在 OSS 完整回读校验；8B/14B 的双领域原生 KV 与非零 LoRA 一致性验收通过。BFCL 训练集冒烟已提交，尚无新基准成功率或训练收益。五张 H20 持续保留。
+
+## 当前：BFCL-V4 与 DeepPlanning
+
+BFCL 五类共 1,000 条，R1/R2/dev/test 为 400/200/150/250；DeepPlanning 三类共 360 条，为 150/60/60/90。仅身份与哈希进入本地记录，题目、答案、数据库和轨迹保留在 Jindo/OSS。新阶段零付费外部 API，不重复下载已有 8B/14B 模型；测试集仍封存。
+
+[BFCL 进度](reports/bfcl_v4_multiturn_results.md) · [DeepPlanning 进度](reports/deepplanning_results.md) · [Step 0 证据](evidence/modern_benchmarks/step0-status.json) · [预设统计协议](evidence/modern_benchmarks/statistical-protocol.json) · [接手说明](docs/HANDOFF.md)。本机已清理约 57.15 GiB 原缓存，必要时按 OSS 索引显式恢复。
 
 > 当前状态（2026-12-10）：**A 线 Qwen2.5-7B-Instruct 已完成并封口。B 线 Qwen3-14B 因主实验转向最新多模态/现代基准的策略调整，于 R1 扩采阶段主动暂停收尾，不启动后续训练与评测。** 已保存365局完整采集、184局Bare评测与64局train门控；280份源归档均已回收校验并纳入OSS收尾索引。五卡B actor/client均已退出；按用户最新指令，五张H20平台占卡任务保留，不释放。此前“继续B原协议”的段落仅为历史执行记录。
 
-## 当前：A线封口、B线主动收尾；等待新基准拍板（2026-12-10）
+## 历史：A线封口、B线主动收尾（2026-12-10）
 
-A线使用无QK-Norm的Qwen2.5-7B-Instruct，已完成R1四组40步匹配训练、M²40步训练、逐比特回滚与六组共1,104局评测及预设配对统计，正式封口。B线Qwen3-14B在R1扩采阶段因研究策略转向主动收尾：365局完整采集、184局Bare评测和64局门控已归档，未启动后续训练。五卡采集进程均退出，五张H20继续保留。单卡轻量VLM缓存探针通过，现代基准依赖矩阵已形成，等待用户拍板。旧Qwen3-8B、WebShop与Retail独立测试边界保持封存。
+A线使用无QK-Norm的Qwen2.5-7B-Instruct，已完成R1四组40步匹配训练、M²40步训练、逐比特回滚与六组共1,104局评测及预设配对统计，正式封口。B线Qwen3-14B在R1扩采阶段因研究策略转向主动收尾：365局完整采集、184局Bare评测和64局门控已归档，未启动后续训练。五卡采集进程均退出，五张H20继续保留。旧Qwen3-8B、WebShop与Retail独立测试边界保持封存。
 
 A独立固定结果（seen / unseen，均/92）：Bare **11 /14**，Unanchored KV **10 /16**，M¹ **15 /21**，M² **22 /28**，Unanchored LoRA **0 /0**，Dormant LoRA **18 /44**。LoRA锚定收益两分区Holm7校正显著；KV首轮锚定及M²相对M¹均未显著。M²相对Bare在seen显著（Holm7 p=0.0443），unseen未达校正显著（p=0.0645）；unseen显著低于Dormant LoRA（p=0.0186）。逐比特可逆性通过，不等同于KV性能规律全面成立。B已因策略调整主动收尾，未完成原定双模型矩阵；不将主动中止解释为失败结果。
 

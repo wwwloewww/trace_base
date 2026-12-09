@@ -24,7 +24,7 @@ def build_policy(model_dir):
                 return_dict=True,return_tensors='pt',**kwargs).to('cuda')
     return Policy()
 
-def preflight(policy):
+def preflight(policy, *, domain='alfworld', query_text=None):
     import torch
     from dormant_kv.residual_kv import ResidualKVPrefix,neutral_prompt_ids
     from dormant_kv.generation import generate_with_cache,prepare_generation_inputs
@@ -32,8 +32,8 @@ def preflight(policy):
     model=policy.model;native_layers=model.model.layers;config=model.config;torch.manual_seed(17)
     assert 'H20' in torch.cuda.get_device_name(0) and torch.__version__=='2.6.0+cu124'
     assert __import__('transformers').__version__=='5.2.0'
-    neutral=neutral_prompt_ids(policy.tokenizer,slots=32,domain='alfworld',model_type=config.model_type)
-    neutral_ids=torch.tensor([neutral],device='cuda');query=policy.encode('Complete the household task. Choose an available command inside action tags.',False)
+    neutral=neutral_prompt_ids(policy.tokenizer,slots=32,domain=domain,model_type=config.model_type)
+    neutral_ids=torch.tensor([neutral],device='cuda');query=policy.encode(query_text or 'Complete the household task. Choose an available command inside action tags.',False)
     with torch.inference_mode():native_cache=model.model(input_ids=neutral_ids,use_cache=True).past_key_values
     adapter=ResidualKVPrefix(model,neutral_ids);policy.prefix=adapter
     assert all(p.dtype==torch.float32 and not p.count_nonzero() for p in adapter.adapter_state().values())
@@ -62,7 +62,7 @@ def preflight(policy):
     del lora,adapter;model.requires_grad_(False).eval();torch.cuda.empty_cache()
     head_dim=getattr(config,'head_dim',config.hidden_size//config.num_attention_heads)
     qk_norm=hasattr(native_layers[0].self_attn,'q_norm') or hasattr(native_layers[0].self_attn,'k_norm')
-    return {'passed':True,'neutral_tokens':neutral,'slots':32,'kv_parameters':2*config.num_hidden_layers*config.num_key_value_heads*32*head_dim,
+    return {'passed':True,'domain':domain,'neutral_tokens':neutral,'slots':32,'kv_parameters':2*config.num_hidden_layers*config.num_key_value_heads*32*head_dim,
         'model_type':config.model_type,'layers':config.num_hidden_layers,'kv_heads':config.num_key_value_heads,'qk_norm':qk_norm,
         'max_native_segmented_logit_error':error,'KV_six_tokens':kv_tokens,'LoRA_six_tokens':lora_tokens,
         'KV_and_LoRA_full_prefix_token_alignment':True,'eos_token_ids':model.generation_config.eos_token_id,
