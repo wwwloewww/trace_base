@@ -5,7 +5,10 @@
   "BFCL_dev_Bare": {
     "tasks": 150,
     "shards": 2,
-    "status": "running"
+    "status": "complete",
+    "successes": 8,
+    "success_rate": 0.05333333333333334,
+    "evidence": "evidence/bfcl_v4_mt/dev-bare.json"
   },
   "BFCL_train_r1": {
     "tasks": 400,
@@ -23,5 +26,14 @@
   "training_started": false,
   "paid_API_requests": 0,
   "test_payloads_read": 0,
-  "fifth_pod_recovery": "existing OSS model restored to Jindo; per-file SHA verified; no HF download; frozen gate unchanged"
+  "fifth_pod_recovery": "existing OSS model restored to Jindo; per-file SHA verified; no HF download; frozen gate unchanged",
+  "R1_root_prefill": {
+    "status": "prepared",
+    "slots": [
+      1,
+      4
+    ],
+    "candidate_manifest_positions": "200..399, reverse order, two disjoint shards",
+    "additional_reflection_calls": 0
+  }
 }

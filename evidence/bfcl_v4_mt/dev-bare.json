@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "group": "Bare",
+  "role": "dev",
+  "tasks": 150,
+  "successes": 8,
+  "success_rate": 0.05333333333333334,
+  "categories": {
+    "Base": {
+      "tasks": 30,
+      "successes": 4
+    },
+    "Composite": {
+      "tasks": 30,
+      "successes": 0
+    },
+    "Long-Context": {
+      "tasks": 30,
+      "successes": 2
+    },
+    "Missing Functions": {
+      "tasks": 30,
+      "successes": 0
+    },
+    "Missing Parameters": {
+      "tasks": 30,
+      "successes": 2
+    }
+  },
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+  "tool_call_attempts": 836,
+  "legal_tool_calls": 819,
+  "forced_quit_tasks": 0,
+  "hardware": "NVIDIA H20",
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "source_archive_sha256": [
+    "72afd900a3a9cffb8127a28fca3e7fee09b3b5061bb57ef1d497b2e658de0f8b",
+    "6ccfc6d7361d5a0de752c5db54b7f06a9a0fd196b3c03212cba61a7f9043a0b8"
+  ],
+  "trajectory_chunks_full_OSS_readback_verified": true
+}

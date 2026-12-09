@@ -15,7 +15,7 @@
       },
       "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
       "frozen_manifest": "manifests/bfcl_v4_mt_split.json",
-      "baseline_results_available": false,
+      "baseline_results_available": true,
       "test_payload_accessed_for_research": false,
       "smoke_8b": {
         "tasks": 25,
@@ -29,7 +29,12 @@
       "stage": "Step 1: dev Bare and R1 pass0 running",
       "selected_model": "Qwen3-8B no-think",
       "grading_flips": 0,
-      "actual_model_determinism_tasks": 40
+      "actual_model_determinism_tasks": 40,
+      "dev_Bare": {
+        "tasks": 150,
+        "successes": 8,
+        "success_rate": 0.05333333333333334
+      }
     },
     "deepplanning": {
       "counts": {

@@ -63,6 +63,20 @@ def main():
         if any(r['task_id'] not in allowed for r in rows):raise ValueError('Training row is outside its frozen role')
     sequence=list(logical_batches(group,len(pools['wake_r1']),len(pools.get('wake_r2',[]))))
     updates=len(sequence);out=project_path(spec['output']);out.mkdir(parents=True,exist_ok=True)
+    if (out/'completed.json').exists():
+        # A transfer interruption must not repeat a scientifically completed
+        # training run. Re-archive the exact frozen final state instead.
+        summary=json.loads((out/'completed.json').read_text());config=json.loads((out/'training.json').read_text())
+        if (summary['group']!=group or summary['updates']!=updates
+                or digest(out/'final.safetensors')!=summary['checkpoint_sha256']
+                or config['pool_manifest']!=spec['pool_manifest'] or config['base_selection']!=spec['base_selection']):
+            raise ValueError('Completed training receipt does not match this frozen run')
+        receipt=archive_chunk(out,[p for p in out.iterdir() if p.name!='training.tar.gz'],out/'training.tar.gz',
+                              json.loads(os.environ['MODERN_TRAIN_ARCHIVE']))
+        write(Path(os.environ['TRACE_JOB_OUTPUT'])/'training-complete.json',{**summary,'archive':receipt,
+            'pool_manifest_sha256':spec['pool_manifest']['sha256'],'physical_world_size':1,
+            'logical_batch':len(sequence[0]),'recovered_archive_without_retraining':True})
+        return
     if any(out.iterdir()):raise FileExistsError('Refusing to overwrite an existing training attempt')
     torch.set_num_threads(2);torch.manual_seed(17)
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])

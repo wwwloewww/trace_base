@@ -53,6 +53,11 @@ def baseline():
 
 def advance():
     state={'baseline':baseline(),'paid_API_requests':0,'test_tasks_read':0,'time':time.time()}
+    prefill=[]
+    for slot in (1,4):
+        pointer=LOCAL/f'bfcl-r1-root-prefill-s{slot}-job.json'
+        if pointer.exists():prefill.append(received(pointer))
+    state['root_prefill_complete']=all(prefill) if prefill else None
     for number in range(3):
         count=3 if number==0 else 5
         pointers=[LOCAL/(f'bfcl-r1-shard{s}-job.json' if number==0 else f'bfcl-r1-pass{number}-shard{s}-job.json') for s in range(count)]
@@ -67,6 +72,7 @@ def advance():
             # No replacement of an occupied slot. Baseline may finish after a
             # collection shard, so wait for its ordinary completion receipt.
             if state['baseline']['status']!='complete':return state
+            if prefill and not all(prefill):return state
             proof=dispatch(1,f'cross-modern-bfcl-r1-pass{number}-pool-audit-v1','modern_finalize_bfcl_pool.py',
                 ['--prerequisites',REMOTE+'/data/bfcl_v4_mt/base-selection.json','--through-pass',str(number)],
                 extra_env={'MODERN_POOL_ARCHIVE':json.dumps(capability(
