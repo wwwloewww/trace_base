@@ -1,12 +1,13 @@
 {
-  "gitlab_code_commit": "7004e31ddf6be52b3e0ff4b2ebe8b198bc13d70e",
+  "gitlab_code_commit": "06b1f8812340b5f742ca1e93a6ebd2cbd54256b1",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
-  "status": "A_SEALED_B_VOLUNTARILY_CLOSED_AWAITING_BENCHMARK_DECISION",
+  "status": "A_SEALED_B_CLOSED_STORAGE_CLEANED_NEW_TRACKS_STEP0_AUTHORIZED",
   "files": [
     "README.md",
     "docs/HANDOFF.md",
     "docs/cross_model_reproduction.md",
+    "docs/storage_policy.md",
     "evidence/alfworld/cross_model/A-analysis-archive.json",
     "evidence/alfworld/cross_model/A-fixed-evaluation-completion.json",
     "evidence/alfworld/cross_model/A-m2-training-progress.json",
@@ -35,8 +36,10 @@
     "evidence/probe_multimodal/models/UI-TARS-1.5-7B-config.json",
     "evidence/probe_multimodal/probe-archive.json",
     "evidence/probe_multimodal/probe-summary.json",
+    "evidence/storage/oss-storage-summary-2026-12-10.json",
     "reports/alfworld_cross_model_llama31_qwen14b_results.md",
     "reports/h20_multimodal_benchmark_probe.md",
+    "reports/oss_storage_check_2026-12-10.md",
     "scripts/archive_cross_model.py",
     "scripts/archive_cross_model_b_closure.py",
     "scripts/build_cross_model_pools.py",
@@ -89,9 +92,11 @@
   ],
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
-    "README.md": "3d90487b6b495d60b093052105136356e79374cd7022077144a08d0c59e78198",
-    "docs/HANDOFF.md": "98e8e128ab44940cc2a844a2f83d4f9fc0dea3aa14bc1177aca565ee7d2a4afb",
+    "README.md": "480c9939212489711505a898cd92c80b9ecc874384d1d8fd59d5eef43e519c43",
+    "docs/HANDOFF.md": "21dc28a64c05f539d3cefc8647a8b74af804ec2a305123a544d76858f631c095",
     "docs/cross_model_reproduction.md": "76806bda8c153ec5a65276d886f14a9c4dc2f48c2d10514fb5d9a4bb30fc4307",
+    "docs/storage_policy.md": "541ef41d7d9c8c63a16455ef99bb1ab7cd5dc1f7b5736dd639ceb9d666d3027c",
+    "reports/oss_storage_check_2026-12-10.md": "32cddaf8c4da451b9e442c48e554bdf5ce45359a1877cc8ca7414cf9ad5d6434",
     "reports/alfworld_cross_model_llama31_qwen14b_results.md": "2dc92faa6840abf589bae5eb4081252e8dd2331d96fdd3f9f1b5eb6802d7bedc",
     "reports/h20_multimodal_benchmark_probe.md": "f663319c36d109f93410a677f4a25f91ed8faf33b1cda19076463dd99d6c7de9",
     "scripts/h20_multimodal_probe.py": "75aa39065082d2f833edf4b9d50bbdc6748dcba3365363e78c9a49c9ccb83bd4",
@@ -102,7 +107,7 @@
     "scripts/build_cross_model_pools.py": "844604f201085082734d3eff3e370943df95e9f70ead3c55505d0335f8286602",
     "scripts/cross_model_bootstrap.py": "3d7b6d694858dbe09b443578822db860da8c2d7613f47790319a2acee36a0431",
     "scripts/cross_model_client.py": "7481865ef38fd2828a1f693dfd929b39ac43b0728c803996fcb33f75964dfac8",
-    "scripts/cross_model_control.py": "5db075a90a57ff92916770aac9d6ecb9dcf23f15f745d8e3f12864a291e8813c",
+    "scripts/cross_model_control.py": "4e69e6e8fe31fdc4a6095640268519dbf4ed1a2e471511533568b6f77b2cfc4e",
     "scripts/cross_model_disk_probe.py": "b49cce1a67fec4cda795367c06a29280381e4d141a8997751112b491ceeda1c1",
     "scripts/cross_model_eval.py": "618c0ea0b3359a910ef50db6ef318aaf0cd5808f42f28bfe24ff7dde524baab9",
     "scripts/cross_model_extension.py": "01dab1b5755584643bbb71e1dc5c6c875f5c93cd15bb59e0b61afd0e7d2bbf0b",
@@ -124,7 +129,7 @@
     "scripts/cross_model_train.py": "fb134b01d6e195125aceaf994332aa3ab131465c765f2334a76fe4d9fbdc0502",
     "scripts/cross_model_yield_after_game.py": "4ec25014f96d99f860be37c3e50787df8f5df53e561dcc0821d94bff3be63da0",
     "scripts/dispatch_cross_preflight.py": "c1b34163dfadd918e5018239173fb52c5115037b653a64c87dd28456e8517016",
-    "scripts/export_cross_model_public.py": "f5d05d40c93370731ff86cb999432008d19fbdb68ff98607880aa9d1bc26bcc6",
+    "scripts/export_cross_model_public.py": "15fe56ec1b226c7b70f23bb806a2cc53bdff416525baa7caad1fd6b645ddf00c",
     "scripts/prepare_cross_model.py": "4146cd121fab3e36de67f9922ac24237b43eee35c6078b909d4af86ef2462707",
     "scripts/prepare_cross_model_control_renewal.py": "18e741ca50189add4f2673400de2b5549b3266a19d1fab0314e35c76df4ba37e",
     "scripts/run_cross_model_dynamic_collection.py": "1467a3be370edc163f6f1f19382e524e5d0a4663771c2c2b3b8b1a0579c25dbf",
@@ -170,6 +175,7 @@
     "evidence/probe_multimodal/models/UI-TARS-1.5-7B-config.json": "7f06b04f260b9c6dfb65c95bb866b8889ac7692e3c8d59f1c8641bec8c2a71a3",
     "evidence/probe_multimodal/probe-archive.json": "7bf5cf3c3775bfab7fee443501917f8c1da6ad89203f965a473c45e6ff86c18e",
     "evidence/probe_multimodal/probe-summary.json": "31ded3e02542a0c57dc7ac69c00ade1c4bd57e8a3ae014d76e438ed40545f187",
-    "evidence/alfworld/cross_model/execution-progress.json": "cac534e5e3cd5aa3442fba098d37073a9b37bc31e26bfeac1263c0b318a80280"
+    "evidence/storage/oss-storage-summary-2026-12-10.json": "1a6dbb9b35d82c0f858acdce1e8081f4c5dac19729031d2bf504c0c094faaca3",
+    "evidence/alfworld/cross_model/execution-progress.json": "6858eebab4d6f112fe2f59a3aec4d4b6a68b14666314fc721859affa571deb08"
   }
 }

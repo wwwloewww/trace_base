@@ -81,8 +81,11 @@ def collect(file):
 
 def _collect_locked(file):
     plan=json.loads(file.read_text());folder=file.parent
-    if (folder/'retrieval.json').exists():return json.loads((folder/'retrieval.json').read_text())
-    result=oss_json(plan['result_object'])
+    evicted=folder/'local-cache-evicted.json'
+    if (folder/'retrieval.json').exists() and not evicted.exists():return json.loads((folder/'retrieval.json').read_text())
+    # A durable OSS receipt remains valid after deliberate cache eviction.
+    # Explicitly collecting that job again restores and verifies its cache.
+    result=json.loads((folder/'retrieval.json').read_text()) if evicted.exists() else oss_json(plan['result_object'])
     if result is None:return None
     write(folder/'result.json',result);archive=folder/'output.tar.gz'
     if not archive.exists():
@@ -92,4 +95,6 @@ def _collect_locked(file):
         assert sha(pending)==result['archive_sha256'] and pending.stat().st_size==result['archive_size'];pending.replace(archive)
     assert sha(archive)==result['archive_sha256'] and archive.stat().st_size==result['archive_size']
     with tarfile.open(archive) as tar:tar.extractall(folder/'retrieved',filter='data')
-    result['full_oss_readback_verified']=True;write(folder/'retrieval.json',result);return result
+    result['full_oss_readback_verified']=True;write(folder/'retrieval.json',result)
+    if evicted.exists():evicted.unlink()
+    return result

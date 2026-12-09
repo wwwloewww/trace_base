@@ -25,7 +25,7 @@ def anonymize(value):
 
 def names():
     code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
-    return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py']+code
+    return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','docs/storage_policy.md','reports/oss_storage_check_2026-12-10.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py']+code
 
 def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
 
@@ -51,12 +51,14 @@ def main():
     for source in sorted((ROOT/'evidence/probe_multimodal').rglob('*.json')):
         name=str(source.relative_to(ROOT));value=redact_values(anonymize(strip_storage(json.loads(source.read_text()))))
         write(dst/name,value);copied.append(name)
+    for source in sorted((ROOT/'evidence/storage').glob('*.json')):
+        name=str(source.relative_to(ROOT));write(dst/name,redact_values(anonymize(strip_storage(json.loads(source.read_text())))));copied.append(name)
     run=ROOT/'runs/alfworld/cross_model';progress={}
     for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json','A-r1-extension-status.json','A-r2-extension-status.json','B-dynamic-collection.json','B-user-closure-progress.json'):
         if (run/name).exists():progress[name]=json.loads((run/name).read_text())
     progress['publication_status']='IN_PROGRESS' if not (EV/'results.json').exists() else 'fixed_results_available'
     if (EV/'B-user-closure.json').exists():
-        progress['publication_status']='A_SEALED_B_VOLUNTARILY_CLOSED_AWAITING_BENCHMARK_DECISION'
+        progress['publication_status']='A_SEALED_B_CLOSED_STORAGE_CLEANED_NEW_TRACKS_STEP0_AUTHORIZED'
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

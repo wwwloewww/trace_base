@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-10",
+  "status": "OSS_persistence_verified_local_experiment_caches_removed",
+  "base_models": [
+    "Qwen/Qwen3-32B",
+    "Qwen/Qwen3-8B",
+    "base_model_A",
+    "base_model_B"
+  ],
+  "base_model_OSS_objects": 64,
+  "base_model_bytes": 126733095669,
+  "current_artifact_roles": {
+    "checkpoint": 5,
+    "rollback_payload": 2,
+    "training_pool": 4,
+    "worker_output_archive": 1983
+  },
+  "backfilled_weight_files": 53,
+  "unique_backfilled_weight_objects": 21,
+  "standalone_scientific_files_archived": 50468,
+  "standalone_raw_bytes": 4065662213,
+  "SQLite_snapshots_archived": 660,
+  "SQLite_originals_remaining": 0,
+  "credential_redacted_SQLite_stages": 13,
+  "experiment_weight_files_remaining_in_runs": 0,
+  "original_cache_bytes_removed_excluding_new_temporary_archives": 61359351788,
+  "terminated_authorized_local_PIDs": [
+    39842,
+    39848,
+    39850,
+    61860,
+    62423,
+    62429,
+    62435
+  ],
+  "H20_allocations_released": 0,
+  "upstream_small_test_fixture_preserved": true,
+  "source_code_configuration_reports_and_recovery_indices_preserved": true,
+  "verification_modes": [
+    "New uploads: complete remote readback SHA256 and size.",
+    "Existing model/current artifacts: live HEAD size plus recorded pinned SHA/source verification.",
+    "Historical cache archives: live server ETag equals complete local archive MD5; extracted members checked by SHA256."
+  ],
+  "operational_or_credential_packages_preserved_not_uploaded": 708,
+  "raw_weights_or_data_in_git": false,
+  "sealed_retail_manifest_accessed": false,
+  "OSS_recovery_summary_sha256": "b6ae8f5f6474b3fbc57d5de7166652dafa3b12328992dbebd8175c542be89cd7",
+  "full_readback_verified_for_recovery_summary": true
+}

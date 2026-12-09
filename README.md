@@ -1,5 +1,7 @@
 # TRACE Base
 
+> 当前目标（2026-12-10）：按新授权推进BFCL-V4离线多轮与DeepPlanning双线，当前进入Step 0，尚无新基准实验结果。四套模型权重持久保存在OSS；已校验的本机缓存已清理，恢复依赖OSS索引。五张H20持续保留。
+
 > 当前状态（2026-12-10）：**A 线 Qwen2.5-7B-Instruct 已完成并封口。B 线 Qwen3-14B 因主实验转向最新多模态/现代基准的策略调整，于 R1 扩采阶段主动暂停收尾，不启动后续训练与评测。** 已保存365局完整采集、184局Bare评测与64局train门控；280份源归档均已回收校验并纳入OSS收尾索引。五卡B actor/client均已退出；按用户最新指令，五张H20平台占卡任务保留，不释放。此前“继续B原协议”的段落仅为历史执行记录。
 
 ## 当前：A线封口、B线主动收尾；等待新基准拍板（2026-12-10）
@@ -474,3 +476,5 @@ These cards describe the observed initial request, not the complete hidden task.
 The entry accepts an existing parent stage and bounded feedback for revisions;
 its 64K conservative input admission accommodates the 54-task card set. It has
 not yet been run against A because capability selection is still pending.
+
+[OSS持久化与本机缓存清理报告](reports/oss_storage_check_2026-12-10.md) · [存储规则](docs/storage_policy.md)。
