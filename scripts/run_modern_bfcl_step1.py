@@ -127,6 +127,7 @@ def advance():
         if audit['status'] in {'frozen','three_passes_exhausted_target_unmet'}:
             state['status']=audit['status'];return state
         if audit['status']!='additional_seed_pass_required':raise ValueError('Unrecognized frozen protocol state')
+        launched=False
         for shard in range(5):
             next_pointer=LOCAL/f'bfcl-r1-pass{number+1}-shard{shard}-job.json'
             if next_pointer.exists():continue
@@ -139,7 +140,10 @@ def advance():
                 extra_env={'MODERN_COLLECTION_CHUNKS':json.dumps(chunks)},spec={'phase':'additional authorized R1 reflection seed',
                     'previous_full_scan_complete':True,'reflection_pass':number+1,'logical_shard':shard,'shards':5})
             write(next_pointer,{'plan':str(plan)})
-        return state
+            launched=True
+        if launched:return state
+        # An already-dispatched extra pass must be collected/audited on this
+        # loop's next iteration; otherwise pass 0 masks all later passes.
     return state
 
 

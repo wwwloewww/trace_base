@@ -74,3 +74,34 @@ class Step1SchedulingTests(unittest.TestCase):
                     args=call.args[3];self.assertEqual(args[args.index('--reflection-pass')+1],'1')
                     self.assertEqual(args[args.index('--seed-pass-proof')+1],'frozen-global-proof.json')
                     self.assertEqual(args[args.index('--shards')+1],'5')
+
+    def test_existing_extra_pass_is_monitored_instead_of_restarting_the_prior_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=self.pointers(directory);(root/'bfcl-r1-pass0-audit-job.json').write_text('{}')
+            for shard in range(5):(root/f'bfcl-r1-pass1-shard{shard}-job.json').write_text('{}')
+            (root/'evidence/bfcl_v4_mt').mkdir(parents=True)
+            audit={'status':'additional_seed_pass_required','next_pass_proof':'proof.json'}
+            with patch.object(pipeline,'LOCAL',root),patch.object(pipeline,'ROOT',root), \
+                 patch.object(pipeline,'baseline',return_value={'status':'complete'}), \
+                 patch.object(pipeline,'received',side_effect=[Path('done')]*4+[None]*5), \
+                 patch.object(pipeline,'payload',side_effect=[{'tasks':134},{'tasks':133},{'tasks':133},audit]), \
+                 patch.object(pipeline,'dispatch') as submit:
+                state=pipeline.advance()
+                self.assertEqual(state['collection'],{'reflection_pass':1,'complete_shards':0,'shards':5,'completed_tasks_in_finished_shards':0})
+                submit.assert_not_called()
+
+    def test_completed_extra_pass_gets_its_own_admission_audit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=self.pointers(directory);(root/'bfcl-r1-pass0-audit-job.json').write_text('{}')
+            for shard in range(5):(root/f'bfcl-r1-pass1-shard{shard}-job.json').write_text('{}')
+            (root/'evidence/bfcl_v4_mt').mkdir(parents=True)
+            audit={'status':'additional_seed_pass_required','next_pass_proof':'proof.json'}
+            with patch.object(pipeline,'LOCAL',root),patch.object(pipeline,'ROOT',root), \
+                 patch.object(pipeline,'baseline',return_value={'status':'complete'}), \
+                 patch.object(pipeline,'received',return_value=Path('done')), \
+                 patch.object(pipeline,'payload',side_effect=[{'tasks':134},{'tasks':133},{'tasks':133},audit]+[{'tasks':66}]*5), \
+                 patch.object(pipeline,'capability',return_value={}),patch.object(pipeline,'dispatch',return_value=Path('audit1')) as submit:
+                state=pipeline.advance();self.assertTrue(state['pool_audit_pending'])
+                self.assertEqual(submit.call_count,1)
+                args=submit.call_args.args[3];self.assertEqual(args[args.index('--through-pass')+1],'1')
+                self.assertTrue((root/'bfcl-r1-pass1-audit-job.json').exists())

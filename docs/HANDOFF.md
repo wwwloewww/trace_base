@@ -24,7 +24,7 @@
 - DeepPlanning 官方源与五份数据库已归档，依赖与工具注册已通过（Travel EN/ZH各9、Shopping15）；本地规划循环已实现并通过合成任务检查，真实提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
 - DeepPlanning scene提案脚本为`modern_propose_deepplanning_split.py`；私有提案在`runs/modern_benchmarks/deepplanning-scene-split-proposal.json`，指纹816328b4…，只读当前身份清单，原冻结清单e5a1784f…未动，须等待已有确认请求。slot01/04软件准备已实际通过，回执分别在`deepplanning-ready-s1/s4-job.json`；其worker RAM目录不能互换。
 - DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
-- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。50项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
+- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。52项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
 - 最终汇总入口`modern_summarize_results.py`仅接收完整固定矩阵的已校验轻量回执，核对任务配对、载体指纹和同型H20后计算精确McNemar、20,000次任务Bootstrap和Holm36；DeepPlanning另计算配对分数置换。预设M²跳过不缩减36对统计族。它不读取测试正文，也不选择检查点。
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
 - 已完成400条R1裸根：47/400（11.75%），Base/Composite/Long-Context/Missing Functions/Missing Parameters分别23/0/21/1/2（每类80）；合法解析2180/2209。最长输入77738，117次请求超过名义40960位置。新实验KV评分仅开启与Bare相同的完整位置处理，不改模型/RoPE、不截断；历史默认检查保留。
@@ -372,3 +372,5 @@ A正式封口；B因主实验转向现代多模态/Agent基准，于第一轮扩
 - pass0三分片400条及81块OSS归档已结束。第一次池汇总读到399条状态索引；只读诊断确认缺失项已有唯一completed.json（a2b5d201…），属于索引缺失。池汇总入口现在仅允许从身份严格匹配的现存completed记录恢复缺失索引，不新增模型采样、不合成结果，保留来源SHA。另已分离failed_episode与parent_manifest变量，防止后续反思覆盖R2检查点身份。
 
 - pass0恢复汇总完成，证据`r1-pass0.json`：20翻盘任务、21W/124D候选，未达160W，剩余333个失败任务。第一追加种子pass1已发布5个分片（`bfcl-r1-pass1-shard0..4-job.json`），不得提前把候选计作冻结池。采集协调器原实例因索引不一致自行退出后，新实例PID记录仍以`bfcl-step1-coordinator-process.json`为准；稳定GPU600秒检查，短池汇总30秒交接。
+
+- 协调器已修复跨种子轮次推进：若pass1指针已存在，必须继续检查pass1完成和准入，不能每次从pass0提前return。新增运行中及完成后两项检查通过；仅重载本目标本地协调器，不影响五槽远端采集和占卡。

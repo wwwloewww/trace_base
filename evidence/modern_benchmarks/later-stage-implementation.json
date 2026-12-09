@@ -41,7 +41,7 @@
     "R1_dynamic_scheduling": "six fixed matched runs and one playbook use idle retained workers only after verified full-scan pool admission; fixed logical batches; no automatic repeat of failed scientific training"
   },
   "validation": {
-    "CPU_tests_passed": 50,
+    "CPU_tests_passed": 52,
     "GPU_training_or_final_eval_validated": false
   }
 }
