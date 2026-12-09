@@ -34,6 +34,12 @@
         "tasks": 150,
         "successes": 8,
         "success_rate": 0.05333333333333334
+      },
+      "train_r1_roots": {
+        "tasks": 400,
+        "successes": 47,
+        "success_rate": 0.1175,
+        "strict_flip_collection_complete": false
       }
     },
     "deepplanning": {
@@ -51,7 +57,13 @@
       "shared_travel_scene_ids": 120,
       "train_test_crossing_scene_ids": 38,
       "dependencies_ready": true,
-      "pure_software_tool_registration_passed": true
+      "pure_software_tool_registration_passed": true,
+      "ready_workers": [
+        1,
+        4
+      ],
+      "scene_proposal_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+      "current_frozen_split_changed": false
     }
   },
   "carrier_preflight": {

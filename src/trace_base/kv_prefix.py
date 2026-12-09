@@ -63,6 +63,10 @@ class KVPrefix(nn.Module):
             raise ValueError('backbone already owns a KV prefix wrapper')
         backbone.model.layers = nn.ModuleList([CheckpointDecoder(layer) for layer in backbone.model.layers])
         self.slots = slots
+        # Historical callers retain the nominal-context guard. A protocol
+        # already evaluating full longer prompts can opt into the unchanged HF
+        # position computation; this does not modify RoPE or the model config.
+        self.allow_context_extrapolation = False
 
     def train(self, mode=True):
         super().train(mode)
@@ -105,7 +109,7 @@ class KVPrefix(nn.Module):
         if input_ids.shape != attention_mask.shape:
             raise ValueError('input and mask shape mismatch')
         slots = self.slots+sum(m.slots for m in additional)
-        if input_ids.shape[1]+slots > self.backbone.config.max_position_embeddings:
+        if input_ids.shape[1]+slots > self.backbone.config.max_position_embeddings and not getattr(self,'allow_context_extrapolation',False):
             raise ValueError('prefix plus sequence exceeds native context')
         mask = torch.cat((attention_mask.new_ones((len(input_ids),slots)),attention_mask),dim=-1)
         positions = (attention_mask.long().cumsum(-1)-1).clamp_min(0)+slots

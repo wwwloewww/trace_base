@@ -95,6 +95,7 @@ def main():
             neutral=neutral_prompt_ids(policy.tokenizer,32,domain=benchmark,model_type=policy.model.config.model_type)
             adapter=ResidualKVPrefix(policy.model,torch.tensor([neutral],device='cuda'))
         if adapter.slots!=32:raise ValueError('Only the fixed 32-slot carrier is allowed')
+        adapter.allow_context_extrapolation=True
         policy.prefix=adapter;student=PrefixLogits(adapter)
     else:
         adapter=FrozenLoRA(policy.model,rank=16,alpha=32,seed=17);student=policy.model
@@ -112,6 +113,9 @@ def main():
         'trainable_parameters':sum(p.numel() for p in parameters),'gradient_checkpointing':True,
         'hardware':torch.cuda.get_device_name(0),'torch':torch.__version__,'transformers':__import__('transformers').__version__,
         'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0}
+    config.update(preserve_full_prompts=True,rope_configuration_changed=False,
+                  nominal_model_context=policy.model.config.max_position_embeddings,
+                  context_policy='same native HF positions as Bare, including prompts beyond nominal configuration; no truncation')
     write(out/'training.json',config)
     def tensor(values):return torch.tensor(values,device='cuda',dtype=torch.long)
     for step,draws in enumerate(sequence,1):

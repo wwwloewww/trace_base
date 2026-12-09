@@ -20,11 +20,15 @@
 - `src/dormant_kv/benchmark_policy.py` 支持同一常驻本地模型生成与反思；`bfcl_env.run_episode(prefix_steps=..., reflection=...)` 验证回滚前缀复现同一可见状态，经验只注入触发步。`benchmark_pools.py` 只接受严格 train 翻盘支路，EOS 完整动作、wake/dorm 去重隔离与动作类均衡均在构造时约束。Step 1已在两卡dev Bare+三卡R1采集并行运行。
 - R1 采集入口 `scripts/modern_collect_bfcl.py` 会拒绝缺少 `history-clean-v1`、40 条实际重跑及零判分翻转证明的门控；`--limit 1` 用于真实训练任务的工程试运行，正式运行保持同一分片和种子复用已完成案例。最多三组反思种子、深度≤2，每五局原始数据单独回传 OSS。单题工程试运行已完成，正式三分片已启动。首次完整扫描仅用一组反思种子；全局扫描结束且池不足才放行下一组种子。
 - dev Bare分片入口为 `scripts/modern_eval_bfcl_bare.py`，同样先检查Step 0门控，只能读取dev，不提供test选项。两卡各75条；剩余执行槽可用于R1试运行及其后采集。所有原始数据直接回传OSS，控制回执只包含计数与哈希。
+- 闲置执行槽的软件准备入口为`modern_restore_planning_dependencies.py`：只从已验证OSS/Jindo依赖快照恢复到每worker独立的tmpfs目录，不读取场景/数据库、不加载模型，保持Torch/Transformers不变。不能将slot02原有RAM依赖路径当作其他pod已安装；以每worker的`deepplanning-ready.json`回执为准。
 - DeepPlanning 官方源与五份数据库已归档，依赖与工具注册已通过（Travel EN/ZH各9、Shopping15）；本地规划循环已实现并通过合成任务检查，真实提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
+- DeepPlanning scene提案脚本为`modern_propose_deepplanning_split.py`；私有提案在`runs/modern_benchmarks/deepplanning-scene-split-proposal.json`，指纹816328b4…，只读当前身份清单，原冻结清单e5a1784f…未动，须等待已有确认请求。slot01/04软件准备已实际通过，回执分别在`deepplanning-ready-s1/s4-job.json`；其worker RAM目录不能互换。
 - DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
-- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。38项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
+- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。43项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
 - 最终汇总入口`modern_summarize_results.py`仅接收完整固定矩阵的已校验轻量回执，核对任务配对、载体指纹和同型H20后计算精确McNemar、20,000次任务Bootstrap和Holm36；DeepPlanning另计算配对分数置换。预设M²跳过不缩减36对统计族。它不读取测试正文，也不选择检查点。
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
+- 已完成400条R1裸根：47/400（11.75%），Base/Composite/Long-Context/Missing Functions/Missing Parameters分别23/0/21/1/2（每类80）；合法解析2180/2209。最长输入77738，117次请求超过名义40960位置。新实验KV评分仅开启与Bare相同的完整位置处理，不改模型/RoPE、不截断；历史默认检查保留。
+- 全量R1裸根轨迹汇总入口`modern_bfcl_root_summary.py`只读取400条已缓存根结果，按类别汇总成功率、语法合法率及上下文统计；不新增模型调用、不改选基座或调参。
 - Step 1的150条dev Bare已完成8/150，五类4/0/2/0/2，工具解析率819/836；轨迹分块完整OSS回读，证据`dev-bare.json`。slot03/02/05依次负责R1逻辑分片0/1/2；slot01/04可从R1清单末端预采裸根缓存（不额外反思），入口`modern_prefill_bfcl_roots.py`。slot05缓存缺失在模型执行前失败，已从现有OSS恢复到Jindo并逐文件SHA校验，分片2使用v2新尝试续跑；不要重复下载HF模型。
 - 数据池汇总/冻结入口为`scripts/modern_finalize_bfcl_pool.py`；不完整的全局扫描不能批准追加种子。训练准备为`scripts/modern_train_benchmark.py`和`benchmark_training.py`，尚未运行；六组匹配wake、固定逻辑batch、完整EOS CE与全词表Forward KL，不继承旧40步M²下限。
 - 归档故障恢复：slot01预采85条后的首次SHA校验失败，原根轨迹仍在Jindo；3次事后比对一致。修复版已从85条缓存续跑并越过第一个新回传分块；slot04首批100条已完整归档，继续用`--min-index 0`预采其余R1根轨迹（指针`range_start=0`），完成项复用。`archive_chunk`现用项目tmpfs构建临时压缩包并最多3次全量回读重试。Step 1协调器仅对已识别的归档/传输/截止时限错误最多恢复2次，沿用同一模型、分区和种子，完成案例从缓存复用；其他模型错误仍报告，不作成功补采。旧失败回执保留。

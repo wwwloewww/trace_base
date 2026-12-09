@@ -28,12 +28,14 @@
   "test_payloads_read": 0,
   "fifth_pod_recovery": "existing OSS model restored to Jindo; per-file SHA verified; no HF download; frozen gate unchanged",
   "R1_root_prefill": {
-    "status": "prepared",
+    "status": "all_400_cached_roots_complete",
     "slots": [
       1,
       4
     ],
     "candidate_manifest_positions": "200..399, reverse order, two disjoint shards",
-    "additional_reflection_calls": 0
+    "additional_reflection_calls": 0,
+    "bare_successes": 47,
+    "evidence": "evidence/bfcl_v4_mt/train-r1-bare.json"
   }
 }

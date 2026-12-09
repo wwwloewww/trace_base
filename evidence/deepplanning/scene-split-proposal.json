@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "dev": 60,
+    "test": 90,
+    "train_r1": 150,
+    "train_r2": 60
+  },
+  "current_split_sha256": "e5a1784f7e5cc197c340b0511ef1fad28dd679ca26f738d173964d3c4a525a4b",
+  "current_split_unchanged": true,
+  "database_payloads_read": 0,
+  "proposed_shared_scene_cross_role_count": 0,
+  "proposed_split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+  "selection_uses_task_content_or_model_outcomes": false,
+  "shared_scene_ids": 120,
+  "shopping_assignment_unchanged": true,
+  "status": "proposal_awaiting_existing_user_confirmation",
+  "task_payloads_read": 0
+}

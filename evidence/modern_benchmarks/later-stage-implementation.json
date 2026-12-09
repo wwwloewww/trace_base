@@ -34,10 +34,11 @@
       "Holm_family_size": 36,
       "partial_matrix_analysis": false,
       "predefined_M2_skip_comparisons": "conservative untested slots remain in the frozen family"
-    }
+    },
+    "context_policy": "preserve all input tokens with unchanged native HF positions and RoPE; opt in past nominal context for KV scoring to match Bare"
   },
   "validation": {
-    "CPU_tests_passed": 42,
+    "CPU_tests_passed": 43,
     "GPU_training_or_final_eval_validated": false
   }
 }

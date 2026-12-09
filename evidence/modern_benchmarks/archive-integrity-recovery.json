@@ -1,5 +1,5 @@
 {
-  "status": "resumed_past_failed_archive",
+  "status": "recovered_prefill_completed",
   "failure": "transient archive readback SHA mismatch after 85 cached roots",
   "later_comparisons": {
     "reads": [
@@ -52,5 +52,9 @@
   "observed_completed_roots_after_resume": 93,
   "observed_old_cached_roots_reused": 85,
   "observed_new_roots": 8,
-  "worker_progressed_after_first_verified_recovery_chunk": true
+  "worker_progressed_after_first_verified_recovery_chunk": true,
+  "recovered_first_shard_tasks": 100,
+  "recovered_cached_roots": 85,
+  "recovered_new_roots": 15,
+  "recovery_control_archive_sha256": "313a7c842729f6ccc73909182996bfcf9f31818a4ec4f442ecbf04db263b307c"
 }

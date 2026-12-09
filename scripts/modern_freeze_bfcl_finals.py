@@ -42,6 +42,7 @@ def main():
                     or record['pool_manifest_sha256']!=pool_sha or record['base_selection_sha256']!=gate_sha
                     or settings['ema_alpha']!=0 or settings['skip_tokens']!=0 or settings['seed']!=17
                     or settings['teacher']!='frozen_bare' or settings['warmup_steps']!=4
+                    or settings.get('preserve_full_prompts') is not True or settings.get('rope_configuration_changed') is not False
                     or settings['min_lr_ratio']!=.1 or settings['gradient_clip']!=1.
                     or settings['learning_rate']!=(.00075 if key=='m2' else .0001 if key.endswith('lora') else .002)
                     or settings['loss']!=('completion_CE_including_EOS' if key.startswith('offline') else 'full_vocabulary_forward_KL')):

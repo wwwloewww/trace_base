@@ -37,3 +37,14 @@ Jindo的小文件安装耗时过长，现使用容器已有8 GiB可执行内存�
 程序约束分配对置换检验，任务级 Bootstrap 20,000 次及族内 Holm 校正。
 
 下一步：接通本地工具执行、结构化提交与官方纯代码裁判，然后按预设甜区门槛选基座。
+
+slot01、slot04均已从同一已验证依赖快照恢复，实际完成Travel EN/ZH各9个、
+Shopping 15个工具注册检查，未读取任务或数据库正文，未加载模型；
+见[执行槽软件准备](../evidence/deepplanning/worker-readiness.json)。
+
+仅按身份生成的共享场景隔离提案已准备：保持150/60/60/90总数、保留Shopping原分配，
+Travel同场景的EN/ZH进入同一角色，跨角色共享场景数为0。拟冻结指纹：
+`816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0`。
+[提案摘要](../evidence/deepplanning/scene-split-proposal.json)。原冻结清单仍为
+`e5a1784f7e5cc197c340b0511ef1fad28dd679ca26f738d173964d3c4a525a4b`，未改动。
+该提案未生效，仍等待此前关于重新冻结的明确确认。

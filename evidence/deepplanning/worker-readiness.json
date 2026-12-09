@@ -1,0 +1,54 @@
+{
+  "status": "software_ready_scene_split_approval_pending",
+  "workers": {
+    "1": {
+      "passed": true,
+      "dependency_archive_sha256": "449a3ca38025b5b3b2ec1dc57bf17381847f6efc3f5dfb7d730e35fdd6e0897d",
+      "dependency_available": {
+        "pandas": true,
+        "numpy": true,
+        "rank_bm25": true,
+        "json5": true,
+        "jsonschema": true,
+        "pydantic": true
+      },
+      "travel_en_tools": 9,
+      "travel_zh_tools": 9,
+      "shopping_tools": 15,
+      "travel_language_registries_separate": true,
+      "torch_transformers_unchanged": true,
+      "framework_distribution_metadata_versions": {
+        "torch": "2.6.0",
+        "transformers": "5.2.0"
+      },
+      "control_archive_sha256": "6386fd0c9c8a765da795e2f4115abca4f66ddf0191b0d0fc8884d04532f22712",
+      "full_oss_readback_verified": true
+    },
+    "4": {
+      "passed": true,
+      "dependency_archive_sha256": "449a3ca38025b5b3b2ec1dc57bf17381847f6efc3f5dfb7d730e35fdd6e0897d",
+      "dependency_available": {
+        "pandas": true,
+        "numpy": true,
+        "rank_bm25": true,
+        "json5": true,
+        "jsonschema": true,
+        "pydantic": true
+      },
+      "travel_en_tools": 9,
+      "travel_zh_tools": 9,
+      "shopping_tools": 15,
+      "travel_language_registries_separate": true,
+      "torch_transformers_unchanged": true,
+      "framework_distribution_metadata_versions": {
+        "torch": "2.6.0",
+        "transformers": "5.2.0"
+      },
+      "control_archive_sha256": "b29a1b14b5d45c513877dfe25a86dec20dfc8c7427ed942df4ae5aa6b7c6bfe0",
+      "full_oss_readback_verified": true
+    }
+  },
+  "task_payloads_read": 0,
+  "database_payloads_read": 0,
+  "models_loaded": 0
+}
