@@ -24,7 +24,7 @@
 - DeepPlanning 官方源与五份数据库已归档，依赖与工具注册已通过（Travel EN/ZH各9、Shopping15）；本地规划循环已实现并通过合成任务检查，真实提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
 - DeepPlanning scene提案脚本为`modern_propose_deepplanning_split.py`；私有提案在`runs/modern_benchmarks/deepplanning-scene-split-proposal.json`，指纹816328b4…，只读当前身份清单，原冻结清单e5a1784f…未动，须等待已有确认请求。slot01/04软件准备已实际通过，回执分别在`deepplanning-ready-s1/s4-job.json`；其worker RAM目录不能互换。
 - DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
-- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。58项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
+- 后续工程入口已补齐但尚未GPU执行：R2复用采集/池汇总脚本的`--round 2`，必须提供固定最终M¹；Playbook为`modern_build_playbook.py`，一次生成且只用冻结W1；最终组表和盲测放行为`modern_freeze_bfcl_finals.py`，九组评测为`modern_eval_bfcl_final.py`。59项相关CPU检查通过不能替代实际训练/最终评测。详见`evidence/modern_benchmarks/later-stage-implementation.json`。
 - 最终汇总入口`modern_summarize_results.py`仅接收完整固定矩阵的已校验轻量回执，核对任务配对、载体指纹和同型H20后计算精确McNemar、20,000次任务Bootstrap和Holm36；DeepPlanning另计算配对分数置换。预设M²跳过不缩减36对统计族。它不读取测试正文，也不选择检查点。
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
 - 已完成400条R1裸根：47/400（11.75%），Base/Composite/Long-Context/Missing Functions/Missing Parameters分别23/0/21/1/2（每类80）；合法解析2180/2209。最长输入77738，117次请求超过名义40960位置。新实验KV评分仅开启与Bare相同的完整位置处理，不改模型/RoPE、不截断；历史默认检查保留。
@@ -378,4 +378,6 @@ A正式封口；B因主实验转向现代多模态/Agent基准，于第一轮扩
 - DeepPlanning真实Step 0入口：`modern_planning_step0.py --data-root <获批版本目录> --split-decision <确认回执> --phase sweetspot|determinism --model-size 8B|14B`。确认回执须绑定完整split SHA并来自明确用户切分决定；缺失时在任务文件读取之前拒绝。不得自行生成确认回执或执行此入口来代替用户回答。
 - `benchmark_planning_data.py`仅从固定归档提取当前获准角色的当前场景，源SHA及提取清单冻结；不解出其他场景。官方缺省表保留缺省，不补造数据。任务文件必须与冻结角色身份及顺序完全一致。
 - 规划Step 0的工具/最终上限为256/1024，短思考总1536；短思考需8B低于8%且14B低于5%的已完成no-think证据。确定性用冻结R1清单前15条各2次，甜区每类前8条，共24条；单次任务进程最多加载一次既有模型。已完成缓存只复用，不重新生成完整实验。
-- 新入口尚无真实GPU/数据库验收。58项相关检查包括6项新增合成归档/角色用例；不能据此宣称DeepPlanning基线或门控已完成。官方工具和裁判详细日志只留远端并进OSS，工具调用历史避免原始markup与结构化call重复，未闭合思考不进入正常历史。
+- 新入口尚无真实GPU/数据库验收。59项相关检查包括6项新增合成归档/角色用例；不能据此宣称DeepPlanning基线或门控已完成。官方工具和裁判详细日志只留远端并进OSS，工具调用历史避免原始markup与结构化call重复，未闭合思考不进入正常历史。
+
+- DeepPlanning双次判分对比使用all_constraints、程序分、逐约束布尔向量及购物计数，不把官方报告中set转list的顺序当作判分翻转；完整token序列哈希另行记录，不放宽真实约束差异。

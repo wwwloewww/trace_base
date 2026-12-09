@@ -25,7 +25,7 @@
     "raw_logs_and_trajectories": "Jindo and full-readback verified OSS chunks only"
   },
   "validation": {
-    "related_CPU_tests_passed": 58,
+    "related_CPU_tests_passed": 59,
     "new_synthetic_planning_data_tests": 6,
     "real_GPU_validation": false
   }

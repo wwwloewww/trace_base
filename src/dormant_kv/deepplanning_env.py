@@ -127,6 +127,20 @@ def shopping_grade(vendor,case_dir):
             'official_case_score':result['case_score'],'official_result':result}
 
 
+def planning_grade_signature(grade):
+    """Compare actual constraint decisions, excluding unordered report details."""
+    result={'all_constraints':int(grade['all_constraints']),'score':float(grade['score'])}
+    for name in ('commonsense_checks','hard_checks'):
+        if name in grade:
+            result[name]={key:None if value[0] is None else bool(value[0]) for key,value in grade[name].items()}
+    for name in ('commonsense_score','hard_score','official_case_score'):
+        if name in grade:result[name]=float(grade[name])
+    official=grade.get('official_result',{})
+    for name in ('matched_count','expected_count','extra_products_count','coupon_score','is_completed'):
+        if name in official:result[name]=official[name]
+    return result
+
+
 class PlanningSession:
     """One role-authorized scenario, isolated mutable cart, unchanged official tools.
 

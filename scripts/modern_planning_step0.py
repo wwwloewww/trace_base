@@ -44,7 +44,7 @@ def main():
     if not dependency.is_dir():raise FileNotFoundError('Restore the verified worker-specific planning dependencies first')
     sys.path.insert(0,str(dependency));os.environ['TZ']='UTC';__import__('time').tzset()
     from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
-    from dormant_kv.deepplanning_env import PlanningSession,run_planning_episode
+    from dormant_kv.deepplanning_env import PlanningSession,run_planning_episode,planning_grade_signature
     from modern_collect_bfcl import archive_chunk,write
     import torch
     torch.set_num_threads(2)
@@ -89,7 +89,7 @@ def main():
             grade=result['grade']
             if type(grade['all_constraints']) is not int or grade['all_constraints'] not in (0,1) or not 0<=grade['score']<=1:
                 raise ValueError('Programmatic validator returned an invalid strict outcome/score')
-            paired.setdefault(row['id'],[]).append({'grade':grade,
+            paired.setdefault(row['id'],[]).append({'grade':planning_grade_signature(grade),
                 'token_sequences_sha256':hashlib.sha256(json.dumps([s['token_ids'] for s in result['steps']],separators=(',',':')).encode()).hexdigest()})
             summary={'task_id':row['id'],'category':row['category'],'repeat':repeat,'success':result['success'],
                 'all_constraints':grade['all_constraints'],'score':grade['score'],

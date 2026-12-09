@@ -7,6 +7,16 @@ from dormant_kv.benchmark_data import SealedTaskStore,freeze_manifest,stratified
 
 
 class DeepPlanningIsolationTests(unittest.TestCase):
+    def test_grade_determinism_compares_constraint_decisions_not_report_order(self):
+        from dormant_kv.deepplanning_env import planning_grade_signature
+        first={'all_constraints':0,'score':.5,'official_result':{'matched_count':2,'expected_count':4,
+            'matched_products':['a','b'],'ground_truth_products':[{'id':'a'},{'id':'b'}]}}
+        second={**first,'official_result':{**first['official_result'],'matched_products':['b','a']}}
+        self.assertEqual(planning_grade_signature(first),planning_grade_signature(second))
+        travel={'all_constraints':0,'score':.5,'hard_checks':{'budget':(False,'diagnostic only')}}
+        changed={**travel,'hard_checks':{'budget':(True,'diagnostic only')}}
+        self.assertNotEqual(planning_grade_signature(travel),planning_grade_signature(changed))
+
     def test_travel_grader_never_imports_API_converter_initializer(self):
         from dormant_kv.deepplanning_env import travel_grade
         with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules):
