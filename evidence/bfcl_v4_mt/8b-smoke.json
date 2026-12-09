@@ -1,0 +1,243 @@
+{
+  "passed": true,
+  "run_tag": "history-clean-v1",
+  "model": "/workspace/trace-base-closure-cuda/models/Qwen3-8B",
+  "thinking": false,
+  "tasks": 25,
+  "successes": 3,
+  "success_rate": 0.12,
+  "tool_parse_rate": 0.9855072463768116,
+  "rows": [
+    {
+      "task_id": "9b70451041b50df1e13cd677876faeb244a1f024957d9dfef8cdf10817134f40",
+      "success": false,
+      "tool_call_attempts": 4,
+      "legal_tool_calls": 4,
+      "forced_quit": false,
+      "category": "Base",
+      "trajectory_sha256": "6733f4560f09543c78a6e267dc5b4bb1c287c49c67dbff583b7cd803b0a9978f"
+    },
+    {
+      "task_id": "cb16076c342c2ff0c939999e75218c1009e23624b71d6a3d1523ef58dfe29a6f",
+      "success": true,
+      "tool_call_attempts": 2,
+      "legal_tool_calls": 2,
+      "forced_quit": false,
+      "category": "Base",
+      "trajectory_sha256": "c218b9ac601411c689713cec5ee4dead29ad8098ce92bcf185ce0ce0cff5d9fc"
+    },
+    {
+      "task_id": "50ba29a259f664366530a1211e2f57529f048efa68b6a94027999e5c77a5fa9d",
+      "success": false,
+      "tool_call_attempts": 6,
+      "legal_tool_calls": 6,
+      "forced_quit": false,
+      "category": "Base",
+      "trajectory_sha256": "27dd2b1052992cfa0cdde98d49c8e4299af81c70d779f36f55496dbacb3a95bc"
+    },
+    {
+      "task_id": "4048e6289f6dfde04285f995542e1b6116a4a5f51b2ab11d841ff8b6c8407ce6",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Base",
+      "trajectory_sha256": "79c26a7f0489cca6201f46fea27ac835b22f8d955019d63c09f171b850678d67"
+    },
+    {
+      "task_id": "6fef50af1d7e34123b989eeab69fc869e2b56f65e9c96a425efef607ebba30b2",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Base",
+      "trajectory_sha256": "3eff8e6d52a42ed99a13a886a78d434109e288b1d9c7da65ef04d287efbaaecd"
+    },
+    {
+      "task_id": "26562506b4af37f963d7e4e5f81526fbe9671954882d5b547f5685f564f4b227",
+      "success": false,
+      "tool_call_attempts": 3,
+      "legal_tool_calls": 3,
+      "forced_quit": false,
+      "category": "Composite",
+      "trajectory_sha256": "1644bff90afeda761c2a93f168243fed99d7443bb9367ee86ceab4d94840a8a1"
+    },
+    {
+      "task_id": "200543384d069d0a7c9d1a277a98dae1331261a1d31c39c981fc901c59440714",
+      "success": false,
+      "tool_call_attempts": 6,
+      "legal_tool_calls": 6,
+      "forced_quit": false,
+      "category": "Composite",
+      "trajectory_sha256": "40160be4be60d7c17339ea19e938dd17336c67bff1094177ae313ddf990e156c"
+    },
+    {
+      "task_id": "64fd1d1bb375f113d682890298b9fbbe7cdcd5946a44b7da16d89f5827c15da3",
+      "success": false,
+      "tool_call_attempts": 9,
+      "legal_tool_calls": 9,
+      "forced_quit": false,
+      "category": "Composite",
+      "trajectory_sha256": "e463db8e242a517feb143e52990bb1cf9525ca7813c3ac1d0734b9d79229888e"
+    },
+    {
+      "task_id": "4997d4096b38861548c5887b95e695d31a05b5b6746d151dc403eb0b86f27879",
+      "success": false,
+      "tool_call_attempts": 3,
+      "legal_tool_calls": 3,
+      "forced_quit": false,
+      "category": "Composite",
+      "trajectory_sha256": "8a4c40380167e4fac90660413deb83635121d1394f92994202755daff2d220f9"
+    },
+    {
+      "task_id": "5475eb05edf711ced0abdbb46763072bbe2109bd91ee75ea2afd0882d19445f3",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Composite",
+      "trajectory_sha256": "eb13d105c035b3e85819505cd3d635db87881448a799754a57d728478d3c2ad6"
+    },
+    {
+      "task_id": "b78885b8b176cd0f3046009a91313250a3067bd86ec3f2f6162034e5bf4fb7e0",
+      "success": true,
+      "tool_call_attempts": 11,
+      "legal_tool_calls": 11,
+      "forced_quit": false,
+      "category": "Long-Context",
+      "trajectory_sha256": "69da9def8de215bde51702ec2e28217cedfb6e7093abca1d76b4edc1915adf66"
+    },
+    {
+      "task_id": "6281ca84f63759115b829769e6c9617de98275e6bd24606fbbe943b2069cec49",
+      "success": false,
+      "tool_call_attempts": 2,
+      "legal_tool_calls": 2,
+      "forced_quit": false,
+      "category": "Long-Context",
+      "trajectory_sha256": "b8e094959bda365ff41873a177e9accac66696648fc9b83a1da11bf4f510b6ea"
+    },
+    {
+      "task_id": "ea215fef2eeb159f364a461cc6af75bac179e9db99cfc758dc7a04c14037ced6",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Long-Context",
+      "trajectory_sha256": "ec00b545b31488458058574ca4821e219b6376ad332dcbb62c76945990a978b4"
+    },
+    {
+      "task_id": "a7d0accc5dad941a5faf8033d5ea78353d01cda213cc627649eebc9067eaacb9",
+      "success": false,
+      "tool_call_attempts": 7,
+      "legal_tool_calls": 7,
+      "forced_quit": false,
+      "category": "Long-Context",
+      "trajectory_sha256": "0db0bd4eb65d8fb8cc47f15dc60526ce1d9bf0aeb9b389ce0ab90a6dc5ca6665"
+    },
+    {
+      "task_id": "03148a3ae9c55fcfae861b45df38993b39b4280ff21d16adc60dc43dd5f0596c",
+      "success": false,
+      "tool_call_attempts": 3,
+      "legal_tool_calls": 3,
+      "forced_quit": false,
+      "category": "Long-Context",
+      "trajectory_sha256": "9fcbd04212843adb9d1b24cc91412de8443e4c510116c62f534d3ff56cf8681d"
+    },
+    {
+      "task_id": "89fde8c95608f843af1a90ac33ccdacd2c1743cd91d2846f6e1e02181d220e38",
+      "success": false,
+      "tool_call_attempts": 8,
+      "legal_tool_calls": 8,
+      "forced_quit": false,
+      "category": "Missing Functions",
+      "trajectory_sha256": "a88e14548704962c4b0b7a2b5c6db010328dae1b93027d4c100c56ef8da9505f"
+    },
+    {
+      "task_id": "c7238dba14d3cdcec340ff91385e6d30b23edfb187b4af478f7349f628ee0ec1",
+      "success": true,
+      "tool_call_attempts": 9,
+      "legal_tool_calls": 8,
+      "forced_quit": false,
+      "category": "Missing Functions",
+      "trajectory_sha256": "fe901a7e188d640ecc522b77688f0d7ee16409538846af8923e948a32f199c78"
+    },
+    {
+      "task_id": "7d507c7111ce98882f8e73272b1dd9018ce11e2de88103f576504e287384f8a8",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Missing Functions",
+      "trajectory_sha256": "b6adcc31c1cb46b6c497e13f14825cbb815ffc916383cad99166e6e38bbc602d"
+    },
+    {
+      "task_id": "92119582080beb00882a5381ae944263f6ec651a0b88f2ee5a7dd1e16222d07f",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 4,
+      "forced_quit": false,
+      "category": "Missing Functions",
+      "trajectory_sha256": "61cca573e5156a4f0939a2f02ddd17996a7d2a9be5bde92678380f56cd1fadb8"
+    },
+    {
+      "task_id": "3f222956d36643a52eb83000a0d0058da384e45904e05dc58b45f0134cb3cd7a",
+      "success": false,
+      "tool_call_attempts": 6,
+      "legal_tool_calls": 6,
+      "forced_quit": false,
+      "category": "Missing Functions",
+      "trajectory_sha256": "368c66e5f0f6344aec9cacd56284bf10c4c075ae404248254cc9e47db7818a56"
+    },
+    {
+      "task_id": "41d1cedf5d1e79c56b589f1c7ab4ba196c84b3667f229cdb8d74d44e67e7a743",
+      "success": false,
+      "tool_call_attempts": 6,
+      "legal_tool_calls": 6,
+      "forced_quit": false,
+      "category": "Missing Parameters",
+      "trajectory_sha256": "c445a7072b82d8a06d3507c09d2b71adf8132e4f6332393a3048c14e541a175b"
+    },
+    {
+      "task_id": "bf75b4f9d75b6eac3d1bcd1aa8ec9339da54ae681d3f09c760a5fe69667bcc6d",
+      "success": false,
+      "tool_call_attempts": 5,
+      "legal_tool_calls": 5,
+      "forced_quit": false,
+      "category": "Missing Parameters",
+      "trajectory_sha256": "7f0ed0008a7d05c93e475f70531314cfb8b776e619710527c0ad3acbd80aed4d"
+    },
+    {
+      "task_id": "59907a212aa5787b0a244a83d95e3efdb0343acff787352ee0d903d7de03c407",
+      "success": false,
+      "tool_call_attempts": 3,
+      "legal_tool_calls": 3,
+      "forced_quit": false,
+      "category": "Missing Parameters",
+      "trajectory_sha256": "2b965f6e7bb09f38574b0960e65438294cbe7d248fbffc2c1838fb9f95c45d88"
+    },
+    {
+      "task_id": "6ffdadfa081476e1aac844aa3002db9196114a4e2ec7c1c965fddc038577b94a",
+      "success": false,
+      "tool_call_attempts": 11,
+      "legal_tool_calls": 11,
+      "forced_quit": false,
+      "category": "Missing Parameters",
+      "trajectory_sha256": "b76725dd24a94f795a9feebae6e9444c2146a64a7d24a1e8239bc999b4afe787"
+    },
+    {
+      "task_id": "da5ab5baeea62686df21a6a30584b0e89ce6b9c3d5c91a3a15d627a03270ca6d",
+      "success": false,
+      "tool_call_attempts": 4,
+      "legal_tool_calls": 4,
+      "forced_quit": false,
+      "category": "Missing Parameters",
+      "trajectory_sha256": "c903b7bcc03707e58245927f3eb1bb05b32a14142c8e49bdde482ff8d0285ae2"
+    }
+  ],
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "rollout_archive_sha256": "84124d7cf3e212e9677bbcdf1bf9417fb6e0ba806df292ce8c43b9c557d0caa9",
+  "full_oss_readback_verified": true,
+  "model_rollout_determinism_pending": true
+}

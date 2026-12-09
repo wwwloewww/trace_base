@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import tarfile
@@ -29,8 +30,31 @@ def main():
     assert hashlib.sha256(wheel.read_bytes()).hexdigest()==config['pip']['sha256']
     target=base/'vendor/deepplanning-deps'
     command="import sys;sys.path.insert(0,"+repr(str(wheel))+");from pip._internal.cli.main import main;sys.exit(main(sys.argv[1:]))"
-    subprocess.run([sys.executable,'-c',command,'--no-cache-dir','install','--target',str(target),'--no-deps','--upgrade',
-        '--only-binary=:all:','--no-warn-script-location',*PACKAGES],check=True)
+    cached=list((base/'tmp/slot02').glob('pip-unpack-*/*.whl'))
+    local=[]
+    for package in PACKAGES:
+        name,version=package.split('==');prefix=name.replace('-','_')+'-'+version+'-'
+        matches=[p for p in cached if p.name.startswith(prefix)]
+        if matches:local.append(str(matches[0]))
+    arguments=['--no-index',*local] if len(local)==len(PACKAGES) else PACKAGES
+    print(json.dumps({'cached_wheels_reused':len(local) if len(local)==len(PACKAGES) else 0,
+                      'compile_python_bytecode':False}),flush=True)
+    argv=[sys.executable,'-c',command,'--no-cache-dir','install','--target',str(target),'--no-deps','--upgrade','--no-compile',
+          '--only-binary=:all:','--no-warn-script-location',*arguments]
+    child=subprocess.Popen(argv,start_new_session=True)
+    def stop_install(*unused):
+        if child.poll() is None:os.killpg(child.pid,signal.SIGTERM)
+        raise SystemExit(143)
+    original=signal.signal(signal.SIGTERM,stop_install)
+    try:
+        code=child.wait(timeout=1200)
+        if code:raise subprocess.CalledProcessError(code,argv)
+    finally:
+        if child.poll() is None:
+            os.killpg(child.pid,signal.SIGTERM)
+            try:child.wait(timeout=20)
+            except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait()
+        signal.signal(signal.SIGTERM,original)
     bundle=source/'deepplanning-dependencies.tar.gz'
     with tarfile.open(bundle,'w:gz') as archive:
         archive.add(target,arcname='deepplanning-deps')

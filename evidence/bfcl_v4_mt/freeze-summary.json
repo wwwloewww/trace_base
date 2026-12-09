@@ -8,10 +8,8 @@
   "full_oss_readback_verified": true,
   "package_install": "pure-Python wheel expanded to isolated Jindo target, no dependency replacement",
   "partition_archive_bytes": 484266,
-  "partition_archive_object": "visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/data/bfcl-frozen-partitions.tar.gz",
   "partition_archive_sha256": "6da0d3d2c68cdda11b39f77c393abbcfd47c60d32eae818b64fe214465207276",
   "passed": true,
-  "remote_data_root": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/data/bfcl_v4_mt",
   "source_files": [
     {
       "bytes": 390425,
@@ -66,6 +64,5 @@
   ],
   "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
   "test_payload_returned": false,
-  "test_used_for_research": false,
-  "vendor": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/vendor/bfcl-2026.3.23"
+  "test_used_for_research": false
 }

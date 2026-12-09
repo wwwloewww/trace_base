@@ -1,0 +1,10 @@
+{
+  "active_protocol": "history-clean-v1",
+  "raw_completion_includes_EOS": true,
+  "visible_history_contains_EOS_delimiters": false,
+  "prior_history_runs_usable_for_scientific_gate": false,
+  "prior_raw_archives_modified": false,
+  "reason": "Initial adapter duplicated generated end-of-message token inside visible assistant message content",
+  "only_training_roles_used": true,
+  "hyperparameters_or_data_split_changed_by_repair": false
+}

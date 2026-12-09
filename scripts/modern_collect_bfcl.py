@@ -1,0 +1,170 @@
+"""Train-only R1 self-reflection/rollback collection after verified Step 0 gates.
+
+Raw cases and training rows stay on Jindo, with five-case OSS chunks verified
+by full readback. Only progress/count/hash receipts enter the control output.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+import tarfile
+import urllib.request
+from pathlib import Path
+
+
+def write(path,value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    pending=path.with_name(path.name+'.writing')
+    pending.write_text(json.dumps(value,ensure_ascii=False)+'\n');pending.replace(path)
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(8*1024*1024):h.update(block)
+    return h.hexdigest()
+
+
+def archive_chunk(directory,files,target,capability):
+    with tarfile.open(target,'w:gz') as archive:
+        for file in files:archive.add(file,arcname=file.relative_to(directory))
+    digest=sha(target)
+    with target.open('rb') as stream:
+        req=urllib.request.Request(capability['put'],data=stream,method='PUT',headers={
+            'Content-Type':'application/octet-stream','Content-Length':str(target.stat().st_size)})
+        with urllib.request.urlopen(req,timeout=180) as response:assert response.status==200
+    h=hashlib.sha256()
+    with urllib.request.urlopen(capability['get'],timeout=180) as stream:
+        while block:=stream.read(8*1024*1024):h.update(block)
+    assert h.hexdigest()==digest
+    return {'object_key':capability['object'],'sha256':digest,'bytes':target.stat().st_size,
+            'full_oss_readback_verified':True,'cases':len(files)}
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--prerequisites',type=Path,required=True)
+    p.add_argument('--code-root',type=Path,required=True);p.add_argument('--shard',type=int,required=True)
+    p.add_argument('--shards',type=int,required=True);p.add_argument('--smoke-cache',type=Path)
+    p.add_argument('--limit',type=int)
+    p.add_argument('--reflection-pass',type=int,choices=[0,1,2],default=0)
+    p.add_argument('--seed-pass-proof',type=Path)
+    a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
+    gate=json.loads(a.prerequisites.read_text())
+    check=gate.get('actual_rollout_determinism',{})
+    if (gate.get('passed') is not True or gate.get('history_protocol')!='history-clean-v1'
+            or check.get('passed') is not True or check.get('run_tag')!='history-clean-v1'
+            or check.get('grading_flips')!=0 or check.get('real_model_rollouts')!=40):
+        raise PermissionError('A full valid Step 0 gate is required before R1 collection')
+    if not 0<=a.shard<a.shards:raise ValueError('Invalid shard')
+    if a.reflection_pass:
+        proof=json.loads(a.seed_pass_proof.read_text()) if a.seed_pass_proof else {}
+        if (proof.get('previous_full_scan_complete') is not True or proof.get('training_pool_target_unmet') is not True
+                or proof.get('approved_reflection_pass')!=a.reflection_pass
+                or proof.get('base_selection_sha256')!=sha(a.prerequisites)):
+            raise PermissionError('Additional reflection seeds require a completed global scan and unmet training-pool target')
+    os.environ['BFCL_PROJECT_ROOT']=str(base/'runtime/bfcl');os.environ['TZ']='UTC';__import__('time').tzset()
+    sys.path[:0]=[str(a.code_root/'src'),str(base/'vendor/bfcl-2026.3.23')]
+    from dormant_kv.benchmark_data import SealedTaskStore
+    from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
+    from dormant_kv.benchmark_pools import branch_candidates
+    from dormant_kv.bfcl_env import run_episode,official_grade,serializable_details,visible_reply
+    import torch
+    torch.set_num_threads(2)
+    root=base/'data/bfcl_v4_mt';manifest=root/'bfcl_v4_mt_split.json'
+    if sha(manifest)!=gate['split_sha256']:raise ValueError('Frozen split changed')
+    rows=SealedTaskStore(root,manifest).load('train_r1')[a.shard::a.shards]
+    scope=base/'results/bfcl_r1'/gate['model_revision']/sha(a.prerequisites)[:16]
+    if a.reflection_pass:
+        pending_rows=[]
+        for row in rows:
+            previous=[scope/'status'/f'pass{prior}'/(row['task']['id']+'.json') for prior in range(a.reflection_pass)]
+            needed=True
+            for file in previous:
+                if not file.exists():raise ValueError('Previous scan has missing task outcomes')
+                prior=json.loads(file.read_text())
+                if prior['root_success'] or prior['strict_flip']:needed=False;break
+            if needed:pending_rows.append(row)
+        rows=pending_rows
+    if a.limit is not None:
+        if a.limit<1:raise ValueError('Positive pilot limit required')
+        rows=rows[:a.limit]
+    if not rows:
+        write(Path(os.environ['TRACE_JOB_OUTPUT'])/'collection-complete.json',{'passed':True,'tasks':0,
+            'shard':a.shard,'shards':a.shards,'reflection_pass':a.reflection_pass,'chunks':[],'rows':[],
+            'model_revision':gate['model_revision'],'reason':'No still-failed tasks in this shard'})
+        return
+    policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    directory=scope/f'pass{a.reflection_pass}'/f'shard{a.shard:02d}-of-{a.shards:02d}'
+    directory.mkdir(parents=True,exist_ok=True);output=Path(os.environ['TRACE_JOB_OUTPUT'])
+    chunks=json.loads(os.environ['MODERN_COLLECTION_CHUNKS']);receipts=[];pending=[];summaries=[]
+    def trigger_index(branch):
+        turn=branch['grade'].get('failure_turn')
+        choices=[i for i,s in enumerate(branch['steps']) if turn is None or s['turn']==turn]
+        if not choices:raise ValueError('Failure has no observable rollback state')
+        errors=[i for i in choices if branch['steps'][i].get('parse_error') or any(
+            str(r).startswith('Error during execution:') for r in branch['steps'][i].get('execution_results',[]))]
+        return (errors or choices)[0]
+    for row in rows:
+        task,answer=row['task'],row['answer'];case=directory/task['id'];complete=case/'completed.json'
+        if complete.exists():summary=json.loads(complete.read_text())
+        else:
+            rootfile=case/'root.json';root_source='new_train_rollout'
+            canonical_root=scope/'roots'/(task['id']+'.json')
+            if rootfile.exists():episode=json.loads(rootfile.read_text())
+            elif canonical_root.exists():
+                episode=json.loads(canonical_root.read_text());root_source='cached_train_root';write(rootfile,episode)
+            elif a.smoke_cache and (a.smoke_cache/(task['id']+'.json')).exists():
+                episode=json.loads((a.smoke_cache/(task['id']+'.json')).read_text());root_source='matching_train_smoke'
+                episode['grade']=serializable_details(official_grade(task,answer,episode['decoded']))
+                write(rootfile,episode)
+            else:
+                episode=serializable_details(run_episode(task,answer,policy));write(rootfile,episode)
+            if not canonical_root.exists():write(canonical_root,episode)
+            candidates_w=[];candidates_d=[];attempted=0;flipped=False
+            if not episode['success']:
+                # Scan the entire frozen cohort with one seed first. Passes 1/2
+                # are separate globally gated jobs, only for still-failed tasks.
+                for trial,trial_seed in [(a.reflection_pass,(17,100017,200017)[a.reflection_pass])]:
+                    parent=episode
+                    for depth in (1,2):
+                        attempted+=1;start=trigger_index(parent);state=parent['steps'][start]
+                        observed=[{'action':visible_reply(s['text']),'tool_results':s.get('execution_results',[])}
+                            for s in parent['steps'][start:] if s['turn']==state['turn']]
+                        prompt=[{'role':'system','content':'Reflect on a failed tool-use attempt. Give one concise corrective strategy '
+                                 'using only supplied conversation and observed tool evidence. Do not invent hidden expected answers.'},
+                            {'role':'user','content':json.dumps({'visible_state':state['messages'],'available_tools':state['tools'],
+                                'observed_failed_continuation':observed,'failure_type':parent['grade'].get('error_type')},ensure_ascii=False)}]
+                        reflection=policy.generate(prompt,None,seed=trial_seed+depth,sample=True,temperature=.7)
+                        write(case/f'reflection-{trial}-{depth}.json',reflection)
+                        guidance=visible_reply(reflection['text'])
+                        if not guidance:break
+                        branch=serializable_details(run_episode(task,answer,policy,seed=trial_seed,
+                            prefix_steps=parent['steps'][:start],reflection=guidance))
+                        file=case/f'branch-{trial}-{depth}.json';write(file,branch)
+                        if branch['success']:
+                            candidates_w,candidates_d=branch_candidates(branch,policy,source_split='train_r1',
+                                root_success=False,source_sha256=sha(file))
+                            flipped=True;break
+                        parent=branch
+                    if flipped:break
+            write(case/'pool-candidates.json',{'wake':candidates_w,'dorm':candidates_d})
+            summary={'task_id':task['id'],'root_success':episode['success'],'root_source':root_source,
+                'strict_flip':flipped,'branches_attempted':attempted,'wake_candidates':len(candidates_w),
+                'dorm_candidates':len(candidates_d),'source_split':'train_r1','model_revision':gate['model_revision']}
+            summary.update(reflection_pass=a.reflection_pass,reflection_seed=(17,100017,200017)[a.reflection_pass])
+            write(complete,summary)
+        write(scope/'status'/f'pass{a.reflection_pass}'/(task['id']+'.json'),summary)
+        summaries.append(summary);pending.append(case);print(json.dumps(summary),flush=True)
+        if len(pending)==5 or len(summaries)==len(rows):
+            number=len(receipts);receipt=archive_chunk(directory,pending,directory/f'chunk-{number:03d}.tar.gz',chunks[number])
+            receipts.append(receipt);pending=[]
+            write(output/'collection-progress.json',{'tasks_completed':len(summaries),'total_tasks':len(rows),
+                'root_successes':sum(r['root_success'] for r in summaries),'strict_flips':sum(r['strict_flip'] for r in summaries),
+                'wake_candidates':sum(r['wake_candidates'] for r in summaries),'dorm_candidates':sum(r['dorm_candidates'] for r in summaries),
+                'chunks':receipts,'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0})
+    write(output/'collection-complete.json',{'passed':True,'tasks':len(rows),'shard':a.shard,
+        'shards':a.shards,'reflection_pass':a.reflection_pass,'chunks':receipts,'rows':summaries,'model_revision':gate['model_revision']})
+
+
+if __name__=='__main__':main()

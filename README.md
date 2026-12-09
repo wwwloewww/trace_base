@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前目标（2026-12-10）：BFCL-V4 与 DeepPlanning 双线 Step 0 进行中。两套分层切分已冻结并在 OSS 完整回读校验；8B/14B 的双领域原生 KV 与非零 LoRA 一致性验收通过。BFCL 训练集冒烟已提交，尚无新基准成功率或训练收益。五张 H20 持续保留。
+> 当前目标（2026-12-10）：BFCL-V4 Step 0 已通过，锁定 Qwen3-8B no-think：训练集冒烟3/25，20条双次重跑0翻转且全部token一致，进入Step 1。DeepPlanning完成来源归档与载体验收，任务执行等待共享场景切分确认及依赖落地。尚无新基准训练收益；五张H20持续保留。
 
 ## 当前：BFCL-V4 与 DeepPlanning
 

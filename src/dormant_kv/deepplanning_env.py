@@ -11,10 +11,10 @@ import types
 from pathlib import Path
 
 
-def install_tool_interface():
+def install_tool_interface(*,fresh=False):
     """Minimal BaseTool ABI used by travel tools, avoiding unrelated API tools."""
     key='qwen_agent.tools.base'
-    if key in sys.modules:return sys.modules[key]
+    if key in sys.modules and not fresh:return sys.modules[key]
     module=types.ModuleType(key);module.TOOL_REGISTRY={}
     class BaseTool:
         name='';description='';parameters=[]
@@ -61,12 +61,17 @@ def load_file_module(name,path,*,package=False):
     return module
 
 
-def load_tools(vendor,domain):
+def load_tools(vendor,domain,*,language='en'):
     vendor=Path(vendor)
     if domain not in {'travelplanning','shoppingplanning'}:raise ValueError('Unknown domain')
-    directory=vendor/domain/'tools';name='modern_dp_'+domain+'_tools'
+    if language not in {'en','zh'}:raise ValueError('Unsupported tool language')
+    directory=vendor/domain/'tools';name='modern_dp_'+domain+'_tools_'+language
+    if name in sys.modules and hasattr(sys.modules[name],'_modern_registry'):
+        return sys.modules[name]._modern_registry
     if domain=='travelplanning':
-        registry=install_tool_interface().TOOL_REGISTRY
+        # Upstream schemas are class attributes. Separate language packages
+        # prevent an English instance's cached schema leaking into Chinese.
+        registry=install_tool_interface(fresh=True).TOOL_REGISTRY
         load_file_module(name,directory/'__init__.py',package=True)
     else:
         # Some upstream files use relative imports and others use the bare
@@ -76,13 +81,19 @@ def load_tools(vendor,domain):
         sys.modules['base_shopping_tool']=base
         spec=importlib.util.spec_from_file_location(name,directory/'__init__.py',submodule_search_locations=[str(directory)])
         spec.loader.exec_module(sys.modules[name]);registry=base.TOOL_REGISTRY
+    sys.modules[name]._modern_registry=registry
     return registry
 
 
 def travel_grade(vendor,task,plan,database_dir):
     """Call the same pure-code functions used by official eval_converted.py."""
     directory=Path(vendor)/'travelplanning/evaluation'
-    package=load_file_module('modern_dp_travel_evaluation',directory/'__init__.py',package=True)
+    name='modern_dp_travel_evaluation'
+    if name not in sys.modules:
+        # Upstream __init__ imports the API conversion client. Give the pure
+        # evaluators a package namespace without executing that initializer.
+        package=types.ModuleType(name);package.__path__=[str(directory)];sys.modules[name]=package
+    package=sys.modules[name]
     module=load_file_module(package.__name__+'.eval_converted',directory/'eval_converted.py')
     commonsense=module.eval_commonsense(plan,task['meta_info'],database_dir=Path(database_dir))
     hard=module.eval_hard(plan,task['meta_info'])

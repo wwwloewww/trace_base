@@ -11,7 +11,7 @@ from pathlib import Path
 
 def main():
     p = argparse.ArgumentParser();p.add_argument('--model',required=True);p.add_argument('--code-root',type=Path,required=True)
-    p.add_argument('--thinking',action='store_true');a=p.parse_args()
+    p.add_argument('--thinking',action='store_true');p.add_argument('--run-tag',default='history-clean-v1');a=p.parse_args()
     base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     os.environ['BFCL_PROJECT_ROOT']=str(base/'runtime/bfcl')
     os.environ['TZ']='UTC';__import__('time').tzset()
@@ -48,11 +48,12 @@ def main():
             with torch.random.fork_rng(devices=[0]):
                 torch.manual_seed(seed);output=generate_with_cache(self.model,**inputs,**config)
             tokens=output[0,inputs.input_ids.shape[1]:].tolist()
-            return {'text':self.tokenizer.decode(tokens,skip_special_tokens=False),'token_ids':tokens,
+            text=self.tokenizer.decode(tokens,skip_special_tokens=False)
+            return {'text':text,'thinking':a.thinking,'think_closed':not a.thinking or '</think>' in text,'token_ids':tokens,
                     'prompt_token_ids':inputs.input_ids[0].tolist(),'truncated':len(tokens)==config['max_new_tokens']}
     policy=Policy();results=[]
     # Keep large trajectories on Jindo; only summaries are returned to the Mac.
-    artifacts=base/'results/bfcl_step0'/Path(a.model).name/('think' if a.thinking else 'no-think')
+    artifacts=base/'results/bfcl_step0'/Path(a.model).name/a.run_tag/('think' if a.thinking else 'no-think')
     artifacts.mkdir(parents=True,exist_ok=True)
     for category in manifest['strata']:
         selected=[x for x in manifest['roles']['train_r1'] if x['category']==category][:5]
@@ -81,7 +82,7 @@ def main():
     with urllib.request.urlopen(upload['get'],timeout=120) as stream:
         while block:=stream.read(8*1024*1024):h.update(block)
     assert h.hexdigest()==sha
-    report={'passed':True,'model':a.model,'thinking':a.thinking,'tasks':len(results),
+    report={'passed':True,'run_tag':a.run_tag,'model':a.model,'thinking':a.thinking,'tasks':len(results),
             'successes':sum(r['success'] for r in results),'success_rate':sum(r['success'] for r in results)/len(results),
             'tool_parse_rate':legal/attempts if attempts else 0,'rows':results,'remote_trajectory_directory':str(artifacts),
             'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0,

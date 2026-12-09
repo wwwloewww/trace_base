@@ -18,6 +18,10 @@ def main():
     if all(available.values()):
         for domain in ['travelplanning','shoppingplanning']:
             result[domain]={'registered_tools':sorted(load_tools(base/'vendor/deepplanning',domain))}
+        en=load_tools(base/'vendor/deepplanning','travelplanning',language='en')
+        zh=load_tools(base/'vendor/deepplanning','travelplanning',language='zh')
+        result['travel_language_registries_separate']=en is not zh
+        result['travel_zh_registered_tools']=sorted(zh)
     result['passed']=all(available.values()) and all(x in result for x in ['travelplanning','shoppingplanning'])
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'runtime-probe.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result),flush=True)

@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "task_id": "9b70451041b50df1e13cd677876faeb244a1f024957d9dfef8cdf10817134f40",
+      "category": "Base",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "cb16076c342c2ff0c939999e75218c1009e23624b71d6a3d1523ef58dfe29a6f",
+      "category": "Base",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "50ba29a259f664366530a1211e2f57529f048efa68b6a94027999e5c77a5fa9d",
+      "category": "Base",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "4048e6289f6dfde04285f995542e1b6116a4a5f51b2ab11d841ff8b6c8407ce6",
+      "category": "Base",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "6fef50af1d7e34123b989eeab69fc869e2b56f65e9c96a425efef607ebba30b2",
+      "category": "Base",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "26562506b4af37f963d7e4e5f81526fbe9671954882d5b547f5685f564f4b227",
+      "category": "Composite",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "200543384d069d0a7c9d1a277a98dae1331261a1d31c39c981fc901c59440714",
+      "category": "Composite",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "64fd1d1bb375f113d682890298b9fbbe7cdcd5946a44b7da16d89f5827c15da3",
+      "category": "Composite",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "4997d4096b38861548c5887b95e695d31a05b5b6746d151dc403eb0b86f27879",
+      "category": "Composite",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "5475eb05edf711ced0abdbb46763072bbe2109bd91ee75ea2afd0882d19445f3",
+      "category": "Composite",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "b78885b8b176cd0f3046009a91313250a3067bd86ec3f2f6162034e5bf4fb7e0",
+      "category": "Long-Context",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "6281ca84f63759115b829769e6c9617de98275e6bd24606fbbe943b2069cec49",
+      "category": "Long-Context",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "ea215fef2eeb159f364a461cc6af75bac179e9db99cfc758dc7a04c14037ced6",
+      "category": "Long-Context",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "a7d0accc5dad941a5faf8033d5ea78353d01cda213cc627649eebc9067eaacb9",
+      "category": "Long-Context",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "03148a3ae9c55fcfae861b45df38993b39b4280ff21d16adc60dc43dd5f0596c",
+      "category": "Long-Context",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "89fde8c95608f843af1a90ac33ccdacd2c1743cd91d2846f6e1e02181d220e38",
+      "category": "Missing Functions",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "c7238dba14d3cdcec340ff91385e6d30b23edfb187b4af478f7349f628ee0ec1",
+      "category": "Missing Functions",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "7d507c7111ce98882f8e73272b1dd9018ce11e2de88103f576504e287384f8a8",
+      "category": "Missing Functions",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "92119582080beb00882a5381ae944263f6ec651a0b88f2ee5a7dd1e16222d07f",
+      "category": "Missing Functions",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "3f222956d36643a52eb83000a0d0058da384e45904e05dc58b45f0134cb3cd7a",
+      "category": "Missing Functions",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "41d1cedf5d1e79c56b589f1c7ab4ba196c84b3667f229cdb8d74d44e67e7a743",
+      "category": "Missing Parameters",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "bf75b4f9d75b6eac3d1bcd1aa8ec9339da54ae681d3f09c760a5fe69667bcc6d",
+      "category": "Missing Parameters",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "59907a212aa5787b0a244a83d95e3efdb0343acff787352ee0d903d7de03c407",
+      "category": "Missing Parameters",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "6ffdadfa081476e1aac844aa3002db9196114a4e2ec7c1c965fddc038577b94a",
+      "category": "Missing Parameters",
+      "oracle_passed": true,
+      "error_type": null
+    },
+    {
+      "task_id": "da5ab5baeea62686df21a6a30584b0e89ce6b9c3d5c91a3a15d627a03270ca6d",
+      "category": "Missing Parameters",
+      "oracle_passed": true,
+      "error_type": null
+    }
+  ],
+  "passed": true,
+  "train_only": true,
+  "real_model_determinism": false,
+  "paid_API_requests": 0
+}

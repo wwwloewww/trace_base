@@ -16,7 +16,20 @@
       "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
       "frozen_manifest": "manifests/bfcl_v4_mt_split.json",
       "baseline_results_available": false,
-      "test_payload_accessed_for_research": false
+      "test_payload_accessed_for_research": false,
+      "smoke_8b": {
+        "tasks": 25,
+        "successes": 3,
+        "success_rate": 0.12,
+        "tool_parse_rate": 0.9855072463768116,
+        "run_tag": "history-clean-v1",
+        "sweetspot_qualified": true
+      },
+      "base_locked": true,
+      "stage": "Step 0 passed; Step 1 authorized",
+      "selected_model": "Qwen3-8B no-think",
+      "grading_flips": 0,
+      "actual_model_determinism_tasks": 40
     },
     "deepplanning": {
       "counts": {
@@ -28,7 +41,10 @@
       "split_sha256": "e5a1784f7e5cc197c340b0511ef1fad28dd679ca26f738d173964d3c4a525a4b",
       "frozen_manifest": "manifests/deepplanning_split.json",
       "baseline_results_available": false,
-      "test_payload_accessed_for_research": false
+      "test_payload_accessed_for_research": false,
+      "task_execution": "waiting for explicit shared-scene split decision",
+      "shared_travel_scene_ids": 120,
+      "train_test_crossing_scene_ids": 38
     }
   },
   "carrier_preflight": {
@@ -42,8 +58,9 @@
     "KV_and_nonzero_LoRA_six_token_full_prefix_parity": true
   },
   "remaining_Step0": [
-    "actual model rollout determinism (checker-only sanity is insufficient)",
-    "BFCL 25-task/model sweetspot",
-    "DeepPlanning tool adapter, 15-task determinism and 24-task/model sweetspot"
-  ]
+    "DeepPlanning scene isolation approval",
+    "DeepPlanning runtime completion, 15-task determinism and 24-task/model sweetspot"
+  ],
+  "active_BFCL_history_protocol": "history-clean-v1",
+  "prior_BFCL_model_runs_invalidated_for_format_fault": true
 }

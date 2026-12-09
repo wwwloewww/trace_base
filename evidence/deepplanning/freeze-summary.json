@@ -8,10 +8,8 @@
   "databases_not_yet_extracted": true,
   "full_oss_readback_verified": true,
   "partition_archive_bytes": 172245,
-  "partition_archive_object": "visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/data/deepplanning-frozen-partitions.tar.gz",
   "partition_archive_sha256": "9fae3dc3726e2dff890ce77bcb6a56379f1c112369a78e7e899512cfa43dc492",
   "passed": true,
-  "remote_data_root": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/data/deepplanning",
   "source_files": [
     {
       "count": 50,

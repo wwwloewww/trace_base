@@ -8,13 +8,18 @@
 
 ## 当前新基准入口（2026-12-10）
 
-目标为 BFCL-V4 / DeepPlanning 两线各九组匹配对照与 M¹→M² 自举；当前仅完成 Step 0 的资产、切分和载体验收部分，不能宣称已完成基座门控或训练。完整目标在本轮 Codex goal 附件，优先遵从用户最新目标。
+目标为 BFCL-V4 / DeepPlanning 两线各九组匹配对照与 M¹→M² 自举。BFCL Step 0 已通过并锁定8B，进入Step 1；DeepPlanning仍在Step 0，不能宣称已有训练结果。完整目标在本轮 Codex goal 附件，优先遵从用户最新目标。
 
 - 两线冻结清单：`manifests/bfcl_v4_mt_split.json`、`manifests/deepplanning_split.json`，只读，数量分别 400/200/150/250 与 150/60/60/90。身份/哈希允许检查，测试正文/答案禁止研究访问。
 - 来源归档：`scripts/modern_stage_sources.py`，全部新资产在 Jindo/OSS，原模型只复用。HF 直连超时可用公共镜像，必须匹配官方 SHA-256，不向公共镜像发送凭据。
 - 冻结入口：`scripts/modern_freeze_bfcl.py`、`scripts/modern_freeze_deepplanning.py`，仅返回身份与校验摘要，原始分区另存私有 OSS。`dormant_kv.benchmark_data.SealedTaskStore` 默认禁止打开 test；最终冻结全部检查点并通过 dev 工程检查后才能显式放行唯一盲测。
 - 载体验收：`scripts/modern_model_preflight.py`，8B/14B 两领域均通过：零残差原生分段最大 logit 差 0，KV 与非零 LoRA 六 token 完整前缀对齐；实际证据在 `evidence/modern_benchmarks/`。
 - 当前 BFCL 入口：`scripts/modern_bfcl_smoke.py`、`src/dormant_kv/bfcl_env.py`，8B/14B 各 25 条 train_r1 已提交至 slot04/05。`checker-sanity.json` 只是官方已知答案重复判分自检，不能作为真实模型 20 条两次重跑验收。
+- 上述早期模型运行因 EOS 重复进入可见历史已失效，不能使用其成功率或 determinism 结果放行。有效协议为 `history-clean-v1`；8B 干净重跑先派给 slot01，其他重跑按实际新回执判断。`runs/modern_benchmarks/invalidated-history-runs.json` 保存旧计划，不改写旧产物。真实模型重跑入口为 `scripts/modern_bfcl_determinism.py`。
+- 有效8B/14B no-think冒烟分别3/25、4/25，解析率98.55%/97.73%；8B前20条两次重跑0翻转、全部token一致。按预设优先规则锁定8B。证据在 `evidence/bfcl_v4_mt/{8b-smoke,14b-smoke,determinism,base-selection}.json`，只有这些正确历史协议的证明可放行Step 1。
+- `src/dormant_kv/benchmark_policy.py` 支持同一常驻本地模型生成与反思；`bfcl_env.run_episode(prefix_steps=..., reflection=...)` 验证回滚前缀复现同一可见状态，经验只注入触发步。`benchmark_pools.py` 只接受严格 train 翻盘支路，EOS 完整动作、wake/dorm 去重隔离与动作类均衡均在构造时约束。尚未运行 Step 1。
+- R1 采集入口 `scripts/modern_collect_bfcl.py` 会拒绝缺少 `history-clean-v1`、40 条实际重跑及零判分翻转证明的门控；`--limit 1` 用于真实训练任务的工程试运行，正式运行保持同一分片和种子复用已完成案例。最多三组反思种子、深度≤2，每五局原始数据单独回传 OSS。未提交该入口。
+- dev Bare分片入口为 `scripts/modern_eval_bfcl_bare.py`，同样先检查Step 0门控，只能读取dev，不提供test选项。两卡各75条；剩余执行槽可用于R1试运行及其后采集。所有原始数据直接回传OSS，控制回执只包含计数与哈希。
 - DeepPlanning 官方源与五份数据库已归档；工具适配、结构化本地提交、15 条双次验收与 24 条/模型门控仍待完成。官方 Travel 默认 LLM 格式转换不得执行，不能调用付费 API。
 - DeepPlanning 仅身份复核发现中英文 120 个共享场景 ID 中，当前 38 个跨 train/test；已请求按共享场景重新冻结的明确授权。确认前不执行任何 DeepPlanning 任务正文；软件/工具注册检查可继续。不能把当前按语言独立零交集误写为场景隔离。
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。

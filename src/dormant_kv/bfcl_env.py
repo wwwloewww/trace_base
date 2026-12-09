@@ -35,16 +35,30 @@ def reset_runtime():
 
 
 def official_grade(task, answer, decoded):
+    from bfcl_eval.eval_checker.multi_turn_eval import multi_turn_checker as checker_module
     from bfcl_eval.eval_checker.multi_turn_eval.multi_turn_checker import (
         multi_turn_checker, multi_turn_irrelevance_checker)
     reset_runtime()
     ground = answer['ground_truth']
     if len(decoded) != len(ground):
         return {'valid': False, 'error_type': 'incomplete_turns'}
-    result = multi_turn_checker(decoded, ground, copy.deepcopy(task),
-                                task['id'].rsplit('_', 1)[0], 'modern_grade')
+    # Expose only the first failing turn as train feedback, never expected
+    # actions/states. The official grading decision and checks are unchanged.
+    nonempty=iter(i for i,calls in enumerate(ground) if calls)
+    original=checker_module.state_checker
+    def tracked_state(*args,**kwargs):
+        turn=next(nonempty);result=original(*args,**kwargs)
+        return result if result['valid'] else {**result,'failure_turn':turn}
+    checker_module.state_checker=tracked_state
+    try:
+        result = multi_turn_checker(decoded, ground, copy.deepcopy(task),
+                                    task['id'].rsplit('_', 1)[0], 'modern_grade')
+    finally:checker_module.state_checker=original
     if result['valid']:
         result = multi_turn_irrelevance_checker(decoded, ground)
+    if not result['valid'] and 'failure_turn' not in result:
+        match=re.search(r'turn\s+(\d+)',result.get('error_message',''))
+        if match:result={**result,'failure_turn':int(match.group(1))}
     return result
 
 
@@ -67,6 +81,10 @@ def tool_schemas(task):
     # the official schema population/holdout semantics without shared writes.
     from bfcl_eval.constants.executable_backend_config import MULTI_TURN_FUNC_DOC_FILE_MAPPING
     from bfcl_eval.constants.eval_config import MULTI_TURN_FUNC_DOC_PATH
+    offline={'GorillaFileSystem','MathAPI','MessageAPI','TwitterAPI','TicketAPI',
+             'TradingBot','TravelAPI','VehicleControlAPI'}
+    if not set(task['involved_classes'])<=offline:
+        raise ValueError('Only the five offline multi-turn categories are authorized')
     entry=copy.deepcopy(task);entry['function']=[]
     for collection in entry['involved_classes']:
         path=MULTI_TURN_FUNC_DOC_PATH/MULTI_TURN_FUNC_DOC_FILE_MAPPING[collection]
@@ -109,7 +127,14 @@ def parse_calls(text, allowed_names):
     return result
 
 
-def run_episode(task, answer, policy, *, seed=17):
+def visible_reply(text):
+    """History contains reply text, while raw completion retains EOS for loss."""
+    if '<think>' in text and '</think>' not in text:return ''
+    visible=text.split('</think>')[-1]
+    return re.sub(r'(?:\s*<\|(?:im_end|endoftext)\|>)+\s*$','',visible).strip()
+
+
+def run_episode(task, answer, policy, *, seed=17, prefix_steps=None, reflection=None):
     from bfcl_eval.constants.default_prompts import DEFAULT_USER_PROMPT_FOR_ADDITIONAL_FUNCTION_FC
     from bfcl_eval.eval_checker.multi_turn_eval.multi_turn_utils import execute_multi_turn_func_call
     reset_runtime()
@@ -117,6 +142,7 @@ def run_episode(task, answer, policy, *, seed=17):
     functions = entry['function']
     messages = [{'role': 'system', 'content': 'Use the supplied tools to fulfill the user requests. '
                  'Ask for clarification when required information is missing. Do not invent functions or arguments.'}]
+    prefix_steps = prefix_steps or []
     decoded = []; steps = []; attempts = legal = 0; forced_quit = False
     for turn, user_messages in enumerate(entry['question']):
         if str(turn) in entry.get('missed_function', {}):
@@ -124,9 +150,26 @@ def run_episode(task, answer, policy, *, seed=17):
             user_messages = [{'role': 'user', 'content': DEFAULT_USER_PROMPT_FOR_ADDITIONAL_FUNCTION_FC}]
         messages.extend(copy.deepcopy(user_messages)); current = []
         for step in range(21):
-            generated = policy.generate(messages, openai_tools(functions), seed=seed)
+            index=len(steps);replayed=index<len(prefix_steps)
+            teacher_messages=copy.deepcopy(messages)
+            trigger=bool(reflection is not None and index==len(prefix_steps))
+            if replayed:
+                previous=prefix_steps[index]
+                if previous['turn']!=turn or previous['step']!=step or previous['messages']!=messages:
+                    raise ValueError('Rollback prefix did not reproduce the exact visible state')
+                generated={k:copy.deepcopy(previous[k]) for k in
+                           ('text','token_ids','prompt_token_ids','truncated','thinking','think_closed') if k in previous}
+                if previous.get('trigger'):
+                    teacher_messages=copy.deepcopy(previous['teacher_messages']);trigger=True
+            else:
+                if trigger:
+                    teacher_messages[0]['content']+='\nCounterfactual experience for this action only:\n'+reflection
+                generated = policy.generate(teacher_messages, openai_tools(functions), seed=seed)
             text = generated['text']; attempts += text.count('<tool_call>')
+            unfinished=(generated.get('thinking') and not generated.get('think_closed',False)
+                        or '<think>' in text and '</think>' not in text)
             try:
+                if unfinished:raise ValueError('Unfinished thinking cannot execute tools')
                 calls = parse_calls(text, {x['name'] for x in functions})
                 legal += len(calls)
                 parse_error = None
@@ -134,14 +177,17 @@ def run_episode(task, answer, policy, *, seed=17):
                 calls = []; parse_error = type(error).__name__
             steps.append({'turn': turn, 'step': step, 'messages': copy.deepcopy(messages),
                           'tools': openai_tools(functions), **generated,
-                          'calls': calls, 'parse_error': parse_error})
+                          'calls': calls, 'parse_error': parse_error,'replayed':replayed,
+                          'trigger':trigger,'teacher_messages':teacher_messages})
             if not calls:
-                messages.append({'role': 'assistant', 'content': text.split('</think>')[-1]})
+                messages.append({'role': 'assistant', 'content': '' if unfinished else visible_reply(text)})
+                if unfinished:forced_quit=True
                 break
             current.append([call['official_call'] for call in calls])
             results, _ = execute_multi_turn_func_call(current[-1], entry.get('initial_config', {}),
                 entry['involved_classes'], 'modern_rollout', entry['id'],
                 long_context=any(x in entry['id'] for x in ('long_context', 'composite')))
+            steps[-1]['execution_results']=results
             messages.append({'role': 'assistant', 'content': '', 'tool_calls': [
                 {'type': 'function', 'function': {'name': c['name'], 'arguments': c['arguments']}}
                 for c in calls]})

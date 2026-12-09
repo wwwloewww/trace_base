@@ -7,6 +7,20 @@ from dormant_kv.benchmark_data import SealedTaskStore,freeze_manifest,stratified
 
 
 class DeepPlanningIsolationTests(unittest.TestCase):
+    def test_travel_grader_never_imports_API_converter_initializer(self):
+        from dormant_kv.deepplanning_env import travel_grade
+        with tempfile.TemporaryDirectory() as directory,patch.dict(sys.modules):
+            for name in list(sys.modules):
+                if name.startswith('modern_dp_travel_evaluation'):del sys.modules[name]
+            root=Path(directory)/'travelplanning/evaluation';root.mkdir(parents=True)
+            (root/'__init__.py').write_text('raise AssertionError("API converter must not import")\n')
+            (root/'eval_converted.py').write_text(
+                'def eval_commonsense(plan,meta,database_dir): return {"ok":(True,None)}\n'
+                'def eval_hard(plan,meta): return {"ok":(True,None)}\n'
+                'def calculate_weighted_score(x): return {"total_weighted_score":1.0}\n'
+                'def calculate_hard_score(x): return {"score":1.0}\n')
+            result=travel_grade(directory,{'meta_info':{}},{},root)
+            self.assertEqual(result['all_constraints'],1)
     def test_exact_official_strata_and_no_test_access(self):
         strata={name:[f'{name}:{i}' for i in range(120)] for name in ['Travel-EN','Travel-ZH','Shopping-EN']}
         split=stratified_split(strata,{'train_r1':50,'train_r2':20,'dev':20,'test':30})
@@ -31,6 +45,9 @@ class DeepPlanningIsolationTests(unittest.TestCase):
             self.assertEqual(tool._verify_json_format_args('{"city":"X"}'),{'city':'X'})
             with self.assertRaises(jsonschema.ValidationError):tool._verify_json_format_args('{}')
             with self.assertRaises(ValueError):module.register_tool('query')(Query)
+            other=install_tool_interface(fresh=True)
+            self.assertNotIn('query',other.TOOL_REGISTRY)
+            self.assertIn('query',module.TOOL_REGISTRY)
 
 
 if __name__=='__main__':unittest.main()

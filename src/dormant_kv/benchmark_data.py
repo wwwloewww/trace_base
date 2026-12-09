@@ -2,7 +2,11 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
+
+FINAL_GROUPS={'Bare','Text Playbook','Unanchored KV','Unanchored LoRA',
+              'Offline SFT KV','Offline SFT LoRA','Dormant LoRA','Dormant KV M1','Dormant KV M2'}
 
 
 def canonical(value):
@@ -58,17 +62,27 @@ class SealedTaskStore:
         self.split_sha256 = hashlib.sha256(self.manifest.read_bytes()).hexdigest()
 
     def load(self, role, *, release=None):
-        roles = json.loads(self.manifest.read_text())['roles']
+        manifest=json.loads(self.manifest.read_text());roles=manifest['roles']
         if role not in roles:
             raise ValueError('Unknown data role')
         if role == 'test':
             if release is None:
                 raise PermissionError('Test remains sealed until all checkpoints are frozen')
             permission = json.loads(Path(release).read_text())
+            groups=permission.get('final_groups',{})
+            required=set(FINAL_GROUPS)
+            skip=permission.get('m2_skip')
+            if skip:
+                minimum=40 if manifest.get('benchmark','').startswith('BFCL') else 24
+                count=skip.get('strict_r2_wake_count')
+                if type(count) is not int or not 0<=count<minimum or not skip.get('collection_receipt_sha256'):
+                    raise PermissionError('Invalid predefined M2 skip evidence')
+                required.remove('Dormant KV M2')
             if (permission.get('split_sha256') != self.split_sha256
                     or permission.get('all_final_checkpoints_frozen') is not True
                     or permission.get('dev_engineering_checks_passed') is not True
-                    or not permission.get('final_groups')):
+                    or not isinstance(groups,dict) or set(groups)!=required
+                    or any(not isinstance(v,str) or not re.fullmatch(r'[0-9a-f]{64}',v) for v in groups.values())):
                 raise PermissionError('Invalid blind-test release receipt')
         # This file is never opened on a denied request.
         path = self.root / (role + '.jsonl')
