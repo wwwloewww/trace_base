@@ -118,9 +118,9 @@ def advance():
                 extra_env={'MODERN_POOL_ARCHIVE':json.dumps(capability(
                     f'visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/pools/bfcl-r1-through-pass{number}.tar.gz'))},
                 spec={'phase':'train-only completed global seed scan and frozen-pool admission','reflection_pass':number},timeout=1800)
-            write(pointer,{'plan':str(proof)});return state
+            write(pointer,{'plan':str(proof)});state['pool_audit_pending']=True;return state
         result=received(pointer)
-        if not result:return state
+        if not result:state['pool_audit_pending']=True;return state
         audit=payload(result,'pool-audit.json');state['pool_audit']=audit
         write(ROOT/'evidence/bfcl_v4_mt/r1-pool-status.json',audit)
         if audit['status']=='collection_running':raise RuntimeError('Completed shard receipts disagree with global task coverage')
@@ -157,7 +157,9 @@ def main():
             write(LOCAL/'bfcl-step1-coordinator-status.json',state)
             print(json.dumps({'baseline':state['baseline']['status'],'collection':state.get('collection'),'status':state.get('status','running')}),flush=True)
             if args.once or state.get('status') in {'frozen','three_passes_exhausted_target_unmet'}:return
-            time.sleep(600)
+            # Pool aggregation is a short CPU transition. Do not leave all
+            # retained GPUs idle for another full collection polling interval.
+            time.sleep(30 if state.get('pool_audit_pending') else 600)
 
 
 if __name__=='__main__':main()

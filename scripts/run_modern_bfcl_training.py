@@ -121,7 +121,7 @@ def main():
             write(LOCAL/'bfcl-training-coordinator-status.json',state)
             print(json.dumps({k:v for k,v in state.items() if k not in {'completed','pool_audit','train_runs'}}),flush=True)
             if a.once or state['status'] in {'R1_training_and_playbook_complete','R1_pool_admission_unmet_no_training'}:return
-            time.sleep(600)
+            time.sleep(30 if state['status']=='preparing_admitted_R1_training' else 600)
 
 
 if __name__=='__main__':main()

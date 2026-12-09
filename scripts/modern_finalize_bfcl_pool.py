@@ -8,6 +8,24 @@ from collections import Counter
 from pathlib import Path
 
 
+def completed_status(scope,number,identifier,*,role,revision):
+    """Recover only a missing index from its already-completed case, never sample."""
+    file=scope/'status'/f'pass{number}'/(identifier+'.json')
+    if file.exists():return json.loads(file.read_text()),None
+    candidates=list((scope/f'pass{number}').glob(f'shard*-of-*/{identifier}/completed.json'))
+    if not candidates:return None,None
+    if len(candidates)!=1:raise ValueError('Ambiguous completed case for a missing status index')
+    source=candidates[0];data=source.read_bytes();record=json.loads(data)
+    if (record.get('task_id')!=identifier or record.get('source_split')!=role
+            or record.get('model_revision')!=revision or record.get('reflection_pass')!=number):
+        raise ValueError('Completed case cannot restore an index with a different identity')
+    from modern_collect_bfcl import write
+    write(file,record)
+    if json.loads(file.read_text())!=record:raise OSError('Restored status index did not read back identically')
+    return record,{'task_id':identifier,'reflection_pass':number,
+                   'completed_case_sha256':hashlib.sha256(data).hexdigest(),'model_calls':0}
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--prerequisites',type=Path,required=True)
     p.add_argument('--code-root',type=Path,required=True);p.add_argument('--through-pass',type=int,choices=[0,1,2],required=True)
@@ -34,14 +52,13 @@ def main():
                 or parent.get('base_selection_sha256')!=gate_sha or sha(Path(parent['checkpoint']))!=parent['checkpoint_sha256']
                 or sha(a.r1_pool_manifest)!=parent['pool_manifest_sha256']):raise ValueError('R2 parent/pool identity mismatch')
         r1_manifest=json.loads(a.r1_pool_manifest.read_text());scope=scope/parent['checkpoint_sha256'][:16]
-    pending=set(ids);all_records=[];successful={};missing=[]
+    pending=set(ids);all_records=[];successful={};missing=[];recovered=[]
     for number in range(a.through_pass+1):
-        statuses=scope/'status'/f'pass{number}'
         expected=set(pending)
         for identifier in sorted(expected):
-            file=statuses/(identifier+'.json')
-            if not file.exists():missing.append({'pass':number,'task_id':identifier});continue
-            record=json.loads(file.read_text())
+            record,repair=completed_status(scope,number,identifier,role=role,revision=gate['model_revision'])
+            if record is None:missing.append({'pass':number,'task_id':identifier});continue
+            if repair:recovered.append(repair)
             if (record['task_id']!=identifier or record['source_split']!=role
                     or record['model_revision']!=gate['model_revision'] or record['reflection_pass']!=number):
                 raise ValueError('Collection identity/protocol mismatch')
@@ -58,7 +75,8 @@ def main():
         'round':a.round_id,'source_role':role,'original_training_tasks':len(ids),'task_seed_cases_completed':len(all_records),'missing_cases':len(missing),
         'strict_flipped_tasks':len(successful),'remaining_failed_tasks':len(pending),
         'base_selection_sha256':gate_sha,'split_sha256':gate['split_sha256'],
-        'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0}
+        'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0,
+        'status_indices_rebuilt_from_completed_cases':recovered}
     if missing:
         summary['status']='collection_running';write(output/'pool-audit.json',summary);return
     wake=[];dorm=[]

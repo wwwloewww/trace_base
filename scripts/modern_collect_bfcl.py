@@ -82,17 +82,17 @@ def main():
             or check.get('grading_flips')!=0 or check.get('real_model_rollouts')!=40):
         raise PermissionError('A full valid Step 0 gate is required before R1 collection')
     if not 0<=a.shard<a.shards:raise ValueError('Invalid shard')
-    parent=None
+    parent_manifest=None
     if a.round_id==2:
         if a.reflection_pass or a.smoke_cache or a.parent_manifest is None:
             raise PermissionError('R2 needs its fixed M1 parent and cannot borrow R1 caches or extra seeds')
-        parent=json.loads(a.parent_manifest.read_text())
-        if (parent.get('group')!='m1' or parent.get('passed') is not True or parent.get('final_checkpoint_only') is not True
-                or parent.get('base_selection_sha256')!=sha(a.prerequisites)):
+        parent_manifest=json.loads(a.parent_manifest.read_text())
+        if (parent_manifest.get('group')!='m1' or parent_manifest.get('passed') is not True or parent_manifest.get('final_checkpoint_only') is not True
+                or parent_manifest.get('base_selection_sha256')!=sha(a.prerequisites)):
             raise PermissionError('R2 needs a verified final M1 training receipt')
-        checkpoint=Path(parent['checkpoint'])
+        checkpoint=Path(parent_manifest['checkpoint'])
         if (not checkpoint.is_relative_to(base) or checkpoint.name!='final.safetensors'
-                or sha(checkpoint)!=parent['checkpoint_sha256']):raise ValueError('Frozen M1 parent changed')
+                or sha(checkpoint)!=parent_manifest['checkpoint_sha256']):raise ValueError('Frozen M1 parent changed')
     if a.reflection_pass:
         proof=json.loads(a.seed_pass_proof.read_text()) if a.seed_pass_proof else {}
         if (proof.get('previous_full_scan_complete') is not True or proof.get('training_pool_target_unmet') is not True
@@ -112,7 +112,7 @@ def main():
     role='train_r1' if a.round_id==1 else 'train_r2'
     rows=SealedTaskStore(root,manifest).load(role)[a.shard::a.shards]
     scope=base/'results'/f'bfcl_r{a.round_id}'/gate['model_revision']/sha(a.prerequisites)[:16]
-    if parent:scope=scope/parent['checkpoint_sha256'][:16]
+    if parent_manifest:scope=scope/parent_manifest['checkpoint_sha256'][:16]
     if a.reflection_pass:
         pending_rows=[]
         for row in rows:
@@ -133,10 +133,10 @@ def main():
             'model_revision':gate['model_revision'],'reason':'No still-failed tasks in this shard'})
         return
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
-    if parent:
+    if parent_manifest:
         from safetensors.torch import load_file
         from trace_base.kv_prefix import FrozenKVPrefix
-        state=load_file(parent['checkpoint']);adapter=FrozenKVPrefix(policy.model,slots=32,seed=17)
+        state=load_file(parent_manifest['checkpoint']);adapter=FrozenKVPrefix(policy.model,slots=32,seed=17)
         params=adapter.adapter_state()
         if params.keys()!=state.keys():raise ValueError('M1 carrier keys changed')
         with torch.no_grad():
@@ -175,35 +175,35 @@ def main():
                 # Scan the entire frozen cohort with one seed first. Passes 1/2
                 # are separate globally gated jobs, only for still-failed tasks.
                 for trial,trial_seed in [(a.reflection_pass,(17,100017,200017)[a.reflection_pass])]:
-                    parent=episode
+                    failed_episode=episode
                     for depth in (1,2):
-                        attempted+=1;start=trigger_index(parent);state=parent['steps'][start]
+                        attempted+=1;start=trigger_index(failed_episode);state=failed_episode['steps'][start]
                         observed=[{'action':visible_reply(s['text']),'tool_results':s.get('execution_results',[])}
-                            for s in parent['steps'][start:] if s['turn']==state['turn']]
+                            for s in failed_episode['steps'][start:] if s['turn']==state['turn']]
                         prompt=[{'role':'system','content':'Reflect on a failed tool-use attempt. Give one concise corrective strategy '
                                  'using only supplied conversation and observed tool evidence. Do not invent hidden expected answers.'},
                             {'role':'user','content':json.dumps({'visible_state':state['messages'],'available_tools':state['tools'],
-                                'observed_failed_continuation':observed,'failure_type':parent['grade'].get('error_type')},ensure_ascii=False)}]
+                                'observed_failed_continuation':observed,'failure_type':failed_episode['grade'].get('error_type')},ensure_ascii=False)}]
                         reflection=policy.generate(prompt,None,seed=trial_seed+depth,sample=True,temperature=.7)
                         write(case/f'reflection-{trial}-{depth}.json',reflection)
                         guidance=visible_reply(reflection['text'])
                         if not guidance:break
                         branch=serializable_details(run_episode(task,answer,policy,seed=trial_seed,
-                            prefix_steps=parent['steps'][:start],reflection=guidance))
+                            prefix_steps=failed_episode['steps'][:start],reflection=guidance))
                         file=case/f'branch-{trial}-{depth}.json';write(file,branch)
                         if branch['success']:
                             candidates_w,candidates_d=branch_candidates(branch,policy,source_split=role,
                                 root_success=False,source_sha256=sha(file))
-                            if parent:
-                                for sample in candidates_w+candidates_d:sample['parent_artifact_sha256']=parent['checkpoint_sha256']
+                            if parent_manifest:
+                                for sample in candidates_w+candidates_d:sample['parent_artifact_sha256']=parent_manifest['checkpoint_sha256']
                             flipped=True;break
-                        parent=branch
+                        failed_episode=branch
                     if flipped:break
             write(case/'pool-candidates.json',{'wake':candidates_w,'dorm':candidates_d})
             summary={'task_id':task['id'],'root_success':episode['success'],'root_source':root_source,
                 'strict_flip':flipped,'branches_attempted':attempted,'wake_candidates':len(candidates_w),
                 'dorm_candidates':len(candidates_d),'source_split':role,'model_revision':gate['model_revision']}
-            if parent:summary['parent_artifact_sha256']=parent['checkpoint_sha256']
+            if parent_manifest:summary['parent_artifact_sha256']=parent_manifest['checkpoint_sha256']
             summary.update(reflection_pass=a.reflection_pass,reflection_seed=(17,100017,200017)[a.reflection_pass])
             write(complete,summary)
         write(scope/'status'/f'pass{a.reflection_pass}'/(task['id']+'.json'),summary)
@@ -217,7 +217,7 @@ def main():
                 'chunks':receipts,'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0})
     write(output/'collection-complete.json',{'passed':True,'tasks':len(rows),'shard':a.shard,
         'shards':a.shards,'round':a.round_id,'reflection_pass':a.reflection_pass,'chunks':receipts,'rows':summaries,'model_revision':gate['model_revision'],
-        'parent_artifact_sha256':parent['checkpoint_sha256'] if parent else None})
+        'parent_artifact_sha256':parent_manifest['checkpoint_sha256'] if parent_manifest else None})
 
 
 if __name__=='__main__':main()
