@@ -9,6 +9,7 @@ import json
 import os
 import sys
 import tarfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -26,20 +27,42 @@ def sha(path):
     return h.hexdigest()
 
 
+def verified_archive_upload(target,capability):
+    """Retry the same finalized bytes; never accept a mismatching readback."""
+    digest=sha(target);size=target.stat().st_size
+    for attempt in range(1,4):
+        try:
+            with target.open('rb') as stream:
+                req=urllib.request.Request(capability['put'],data=stream,method='PUT',headers={
+                    'Content-Type':'application/octet-stream','Content-Length':str(size)})
+                with urllib.request.urlopen(req,timeout=180) as response:
+                    if response.status!=200:raise OSError('Archive PUT did not complete')
+            h=hashlib.sha256();observed=0
+            with urllib.request.urlopen(capability['get'],timeout=180) as stream:
+                while block:=stream.read(8*1024*1024):h.update(block);observed+=len(block)
+            if observed!=size or h.hexdigest()!=digest:raise OSError('Archive full-readback SHA/size mismatch')
+            return {'object_key':capability['object'],'sha256':digest,'bytes':size,
+                    'full_oss_readback_verified':True,'transfer_attempts':attempt}
+        except (OSError,TimeoutError):
+            if attempt==3:raise
+            print(json.dumps({'archive_transfer_retry':attempt,'same_archive_bytes':True}),flush=True);time.sleep(attempt)
+
+
 def archive_chunk(directory,files,target,capability):
-    with tarfile.open(target,'w:gz') as archive:
-        for file in files:archive.add(file,arcname=file.relative_to(directory))
-    digest=sha(target)
-    with target.open('rb') as stream:
-        req=urllib.request.Request(capability['put'],data=stream,method='PUT',headers={
-            'Content-Type':'application/octet-stream','Content-Length':str(target.stat().st_size)})
-        with urllib.request.urlopen(req,timeout=180) as response:assert response.status==200
-    h=hashlib.sha256()
-    with urllib.request.urlopen(capability['get'],timeout=180) as stream:
-        while block:=stream.read(8*1024*1024):h.update(block)
-    assert h.hexdigest()==digest
-    return {'object_key':capability['object'],'sha256':digest,'bytes':target.stat().st_size,
-            'full_oss_readback_verified':True,'cases':len(files)}
+    # Jindo's immediate write/read/rename behavior must not change the archive
+    # between hashing and upload. Use the already provisioned project tmpfs for
+    # this transient compressed file; all durable cases remain on Jindo/OSS.
+    worker=Path(os.environ.get('HOSTNAME','worker')).name
+    work=Path('/dev/shm/trace-modern-benchmarks-20261210/archives')/worker/str(os.getpid())
+    work.mkdir(parents=True,exist_ok=True);stat=os.statvfs(work)
+    if stat.f_bavail*stat.f_frsize<64*1024**2:raise OSError('Insufficient project archive work-disk space')
+    temporary=work/target.name
+    try:
+        with tarfile.open(temporary,'w:gz') as archive:
+            for file in files:archive.add(file,arcname=file.relative_to(directory))
+        return {**verified_archive_upload(temporary,capability),'cases':len(files),'archive_work_disk':'project_tmpfs'}
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main():

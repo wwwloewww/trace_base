@@ -12,6 +12,29 @@ import run_modern_bfcl_step1 as pipeline
 
 
 class Step1SchedulingTests(unittest.TestCase):
+    def test_known_archive_failure_recovers_same_prefill_and_preserves_failed_plan(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);folder=root/'old';(folder/'retrieved').mkdir(parents=True)
+            plan=folder/'plan.json';plan.write_text(json.dumps({'id':'cross-modern-bfcl-r1-root-prefill-s1-v2','slot':1}))
+            (folder/'retrieved/worker.log').write_text('in archive_chunk\n assert h.hexdigest()==digest\nAssertionError\n')
+            pointer=root/'bfcl-r1-root-prefill-s1-job.json';pointer.write_text(json.dumps({'plan':str(plan)}))
+            with patch.object(pipeline,'capability',return_value={}),patch.object(pipeline,'dispatch',return_value=Path('retry-plan')) as submit:
+                self.assertTrue(pipeline.recover_transfer(pointer,plan,{'error_type':None}))
+            state=json.loads(pointer.read_text());self.assertEqual(state['previous_plan'],str(plan));self.assertEqual(state['infra_retries'],1)
+            self.assertEqual(submit.call_args.args[0],1);self.assertIn('--min-index',submit.call_args.args[3])
+            self.assertFalse(submit.call_args.kwargs['spec']['model_or_split_or_seed_changes'])
+
+    def test_model_failure_and_exhausted_retries_are_not_resampled(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'retrieved').mkdir();plan=root/'plan.json';plan.write_text('{}')
+            pointer=root/'bfcl-r1-root-prefill-s1-job.json';pointer.write_text(json.dumps({'plan':str(plan)}))
+            (root/'retrieved/worker.log').write_text('CUDA out of memory\n')
+            with patch.object(pipeline,'dispatch') as submit:
+                self.assertFalse(pipeline.recover_transfer(pointer,plan,{'error_type':None}))
+                pointer.write_text(json.dumps({'plan':str(plan),'infra_retries':2}))
+                self.assertFalse(pipeline.recover_transfer(pointer,plan,{'error_type':'TimeoutError'}))
+                submit.assert_not_called()
+
     def pointers(self,directory):
         root=Path(directory)
         for shard in range(3):(root/f'bfcl-r1-shard{shard}-job.json').write_text('{}')

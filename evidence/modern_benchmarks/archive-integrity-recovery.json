@@ -1,0 +1,56 @@
+{
+  "status": "resumed_past_failed_archive",
+  "failure": "transient archive readback SHA mismatch after 85 cached roots",
+  "later_comparisons": {
+    "reads": [
+      {
+        "Jindo": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "OSS": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "identical": true
+      },
+      {
+        "Jindo": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "OSS": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "identical": true
+      },
+      {
+        "Jindo": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "OSS": {
+          "sha256": "c42fc182c3987335c66139f4564b9f4f0973f37c2da9bdca19f72a32172823c9",
+          "bytes": 1146714
+        },
+        "identical": true
+      }
+    ],
+    "source_cases_modified": false,
+    "GPU_work_started": false
+  },
+  "correction": [
+    "temporary compressed archive built on existing project tmpfs",
+    "up to three upload/full-readback attempts using identical finalized bytes",
+    "bounded same-protocol coordinator recovery; no resampling of completed cases"
+  ],
+  "model_split_seed_or_token_cap_changes": false,
+  "other_remote_jobs_stopped": false,
+  "infrastructure_error_counted_as_model_failure": false,
+  "cached_roots_before_resume": 85,
+  "observed_completed_roots_after_resume": 93,
+  "observed_old_cached_roots_reused": 85,
+  "observed_new_roots": 8,
+  "worker_progressed_after_first_verified_recovery_chunk": true
+}

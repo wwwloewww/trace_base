@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "tasks": 100,
+  "new_roots": 100,
+  "already_cached": 0,
+  "chunks": [
+    {
+      "sha256": "b8f08a06729be14aaee9f37d6d2224517a9693427fb7a93b4098c3b757cb7573",
+      "bytes": 345581,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "b6bc9e79593257be570ebe5f55b9a932acd6deabc6d676e0ac7f0749401e50c6",
+      "bytes": 452393,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "6ce1fd0267ac5ded230eae75c45cf95e7343efaffea5514b7a472e4629b160b7",
+      "bytes": 353426,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "e1ca695eb02bb8c5f9a72f2a042a086d89edf24b07df40bd5307783f22baa25e",
+      "bytes": 258669,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "b6efb0e9bb3f6b33433c653dfeb5fac148a0a6736496d3d0eadfc7493d5af5a8",
+      "bytes": 367858,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "f480fb8b2860c8f69cf58f4aa76f2a19f9562dd43a84033bf752a1a371b7c9ae",
+      "bytes": 420971,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "d9d1f27443eaedf919ede99e361d5c4ccb52c79c6520464f462ae32c79cff5ee",
+      "bytes": 323076,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "b451f286e8c0bf1c4574f53a07fb7efdfb462e5e5f9ec26fce68ba8cda721e3f",
+      "bytes": 430790,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "3f1a234285156b8ad4d5cf42e1520dc79ae5e0076ccd3179248c08e933882aa4",
+      "bytes": 387009,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "9a7193ebd9dae3a02ff529173a54979b1800cf31cc0109a1d77538a423a0b413",
+      "bytes": 366870,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "50b19ce8a1d0b8ad1771ed265d960d464895fbc6d094a8b7ce767f0488053eae",
+      "bytes": 386762,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "17e902a21faae283239c1aeb5a2f6fca9f4fb6f2ca15feacf917aed30f8d068e",
+      "bytes": 413053,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "70db7d5be7cda83deeda7337f30a9191a7810bf1d1b44b9657f8d03fa37915a1",
+      "bytes": 416046,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "066192099d7e8cbcdc81c28eb510f44d5ec8d699eccfea64a05fc01c248b256e",
+      "bytes": 292010,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "bb15544bd1dccc0d6d8c20c3f3e0e4217972e44657d8e76fd8013b32958e460e",
+      "bytes": 442085,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "a93d8b6ee54276fa5b46cd954f6782f99f99cc307eabdd2ced2720eb32edda2d",
+      "bytes": 300767,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "5a3340e97c4455fe82578692ae134bbfedf66a050ae998163a3ba53088863814",
+      "bytes": 689163,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "069f396a999c52d74a810b1ffaf3717ba4be0889c339dbb9be8975203e445a5e",
+      "bytes": 519276,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "ea5405bd9304605e1c307a829fa4bef45dd5511b08123a817cf34edd2824ad3b",
+      "bytes": 408084,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    },
+    {
+      "sha256": "2ce9006d57f563cb1c9ee24864cf1f8bc93677406beb9895a9c456d32ea05993",
+      "bytes": 1164787,
+      "full_oss_readback_verified": true,
+      "cases": 5
+    }
+  ],
+  "reflection_calls": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "source_split": "train_r1",
+  "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
+  "control_archive_sha256": "7890e2da62d227dcc00fbfd69dafa5a194397546ab5309584977bb8f9cadf422",
+  "control_archive_full_readback_verified": true
+}

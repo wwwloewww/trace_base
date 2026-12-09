@@ -37,7 +37,7 @@
     }
   },
   "validation": {
-    "CPU_tests_passed": 38,
+    "CPU_tests_passed": 42,
     "GPU_training_or_final_eval_validated": false
   }
 }

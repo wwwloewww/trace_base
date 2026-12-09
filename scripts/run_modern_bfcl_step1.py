@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -17,8 +18,47 @@ def write(path,value):
 
 def received(pointer):
     path=Path(json.loads(pointer.read_text())['plan']);record=collect(path)
-    if record and record['exit_code']!=0:raise RuntimeError('New benchmark task failed: '+path.parent.name)
+    if record and record['exit_code']!=0:
+        if recover_transfer(pointer,path,record):return None
+        raise RuntimeError('New benchmark task failed: '+path.parent.name)
     return path if record else None
+
+
+def recover_transfer(pointer,path,record):
+    """Only bounded new-goal transfer/deadline recovery; model errors stay visible."""
+    previous=json.loads(pointer.read_text());attempt=previous.get('infra_retries',0)+1
+    if attempt>2:return False
+    logs=list((path.parent/'retrieved').rglob('worker.log'));tail=logs[0].read_text()[-5000:] if len(logs)==1 else ''
+    integrity=('archive_chunk' in tail and 'assert h.hexdigest()==digest' in tail and 'AssertionError' in tail
+               or 'Archive full-readback SHA/size mismatch' in tail)
+    if not integrity and record.get('error_type') not in {'TimeoutError','HTTPError','URLError'}:return False
+    plan=json.loads(path.read_text());slot=plan['slot'];name=pointer.name
+    prefill=re.fullmatch(r'bfcl-r1-root-prefill-s([14])-job\.json',name)
+    collection=re.fullmatch(r'bfcl-r1-(?:pass([12])-)?shard([0-4])-job\.json',name)
+    args=['--prerequisites',REMOTE+'/data/bfcl_v4_mt/base-selection.json']
+    if prefill:
+        start=previous.get('range_start',200);args+=['--shard','0' if slot==1 else '1','--shards','2','--min-index',str(start)]
+        script='modern_prefill_bfcl_roots.py';chunk_count=20 if start==200 else 40
+    elif collection:
+        number=int(collection.group(1) or 0);shard=int(collection.group(2));shards=3 if number==0 else 5
+        args+=['--shard',str(shard),'--shards',str(shards),'--reflection-pass',str(number),
+               '--smoke-cache',REMOTE+'/results/bfcl_step0/Qwen3-8B/history-clean-v1/no-think']
+        if number:
+            import hashlib
+            gatefile=ROOT/'runs/modern_benchmarks/bfcl-base-selection.json';gate=json.loads(gatefile.read_text())
+            gate_sha=hashlib.sha256(gatefile.read_bytes()).hexdigest()
+            args+=['--seed-pass-proof',f"{REMOTE}/results/bfcl_r1/{gate['model_revision']}/{gate_sha[:16]}/pass{number}-proof.json"]
+        script='modern_collect_bfcl.py';chunk_count=27 if number==0 else 16
+    else:return False
+    identity=plan['id'].split('-infra-retry')[0]+f'-infra-retry{attempt}'
+    chunks=[capability(f'visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/recovery/{identity}/chunk-{i:03d}.tar.gz') for i in range(chunk_count)]
+    new=dispatch(slot,identity,script,args,extra_env={'MODERN_COLLECTION_CHUNKS':json.dumps(chunks)},
+        spec={'phase':'bounded same-protocol infrastructure recovery','previous_plan':str(path),
+              'reason':'archive_integrity' if integrity else record.get('error_type'),
+              'completed_cases_reused':True,'model_or_split_or_seed_changes':False},timeout=86400)
+    write(pointer,{**previous,'plan':str(new),'previous_plan':str(path),'infra_retries':attempt})
+    print(json.dumps({'infrastructure_recovery_published':identity,'slot':slot,'completed_cases_reused':True}),flush=True)
+    return True
 
 
 def payload(plan,name):
