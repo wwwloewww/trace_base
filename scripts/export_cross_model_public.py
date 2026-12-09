@@ -25,7 +25,7 @@ def anonymize(value):
 
 def names():
     code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
-    return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','scripts/cuda_closure_control.py']+code
+    return ['README.md','docs/HANDOFF.md','docs/cross_model_reproduction.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py']+code
 
 def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
 
@@ -43,15 +43,20 @@ def main():
         target=dst/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(redact(source.read_text()))
     evidence=['protocol.json','model-assets.json','preflight.json','temporary-storage-recovery.json']
     evidence += [name for name in ('A-r1-initial256.json','B-r1-initial256.json','A-r1-max512.json','B-r1-max512.json') if (EV/name).exists()]
-    evidence += [name for name in ('A-r1-expansion-protocol.json','A-r1-extension-progress.json','A-r1-training-progress.json','A-r2-initial160.json','A-r2-max256.json','A-r2-expansion-protocol.json','A-r2-extension-progress.json','A-m2-training-progress.json','A-fixed-evaluation-completion.json','B-five-card-handover.json','control-renewal.json','dispatch-latency.json') if (EV/name).exists()]
+    evidence += [name for name in ('A-r1-expansion-protocol.json','A-r1-extension-progress.json','A-r1-training-progress.json','A-r2-initial160.json','A-r2-max256.json','A-r2-expansion-protocol.json','A-r2-extension-progress.json','A-m2-training-progress.json','A-fixed-evaluation-completion.json','B-five-card-handover.json','B-user-closure.json','control-renewal.json','dispatch-latency.json') if (EV/name).exists()]
     evidence += [name for name in ('results.json','A-results.json','B-results.json','A-analysis-archive.json','B-analysis-archive.json','training-summary.json','pool-summary.json') if (EV/name).exists()]
     for name in evidence:
         value=json.loads((EV/name).read_text());value=redact_values(anonymize(strip_storage(value)))
         target=dst/'evidence/alfworld/cross_model'/name;write(target,value);copied.append(str(target.relative_to(dst)))
+    for source in sorted((ROOT/'evidence/probe_multimodal').rglob('*.json')):
+        name=str(source.relative_to(ROOT));value=redact_values(anonymize(strip_storage(json.loads(source.read_text()))))
+        write(dst/name,value);copied.append(name)
     run=ROOT/'runs/alfworld/cross_model';progress={}
-    for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json','A-r1-extension-status.json','A-r2-extension-status.json','B-dynamic-collection.json'):
+    for name in ('initial-status.json','pipeline-status.json','archived-training-progress.json','compute-policy.json','A-r1-extension-status.json','A-r2-extension-status.json','B-dynamic-collection.json','B-user-closure-progress.json'):
         if (run/name).exists():progress[name]=json.loads((run/name).read_text())
     progress['publication_status']='IN_PROGRESS' if not (EV/'results.json').exists() else 'fixed_results_available'
+    if (EV/'B-user-closure.json').exists():
+        progress['publication_status']='A_SEALED_B_VOLUNTARILY_CLOSED_AWAITING_BENCHMARK_DECISION'
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

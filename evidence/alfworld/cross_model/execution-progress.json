@@ -1,6 +1,6 @@
 {
   "initial-status.json": {
-    "time": 1796793553.668564,
+    "time": 1796831841.4232588,
     "phases": {
       "A": "R1_collection_complete_512",
       "B": "R1_dynamic_expansion512_in_progress"
@@ -10,10 +10,10 @@
     "blind_scores_used_for_decisions": false
   },
   "pipeline-status.json": {
-    "time": 1796793533.386527,
+    "time": 1796833382.3294358,
     "phases": {
-      "A": "experiments_complete",
-      "B": "initial_collection"
+      "A": "completed_and_sealed",
+      "B": "user_strategy_shift_closed"
     },
     "physical_GPU_cap": 5,
     "new_GPU_submissions": 0,
@@ -77,7 +77,7 @@
   "B-dynamic-collection.json": {
     "enabled": true,
     "model": "B",
-    "phase": "R1_dynamic_expansion512_in_progress",
+    "phase": "user_strategy_shift_closed",
     "target_games": 512,
     "all_initial_completed_games_preserved": 66,
     "max_physical_GPUs": 5,
@@ -94,11 +94,23 @@
       "3": 51,
       "4": 51
     },
-    "completed_games": 256,
-    "time": 1796793576.049626,
+    "completed_games": 365,
+    "time": 1796833382.326995,
     "first256_verified_flips": 105
   },
-  "publication_status": "IN_PROGRESS",
+  "B-user-closure-progress.json": {
+    "time": 1796833343.364834,
+    "B_actor_stop_verified_slots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "GPU_holders_retained": 5,
+    "new_sampling_training_evaluation_dispatched": 0
+  },
+  "publication_status": "A_SEALED_B_VOLUNTARILY_CLOSED_AWAITING_BENCHMARK_DECISION",
   "completed_independent_model_analyses": [
     "A"
   ],

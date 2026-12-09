@@ -76,6 +76,8 @@ def assigned_B_tasks(entries):
             for task in (plan.get('spec') or {}).get('items',[])}
 
 def main():
+    if (RUN/'B-user-closure.json').exists():
+        print('User-directed closure guard: no new sampling, training or evaluation.',flush=True);return
     handle=(RUN/'dynamic-collection.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'dynamic-collection-pid.json',{'pid':os.getpid()})
     protocol=read(RUN/'protocol.json');assert read(RUN/'B-train-gate.json')['stop'] is False
     while True:

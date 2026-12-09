@@ -28,6 +28,8 @@ def done(path):
     return logical_done(path)
 
 def main():
+    if (RUN/'B-user-closure.json').exists():
+        print('User-directed closure guard: no new sampling, training or evaluation.',flush=True);return
     lock=(RUN/'initial-coordinator.lock').open('w');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);(RUN/'initial-coordinator.pid').write_text(str(os.getpid())+'\n')
     protocol=read(RUN/'protocol.json');mailboxes=load_mailboxes();pool=ThreadPoolExecutor(max_workers=4);pending={}
     while True:

@@ -176,6 +176,8 @@ def checked_phase(model,protocol):
         return 'needs_protocol_decision',None
 
 def main():
+    if (RUN/'B-user-closure.json').exists():
+        print('User-directed closure guard: no new sampling, training or evaluation.',flush=True);return
     RUN.mkdir(parents=True,exist_ok=True);handle=(RUN/'pipeline.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'pipeline-pid.json',{'pid':os.getpid()})
     protocol=read(RUN/'protocol.json');previous=None
     while True:

@@ -1,12 +1,16 @@
 # TRACE Base
 
-## 执行中：H20 跨模型固定协议（2026-12-07）
+> 当前状态（2026-12-10）：**A 线 Qwen2.5-7B-Instruct 已完成并封口。B 线 Qwen3-14B 因主实验转向最新多模态/现代基准的策略调整，于 R1 扩采阶段主动暂停收尾，不启动后续训练与评测。** 已保存365局完整采集、184局Bare评测与64局train门控；280份源归档均已回收校验并纳入OSS收尾索引。五卡B actor/client均已退出；按用户最新指令，五张H20平台占卡任务保留，不释放。此前“继续B原协议”的段落仅为历史执行记录。
 
-在后续明确授权下启动两条独立新实验：模型A按预案使用无QK-Norm的Qwen2.5-7B-Instruct，模型B使用Qwen3-14B no-think。旧Qwen3-8B与WebShop归档保持封存。两模型Bare seen/unseen均已回收，分数不用于决策。A在1,778个官方train游戏上冻结160条wake/160条dorm，四组匹配训练均完成40步；经两次明确授权扩展并隔离R2角色后，在588局上冻结60条二阶wake/60条dorm，M²已完成40步训练。真实最终权重独立回滚校验keys/values异常元素均为0；FP32学习残差与FP64有效回滚载荷均已归档回读。A六组seen/unseen各92局均已完整回收，共1,104局（含复用Bare），按两条线独立推进的要求，A完整矩阵已完成预设统计，B未完成结果不读取。B首批256局已完整回收，获得105条严格翻盘状态，低于160条训练门槛；已按原协议扩至512局，五张保留H20均实际推进动态采集。两端游戏边界交接结果均已回读校验。五张保留H20已续接新七日控制通道，历史模型服务与GPU任务保留。
+## 当前：A线封口、B线主动收尾；等待新基准拍板（2026-12-10）
 
-A独立固定结果（seen / unseen，均/92）：Bare **11 /14**，Unanchored KV **10 /16**，M¹ **15 /21**，M² **22 /28**，Unanchored LoRA **0 /0**，Dormant LoRA **18 /44**。LoRA锚定收益两分区Holm7校正显著；KV首轮锚定及M²相对M¹均未显著。M²相对Bare在seen显著（Holm7 p=0.0443），unseen未达校正显著（p=0.0645）；unseen显著低于Dormant LoRA（p=0.0186）。逐比特可逆性通过，不等同于KV性能规律全面成立。B仍在采集，不根据A结果改变其预设协议，整个双模型目标未完成。
+A线使用无QK-Norm的Qwen2.5-7B-Instruct，已完成R1四组40步匹配训练、M²40步训练、逐比特回滚与六组共1,104局评测及预设配对统计，正式封口。B线Qwen3-14B在R1扩采阶段因研究策略转向主动收尾：365局完整采集、184局Bare评测和64局门控已归档，未启动后续训练。五卡采集进程均退出，五张H20继续保留。单卡轻量VLM缓存探针通过，现代基准依赖矩阵已形成，等待用户拍板。旧Qwen3-8B、WebShop与Retail独立测试边界保持封存。
 
-[执行进展与固定设计](reports/alfworld_cross_model_llama31_qwen14b_results.md) · [固定协议与复算入口](docs/cross_model_reproduction.md) · [接手说明](docs/HANDOFF.md) · [轻量证据](evidence/alfworld/cross_model/)。后续固定为载体×休眠2×2、M¹→M²自举与六组配对评测，零付费API，不按dev调参。
+A独立固定结果（seen / unseen，均/92）：Bare **11 /14**，Unanchored KV **10 /16**，M¹ **15 /21**，M² **22 /28**，Unanchored LoRA **0 /0**，Dormant LoRA **18 /44**。LoRA锚定收益两分区Holm7校正显著；KV首轮锚定及M²相对M¹均未显著。M²相对Bare在seen显著（Holm7 p=0.0443），unseen未达校正显著（p=0.0645）；unseen显著低于Dormant LoRA（p=0.0186）。逐比特可逆性通过，不等同于KV性能规律全面成立。B已因策略调整主动收尾，未完成原定双模型矩阵；不将主动中止解释为失败结果。
+
+[执行进展与固定设计](reports/alfworld_cross_model_llama31_qwen14b_results.md) · [固定协议与复算入口](docs/cross_model_reproduction.md) · [接手说明](docs/HANDOFF.md) · [轻量证据](evidence/alfworld/cross_model/)。本轮不继续B训练，不自动启动下一轮实验。
+
+[H20多模态与现代基准探针决策报告](reports/h20_multimodal_benchmark_probe.md) · [探针轻量证据](evidence/probe_multimodal/probe-summary.json)。
 
 ## 最终收口结果（2026-12-07）：ALFWorld 阶段正式封口
 

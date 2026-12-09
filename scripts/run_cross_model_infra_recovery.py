@@ -28,6 +28,8 @@ def restart_initial_if_absent():
     print(json.dumps({'initial_coordinator_recovered_after_verified_exit':pid,'new_pid':child.pid}),flush=True)
 
 def main():
+    if (RUN/'B-user-closure.json').exists():
+        print('User-directed closure guard: no new sampling, training or evaluation.',flush=True);return
     handle=(RUN/'infra-recovery.lock').open('a');fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB);write(RUN/'infra-recovery-pid.json',{'pid':os.getpid()})
     cached=None
     while True:
