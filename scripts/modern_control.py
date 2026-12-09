@@ -22,8 +22,13 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
     if slot not in range(1,6):raise ValueError('Only the five retained H20s are authorized')
     commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
     source=LOCAL/'code'/commit;source.mkdir(parents=True,exist_ok=True)
-    bundle=source/'src.tar'
-    if not bundle.exists():subprocess.run(['git','-C',str(ROOT),'archive','--format=tar','--output',str(bundle),commit,'src'],check=True)
+    bundle=source/'modern-runtime.tar'
+    required=['src/trace_base/__init__.py','src/trace_base/kv_prefix.py','src/trace_base/lora.py',
+        'src/dormant_kv/__init__.py','src/dormant_kv/residual_kv.py','src/dormant_kv/generation.py',
+        'src/dormant_kv/online_distill.py','src/dormant_kv/benchmark_data.py','src/dormant_kv/benchmark_policy.py',
+        'src/dormant_kv/benchmark_pools.py','src/dormant_kv/benchmark_training.py',
+        'src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py']
+    if not bundle.exists():subprocess.run(['git','-C',str(ROOT),'archive','--format=tar','--output',str(bundle),commit,*required],check=True)
     assets={'cross/modern/src-'+commit+'.tar':asset(bundle)}
     for name in {script,'modern_collect_bfcl.py'}:
         contents=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':scripts/'+name])
@@ -31,7 +36,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
         if file.exists() and file.read_bytes()!=contents:raise ValueError('Committed source snapshot changed')
         if not file.exists():file.write_bytes(contents)
         assets['cross/modern/'+name]=asset(file)
-    code=REMOTE+'/code/'+commit
+    code=REMOTE+'/code/'+commit+f'/slot{slot:02d}'
     bootstrap=("import os,sys,tarfile,runpy\nfrom pathlib import Path\n"
         "for key in ['TMPDIR','HF_HOME','UV_CACHE_DIR','PIP_CACHE_DIR','CUDA_CACHE_PATH','TORCH_EXTENSIONS_DIR','TRITON_CACHE_DIR']: Path(os.environ[key]).mkdir(parents=True,exist_ok=True)\n"
         +f"root=Path({code!r});root.mkdir(parents=True,exist_ok=True)\n"
@@ -45,7 +50,11 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
         +"  if dest.exists():\n"
         +"   assert dest.read_bytes()==data\n"
         +"  else:\n"
-        +"   pending=dest.with_name(dest.name+'.'+os.environ.get('HOSTNAME','worker')+'.'+str(os.getpid())+'.staging');pending.write_bytes(data);pending.replace(dest)\n"
+        +"   pending=dest.with_name(dest.name+'.'+os.environ.get('HOSTNAME','worker')+'.'+str(os.getpid())+'.staging');pending.write_bytes(data)\n"
+        +"   try: pending.replace(dest)\n"
+        +"   except OSError:\n"
+        +"    if not dest.exists() or dest.read_bytes()!=data: raise\n"
+        +"    pending.unlink(missing_ok=True)\n"
         +f"sys.argv={[script,'--code-root',code,*arguments]!r}\n"
         +f"runpy.run_path('/workspace/trace-base-closure-cuda/cross/modern/{script}',run_name='__main__')")
     env={'TMPDIR':REMOTE+f'/tmp/slot{slot:02d}','HF_HOME':REMOTE+'/cache/hf','UV_CACHE_DIR':REMOTE+'/cache/uv',

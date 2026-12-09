@@ -25,7 +25,7 @@
 - 每线九组全部两两比较共 36 对的统计族已在 dev 前冻结，见 `evidence/modern_benchmarks/statistical-protocol.json`。不可事后缩减比较族以改变显著性。
 - Step 1的150条dev Bare已完成8/150，五类4/0/2/0/2，工具解析率819/836；轨迹分块完整OSS回读，证据`dev-bare.json`。slot03/02/05依次负责R1逻辑分片0/1/2；slot01/04可从R1清单末端预采裸根缓存（不额外反思），入口`modern_prefill_bfcl_roots.py`。slot05缓存缺失在模型执行前失败，已从现有OSS恢复到Jindo并逐文件SHA校验，分片2使用v2新尝试续跑；不要重复下载HF模型。
 - 数据池汇总/冻结入口为`scripts/modern_finalize_bfcl_pool.py`；不完整的全局扫描不能批准追加种子。训练准备为`scripts/modern_train_benchmark.py`和`benchmark_training.py`，尚未运行；六组匹配wake、固定逻辑batch、完整EOS CE与全词表Forward KL，不继承旧40步M²下限。
-- 新的Step 1协调器为`scripts/run_modern_bfcl_step1.py`：默认每600秒回收本轮回执，首次完整400题扫描结束且池仍不足时，按授权自动用五张保留H20执行下一反思种子，最多两次；冻结池或三轮耗尽后结束，不自动改门槛。它不重启旧后台进程、不操作旧科学归档。`modern_control.py`按Git提交隔离运行源码，以原子写入避免多卡共享文件竞争。
+- 新的Step 1协调器为`scripts/run_modern_bfcl_step1.py`：默认每600秒回收本轮回执，首次完整400题扫描结束且池仍不足时，按授权自动用五张保留H20执行下一反思种子，最多两次；冻结池或三轮耗尽后结束，不自动改门槛。它不重启旧后台进程、不操作旧科学归档。`modern_control.py`按Git提交和执行槽隔离最小运行源码（13个必要模块），避免Jindo多卡共享目标文件的重命名冲突。首次slot01预采在源码安装时退出，未执行模型案例；保留失败回执后用独立槽目录恢复。
 - 运维仍使用五张保留 H20 的 OSS mailbox；本机 `runs/modern_benchmarks/*-job.json` 指向具体计划。旧 ALFWorld 路径下仅追加新运维命令记录，不重启 A/B 历史科学流水线。
 
 先读取两份新报告与 Step 0 状态，再通过 OSS 回收对应新任务回执；不要因单次超时重复启动。所有权重、数据库、原始轨迹及池只驻留 Jindo/OSS；Mac 仅保留代码、配置、轻量证据与恢复索引。清理后必须保留 `retrieval.json` 等下载回执；显式恢复旧缓存时 `collect(plan)` 根据 `local-cache-evicted.json` 回读，不能批量恢复历史原始数据。
