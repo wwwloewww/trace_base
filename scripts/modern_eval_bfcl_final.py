@@ -131,9 +131,13 @@ def main():
     group_id=hashlib.sha256((a.group+':'+artifact_sha).encode()).hexdigest()
     directory=base/'results/bfcl_final'/final_sha/a.role/group_id
     directory.mkdir(parents=True,exist_ok=True);out=Path(os.environ['TRACE_JOB_OUTPUT'])
+    case_directory=directory/f'cases-shard{a.shard:02d}-of-{a.shards:02d}'
+    case_directory.mkdir(parents=True,exist_ok=True)
     capabilities=json.loads(os.environ['MODERN_COLLECTION_CHUNKS']);results=[];pending=[];receipts=[];case_hashes={}
     for index,row in enumerate(rows):
-        identifier=row['task']['id'];file=directory/(identifier+'.json');cached=False
+        identifier=row['task']['id'];file=case_directory/(identifier+'.json');cached=False
+        legacy=directory/(identifier+'.json')
+        if not file.exists() and (legacy.exists() or legacy.with_name(legacy.name+'.writing').exists()):file=legacy
         if file.exists() or file.with_name(file.name+'.writing').exists():
             data=visible_bytes(file);result=json.loads(data);case_hashes[file.name]=hashlib.sha256(data).hexdigest();cached=True
         else:
