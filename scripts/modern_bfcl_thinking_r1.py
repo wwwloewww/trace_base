@@ -71,12 +71,20 @@ def collect(a,config,scope,protocol_sha,source):
     import torch
     torch.set_num_threads(2)
     if not 0<=a.shard<8:raise ValueError('Expected one of eight fixed shards')
+    approved_pending=None
     if a.reflection_pass:
         proof=json.loads((scope/f'pass{a.reflection_pass}-proof.json').read_text())
-        if proof.get('approved_reflection_pass')!=a.reflection_pass or proof.get('protocol_sha256')!=protocol_sha:
+        if (proof.get('approved_reflection_pass')!=a.reflection_pass or proof.get('protocol_sha256')!=protocol_sha
+                or proof.get('previous_global_scan_complete')is not True or proof.get('target_wake_unmet')is not True):
             raise PermissionError('Additional reflection pass lacks a completed global scan gate')
+        approved_pending=proof.get('remaining_failed_task_ids')
     cohort=config['definition']['split']['roles']['train_r1']
-    selected=pending_rows(scope,cohort,a.reflection_pass)[a.shard::8]
+    if approved_pending is not None:
+        allowed={r['id'] for r in cohort}
+        if (len(set(approved_pending))!=len(approved_pending) or not set(approved_pending)<=allowed
+                or len(approved_pending)!=proof['remaining_failed_tasks']):raise ValueError('Frozen remaining-failure identities changed')
+        remaining=set(approved_pending);selected=[r for r in cohort if r['id'] in remaining][a.shard::8]
+    else:selected=pending_rows(scope,cohort,a.reflection_pass)[a.shard::8]
     output=Path(os.environ['TRACE_JOB_OUTPUT']);directory=scope/f'pass{a.reflection_pass}'/f'shard{a.shard:02d}-of-08'
     directory.mkdir(parents=True,exist_ok=True)
     if not selected:
@@ -209,8 +217,17 @@ def audit(a,config,scope,protocol_sha):
             # their distinct files on the next globally approved scan.
             (scope/'status'/f'pass{a.reflection_pass+1}').mkdir(parents=True,exist_ok=True)
             for shard in range(8):(scope/f'pass{a.reflection_pass+1}'/f'shard{shard:02d}-of-08').mkdir(parents=True,exist_ok=True)
-            freeze_manifest(scope/f'pass{a.reflection_pass+1}-proof.json',{'approved_reflection_pass':a.reflection_pass+1,'protocol_sha256':protocol_sha,
-                'previous_global_scan_complete':True,'target_wake_unmet':True,'remaining_failed_tasks':len(pending)})
+            next_proof={'approved_reflection_pass':a.reflection_pass+1,'protocol_sha256':protocol_sha,
+                'previous_global_scan_complete':True,'target_wake_unmet':True,'remaining_failed_tasks':len(pending),
+                'remaining_failed_task_ids':[r['id'] for r in cohort if r['id'] in pending]}
+            proof_file=scope/f'pass{a.reflection_pass+1}-proof.json'
+            if proof_file.exists():
+                old=json.loads(proof_file.read_text())
+                if any(old.get(k)!=v for k,v in next_proof.items()if k!='remaining_failed_task_ids'):
+                    raise ValueError('Existing frozen next-pass proof differs from the completed scan')
+                if 'remaining_failed_task_ids'in old and old['remaining_failed_task_ids']!=next_proof['remaining_failed_task_ids']:
+                    raise ValueError('Existing frozen remaining-failure list changed')
+            else:freeze_manifest(proof_file,next_proof)
     else:
         validate_pools(admitted,benchmark='bfcl',round_id=1);directory=scope/'frozen-pools';directory.mkdir(exist_ok=True);fingerprints={}
         for name,rows in admitted.items():

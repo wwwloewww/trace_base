@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "through_pass": 0,
+  "protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+  "original_tasks": 320,
+  "task_seed_cases_completed": 320,
+  "strict_flipped_tasks": 50,
+  "remaining_failed_tasks": 175,
+  "unique_wake_candidates": 55,
+  "unique_dorm_candidates": 313,
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "dorm_candidate_classes": {
+    "clarification_or_final": 139,
+    "tool": 174
+  },
+  "wake_dorm_pool_admitted": false,
+  "status_indices_rebuilt_from_completed_cases": [
+    {
+      "task_id": "e3d02dc88924d05935ea7d16980da0b9f248036f56f0a4cfd5db065eb9748a9b",
+      "reflection_pass": 0,
+      "completed_case_sha256": "f76b7c8dc61ab2aa15b035d42e54997b89282a1a3a265cdc7f063d6e9f7d0522",
+      "model_calls": 0
+    }
+  ],
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "automatic_training_started": false,
+  "status": "additional_seed_pass_required"
+}
