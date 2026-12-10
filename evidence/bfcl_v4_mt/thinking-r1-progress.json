@@ -1,6 +1,6 @@
 {
-  "time": 1796904881.736299,
-  "status": "running",
+  "time": 1796908236.9098508,
+  "status": "three_passes_exhausted_target_unmet",
   "reflection_pass": 2,
   "expected_shards": 8,
   "automatic_training_started": false,
@@ -8,12 +8,12 @@
   "test_tasks_read": 0,
   "paid_API_requests": 0,
   "retained_slots": 8,
-  "stage": "collecting",
-  "complete_shards": 0,
-  "tasks_in_completed_shards": 0,
+  "stage": "report_required_no_automatic_training",
+  "complete_shards": 8,
+  "tasks_in_completed_shards": 153,
   "root_successes_in_completed_shards": 0,
-  "strict_flips_in_completed_shards": 0,
-  "wake_candidates_in_completed_shards": 0,
+  "strict_flips_in_completed_shards": 10,
+  "wake_candidates_in_completed_shards": 12,
   "previous_global_scans": [
     {
       "passed": true,
@@ -67,22 +67,45 @@
       "paid_API_requests": 0,
       "automatic_training_started": false,
       "status": "additional_seed_pass_required"
+    },
+    {
+      "passed": true,
+      "through_pass": 2,
+      "protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+      "original_tasks": 320,
+      "task_seed_cases_completed": 648,
+      "strict_flipped_tasks": 82,
+      "remaining_failed_tasks": 143,
+      "unique_wake_candidates": 91,
+      "unique_dorm_candidates": 475,
+      "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "dorm_candidate_classes": {
+        "clarification_or_final": 213,
+        "tool": 262
+      },
+      "wake_dorm_pool_admitted": false,
+      "status_indices_rebuilt_from_completed_cases": [],
+      "dev_tasks_read": 0,
+      "test_tasks_read": 0,
+      "paid_API_requests": 0,
+      "automatic_training_started": false,
+      "status": "three_passes_exhausted_target_unmet"
     }
   ],
   "pool_audit": {
     "passed": true,
-    "through_pass": 1,
+    "through_pass": 2,
     "protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
     "original_tasks": 320,
-    "task_seed_cases_completed": 495,
-    "strict_flipped_tasks": 72,
-    "remaining_failed_tasks": 153,
-    "unique_wake_candidates": 79,
-    "unique_dorm_candidates": 416,
+    "task_seed_cases_completed": 648,
+    "strict_flipped_tasks": 82,
+    "remaining_failed_tasks": 143,
+    "unique_wake_candidates": 91,
+    "unique_dorm_candidates": 475,
     "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
     "dorm_candidate_classes": {
-      "clarification_or_final": 186,
-      "tool": 230
+      "clarification_or_final": 213,
+      "tool": 262
     },
     "wake_dorm_pool_admitted": false,
     "status_indices_rebuilt_from_completed_cases": [],
@@ -90,7 +113,12 @@
     "test_tasks_read": 0,
     "paid_API_requests": 0,
     "automatic_training_started": false,
-    "status": "additional_seed_pass_required"
+    "status": "three_passes_exhausted_target_unmet"
   },
-  "submitted_shards": 8
+  "pool_audit_receipt": {
+    "archive_sha256": "3526270529e15a261510f5118d55880bc4e355f3aea2ca2868c22d01dee08175",
+    "archive_size": 852,
+    "exit_code": 0,
+    "full_oss_readback_verified": true
+  }
 }

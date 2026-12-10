@@ -1,17 +1,17 @@
 {
   "passed": true,
-  "through_pass": 1,
+  "through_pass": 2,
   "protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
   "original_tasks": 320,
-  "task_seed_cases_completed": 495,
-  "strict_flipped_tasks": 72,
-  "remaining_failed_tasks": 153,
-  "unique_wake_candidates": 79,
-  "unique_dorm_candidates": 416,
+  "task_seed_cases_completed": 648,
+  "strict_flipped_tasks": 82,
+  "remaining_failed_tasks": 143,
+  "unique_wake_candidates": 91,
+  "unique_dorm_candidates": 475,
   "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
   "dorm_candidate_classes": {
-    "clarification_or_final": 186,
-    "tool": 230
+    "clarification_or_final": 213,
+    "tool": 262
   },
   "wake_dorm_pool_admitted": false,
   "status_indices_rebuilt_from_completed_cases": [],
@@ -19,5 +19,5 @@
   "test_tasks_read": 0,
   "paid_API_requests": 0,
   "automatic_training_started": false,
-  "status": "additional_seed_pass_required"
+  "status": "three_passes_exhausted_target_unmet"
 }

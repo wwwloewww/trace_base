@@ -1,8 +1,21 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**当前M¹尚未训练。前两轮完整核验79W/416D候选，第三轮153道失败题已在八张H20并行运行。用户已授权R1≥64W（64–119W需三轮完整完成，六组2 epochs；≥120W可冻结1 epoch），R2≥24W并训2 epochs。候选不等于冻结训练池，第三轮结束后由独立修订审核冻结新池。**
+**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook的一次生成未通过规则数/token格式门槛，正对缓存做零新增生成诊断；六组训练独立继续。当前尚无训练完成或留出评测成绩。**
 
-[生效修订与执行入口](../docs/bfcl_main4_admission_v2.md) · [前两轮全局审核](../evidence/bfcl_v4_mt/thinking-r1-pool-status.json) · [当前OSS观测](../evidence/bfcl_v4_mt/thinking-r1-live.json)。原160/40门槛仅保留作历史记录；不据此停止当前四类路线。
+[生效修订](../docs/bfcl_main4_admission_v2.md) · [冻结审核回执](../evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json) · [训练启动证据](../evidence/bfcl_v4_mt/thinking-r1-training-launch.json)。旧160/40门槛与旧五类28W失败记录保留，不能覆盖本轮修订。
+
+| 全局扫描 | 本轮task-seed数 | 新增严格翻盘任务 | 新增wake | 新增dorm候选 |
+| --- | ---: | ---: | ---: | ---: |
+| seed=17 | 320 | 50 | 55 | 313 |
+| seed=100017 | 175 | 22 | 24 | 103 |
+| seed=200017 | 153 | 10 | 12 | 59 |
+| 合计 | 648 | 82 | 91 | 475 |
+
+独立原始任务仍为320，裸根95/320；225道失败根中三轮累计严格翻盘82道（36.44%），不是训练后学生收益。追加两轮全部复用原裸根，没有新采裸根；最后轮的条件翻盘率为10/153（6.54%）。最终从475条候选中选出91条同源均衡dorm（46澄清/最终回复、45工具），未触碰dev/test。
+
+池manifest SHA-256：`ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c`；六组绑定同一wake文件、顺序与生成种子。M¹=slot01、Unanchored KV=slot03、Unanchored LoRA=slot04、Dormant LoRA=slot05、Offline SFT KV=slot06、Offline SFT LoRA=slot08；slot09生成既定Playbook。八张H20全部保留。
+
+以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 
 新探针只使用默认主榜Base、Long-Context、Missing Functions、Missing Parameters四类，各10道train_r1。排除Composite；保持320/160/120/200角色隔离。旧8B no-think的28W准入失败记录不改写。
 

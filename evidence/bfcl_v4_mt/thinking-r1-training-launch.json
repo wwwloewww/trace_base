@@ -1,0 +1,84 @@
+{
+  "status": "submitted_and_running_not_completed",
+  "time": 1796908366.6926458,
+  "benchmark": "BFCL-V4 official main four",
+  "model": "Qwen3-14B Thinking",
+  "round": 1,
+  "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+  "wake_rows": 91,
+  "dorm_rows": 91,
+  "epochs": 2,
+  "updates_per_training_group": 46,
+  "jobs": {
+    "m1": {
+      "slot": 1,
+      "command_name": "cross-modern-bfcl-main4-r1-m1-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "unanchored-kv": {
+      "slot": 3,
+      "command_name": "cross-modern-bfcl-main4-r1-unanchored-kv-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "unanchored-lora": {
+      "slot": 4,
+      "command_name": "cross-modern-bfcl-main4-r1-unanchored-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "dormant-lora": {
+      "slot": 5,
+      "command_name": "cross-modern-bfcl-main4-r1-dormant-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "offline-sft-kv": {
+      "slot": 6,
+      "command_name": "cross-modern-bfcl-main4-r1-offline-sft-kv-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "offline-sft-lora": {
+      "slot": 8,
+      "command_name": "cross-modern-bfcl-main4-r1-offline-sft-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    },
+    "text-playbook": {
+      "slot": 9,
+      "command_name": "cross-modern-bfcl-main4-r1-text-playbook-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "source_inventory_sha256": "3bc2fa380a3aa50422c29bb163d0157f9ffba6ccc3dcd0cdd852fedd0073bdf3",
+      "state_observed": "running",
+      "finished": false
+    }
+  },
+  "frozen_pool_audit_receipt": {
+    "id": "cross-modern-bfcl-main4-admission-v2-p2",
+    "slot": 1,
+    "exit_code": 0,
+    "error_type": null,
+    "time": 1796907893.6945088,
+    "archive_sha256": "27c715a55b5aad8d9e144c069f8da522095a667ea339bbda9889f31fee1c7926",
+    "archive_size": 2011,
+    "full_oss_readback_verified": true
+  },
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "trained_checkpoints_available": false
+}

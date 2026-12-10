@@ -1,0 +1,124 @@
+{
+  "status": "frozen",
+  "time": 1796908257.020993,
+  "admission_amendment_sha256": "d823944b1d7c26e25e001757dc6d8855d15404dcc07b3e9876a71e3163d80c7e",
+  "existing_processes_stopped": 0,
+  "new_rollouts": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "automatic_training_started": false,
+  "pool_audit": {
+    "passed": true,
+    "through_pass": 2,
+    "protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+    "original_tasks": 320,
+    "task_seed_cases_completed": 648,
+    "strict_flipped_tasks": 82,
+    "remaining_failed_tasks": 143,
+    "unique_wake_candidates": 91,
+    "unique_dorm_candidates": 475,
+    "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "dorm_candidate_classes": {
+      "clarification_or_final": 213,
+      "tool": 262
+    },
+    "wake_dorm_pool_admitted": true,
+    "status_indices_rebuilt_from_completed_cases": [],
+    "dev_tasks_read": 0,
+    "test_tasks_read": 0,
+    "paid_API_requests": 0,
+    "automatic_training_started": false,
+    "admission_amendment": {
+      "name": "bfcl-main4-admission-v2-20261210",
+      "authorization": "User explicitly revised main-four R1/R2 admission on 2026-12-10",
+      "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+      "original_protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+      "role_counts": {
+        "train_r1": 320,
+        "train_r2": 160,
+        "dev": 120,
+        "test": 200
+      },
+      "r1_minimum": 64,
+      "r1_target": [
+        80,
+        160
+      ],
+      "r1_early_freeze": 120,
+      "r1_maximum": 240,
+      "r1_low_pool_requires_all_three_passes": true,
+      "r1_epochs_below_120": 2,
+      "r1_epochs_at_least_120": 1,
+      "r2_minimum": 24,
+      "r2_epochs": 2,
+      "r2_logical_batch": {
+        "wake_r2": 2,
+        "wake_r1": 2,
+        "dorm_r1": 2,
+        "dorm_r2": 2
+      },
+      "reflection_seeds": [
+        17,
+        100017,
+        200017
+      ],
+      "maximum_rollback_depth": 2,
+      "seed": 17,
+      "wake_dorm_ratio": "1:1",
+      "m2_slots": 32,
+      "m2_bitwise_rollback_exceptions": 0,
+      "unchanged": [
+        "role isolation",
+        "grading",
+        "nine final groups",
+        "paired statistics",
+        "decode and generation seeds",
+        "sealed test and Retail independent test"
+      ]
+    },
+    "admission_amendment_sha256": "d823944b1d7c26e25e001757dc6d8855d15404dcc07b3e9876a71e3163d80c7e",
+    "status": "frozen",
+    "pools": {
+      "wake_r1": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/wake_r1.jsonl",
+        "sha256": "c40b113103cac4ef0be32de76f4fbb504c305add6864cb8256218b705e0b3269",
+        "rows": 91
+      },
+      "dorm_r1": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/dorm_r1.jsonl",
+        "sha256": "d8d72630e9dd624e62c607dfbf9c6278177a75be5a1dfaf1f25baacc83a2efd5",
+        "rows": 91
+      }
+    },
+    "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+    "source_role": "train_r1",
+    "all_requested_passes_complete": true,
+    "r1_epochs": 2,
+    "base_selection": {
+      "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/base-selection-v2.json",
+      "sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06"
+    },
+    "frozen_dorm_classes": {
+      "clarification_or_final": 46,
+      "tool": 45
+    },
+    "archive": {
+      "sha256": "3a1797018c24a5cb05d8837ee8d07df98988d808f54ee09031a08ba8a39422a6",
+      "bytes": 3010934,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    }
+  },
+  "pool_audit_receipt": {
+    "id": "cross-modern-bfcl-main4-admission-v2-p2",
+    "slot": 1,
+    "exit_code": 0,
+    "error_type": null,
+    "time": 1796907893.6945088,
+    "archive_sha256": "27c715a55b5aad8d9e144c069f8da522095a667ea339bbda9889f31fee1c7926",
+    "archive_size": 2011,
+    "full_oss_readback_verified": true
+  }
+}

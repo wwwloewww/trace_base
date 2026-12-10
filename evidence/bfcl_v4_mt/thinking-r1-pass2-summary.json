@@ -1,0 +1,66 @@
+{
+  "status": "complete_third_global_scan",
+  "reflection_pass": 2,
+  "tasks": 153,
+  "additional_strict_flipped_tasks": 10,
+  "conditional_flip_rate_this_pass": 0.06535947712418301,
+  "wake_candidates_this_pass": 12,
+  "dorm_candidates_this_pass": 59,
+  "root_sources": {
+    "cached_train_root": 153
+  },
+  "source_receipts": [
+    {
+      "archive_sha256": "8d30ddf5c1de5f77941b048c1b413bc27f9d10ccf3ac65135c0bf3bbac117d86",
+      "archive_size": 11092,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "7315c121a148bb1c80fe0c1f916f6c799c755fad63d8fe7aeab609b1aa39b55f",
+      "archive_size": 15472,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "8f72e099a8fe0a9bf6a2278641ab50f7881b16b4440615dd4868d0c0561aaa99",
+      "archive_size": 15586,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "d09bbfcd064a27e0abec7940f7acb73b53d3db68790f6a50c16615ca6e822093",
+      "archive_size": 15560,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "656249c03ec41aa9cf86c5409ec8cdb49d319cabfded614ff7e044f99df5549c",
+      "archive_size": 15629,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "2815f72d6b24b553e6d71e13aceac2752d9191240b4e18892a2960f8fd6976b0",
+      "archive_size": 15488,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "82808522c1fbd07f8f8ec3ee90e417071e3b20570866b4553b6b4f4d06311bf8",
+      "archive_size": 15791,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "c0669f3d92dafaab494d3d7c2dfb1161ee22f195a69035bd2046973cd611f79e",
+      "archive_size": 15553,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "new_rollouts_for_summary": 0
+}

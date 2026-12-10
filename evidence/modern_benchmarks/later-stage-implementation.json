@@ -1,5 +1,5 @@
 {
-  "status": "implemented_not_GPU_executed",
+  "status": "main4_R1_six_training_runs_started_not_completed",
   "date": "2026-12-10",
   "actual_training_runs": 0,
   "actual_final_group_evaluations": 0,
@@ -79,5 +79,13 @@
     },
     "context_policy": "preserve all input tokens with unchanged native HF positions and RoPE; opt in past nominal context for KV scoring to match Bare",
     "R1_dynamic_scheduling": "six fixed matched runs and one playbook use idle retained workers only after verified full-scan pool admission; fixed logical batches; no automatic repeat of failed scientific training"
+  },
+  "actual_training_runs_started": 6,
+  "main4_R1_pool": {
+    "wake_rows": 91,
+    "dorm_rows": 91,
+    "epochs": 2,
+    "updates": 46,
+    "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c"
   }
 }
