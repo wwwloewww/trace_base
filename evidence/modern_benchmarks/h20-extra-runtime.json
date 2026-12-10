@@ -1,10 +1,7 @@
 {
   "actual_retained_H20": 8,
-  "scientific_workers_connected": 6,
-  "remaining_first_bootstrap_slots": [
-    8,
-    9
-  ],
+  "scientific_workers_connected": 8,
+  "remaining_first_bootstrap_slots": [],
   "failed_quota_slot": 7,
   "personal_H20_quota": 8,
   "new_slot06": {
@@ -45,7 +42,55 @@
       }
     }
   },
-  "remaining_terminal_issue": "ASI Pod detail and search fail; retry the existing container login workflow without changing any global login role",
+  "remaining_terminal_issue": null,
   "paid_API_requests": 0,
-  "test_tasks_read": 0
+  "test_tasks_read": 0,
+  "temporary_local_bootstrap_panel_closed": true,
+  "global_login_roles_changed": false,
+  "new_slot08": {
+    "runtime_verified": true,
+    "hardware": "NVIDIA H20-3e",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.2.0",
+    "independent_project_uv_environment": true,
+    "original_holder_suspended_not_terminated": true,
+    "allocation_released": false,
+    "receipts": {
+      "runtime": {
+        "archive_sha256": "3bb37cc928a247296f2f8c3aa28b75456ed292ce943294663a8bb2a8eedc0ac1",
+        "archive_size": 1251,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      },
+      "retention": {
+        "archive_sha256": "52907ce073f0eb4cc5e67264598484eeb4d8066ee542df2714ba621bc92fd149",
+        "archive_size": 666,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      }
+    }
+  },
+  "new_slot09": {
+    "runtime_verified": true,
+    "hardware": "NVIDIA H20-3e",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.2.0",
+    "independent_project_uv_environment": true,
+    "original_holder_suspended_not_terminated": true,
+    "allocation_released": false,
+    "receipts": {
+      "runtime": {
+        "archive_sha256": "6af4d30aee9f47c149843721dec9b4bfb73f98cdc05b3b598062e880e11cc4bf",
+        "archive_size": 1258,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      },
+      "retention": {
+        "archive_sha256": "c9d08ea7a4a8558dfdb48458064a33431d2c55904f2e00c5eb7d8cff3803074d",
+        "archive_size": 687,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      }
+    }
+  }
 }

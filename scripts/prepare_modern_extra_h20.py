@@ -1,14 +1,15 @@
 """Prepare only three quota-admitted H20 executor bootstraps; no datasets or models."""
-import base64,json,shlex,sys
+import argparse,base64,json,shlex,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from cross_model_control import asset,bucket,PREFIX
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--refresh',action='store_true');args=parser.parse_args()
     private=ROOT/'runs/aispace-h20-extra4-20261210/private';private.mkdir(mode=0o700,exist_ok=True)
     receipt=private/'bootstrap-prepared.json'
-    if receipt.exists():print('Already prepared; existing private bootstrap retained');return
+    if receipt.exists() and not args.refresh:print('Already prepared; existing private bootstrap retained');return
     executor=asset(ROOT/'scripts/cross_model_resident_executor.py');b=bucket();commands={};boxes={}
     for slot in (6,8,9):
         name=f'slot{slot:02d}';prefix=PREFIX+'control-v2/'+name+'/'
