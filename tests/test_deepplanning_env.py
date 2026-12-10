@@ -113,5 +113,26 @@ class DeepPlanningIsolationTests(unittest.TestCase):
         self.assertFalse(broken['success'])
         self.assertNotIn('<think>',str(broken['messages']))
 
+    def test_approved_larger_budget_can_finish_a_thinking_tool_cycle_without_guidance_leak(self):
+        from dormant_kv.deepplanning_env import run_planning_episode
+        class Session:
+            shopping=False;max_calls=2;tools=[];instances={'query':object()};row={'id':'synthetic-train'}
+            initial_messages=[{'role':'user','content':'Synthetic task'}]
+            def state_digest(self):return 'same'
+            def execute(self,call):return 'observed fact'
+            def grade(self,messages,text):return {'all_constraints':int(text=='done'),'score':float(text=='done')}
+        class Policy:
+            thinking=True
+            def generate(self,messages,tools,**kwargs):
+                if kwargs['max_new_tokens']<4096:
+                    return {'text':'<think>unfinished','token_ids':[1],'thinking':True,'think_closed':False}
+                action='done' if any(m['role']=='tool'for m in messages)else'<tool_call>{"name":"query","arguments":{}}</tool_call>'
+                return {'text':'<think>reason</think>'+action,'token_ids':[1,2],'thinking':True,'think_closed':True}
+        self.assertFalse(run_planning_episode(Session(),Policy())['success'])
+        result=run_planning_episode(Session(),Policy(),thinking_token_cap=4096,reflection='private strategy')
+        self.assertTrue(result['success']);self.assertEqual(len(result['steps']),2)
+        self.assertNotIn('private strategy',str(result['steps'][1]['messages']))
+        self.assertNotIn('<think>',str(result['messages']))
+
 
 if __name__=='__main__':unittest.main()

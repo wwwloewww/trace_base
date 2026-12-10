@@ -23,6 +23,7 @@ def main():
     p.add_argument('--model-size',choices=['8B','14B'],required=True);p.add_argument('--thinking',action='store_true')
     p.add_argument('--eightb-smoke',type=Path);p.add_argument('--fourteenb-smoke',type=Path)
     p.add_argument('--reflection-probe',action='store_true')
+    p.add_argument('--thinking-output-cap',type=int,choices=(1536,4096),default=1536)
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     if not a.data_root.is_relative_to(base) or not a.split_decision.is_relative_to(base):
         raise ValueError('Planning inputs must remain on the project Jindo mount')
@@ -34,6 +35,14 @@ def main():
     fingerprint=require_split_decision(manifest,a.split_decision)
     if a.reflection_probe and fingerprint!='816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0':
         raise PermissionError('The four-mode probe is bound to the explicitly approved scene proposal')
+    budget=None
+    if a.thinking_output_cap==4096:
+        budget=json.loads(os.environ['MODERN_PLANNING_BUDGET_DECISION'])
+        if (not a.thinking or a.model_size!='14B' or not a.reflection_probe or a.phase!='sweetspot'
+                or budget.get('approved') is not True or budget.get('thinking_output_cap')!=4096
+                or budget.get('split_sha256')!=fingerprint or budget.get('tasks')!=24
+                or budget.get('reflection_first_failed_tasks')!=10 or budget.get('model_revision')!=MODELS['14B'][1]):
+            raise PermissionError('4096-token rerun requires the specific approved fourteen-billion 24-task decision')
     if a.thinking and not a.reflection_probe:
         for size,proof,limit in [('8B',a.eightb_smoke,.08),('14B',a.fourteenb_smoke,.05)]:
             if proof is None or not proof.is_relative_to(base):raise PermissionError('Short thinking requires the prescribed no-think fallback evidence')
@@ -54,13 +63,18 @@ def main():
     torch.set_num_threads(2)
     store=PlanningScenarioStore(a.data_root,manifest,a.split_decision,base/'sources/deepplanning',base/'scenarios'/Path(os.environ.get('HOSTNAME','worker')).name,role='train_r1')
     rows=step0_rows(store.rows,a.phase);repeats=2 if a.phase=='determinism' else 1
+    if budget is not None and [r['id']for r in rows]!=budget['cohort_task_ids']:
+        raise ValueError('The budget rerun must retain the exact original twenty-four-task cohort and order')
     chunks=json.loads(os.environ['MODERN_PLANNING_CHUNKS'])
     if len(chunks)<(len(rows)*repeats+4)//5+(2 if a.reflection_probe else 0):raise ValueError('Insufficient direct-to-OSS trajectory chunk destinations')
     model,revision=MODELS[a.model_size];mode='think' if a.thinking else 'no-think'
     protocol={'history_protocol':'planning-four-mode-reflection-v1' if a.reflection_probe else 'planning-native-v1','phase':a.phase,'split_sha256':fingerprint,
         'split_decision_sha256':digest(a.split_decision),'model_revision':revision,'thinking':a.thinking,
-        'seed':17,'tool_output_cap':1536 if a.thinking else 256,'final_output_cap':1536 if a.thinking else 1024}
-    scope=base/'results'/('planning_four_mode_probe' if a.reflection_probe else 'planning_step0')/fingerprint[:16]/revision/mode/a.phase;scope.mkdir(parents=True,exist_ok=True)
+        'seed':17,'tool_output_cap':a.thinking_output_cap if a.thinking else 256,'final_output_cap':a.thinking_output_cap if a.thinking else 1024}
+    if budget is not None:
+        from dormant_kv.benchmark_data import canonical
+        protocol.update(history_protocol='planning-think-budget4096-reflection-v1',budget_decision_sha256=hashlib.sha256(canonical(budget)).hexdigest())
+    scope=base/'results'/('planning_budget4096_probe' if budget is not None else 'planning_four_mode_probe' if a.reflection_probe else 'planning_step0')/fingerprint[:16]/revision/mode/a.phase;scope.mkdir(parents=True,exist_ok=True)
     out=Path(os.environ['TRACE_JOB_OUTPUT'])
     if (scope/'summary.json').exists():
         saved=json.loads((scope/'summary.json').read_text())
@@ -88,7 +102,7 @@ def main():
                 work=directory/f'work-attempt{attempt}'
                 session=PlanningSession(row,base/'vendor/deepplanning',source,work)
                 if policy is None:policy=LocalBenchmarkPolicy(model,thinking=a.thinking)
-                result=run_planning_episode(session,policy,seed=17)
+                result=run_planning_episode(session,policy,seed=17,thinking_token_cap=a.thinking_output_cap)
                 new_rollouts+=1
                 record={'protocol':protocol,'task_id':row['id'],'result':result,'completed_work_attempt':attempt}
                 write(file,record)
@@ -127,14 +141,14 @@ def main():
                 reflection=policy.generate([{'role':'system','content':'Reflect on the failed planning attempt and give one concise corrective strategy. Use only the supplied conversation, tool evidence and aggregate failure signal. Do not invent unavailable data or hidden expected answers.'},
                     {'role':'user','content':json.dumps({'visible_state':state['messages'],'available_tools':state['tools'],
                         'observed_failed_continuation':observed,'strict_pass':False,'constraint_score':float(root['grade']['score'])},ensure_ascii=False)}],
-                    seed=18,sample=True,temperature=.7,max_new_tokens=1536 if a.thinking else 256)
+                    seed=18,sample=True,temperature=.7,max_new_tokens=a.thinking_output_cap if a.thinking else 256)
                 write(directory/'reflection.json',reflection);guidance=visible_reply(reflection['text']) if reflection['think_closed'] else ''
                 branch=None;wake=[];dorm=[]
                 if guidance:
                     source=store.materialize(row);attempt=0
                     while (directory/f'work-attempt{attempt}').exists():attempt+=1
                     session=PlanningSession(row,base/'vendor/deepplanning',source,directory/f'work-attempt{attempt}')
-                    branch=run_planning_episode(session,policy,seed=17,prefix_steps=steps[:index],reflection=guidance)
+                    branch=run_planning_episode(session,policy,seed=17,prefix_steps=steps[:index],reflection=guidance,thinking_token_cap=a.thinking_output_cap)
                     write(directory/'branch.json',branch);new_rollouts+=1
                     if branch['success']:wake,dorm=branch_candidates(branch,policy,source_split='train_r1',root_success=False,
                         source_sha256=digest(directory/'branch.json'),benchmark='deepplanning')

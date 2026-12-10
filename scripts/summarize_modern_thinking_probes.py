@@ -102,7 +102,9 @@ def summarize(*,benchmark='all'):
     return {'status':'complete','source_receipts':sources,'bfcl':bfcl,'BFCL_selected_model':selected,
         'flip_rate_primary_denominator':'failed bare roots; also report all forty tasks explicitly',
         'BFCL_pause_after_32B_feasibility_required':selected is None and bfcl['14B']['strict_flip_per_failed_root'] is not None and bfcl['14B']['strict_flip_per_failed_root']<.15,
-        'planning':planning,'DP_scene_split_sha256':fingerprint,'no_new_full_R1_or_training_started':True,'paid_API_requests':0,'dev_tasks_read':0,'test_tasks_read':0}
+        'planning':planning,'DP_scene_split_sha256':fingerprint,'probe_jobs_start_full_R1_or_training':False,
+        'subsequent_authorized_BFCL_full_R1_collection_started':any(local.glob('thinking-r1-collect-p0-s*-job.json')),
+        'paid_API_requests':0,'dev_tasks_read':0,'test_tasks_read':0}
 
 
 if __name__=='__main__':

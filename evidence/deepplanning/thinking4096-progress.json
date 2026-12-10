@@ -1,0 +1,14 @@
+{
+  "time": 1796884472.921186,
+  "status": "running",
+  "thinking_output_cap": 4096,
+  "tasks": 24,
+  "reflection_first_failed_tasks": 10,
+  "existing_R1_jobs_interrupted": false,
+  "new_gpu_allocations": 0,
+  "paid_API_requests": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "stage": "local_queue_waiting_for_first_available_retained_slot",
+  "live_occupied_slots": 8
+}

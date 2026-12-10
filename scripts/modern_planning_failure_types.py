@@ -4,20 +4,24 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def analyze(size,thinking):
-    mode='think' if thinking else 'no-think';name=f'dp-{size.lower()}-{mode}-reflect10'
+def analyze(size,thinking,thinking_output_cap=1536):
+    if thinking_output_cap not in (1536,4096) or thinking_output_cap==4096 and (size!='14B' or not thinking):
+        raise ValueError('Unsupported planning analysis profile')
+    mode=('think4096' if thinking_output_cap==4096 else 'think') if thinking else 'no-think';name=f'dp-{size.lower()}-{mode}-reflect10'
     plan=Path(json.loads((ROOT/'runs/modern_benchmarks'/(name+'-job.json')).read_text())['plan'])
     receipt=json.loads((plan.parent/'retrieval.json').read_text())
     if receipt['exit_code']!=0 or not receipt.get('full_oss_readback_verified'):raise ValueError('A completed verified probe is required')
     report=json.loads((plan.parent/'retrieved/output/planning-step0-complete.json').read_text())
     if report['phase']!='sweetspot' or report['tasks']!=24 or report['split_sha256']!='816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0':raise ValueError('Not the approved twenty-four-task planning probe')
+    if thinking and (report['thinking'] is not True or report['tool_output_cap']!=thinking_output_cap or report['final_output_cap']!=thinking_output_cap):
+        raise ValueError('Analysis budget does not match the source experiment')
     expected={r['task_id'] for r in report['rows']};root_counts=collections.Counter();branch_counts=collections.Counter();reflection_counts=collections.Counter();cases=[];seen=set();hashes=[]
     env={k:v for k,v in os.environ.items() if k.lower() not in ('http_proxy','https_proxy','all_proxy')}
     def count_episode(v,counter):
         counter['episodes']+=1;counter['strict_successes']+=int(v['success']);counter['forced_quit']+=int(v['forced_quit']);counter['grade:'+v['grade'].get('failure_type','normal_grade')]+=1
         for step in v['steps']:
             n=len(step['token_ids']);counter['steps']+=1;counter['open_thinking']+=not step.get('think_closed',True);counter['parse_error_steps']+=bool(step.get('parse_error'))
-            for limit in (1536,) if thinking else (256,1024):counter[f'steps_at_{limit}_token_cap']+=n==limit
+            for limit in (thinking_output_cap,) if thinking else (256,1024):counter[f'steps_at_{limit}_token_cap']+=n==limit
             counter['tool_execution_exception_steps']+=any(str(x).startswith('Error during execution:') for x in step.get('execution_results',[]))
             for call,result in zip(step.get('calls',[]),step.get('execution_results',[])):
                 if str(result).startswith('Error during execution:'):
@@ -25,7 +29,7 @@ def analyze(size,thinking):
                     if call['name']=='filter_by_range' and str(result)=='Error during execution: ValueError: condition_key cannot be found in product data, please check again.':
                         counter['official_filter_missing_attribute_calls']+=1
         if v['steps']:
-            n=len(v['steps'][-1]['token_ids']);counter['episodes_ending_at_token_cap']+=n in ((1536,) if thinking else (256,1024))
+            n=len(v['steps'][-1]['token_ids']);counter['episodes_ending_at_token_cap']+=n in ((thinking_output_cap,) if thinking else (256,1024))
     for chunk in report['chunks']:
         key=chunk['object_key']
         if '/modern-benchmarks-20261210/' not in key or not chunk['full_oss_readback_verified']:raise ValueError('Archive provenance mismatch')
@@ -50,16 +54,19 @@ def analyze(size,thinking):
                     count_episode(v,branch_counts)
                 elif member.name.startswith('reflections/') and member.name.endswith('/reflection.json'):
                     v=json.load(archive.extractfile(member));reflection_counts['requests']+=1;reflection_counts['open_thinking']+=not v['think_closed']
-                    reflection_counts['at_token_cap']+=len(v['token_ids'])==(1536 if thinking else 256)
+                    reflection_counts['at_token_cap']+=len(v['token_ids'])==(thinking_output_cap if thinking else 256)
         del data
     if seen!=expected:raise ValueError('Not all twenty-four cached roots were analyzed')
     return {'status':'complete','source_role':'train_r1','model_size':size,'thinking':thinking,'model_revision':report['model_revision'],
         'execution_code_commit':json.loads(plan.read_text())['spec']['code_commit'],
+        'thinking_output_cap':thinking_output_cap if thinking else None,
         'split_sha256':report['split_sha256'],'roots':dict(root_counts),'reflection_requests':dict(reflection_counts),'branches':dict(branch_counts),
         'cases':cases,'verified_archive_sha256':hashes,'raw_local_files_created':0,'new_rollouts':0,'test_tasks_read':0,'paid_API_requests':0}
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--model-size',choices=('8B','14B'),required=True);p.add_argument('--thinking',action='store_true');a=p.parse_args();r=analyze(a.model_size,a.thinking)
-    name=a.model_size.lower()+('-thinking' if a.thinking else '-no-thinking')+'-failure-types.json';target=ROOT/'evidence/deepplanning'/name;target.write_text(json.dumps(r,indent=2)+'\n')
+    p=argparse.ArgumentParser();p.add_argument('--model-size',choices=('8B','14B'),required=True);p.add_argument('--thinking',action='store_true')
+    p.add_argument('--thinking-output-cap',type=int,choices=(1536,4096),default=1536);a=p.parse_args();r=analyze(a.model_size,a.thinking,a.thinking_output_cap)
+    mode=('-thinking4096' if a.thinking_output_cap==4096 else '-thinking') if a.thinking else '-no-thinking'
+    name=a.model_size.lower()+mode+'-failure-types.json';target=ROOT/'evidence/deepplanning'/name;target.write_text(json.dumps(r,indent=2)+'\n')
     print(json.dumps({k:r[k] for k in ('model_size','thinking','roots','reflection_requests','branches','raw_local_files_created','new_rollouts')}))

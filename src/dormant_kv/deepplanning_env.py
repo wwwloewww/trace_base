@@ -235,9 +235,10 @@ class PlanningSession:
             return {'all_constraints':0,'score':0.,'failure_type':'invalid_plan_fields','error_class':type(exc).__name__}
 
 
-def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=None):
+def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=None,thinking_token_cap=1536):
     """Local native-tool loop, replaying exact state and hiding transient guidance."""
     from .bfcl_env import parse_calls,visible_reply
+    if thinking_token_cap not in (1536,4096):raise ValueError('Unsupported explicitly frozen planning budget')
     messages=copy.deepcopy(session.initial_messages);steps=[];prefix_steps=prefix_steps or []
     allowed=set(session.instances);attempts=legal=0;forced=False;final='';index=0
     phases=2 if session.shopping else 1
@@ -255,7 +256,7 @@ def run_planning_episode(session,policy,*,seed=17,prefix_steps=None,reflection=N
             else:
                 trigger=bool(reflection) and index==len(prefix_steps)
                 if trigger:teacher.append({'role':'user','content':'Corrective strategy for this decision only:\n'+reflection})
-                generated=policy.generate(teacher,session.tools,seed=seed+index,max_new_tokens=1536 if policy.thinking else 256)
+                generated=policy.generate(teacher,session.tools,seed=seed+index,max_new_tokens=thinking_token_cap if policy.thinking else 256)
                 # Determine output kind from the same prefix, without feedback.
                 # Greedy final replies may extend to the separately frozen
                 # 1024-token final cap; tool actions remain capped at 256.
