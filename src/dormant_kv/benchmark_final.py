@@ -12,8 +12,10 @@ def valid_sha(value):return isinstance(value,str) and re.fullmatch('[0-9a-f]{64}
 def validate_registry(final,*,benchmark,base_sha,split_sha):
     if benchmark not in {'bfcl','deepplanning'}:raise ValueError('Unknown final benchmark')
     required=set(FINAL_GROUPS);skip=final.get('m2_skip')
+    from .bfcl_admission import r2_minimum
+    threshold=r2_minimum(benchmark,amendment=final.get('admission_amendment'),split_sha=split_sha)
     if skip:
-        threshold=40 if benchmark=='bfcl' else 24;count=skip.get('strict_r2_wake_count')
+        count=skip.get('strict_r2_wake_count')
         if (type(count) is not int or not 0<=count<threshold
                 or not valid_sha(skip.get('collection_receipt_sha256'))):raise PermissionError('Invalid predefined R2 skip proof')
         required.remove('Dormant KV M2')
@@ -37,5 +39,6 @@ def validate_release(release,registry,*,registry_sha,split_sha):
     if (release.get('final_manifest_sha256')!=registry_sha or release.get('split_sha256')!=split_sha
             or release.get('all_final_checkpoints_frozen') is not True or release.get('dev_engineering_checks_passed') is not True
             or release.get('final_groups')!={k:v['sha256'] for k,v in registry['groups'].items()}
-            or release.get('m2_skip')!=registry.get('m2_skip')):
+            or release.get('m2_skip')!=registry.get('m2_skip')
+            or release.get('admission_amendment')!=registry.get('admission_amendment')):
         raise PermissionError('Blind release must bind the exact complete final registry and dev acceptance')

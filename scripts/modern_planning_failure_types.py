@@ -4,6 +4,27 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def final_json_diagnosis(episode):
+    if episode['grade'].get('failure_type')!='invalid_plan_JSON':return None
+    text=episode.get('final_text','');match=re.search(r'<JSON>\s*(.*?)\s*</JSON>',text,re.S);raw=match.group(1)if match else text
+    try:json.loads(raw);error='none'
+    except (ValueError,TypeError)as exc:error=exc.msg if isinstance(exc,json.JSONDecodeError)else type(exc).__name__
+    objects=[];decoder=json.JSONDecoder()
+    for start,c in enumerate(text):
+        if c!='{':continue
+        try:value,_=decoder.raw_decode(text[start:])
+        except ValueError:continue
+        if isinstance(value,dict):objects.append(value)
+    shape=any(isinstance(obj.get('daily_plans'),list)for obj in objects)
+    kind=('parseable_plan_shape_inside_other_text'if shape else'json_objects_without_required_plan_shape'if objects
+          else'malformed_json_object'if '{'in text else'no_json_object_syntax')
+    return {'kind':kind,'json_error':error,'expected_tag_pair':bool(match),'markdown_fence_present':'```'in text,
+        'official_plan_tag_pair':bool(re.search(r'<plan>.*?</plan>',text,re.S)),
+        'official_day_header_count':len(re.findall(r'(?im)^\s*Day\s+\d+\s*:',text)),
+        'official_activity_line_count':len(re.findall(r'(?m)^\s*\d{2}:\d{2}\s*-\s*\d{2}:\d{2}\s*\|',text)),
+        'parseable_daily_plans_shape_present':shape,'does_not_regrade_or_modify_the_original_output':True}
+
+
 def analyze(size,thinking,thinking_output_cap=1536):
     if thinking_output_cap not in (1536,4096) or thinking_output_cap==4096 and (size!='14B' or not thinking):
         raise ValueError('Unsupported planning analysis profile')
@@ -19,6 +40,14 @@ def analyze(size,thinking,thinking_output_cap=1536):
     env={k:v for k,v in os.environ.items() if k.lower() not in ('http_proxy','https_proxy','all_proxy')}
     def count_episode(v,counter):
         counter['episodes']+=1;counter['strict_successes']+=int(v['success']);counter['forced_quit']+=int(v['forced_quit']);counter['grade:'+v['grade'].get('failure_type','normal_grade')]+=1
+        diagnosis=final_json_diagnosis(v)
+        if diagnosis:
+            counter['invalid_final_json:'+diagnosis['kind']]+=1
+            counter['invalid_final_json_error:'+diagnosis['json_error']]+=1
+            counter['invalid_final_json_with_markdown_fence']+=diagnosis['markdown_fence_present']
+            counter['invalid_final_json_with_official_plan_tags']+=diagnosis['official_plan_tag_pair']
+            counter['invalid_final_json_with_official_day_headers']+=diagnosis['official_day_header_count']>0
+            counter['invalid_final_json_with_official_activity_lines']+=diagnosis['official_activity_line_count']>0
         for step in v['steps']:
             n=len(step['token_ids']);counter['steps']+=1;counter['open_thinking']+=not step.get('think_closed',True);counter['parse_error_steps']+=bool(step.get('parse_error'))
             for limit in (thinking_output_cap,) if thinking else (256,1024):counter[f'steps_at_{limit}_token_cap']+=n==limit
@@ -46,6 +75,7 @@ def analyze(size,thinking,thinking_output_cap=1536):
                     if identifier not in expected or identifier in seen:raise ValueError('Unexpected or duplicate root task')
                     seen.add(identifier);v=value['result'];count_episode(v,root_counts)
                     cases.append({'task_id':identifier,'strict_success':v['success'],'score':v['grade']['score'],'steps':len(v['steps']),
+                        'final_json_diagnosis':final_json_diagnosis(v),
                         'tool_execution_exception_steps':sum(any(str(x).startswith('Error during execution:') for x in step.get('execution_results',[])) for step in v['steps']),
                         'terminal_tokens':len(v['steps'][-1]['token_ids']) if v['steps'] else 0,'failure_type':v['grade'].get('failure_type')})
                 elif member.name.startswith('reflections/') and member.name.endswith('/branch.json'):
@@ -59,6 +89,7 @@ def analyze(size,thinking,thinking_output_cap=1536):
     if seen!=expected:raise ValueError('Not all twenty-four cached roots were analyzed')
     return {'status':'complete','source_role':'train_r1','model_size':size,'thinking':thinking,'model_revision':report['model_revision'],
         'execution_code_commit':json.loads(plan.read_text())['spec']['code_commit'],
+        'analysis_code_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'thinking_output_cap':thinking_output_cap if thinking else None,
         'split_sha256':report['split_sha256'],'roots':dict(root_counts),'reflection_requests':dict(reflection_counts),'branches':dict(branch_counts),
         'cases':cases,'verified_archive_sha256':hashes,'raw_local_files_created':0,'new_rollouts':0,'test_tasks_read':0,'paid_API_requests':0}

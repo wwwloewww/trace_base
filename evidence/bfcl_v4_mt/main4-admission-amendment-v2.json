@@ -1,0 +1,48 @@
+{
+  "authorization": "User explicitly revised main-four R1/R2 admission on 2026-12-10",
+  "m2_bitwise_rollback_exceptions": 0,
+  "m2_slots": 32,
+  "maximum_rollback_depth": 2,
+  "name": "bfcl-main4-admission-v2-20261210",
+  "original_protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+  "r1_early_freeze": 120,
+  "r1_epochs_at_least_120": 1,
+  "r1_epochs_below_120": 2,
+  "r1_low_pool_requires_all_three_passes": true,
+  "r1_maximum": 240,
+  "r1_minimum": 64,
+  "r1_target": [
+    80,
+    160
+  ],
+  "r2_epochs": 2,
+  "r2_logical_batch": {
+    "dorm_r1": 2,
+    "dorm_r2": 2,
+    "wake_r1": 2,
+    "wake_r2": 2
+  },
+  "r2_minimum": 24,
+  "reflection_seeds": [
+    17,
+    100017,
+    200017
+  ],
+  "role_counts": {
+    "dev": 120,
+    "test": 200,
+    "train_r1": 320,
+    "train_r2": 160
+  },
+  "seed": 17,
+  "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+  "unchanged": [
+    "role isolation",
+    "grading",
+    "nine final groups",
+    "paired statistics",
+    "decode and generation seeds",
+    "sealed test and Retail independent test"
+  ],
+  "wake_dorm_ratio": "1:1"
+}

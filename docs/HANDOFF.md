@@ -1,4 +1,4 @@
-> 当前状态（2026-12-10）：全部10个批准探针已完整回收。BFCL锁定14B Thinking：裸9/40、翻盘10/31（32.3%）、10W；8B翻盘5/30（16.7%）未准入。按用户继续指令，独立320题R1已派发8/8分片，8个分片均已产出病例；首轮320题已完整回收：裸95/320、翻盘50/225（22.22%），55W/313D候选，尚未冻结训练池；全局审核已通过，已对剩余175道失败题启动第二轮（七卡反思、一卡4096规划复测）；最多三轮、目标160W、不自动训练。DeepPlanning四组全部未达准入：8B两模式与14B no-think均0/24，14B Thinking为1/24；各组反思均0/10。原1536记录不改；已获明确更正授权，以4096重跑14B Thinking原24题与首10失败反思，已提交到首个结束采集并完成依赖校验的slot03，不启动规划Step 1。8张H20保留，封存测试未触碰。
+> 当前状态（2026-12-10）：BFCL 已锁定 Qwen3-14B Thinking、官方四类 320/160/120/200 隔离划分。前两轮完成 495 个 task-seed 案例、72 个严格翻盘任务，79W/416D 候选；第三轮对剩余153题在八张保留H20并行采集，M¹尚未训练。用户已修订准入：R1三轮后≥64W，64–119W统一2 epochs；≥120W可提前冻结并训1 epoch；R2≥24W，固定32槽M²按2+2+4训练2 epochs、逐比特回滚零误差。新修订与旧协议分别保存，不改旧五类28W失败记录。DeepPlanning 14B Thinking获准4096复测已结束，仍为1/24、反思0/10；发现官方原生计划文本与适配器直接JSON要求冲突，正对既有输出做零新增rollout的格式诊断，不据此放行训练。全部测试继续封存。
 
 > 当前实验以 `evidence/modern_benchmarks/thinking-probes-progress.json` 与两份新基准报告为准；DeepPlanning共享场景重冻已获授权并完成，不再等待批准。
 > 最新目标（2026-12-10）：BFCL-V4（1000题）与DeepPlanning（360题）两线Step 0已获授权。清理完成后继续；历史A封口/B收尾不重启。新增环境、缓存和数据库必须写Jindo/OSS，不写容器/root或/tmp；已有8B/14B权重复用OSS/Jindo，test保持封存。
@@ -11,9 +11,9 @@
 
 ## 当前新基准入口（2026-12-10）
 
-目标为 BFCL-V4 / DeepPlanning 两线各九组匹配对照与 M¹→M² 自举。BFCL Step 0 已通过并锁定8B，进入Step 1；DeepPlanning仍在Step 0，不能宣称已有训练结果。完整目标在本轮 Codex goal 附件，优先遵从用户最新目标。
+当前执行依据为 [BFCL官方四类准入修订](bfcl_main4_admission_v2.md)、`evidence/bfcl_v4_mt/main4-admission-amendment-v2.json` 与当前两基准报告。M¹尚未训练；第三轮完成后按修订冻结新池。原采集协调器保持运行，新`run_modern_bfcl_admission_v2.py`独立等待并归档修订审核，不重新采样。六组训练由`run_modern_bfcl_training.py --thinking-main4`读取新的已验证冻结池；不得接入旧8B base-selection 或旧28W池。
 
-当前执行状态：R1三轮400+333+332条已全部完成，25个严格翻盘任务、28W/145D候选，缺失0，尚差132W达到160下限。最终证据为`r1-final-admission.json`，完整217块轨迹与索引均已OSS回读。禁止自行加第四种子、扩训练分区、更换冻结8B或降低准入；训练、M¹/M²和盲测均未启动。五张H20继续保留，下一实验需用户协议决定；DeepPlanning仍待原场景切分决定。
+下列8B/五类及旧“待场景确认”的段落为历史执行记录，由上方当前状态覆盖；DeepPlanning场景重冻已完成，当前无合格训练基座。
 
 - 两线冻结清单：`manifests/bfcl_v4_mt_split.json`、`manifests/deepplanning_split.json`，只读，数量分别 400/200/150/250 与 150/60/60/90。身份/哈希允许检查，测试正文/答案禁止研究访问。
 - 来源归档：`scripts/modern_stage_sources.py`，全部新资产在 Jindo/OSS，原模型只复用。HF 直连超时可用公共镜像，必须匹配官方 SHA-256，不向公共镜像发送凭据。

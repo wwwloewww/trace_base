@@ -1,0 +1,37 @@
+# BFCL-V4 官方四类准入修订（2026-12-10）
+
+本修订由用户明确授权，仅适用于 Base、Long-Context、Missing Functions、Missing Parameters 四类的 **320 / 160 / 120 / 200** 划分及已准入的 **Qwen3-14B Thinking**。旧五类 Qwen3-8B no-think 的 28W 准入失败记录、DeepPlanning 门槛均不变。
+
+原始协议不覆盖，修订另存为 [main4-admission-amendment-v2.json](../evidence/bfcl_v4_mt/main4-admission-amendment-v2.json)。原协议 SHA-256 为 `fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a`，四类划分 SHA-256 为 `76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177`；修订 SHA-256 为 `d823944b1d7c26e25e001757dc6d8855d15404dcc07b3e9876a71e3163d80c7e`。
+
+## R1 准入与六组匹配训练
+
+| 严格去重 wake 数 | 冻结条件 | 六组训练 |
+| --- | --- | --- |
+| <64 | 不准入 | 不训练 |
+| 64–119 | 三个全局反思轮次全部完成 | 2 epochs，32–60 updates |
+| ≥120 | 可在已完整完成的轮次后提前冻结 | 1 epoch |
+
+目标仍为 80–160 条；原冻结上限 240 不变。候选数量不能直接当作已冻结数量，必须同时满足严格翻盘、去重及同源均衡 dorm 覆盖。dorm 与选中 wake 精确 1:1，继续保持动作类别均衡和状态零交集。禁止借用 dev/test 补池。
+
+六组固定为 Unanchored KV、Dormant KV M¹、Unanchored LoRA、Dormant LoRA、Offline SFT KV、Offline SFT LoRA。六组共享 wake 文件、行号、顺序、逻辑 rank 与生成种子；第二 epoch 重复同一 seed=17 冻结排列，不额外引入随机种子。原逐次生成种子公式 `17 + step*8 + logical_rank` 保持不变。每 epoch 保留实际尾批，不补重复样本、不丢尾部；总更新数为 `epochs * ceil(N_wake/4)`，例如 79 条对应 40 次更新。
+
+仍最多三轮反思种子 `17 / 100017 / 200017`，depth≤2；根轨迹仅复用原 seed=17 缓存。其余学习率、载体、冻结教师、完整 completion Forward KL/CE、warmup、衰减与裁剪不变。
+
+## R2 与固定槽位 M²
+
+R2 只使用预留 160 道 train_r2，必须绑定最终 M¹。严格 wake_r2 **≥24** 且等量均衡 dorm 合格时，按固定 32 槽原位 `M²=M¹+ΔM²` 训练 **2 epochs**。
+
+每步逻辑 batch 仍为 `2 wake_r2 + 2 wake_r1 replay + 2 dorm_r1 + 2 dorm_r2`。每条 R2 wake 精确消费两次，更新数 `ceil(2*N_r2/2)=N_r2`，24–48 条对应约 24–48 次更新；不另设步数截断。其他流沿用固定种子的确定性无放回轮转。最终 child 必须通过零误差逐比特回滚，keys/values 例外数均为 0。少于 24 条按原预设跳过 M²，不降低到更少样本训练。
+
+九组对照、配对统计族、开发工程验收和唯一盲测放行次序不变。M² 跳过证明在池汇总、最终组表及封存任务读取三处均使用同一 24 条阈值，并绑定本修订与四类划分。
+
+## 当前执行与接续
+
+前两轮已完整核验：320+175 个 task-seed 案例，72 个严格翻盘任务，79W/416D 候选；第三轮仅扫描剩余 153 个失败任务，八张保留 H20 已全部接入。此处仍为数据收集结果，**M¹ 尚未训练**。
+
+`run_modern_bfcl_admission_v2.py` 在原采集完成后，用独立审核任务重新读取已有案例并按新门槛冻结 `frozen-pools-v2`，不停止原协调器、不重新采样、不覆盖旧协议或池。新任务使用包含修订模块的源码清单，避免旧常驻协调器的源码包缓存影响。执行回执默认通过 OSS CLI 回收验证。
+
+训练入口为 `run_modern_bfcl_training.py --thinking-main4`；只读取本修订的已验证冻结池状态，独立于旧五类训练队列。训练准备和执行均重新推导 epochs，不能通过 job spec 偷改。R2 沿用 `modern_collect_bfcl.py --round 2` 和 `modern_finalize_bfcl_pool.py --round 2`，显式传入新冻结的 `base-selection-v2.json` 与最终 M¹。
+
+本文件是修订后的执行依据；原协议、旧门槛及历史报告保留用于追溯。任何尚未完成的采集、训练或评测不得记为实验成绩。

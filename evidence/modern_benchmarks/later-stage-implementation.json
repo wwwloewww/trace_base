@@ -13,10 +13,49 @@
     "nine_group_fixed_final_evaluation": "scripts/modern_eval_bfcl_final.py",
     "paired_statistics": "scripts/modern_summarize_results.py",
     "R1_training_plan": "scripts/modern_prepare_bfcl_training.py",
-    "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py",
-    "DeepPlanning_real_step0": "scripts/modern_planning_step0.py"
+    "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py --thinking-main4",
+    "DeepPlanning_real_step0": "scripts/modern_planning_step0.py",
+    "main4_admission": "scripts/run_modern_bfcl_admission_v2.py"
   },
   "protocol": {
+    "R2_tasks": 160,
+    "R2_min_wake": 24,
+    "M2_slots": 32,
+    "M2_logical_batch": [
+      2,
+      2,
+      4
+    ],
+    "R2_borrows_R1_or_dev_or_test_cases": false,
+    "Playbook_source": "frozen R1 wake only, one generation, 10\u201315 whole rules, 400\u2013600 final tokens",
+    "blind_test_release": "immutable complete final registry plus complete dev acceptance; fixed split and exact per-group artifacts",
+    "intermediate_checkpoint_selection": false,
+    "statistics": {
+      "binary": "two-sided exact McNemar",
+      "continuous": "paired sign permutation; exact for <=16 nonzero differences, otherwise seeded Monte Carlo plus-one",
+      "bootstrap_replicates": 20000,
+      "seed": 17,
+      "Holm_family_size": 36,
+      "partial_matrix_analysis": false,
+      "predefined_M2_skip_comparisons": "conservative untested slots remain in the frozen family"
+    },
+    "context_policy": "preserve all input tokens with unchanged native HF positions and RoPE; opt in past nominal context for KV scoring to match Bare",
+    "R1_dynamic_scheduling": "six fixed matched runs and one playbook use idle retained workers only after verified full-scan pool admission; fixed logical batches; no automatic repeat of failed scientific training",
+    "R1_tasks": 320,
+    "R1_min_wake": 64,
+    "R1_early_freeze": 120,
+    "R1_epochs_64_through_119": 2,
+    "R1_epochs_120_or_more": 1,
+    "R2_epochs": 2,
+    "admission_amendment_sha256": "d823944b1d7c26e25e001757dc6d8855d15404dcc07b3e9876a71e3163d80c7e"
+  },
+  "validation": {
+    "CPU_tests_passed": 59,
+    "GPU_training_or_final_eval_validated": false,
+    "admission_v2_related_CPU_tests_passed": 57,
+    "admission_v2_related_subtests_passed": 2
+  },
+  "legacy_five_category_protocol": {
     "R2_tasks": 200,
     "R2_min_wake": 40,
     "M2_slots": 32,
@@ -40,9 +79,5 @@
     },
     "context_policy": "preserve all input tokens with unchanged native HF positions and RoPE; opt in past nominal context for KV scoring to match Bare",
     "R1_dynamic_scheduling": "six fixed matched runs and one playbook use idle retained workers only after verified full-scan pool admission; fixed logical batches; no automatic repeat of failed scientific training"
-  },
-  "validation": {
-    "CPU_tests_passed": 59,
-    "GPU_training_or_final_eval_validated": false
   }
 }

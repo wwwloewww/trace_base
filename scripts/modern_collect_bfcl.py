@@ -75,9 +75,18 @@ def main():
     p.add_argument('--reflection-pass',type=int,choices=[0,1,2],default=0)
     p.add_argument('--seed-pass-proof',type=Path)
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
+    sys.path.insert(0,str(a.code_root/'src'))
     gate=json.loads(a.prerequisites.read_text())
     check=gate.get('actual_rollout_determinism',{})
-    if (gate.get('passed') is not True or gate.get('history_protocol')!='history-clean-v1'
+    amended=gate.get('admission_amendment')
+    if amended:
+        from dormant_kv.bfcl_admission import validate_amendment,ORIGINAL_PROTOCOL_SHA,AMENDMENT_SHA
+        validate_amendment(amended,split_sha=gate['split_sha256'])
+        if (a.round_id!=2 or gate.get('passed') is not True or gate.get('thinking') is not True
+                or gate.get('model_revision')!='40c069824f4251a91eefaf281ebe4c544efd3e18'
+                or gate.get('protocol_sha256')!=ORIGINAL_PROTOCOL_SHA or gate.get('admission_amendment_sha256')!=AMENDMENT_SHA):
+            raise PermissionError('Amended collection is restricted to R2 under the admitted Thinking base')
+    elif (gate.get('passed') is not True or gate.get('history_protocol')!='history-clean-v1'
             or check.get('passed') is not True or check.get('run_tag')!='history-clean-v1'
             or check.get('grading_flips')!=0 or check.get('real_model_rollouts')!=40):
         raise PermissionError('A full valid Step 0 gate is required before R1 collection')
@@ -108,9 +117,12 @@ def main():
     import torch
     torch.set_num_threads(2)
     root=base/'data/bfcl_v4_mt';manifest=root/'bfcl_v4_mt_split.json'
+    source_manifest=manifest if amended else None
+    if amended:manifest=Path(gate['split_manifest'])
     if sha(manifest)!=gate['split_sha256']:raise ValueError('Frozen split changed')
     role='train_r1' if a.round_id==1 else 'train_r2'
-    rows=SealedTaskStore(root,manifest).load(role)[a.shard::a.shards]
+    store=SealedTaskStore(root,manifest,source_manifest=source_manifest) if amended else SealedTaskStore(root,manifest)
+    rows=store.load(role)[a.shard::a.shards]
     scope=base/'results'/f'bfcl_r{a.round_id}'/gate['model_revision']/sha(a.prerequisites)[:16]
     if parent_manifest:scope=scope/parent_manifest['checkpoint_sha256'][:16]
     if a.reflection_pass:
@@ -133,6 +145,11 @@ def main():
             'model_revision':gate['model_revision'],'reason':'No still-failed tasks in this shard'})
         return
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    if amended:
+        generate=policy.generate
+        def fixed_cap(*args,**kwargs):
+            kwargs.setdefault('max_new_tokens',gate['step_token_cap']);return generate(*args,**kwargs)
+        policy.generate=fixed_cap
     if parent_manifest:
         from safetensors.torch import load_file
         from trace_base.kv_prefix import FrozenKVPrefix

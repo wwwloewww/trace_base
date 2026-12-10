@@ -56,10 +56,16 @@ class SealedTaskStore:
     split and every group's final checkpoint. This is a research access gate,
     not an OS security boundary against an administrator.
     """
-    def __init__(self, root, manifest):
+    def __init__(self, root, manifest, *, source_manifest=None):
         self.root = Path(root)
         self.manifest = Path(manifest)
         self.split_sha256 = hashlib.sha256(self.manifest.read_bytes()).hexdigest()
+        self.source_manifest = Path(source_manifest) if source_manifest is not None else None
+        if self.source_manifest is not None:
+            from .bfcl_admission import MAIN4_SPLIT_SHA
+            if (self.split_sha256 != MAIN4_SPLIT_SHA or hashlib.sha256(self.source_manifest.read_bytes()).hexdigest()
+                    != '64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262'):
+                raise PermissionError('Only the frozen official main-four projection may reuse source partitions')
 
     def load(self, role, *, release=None):
         manifest=json.loads(self.manifest.read_text());roles=manifest['roles']
@@ -73,7 +79,9 @@ class SealedTaskStore:
             required=set(FINAL_GROUPS)
             skip=permission.get('m2_skip')
             if skip:
-                minimum=40 if manifest.get('benchmark','').startswith('BFCL') else 24
+                from .bfcl_admission import r2_minimum
+                benchmark='bfcl' if manifest.get('benchmark','').startswith('BFCL') else 'deepplanning'
+                minimum=r2_minimum(benchmark,amendment=permission.get('admission_amendment'),split_sha=self.split_sha256)
                 count=skip.get('strict_r2_wake_count')
                 if type(count) is not int or not 0<=count<minimum or not skip.get('collection_receipt_sha256'):
                     raise PermissionError('Invalid predefined M2 skip evidence')
@@ -88,6 +96,14 @@ class SealedTaskStore:
         path = self.root / (role + '.jsonl')
         rows=[json.loads(line) for line in path.read_text().splitlines() if line]
         actual=[r.get('id',r.get('task',{}).get('id')) for r in rows]
+        if self.source_manifest is not None:
+            source=json.loads(self.source_manifest.read_text())['roles'][role]
+            if actual != [r['id'] for r in source]:raise ValueError('Source partition identities/order changed')
+            source_categories={r['id']:r['category'] for r in source}
+            if any(source_categories.get(r['id'])!=r['category'] for r in roles[role]):
+                raise ValueError('Main-four projection changed original data roles')
+            by_id=dict(zip(actual,rows));rows=[by_id[r['id']] for r in roles[role]]
+            actual=[r.get('id',r.get('task',{}).get('id')) for r in rows]
         if actual!=[r['id'] for r in roles[role]]:
             raise ValueError('Task partition identities/order differ from its frozen role')
         expected={r['id']:r['category'] for r in roles[role]}

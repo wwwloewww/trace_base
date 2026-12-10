@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
+ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts')]
 from cross_model_control import collect,mailboxes,oss_json,SlotBusyError
 from modern_control import LOCAL,REMOTE,dispatch,capability
 from run_modern_bfcl_step1 import payload,write
@@ -29,15 +29,17 @@ def received(pointer):
 
 def idle_slots():
     slots=[]
-    for slot in range(1,6):
+    for slot in (1,2,3,4,5,6,8,9):
+        if f'slot{slot:02d}' not in mailboxes():continue
         state=oss_json(mailboxes()[f'slot{slot:02d}']['status_object'])
         if (state and state.get('stage')=='idle'
                 and -60<=time.time()-state.get('time',0)<=120):slots.append(slot)
     return slots
 
 
-def advance():
-    statusfile=LOCAL/'bfcl-step1-coordinator-status.json'
+def advance(*,thinking_main4=False):
+    prefix='bfcl-main4' if thinking_main4 else 'bfcl'
+    statusfile=LOCAL/('bfcl-main4-admission-v2-status.json' if thinking_main4 else 'bfcl-step1-coordinator-status.json')
     state={'status':'waiting_for_admitted_R1_pool','test_tasks_read':0,'paid_API_requests':0,'time':time.time()}
     if not statusfile.exists():return state
     prior=json.loads(statusfile.read_text())
@@ -50,13 +52,17 @@ def advance():
             or audit.get('source_role')!='train_r1'):
         raise PermissionError('Step 1 has no verified admitted train-only pool')
     pool_sha=audit['pool_manifest_sha256'];n=audit['pools']['wake_r1']['rows']
-    if not 160<=n<=240 or audit['pools']['dorm_r1']['rows']!=n:raise PermissionError('Fixed R1 admission unmet')
+    if thinking_main4:
+        from dormant_kv.bfcl_admission import r1_epochs
+        r1_epochs(n,audit['through_pass'],audit['admission_amendment'])
+    elif not 160<=n<=240:raise PermissionError('Fixed R1 admission unmet')
+    if audit['pools']['dorm_r1']['rows']!=n:raise PermissionError('Fixed R1 admission unmet')
     pool_path=str(Path(audit['pools']['wake_r1']['path']).parent/'pool-manifest.json')
-    prepare=LOCAL/'bfcl-training-prepare-job.json'
+    prepare=LOCAL/(prefix+'-training-prepare-job.json')
     if not prepare.exists():
         for slot in idle_slots():
             try:
-                plan=dispatch(slot,'cross-modern-bfcl-training-prepare-'+pool_sha[:12],
+                plan=dispatch(slot,'cross-modern-'+prefix+'-training-prepare-'+pool_sha[:12],
                     'modern_prepare_bfcl_training.py',['--pool-manifest',pool_path,'--pool-sha256',pool_sha],
                     spec={'phase':'admitted R1 training spec preparation','models_loaded':0},timeout=1800)
             except SlotBusyError:continue
@@ -69,7 +75,7 @@ def advance():
         raise ValueError('Prepared plan does not match the admitted pool')
     running=[];complete={};pending=[];occupied=set()
     for group in ORDER:
-        pointer=LOCAL/f'bfcl-training-{group}-job.json'
+        pointer=LOCAL/f'{prefix}-training-{group}-job.json'
         if not pointer.exists():pending.append(group);continue
         plan=received(pointer)
         if not plan:
@@ -87,9 +93,9 @@ def advance():
         complete[group]=result
     for slot in ([] if not pending else idle_slots()):
         if slot in occupied or not pending:continue
-        group=pending[0];identity=f'cross-modern-bfcl-r1-{group}-{pool_sha[:12]}'
+        group=pending[0];identity=f'cross-modern-{prefix}-r1-{group}-{pool_sha[:12]}'
         if group=='text-playbook':
-            script='modern_build_playbook.py';args=['--prerequisites',REMOTE+'/data/bfcl_v4_mt/base-selection.json',
+            script='modern_build_playbook.py';args=['--prerequisites',config.get('base_selection',{}).get('path',REMOTE+'/data/bfcl_v4_mt/base-selection.json'),
                 '--pool-manifest',pool_path,'--pool-sha256',pool_sha]
             env={'MODERN_PLAYBOOK_ARCHIVE':json.dumps(capability(PREFIX+f'training/{identity}.tar.gz'))}
         else:
@@ -99,7 +105,7 @@ def advance():
             spec={'phase':'matched fixed R1 training' if group!='text-playbook' else 'single frozen train-only playbook',
                   'group':group,'pool_manifest_sha256':pool_sha,'physical_GPUs':1,'model_selection_from_dev':False},timeout=86400)
         except SlotBusyError:continue
-        write(LOCAL/f'bfcl-training-{group}-job.json',{'plan':str(plan)})
+        write(LOCAL/f'{prefix}-training-{group}-job.json',{'plan':str(plan)})
         pending.pop(0);running.append(group);occupied.add(slot)
     state.update(status='R1_training_and_playbook_complete' if len(complete)==len(ORDER) else 'R1_training_running',
         pool_manifest_sha256=pool_sha,pool_manifest_path=pool_path,completed=complete,running=running,pending=pending,
@@ -109,16 +115,17 @@ def advance():
 
 def main():
     import fcntl
-    p=argparse.ArgumentParser();p.add_argument('--once',action='store_true');a=p.parse_args()
-    with (LOCAL/'bfcl-training-coordinator.lock').open('a') as lock:
+    p=argparse.ArgumentParser();p.add_argument('--once',action='store_true');p.add_argument('--thinking-main4',action='store_true');a=p.parse_args()
+    prefix='bfcl-main4' if a.thinking_main4 else 'bfcl'
+    with (LOCAL/(prefix+'-training-coordinator.lock')).open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        write(LOCAL/'bfcl-training-coordinator-process.json',{'pid':os.getpid(),'created':time.time(),'scope':'new BFCL admitted R1 only'})
+        write(LOCAL/(prefix+'-training-coordinator-process.json'),{'pid':os.getpid(),'created':time.time(),'scope':'new BFCL admitted R1 only'})
         while True:
-            try:state=advance()
+            try:state=advance(thinking_main4=a.thinking_main4)
             except Exception as exc:
-                write(LOCAL/'bfcl-training-coordinator-status.json',{'status':'needs_attention','error_class':type(exc).__name__,'message':str(exc),'time':time.time()})
+                write(LOCAL/(prefix+'-training-coordinator-status.json'),{'status':'needs_attention','error_class':type(exc).__name__,'message':str(exc),'time':time.time()})
                 raise
-            write(LOCAL/'bfcl-training-coordinator-status.json',state)
+            write(LOCAL/(prefix+'-training-coordinator-status.json'),state)
             print(json.dumps({k:v for k,v in state.items() if k not in {'completed','pool_audit','train_runs'}}),flush=True)
             if a.once or state['status'] in {'R1_training_and_playbook_complete','R1_pool_admission_unmet_no_training'}:return
             time.sleep(30 if state['status']=='preparing_admitted_R1_training' else 600)

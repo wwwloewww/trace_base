@@ -11,6 +11,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--code-root',type=Path,required=True)
     p.add_argument('--group',required=True);p.add_argument('--role',choices=['dev','test'],required=True)
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
+    p.add_argument('--base-selection',type=Path)
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(base/'vendor/bfcl-2026.3.23'),str(Path(__file__).resolve().parent)]
     from modern_collect_bfcl import sha,write,archive_chunk
@@ -19,11 +20,15 @@ def main():
     from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
     from dormant_kv.bfcl_env import run_episode,serializable_details
     root=base/'data/bfcl_v4_mt';gate_file=root/'base-selection.json';gate=json.loads(gate_file.read_text())
+    data_root=root
+    if a.base_selection:
+        if not a.base_selection.is_relative_to(base):raise ValueError('Base selection escaped project disk')
+        gate_file=a.base_selection;root=gate_file.parent;gate=json.loads(gate_file.read_text())
     final_file=root/'final-groups.json';final=json.loads(final_file.read_text());final_sha=sha(final_file)
     groups=validate_registry(final,benchmark='bfcl',base_sha=sha(gate_file),split_sha=gate['split_sha256'])
     if a.group not in groups:raise PermissionError('Group is not in the frozen final registry')
     if not gate.get('passed') or gate.get('history_protocol')!='history-clean-v1':raise PermissionError('Invalid model gate')
-    manifest=root/'bfcl_v4_mt_split.json'
+    manifest=Path(gate['split_manifest']) if gate.get('admission_amendment') else root/'bfcl_v4_mt_split.json'
     if sha(manifest)!=gate['split_sha256'] or final['split_sha256']!=gate['split_sha256']:
         raise ValueError('Frozen split changed')
     group=groups[a.group];artifact_sha=group['sha256']
@@ -32,7 +37,7 @@ def main():
     if release:
         permission=json.loads(release.read_text())
         validate_release(permission,final,registry_sha=final_sha,split_sha=gate['split_sha256'])
-    store=SealedTaskStore(root,manifest)
+    store=SealedTaskStore(data_root,manifest,source_manifest=data_root/'bfcl_v4_mt_split.json' if gate.get('admission_amendment') else None)
     categories={r['id']:r['category'] for r in json.loads(manifest.read_text())['roles'][a.role]}
     os.environ['BFCL_PROJECT_ROOT']=str(base/'runtime/bfcl');os.environ['TZ']='UTC';__import__('time').tzset()
     import torch
@@ -40,6 +45,11 @@ def main():
     from trace_base.kv_prefix import FrozenKVPrefix
     from trace_base.lora import FrozenLoRA
     torch.set_num_threads(2);policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    if gate.get('admission_amendment'):
+        generate=policy.generate
+        def fixed_cap(*args,**kwargs):
+            kwargs.setdefault('max_new_tokens',gate['step_token_cap']);return generate(*args,**kwargs)
+        policy.generate=fixed_cap
     if group['kind']=='bare':
         if a.group!='Bare' or artifact_sha!=sha(gate_file):raise ValueError('Bare artifact must be the frozen base gate')
     else:

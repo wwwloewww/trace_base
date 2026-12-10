@@ -25,6 +25,7 @@ def main():
     base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     spec=json.loads(a.spec.read_text());sys.path[:0]=[str(a.code_root/'src'),str(Path(__file__).resolve().parent)]
     from dormant_kv.benchmark_training import R1_GROUPS,logical_batches,validate_pools,lr_multiplier,completion_cross_entropy
+    from dormant_kv.bfcl_admission import validate_base_binding
     from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
     from dormant_kv.generation import generate_with_cache,prepare_generation_inputs
     from dormant_kv.online_distill import PrefixLogits,completion_forward_kl
@@ -47,21 +48,24 @@ def main():
     if digest(pool_manifest_file)!=spec['pool_manifest']['sha256']:raise ValueError('Pool manifest changed')
     pool_manifest=json.loads(pool_manifest_file.read_text())
     if pool_manifest['base_selection_sha256']!=spec['base_selection']['sha256']:raise ValueError('Pool belongs to a different base gate')
+    amendment,r1_epochs,r2_epochs=validate_base_binding(gate,pool_manifest)
     pools={}
     for stream,entry in pool_manifest['pools'].items():
         file=project_path(entry['path'])
         if digest(file)!=entry['sha256']:raise ValueError('Frozen training pool changed')
         pools[stream]=[json.loads(line) for line in file.read_text().splitlines() if line]
         if len(pools[stream])!=entry['rows']:raise ValueError('Pool row count mismatch')
-    validate_pools(pools,benchmark=benchmark,round_id=round_id)
+    validate_pools(pools,benchmark=benchmark,round_id=round_id,amendment=amendment,r1_through_pass=pool_manifest.get('r1_through_pass'))
     data_root=base/'data'/('bfcl_v4_mt' if benchmark=='bfcl' else 'deepplanning')
     manifest=data_root/('bfcl_v4_mt_split.json' if benchmark=='bfcl' else 'deepplanning_split.json')
+    if amendment:manifest=project_path(gate['split_manifest'])
     if digest(manifest)!=gate['split_sha256']:raise ValueError('Split changed')
     roles=json.loads(manifest.read_text())['roles']
     for stream,rows in pools.items():
         role='train_r2' if stream.endswith('r2') else 'train_r1';allowed={r['id'] for r in roles[role]}
         if any(r['task_id'] not in allowed for r in rows):raise ValueError('Training row is outside its frozen role')
-    sequence=list(logical_batches(group,len(pools['wake_r1']),len(pools.get('wake_r2',[]))))
+    epochs=r1_epochs if round_id==1 else r2_epochs
+    sequence=list(logical_batches(group,len(pools['wake_r1']),len(pools.get('wake_r2',[])),epochs=epochs))
     updates=len(sequence);out=project_path(spec['output']);out.mkdir(parents=True,exist_ok=True)
     if (out/'completed.json').exists():
         # A transfer interruption must not repeat a scientifically completed
@@ -84,6 +88,8 @@ def main():
     carrier='lora' if group.endswith('lora') else 'kv';parent=None
     if carrier=='kv':
         if round_id==2:
+            if amendment and pool_manifest.get('parent_artifact_sha256')!=spec['parent']['sha256']:
+                raise ValueError('M2 spec does not use the fixed M1 parent of its R2 pool')
             parent_file=project_path(spec['parent']['path'])
             if digest(parent_file)!=spec['parent']['sha256']:raise ValueError('Frozen M1 parent changed')
             parent=load_file(parent_file)
@@ -109,7 +115,8 @@ def main():
         'warmup_steps':4,'min_lr_ratio':.1,'gradient_clip':1.,'physical_world_size':1,
         'logical_global_batch':len(sequence[0]),'last_logical_batch':len(sequence[-1]),
         'gradient_accumulation':'sum all logical sample gradients, divide by active logical sample count, clip once, update once',
-        'exact_one_epoch_R1':round_id==1,'generation':'fixed local seeds; full-support T=1, top_p=1, top_k=0; frozen gate token cap',
+        'epochs':epochs if epochs is not None else 1.1,'exact_one_epoch_R1':round_id==1 and epochs==1,
+        'generation':'fixed local seeds; full-support T=1, top_p=1, top_k=0; frozen gate token cap',
         'trainable_parameters':sum(p.numel() for p in parameters),'gradient_checkpointing':True,
         'hardware':torch.cuda.get_device_name(0),'torch':torch.__version__,'transformers':__import__('transformers').__version__,
         'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0}
@@ -122,7 +129,7 @@ def main():
         optimizer.zero_grad(set_to_none=True);losses={}
         for rank,stream,index in draws:
             row=pools[stream][index];s=tensor(row['student_input_ids']);t=tensor(row['teacher_input_ids'])
-            cap=1536 if gate['thinking'] else (1024 if benchmark=='deepplanning' and row['action_class']=='submission' else 256)
+            cap=gate.get('step_token_cap',1536) if gate['thinking'] else (1024 if benchmark=='deepplanning' and row['action_class']=='submission' else 256)
             sample_seed=17+step*8+rank
             if group.startswith('offline'):
                 completion=tensor(row['completion_ids'])

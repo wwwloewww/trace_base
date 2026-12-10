@@ -171,6 +171,14 @@ def audit(a,config,scope,protocol_sha):
     from dormant_kv.benchmark_data import freeze_manifest
     from dormant_kv.benchmark_pools import balanced_dorm
     from dormant_kv.benchmark_training import validate_pools
+    amendment=json.loads(os.environ['MODERN_BFCL_ADMISSION_AMENDMENT']) if os.environ.get('MODERN_BFCL_ADMISSION_AMENDMENT') else None
+    epochs=1;amendment_sha=None
+    if amendment is not None:
+        from dormant_kv.bfcl_admission import validate_amendment,r1_epochs,AMENDMENT_SHA,ORIGINAL_PROTOCOL_SHA
+        validate_amendment(amendment,split_sha=config['protocol']['main4_split_sha256'])
+        if protocol_sha!=ORIGINAL_PROTOCOL_SHA:raise PermissionError('Amendment belongs to another original protocol')
+        amendment_sha=freeze_manifest(scope/'admission-amendment-v2.json',amendment)
+        if amendment_sha!=AMENDMENT_SHA:raise ValueError('Admission amendment changed')
     cohort=config['definition']['split']['roles']['train_r1'];ids={r['id'] for r in cohort};pending=set(ids);successful={};records=[];recovered=[]
     for number in range(a.reflection_pass+1):
         ordered=[r['id'] for r in cohort if r['id'] in pending];owners={identifier:index%8 for index,identifier in enumerate(ordered)}
@@ -199,7 +207,8 @@ def audit(a,config,scope,protocol_sha):
             values.setdefault((r['task_id'],r['prompt_sha256']),r)
         return sorted(values.values(),key=lambda r:hashlib.sha256(f"17:{r['task_id']}:{r['prompt_sha256']}".encode()).hexdigest())
     wake=unique([r for v in successful.values() for r in v['wake']]);dorm=unique([r for v in successful.values() for r in v['dorm']]);admitted=None
-    for count in range(min(240,len(wake)),159,-1):
+    lower=(64 if a.reflection_pass==2 else 120) if amendment else 160
+    for count in range(min(240,len(wake)),lower-1,-1):
         try:balanced=balanced_dorm(wake[:count],dorm)
         except ValueError:continue
         admitted={'wake_r1':wake[:count],'dorm_r1':balanced};break
@@ -210,6 +219,7 @@ def audit(a,config,scope,protocol_sha):
         'wake_dorm_pool_admitted':admitted is not None,
         'status_indices_rebuilt_from_completed_cases':recovered,
         'dev_tasks_read':0,'test_tasks_read':0,'paid_API_requests':0,'automatic_training_started':False}
+    if amendment:report.update(admission_amendment=amendment,admission_amendment_sha256=amendment_sha)
     if admitted is None:
         report['status']='three_passes_exhausted_target_unmet' if a.reflection_pass==2 else 'additional_seed_pass_required'
         if a.reflection_pass<2:
@@ -229,7 +239,19 @@ def audit(a,config,scope,protocol_sha):
                     raise ValueError('Existing frozen remaining-failure list changed')
             else:freeze_manifest(proof_file,next_proof)
     else:
-        validate_pools(admitted,benchmark='bfcl',round_id=1);directory=scope/'frozen-pools';directory.mkdir(exist_ok=True);fingerprints={}
+        validate_pools(admitted,benchmark='bfcl',round_id=1,amendment=amendment,r1_through_pass=a.reflection_pass)
+        directory=scope/('frozen-pools-v2' if amendment else 'frozen-pools');directory.mkdir(exist_ok=True);fingerprints={}
+        gate_ref=None
+        if amendment:
+            from modern_collect_bfcl import sha
+            epochs=r1_epochs(len(admitted['wake_r1']),a.reflection_pass,amendment)
+            gate={'passed':True,'model':str(BASE.parent/'trace-cross-model-20261207/B'),'model_revision':REVISION,
+                'thinking':True,'history_protocol':'history-clean-v1','split_sha256':config['protocol']['main4_split_sha256'],
+                'split_manifest':str(scope/'main4-split.json'),'protocol_sha256':protocol_sha,
+                'step_token_cap':1024,'probe_admission_sha256':sha(scope/'probe-admission.json'),
+                'admission_amendment':amendment,'admission_amendment_sha256':amendment_sha}
+            gatefile=scope/'base-selection-v2.json';gate_sha=freeze_manifest(gatefile,gate)
+            gate_ref={'path':str(gatefile),'sha256':gate_sha}
         for name,rows in admitted.items():
             data=b''.join((json.dumps(r,ensure_ascii=False,separators=(',',':'))+'\n').encode() for r in rows);file=directory/(name+'.jsonl')
             if file.exists() and file.read_bytes()!=data:raise ValueError('Frozen pool cannot change')
@@ -237,11 +259,17 @@ def audit(a,config,scope,protocol_sha):
             file.chmod(0o444);fingerprints[name]={'path':str(file),'sha256':hashlib.sha256(data).hexdigest(),'rows':len(rows)}
         proof={'benchmark':'bfcl','round':1,'protocol_sha256':protocol_sha,'model_revision':REVISION,'through_pass':a.reflection_pass,
             'pools':fingerprints,'all_requested_passes_complete':True,'strict_flipped_tasks':len(successful),'seed':17}
+        if amendment:
+            proof.update(admission_amendment=amendment,admission_amendment_sha256=amendment_sha,
+                split_sha256=config['protocol']['main4_split_sha256'],base_selection=gate_ref,
+                base_selection_sha256=gate_ref['sha256'],r1_through_pass=a.reflection_pass,r1_epochs=epochs)
         fingerprint=freeze_manifest(directory/'pool-manifest.json',proof)
         report.update(status='frozen',pools=fingerprints,pool_manifest_sha256=fingerprint,
+            source_role='train_r1',all_requested_passes_complete=True,r1_epochs=epochs,base_selection=gate_ref,
             frozen_dorm_classes=dict(collections.Counter(r['action_class'] for r in admitted['dorm_r1'])),
-            archive=archive_chunk(scope,[*directory.glob('*.jsonl'),directory/'pool-manifest.json',scope/'protocol.json',scope/'main4-split.json'],
-                scope/'frozen-pools.tar.gz',json.loads(os.environ['MODERN_POOL_ARCHIVE'])))
+            archive=archive_chunk(scope,[*directory.glob('*.jsonl'),directory/'pool-manifest.json',scope/'protocol.json',scope/'main4-split.json']+
+                ([scope/'admission-amendment-v2.json',scope/'base-selection-v2.json',scope/'probe-admission.json'] if amendment else []),
+                scope/('frozen-pools-v2.tar.gz' if amendment else 'frozen-pools.tar.gz'),json.loads(os.environ['MODERN_POOL_ARCHIVE'])))
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'thinking-r1-audit.json',report);print(json.dumps(report),flush=True)
 
 

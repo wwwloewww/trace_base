@@ -37,12 +37,19 @@ def main():
     from dormant_kv.benchmark_data import freeze_manifest
     from dormant_kv.benchmark_pools import balanced_dorm
     from dormant_kv.benchmark_training import validate_pools
+    from dormant_kv.bfcl_admission import validate_amendment,validate_base_binding,r2_minimum
     gate=json.loads(a.prerequisites.read_text());gate_sha=sha(a.prerequisites)
     manifest_file=base/'data/bfcl_v4_mt/bfcl_v4_mt_split.json'
+    amendment=gate.get('admission_amendment')
+    if amendment:
+        validate_amendment(amendment,split_sha=gate['split_sha256'])
+        if a.round_id!=2:raise PermissionError('Main-four R1 uses its dedicated audited collection namespace')
+        manifest_file=Path(gate['split_manifest'])
     if sha(manifest_file)!=gate['split_sha256']:raise ValueError('Frozen split changed')
     role='train_r1' if a.round_id==1 else 'train_r2'
     manifest=json.loads(manifest_file.read_text());ids={r['id'] for r in manifest['roles'][role]}
-    if len(ids)!=(400 if a.round_id==1 else 200):raise ValueError('Unexpected frozen training cohort')
+    if len(ids)!=((320 if a.round_id==1 else 160) if amendment else (400 if a.round_id==1 else 200)):
+        raise ValueError('Unexpected frozen training cohort')
     scope=base/'results'/f'bfcl_r{a.round_id}'/gate['model_revision']/gate_sha[:16];parent=None;r1_manifest=None
     if a.round_id==2:
         if a.through_pass or a.parent_manifest is None or a.r1_pool_manifest is None:
@@ -52,6 +59,7 @@ def main():
                 or parent.get('base_selection_sha256')!=gate_sha or sha(Path(parent['checkpoint']))!=parent['checkpoint_sha256']
                 or sha(a.r1_pool_manifest)!=parent['pool_manifest_sha256']):raise ValueError('R2 parent/pool identity mismatch')
         r1_manifest=json.loads(a.r1_pool_manifest.read_text());scope=scope/parent['checkpoint_sha256'][:16]
+        validate_base_binding(gate,r1_manifest)
     pending=set(ids);all_records=[];successful={};missing=[];recovered=[]
     for number in range(a.through_pass+1):
         expected=set(pending)
@@ -77,6 +85,7 @@ def main():
         'base_selection_sha256':gate_sha,'split_sha256':gate['split_sha256'],
         'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0,
         'status_indices_rebuilt_from_completed_cases':recovered}
+    if amendment:summary['admission_amendment']=amendment
     if missing:
         summary['status']='collection_running';write(output/'pool-audit.json',summary);return
     wake=[];dorm=[]
@@ -100,12 +109,13 @@ def main():
             'test_tasks_read':0,'dev_tasks_read':0}
         coverage_sha=freeze_manifest(coverage_file,coverage)
         summary.update(collection_receipt_sha256=coverage_sha,parent_artifact_sha256=parent['checkpoint_sha256'])
-        if len(wake)<40:
+        if len(wake)<r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256']):
             summary.update(status='m2_predefined_skip',strict_r2_wake_count=len(wake))
             summary['archive']=archive_chunk(scope,[coverage_file],scope/'r2-coverage.tar.gz',json.loads(os.environ['MODERN_POOL_ARCHIVE']))
             write(output/'pool-audit.json',summary);print(json.dumps(summary),flush=True);return
     admitted=None
-    lower=160 if a.round_id==1 else 40;upper=min(240,len(wake)) if a.round_id==1 else len(wake)
+    lower=160 if a.round_id==1 else r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256'])
+    upper=min(240,len(wake)) if a.round_id==1 else len(wake)
     for count in range(upper,lower-1,-1):
         try:selected_dorm=balanced_dorm(wake[:count],dorm)
         except ValueError:continue
@@ -128,7 +138,8 @@ def main():
             file=Path(entry['path'])
             if sha(file)!=entry['sha256']:raise ValueError('R1 replay pool changed')
             validation[stream]=[json.loads(line) for line in file.read_text().splitlines() if line]
-    validate_pools(validation,benchmark='bfcl',round_id=a.round_id)
+    validate_pools(validation,benchmark='bfcl',round_id=a.round_id,amendment=amendment,
+        r1_through_pass=r1_manifest.get('r1_through_pass') if r1_manifest else None)
     directory=scope/'frozen-pools';directory.mkdir(parents=True,exist_ok=True);fingerprints={}
     for name,rows in admitted.items():
         data=b''.join((json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n').encode() for row in rows)
@@ -142,6 +153,11 @@ def main():
     proof={'benchmark':'bfcl','round':a.round_id,'pools':fingerprints,'base_selection_sha256':gate_sha,
         'through_pass':a.through_pass,'all_requested_passes_complete':True,'seed':17,'strict_flipped_tasks':len(successful)}
     if parent:proof.update(parent_artifact_sha256=parent['checkpoint_sha256'],r1_pool_manifest_sha256=parent['pool_manifest_sha256'])
+    if amendment:
+        for key in ('admission_amendment','admission_amendment_sha256','split_sha256','protocol_sha256',
+                    'base_selection','r1_through_pass','r1_epochs'):
+            proof[key]=r1_manifest[key]
+        proof['r2_epochs']=2
     proof_sha=freeze_manifest(directory/'pool-manifest.json',proof)
     capability=json.loads(os.environ['MODERN_POOL_ARCHIVE'])
     receipt=archive_chunk(scope,list(directory.glob('*.jsonl'))+[directory/'pool-manifest.json']+([coverage_file] if coverage else []),

@@ -20,8 +20,15 @@ def main():
     from dormant_kv.benchmark_data import freeze_manifest
     from dormant_kv.benchmark_final import validate_registry,validate_release
     from dormant_kv.benchmark_training import logical_batches
+    from dormant_kv.bfcl_admission import validate_base_binding,r2_minimum
     spec=json.loads(a.spec.read_text());root=base/'data/bfcl_v4_mt';gatefile=root/'base-selection.json';gate=json.loads(gatefile.read_text())
+    if spec.get('base_selection'):
+        gatefile=Path(spec['base_selection']['path'])
+        if not gatefile.is_relative_to(base) or sha(gatefile)!=spec['base_selection']['sha256']:
+            raise ValueError('Final base selection changed')
+        gate=json.loads(gatefile.read_text());root=gatefile.parent
     gate_sha=sha(gatefile);split=root/'bfcl_v4_mt_split.json'
+    if gate.get('admission_amendment'):split=Path(gate['split_manifest'])
     if not gate.get('passed') or sha(split)!=gate['split_sha256']:raise ValueError('Frozen base/split mismatch')
     def project(value):
         path=Path(value)
@@ -31,7 +38,10 @@ def main():
         poolfile=project(spec['r1_pool_manifest']['path'])
         if sha(poolfile)!=spec['r1_pool_manifest']['sha256']:raise ValueError('R1 pool manifest changed')
         pool=json.loads(poolfile.read_text());n1=pool['pools']['wake_r1']['rows']
-        if pool['base_selection_sha256']!=gate_sha or not 160<=n1<=240:raise ValueError('R1 pool not admitted')
+        amendment,epochs,r2_epochs=validate_base_binding(gate,pool)
+        lower=64 if amendment else 160
+        if (pool['base_selection_sha256']!=gate_sha or not lower<=n1<=240
+                or pool['pools']['dorm_r1']['rows']!=n1):raise ValueError('R1 pool not admitted')
         groups={'Bare':{'kind':'bare','sha256':gate_sha}};sources={};reference_wake=None
         def training(name,key,pool_sha,updates,parent_sha=None,n2=0):
             nonlocal reference_wake
@@ -52,7 +62,9 @@ def main():
             if ([r['step'] for r in logs]!=list(range(1,updates+1))
                     or any(not math.isfinite(r['gradient_norm']) or any(not math.isfinite(v) for v in r['loss_by_stream'].values()) for r in logs)):
                 raise ValueError('Training logs are incomplete or nonfinite')
-            expected_batches=list(logical_batches(key,n1,n2))
+            expected_batches=list(logical_batches(key,n1,n2,epochs=r2_epochs if key=='m2' else epochs))
+            if amendment and settings.get('epochs')!=(2 if key=='m2' else epochs):
+                raise ValueError('Actual epochs differ from amended preregistration')
             draws=[json.loads(line) for line in (directory/'draws.jsonl').read_text().splitlines() if line]
             actual=[(r['step'],r['logical_rank'],r['stream'],r['row_index'],r['seed']) for r in draws]
             expected=[(step,rank,stream,index,17+step*8+rank) for step,batch in enumerate(expected_batches,1) for rank,stream,index in batch]
@@ -70,29 +82,34 @@ def main():
             groups[name]={'kind':'lora' if key.endswith('lora') else 'kv','path':str(checkpoint),
                 'sha256':sha(checkpoint),'final_checkpoint_only':True,'training_receipt_sha256':sha(complete)}
             sources[name]={'training_config_sha256':sha(config),'step_log_sha256':sha(directory/'steps.jsonl')}
-        for name,key in GROUPS.items():training(name,key,sha(poolfile),math.ceil(n1/4))
+        for name,key in GROUPS.items():training(name,key,sha(poolfile),epochs*math.ceil(n1/4))
         bookfile=project(spec['playbook_manifest']);book=json.loads(bookfile.read_text())
         if (not book.get('passed') or book['source_pool_manifest_sha256']!=sha(poolfile)
                 or book['generation_calls']!=1 or sha(project(book['path']))!=book['sha256']):raise ValueError('Playbook provenance mismatch')
         groups['Text Playbook']={k:book[k] for k in ['kind','path','sha256','rule_count','token_count']}
         r2audit=json.loads(project(spec['r2_collection_audit']).read_text());skip=None
-        if (r2audit.get('all_requested_passes_complete') is not True or r2audit.get('original_training_tasks')!=200
+        if (r2audit.get('all_requested_passes_complete') is not True or r2audit.get('original_training_tasks')!=(160 if amendment else 200)
                 or r2audit.get('source_role')!='train_r2' or r2audit.get('base_selection_sha256')!=gate_sha
                 or r2audit.get('parent_artifact_sha256')!=groups['Dormant KV M1']['sha256']
                 or r2audit.get('archive',{}).get('full_oss_readback_verified') is not True):
             raise ValueError('Round-two collection has not completed with the fixed parent')
         if r2audit['status']=='m2_predefined_skip':
+            if not 0<=r2audit['strict_r2_wake_count']<r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256']):
+                raise PermissionError('R2 has reached admission and cannot be skipped')
             skip={'strict_r2_wake_count':r2audit['strict_r2_wake_count'],
                   'collection_receipt_sha256':r2audit['collection_receipt_sha256']}
         elif r2audit['status']=='frozen':
             r2poolfile=project(spec['r2_pool_manifest']['path'])
             if sha(r2poolfile)!=spec['r2_pool_manifest']['sha256']:raise ValueError('R2 pool manifest changed')
             r2pool=json.loads(r2poolfile.read_text());n2=r2pool['pools']['wake_r2']['rows']
-            training('Dormant KV M2','m2',sha(r2poolfile),math.ceil(1.1*n2/2),groups['Dormant KV M1']['sha256'],n2)
+            validate_base_binding(gate,r2pool)
+            if n2<r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256']):raise PermissionError('R2 pool not admitted')
+            training('Dormant KV M2','m2',sha(r2poolfile),math.ceil((r2_epochs or 1.1)*n2/2),groups['Dormant KV M1']['sha256'],n2)
         else:raise PermissionError('R2 coverage is unresolved; cannot freeze a smaller final matrix')
         final={'benchmark':'bfcl','groups':groups,'all_final_checkpoints_frozen':True,'base_selection_sha256':gate_sha,
             'split_sha256':gate['split_sha256'],'r1_pool_manifest_sha256':sha(poolfile),'training_sources':sources,
             'dev_selection_used':False,'test_tasks_read':0}
+        if amendment:final['admission_amendment']=amendment
         if skip:final['m2_skip']=skip
         validate_registry(final,benchmark='bfcl',base_sha=gate_sha,split_sha=gate['split_sha256'])
         fingerprint=freeze_manifest(root/'final-groups.json',final)
@@ -113,13 +130,14 @@ def main():
                     or any(c.get('full_oss_readback_verified') is not True for c in report['chunks'])):
                 raise PermissionError('Development artifact or archive acceptance failed')
         identities=[r['task_id'] for report in reports for r in report['rows']]
-        if len(identities)!=150 or set(identities)!=expected:raise PermissionError('Development task coverage is incomplete or duplicated')
+        if len(identities)!=len(expected) or set(identities)!=expected:raise PermissionError('Development task coverage is incomplete or duplicated')
         if entry['kind']!='bare' and sha(project(entry['path']))!=entry['sha256']:raise ValueError('Final artifact changed after dev')
     release={'split_sha256':gate['split_sha256'],'final_manifest_sha256':sha(finalfile),
         'all_final_checkpoints_frozen':True,'dev_engineering_checks_passed':True,
         'final_groups':{k:v['sha256'] for k,v in groups.items()},'dev_summary_sha256':proofs,
         'test_passes_authorized':1,'test_tasks_read_before_release':0}
     if final.get('m2_skip'):release['m2_skip']=final['m2_skip']
+    if final.get('admission_amendment'):release['admission_amendment']=final['admission_amendment']
     validate_release(release,final,registry_sha=sha(finalfile),split_sha=gate['split_sha256'])
     fingerprint=freeze_manifest(root/'test-release.json',release)
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'test-release-frozen.json',{'passed':True,'sha256':fingerprint,

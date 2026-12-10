@@ -1,6 +1,8 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**40题探针已完整结束，按预设点估计门槛锁定Qwen3-14B Thinking。用户在完整结果汇报后明确继续，独立主四类R1协议准备任务已完整通过；8/8个采集分片均已在保留H20产出病例（slot01–06/08/09）；16:31实时日志记录278/320题、43个严格翻盘任务和47条wake候选，尚非最终去重冻结池，不自动启动训练。首个40题分片已完整OSS校验，slot03接入获准4096规划复测；其余七卡继续采集，全部八卡保留。**
+**当前M¹尚未训练。前两轮完整核验79W/416D候选，第三轮153道失败题已在八张H20并行运行。用户已授权R1≥64W（64–119W需三轮完整完成，六组2 epochs；≥120W可冻结1 epoch），R2≥24W并训2 epochs。候选不等于冻结训练池，第三轮结束后由独立修订审核冻结新池。**
+
+[生效修订与执行入口](../docs/bfcl_main4_admission_v2.md) · [前两轮全局审核](../evidence/bfcl_v4_mt/thinking-r1-pool-status.json) · [当前OSS观测](../evidence/bfcl_v4_mt/thinking-r1-live.json)。原160/40门槛仅保留作历史记录；不据此停止当前四类路线。
 
 新探针只使用默认主榜Base、Long-Context、Missing Functions、Missing Parameters四类，各10道train_r1。排除Composite；保持320/160/120/200角色隔离。旧8B no-think的28W准入失败记录不改写。
 

@@ -16,17 +16,20 @@ def completion_cross_entropy(student,prompt,completion):
     return F.cross_entropy(logits[0],completion)
 
 
-def logical_batches(group,n1,n2=0,*,seed=17):
+def logical_batches(group,n1,n2=0,*,seed=17,epochs=None):
     if group not in (*R1_GROUPS,'m2') or n1<4:raise ValueError('Invalid frozen training schedule')
+    if epochs is not None and (type(epochs) is not int or epochs not in (1,2)):
+        raise ValueError('Only the frozen one/two epoch schedules are allowed')
     # All six groups consume exactly the same W permutation, regardless of
     # whether they consume D. Independent streams cannot perturb the W deck.
     wake=list(range(n1));dorm=list(range(n1))
     random.Random(seed).shuffle(wake);random.Random(seed+1).shuffle(dorm)
     if group!='m2':
-        for start in range(0,n1,4):
-            w=wake[start:start+4];d=dorm[start:start+4]
-            yield [(rank,'wake_r1',idx) for rank,idx in enumerate(w)]+(
-                [] if group.startswith('unanchored') else [(rank+4,'dorm_r1',idx) for rank,idx in enumerate(d)])
+        for epoch in range(epochs or 1):
+            for start in range(0,n1,4):
+                w=wake[start:start+4];d=dorm[start:start+4]
+                yield [(rank,'wake_r1',idx) for rank,idx in enumerate(w)]+(
+                    [] if group.startswith('unanchored') else [(rank+4,'dorm_r1',idx) for rank,idx in enumerate(d)])
         return
     if n2<2:raise ValueError('M2 needs a separately admitted R2 pool')
     decks={};rounds={}
@@ -38,18 +41,22 @@ def logical_batches(group,n1,n2=0,*,seed=17):
             # Keep every row before advancing to the next epoch.
             deck.extend(fresh);rounds[label]=r+1
         chosen=deck[:width];del deck[:width];return chosen
-    for _ in range(math.ceil(1.1*n2/2)):
+    for _ in range(math.ceil((epochs if epochs is not None else 1.1)*n2/2)):
         rows=[]
         for rank,(label,count,width) in enumerate((('wake_r2',n2,2),('wake_r1',n1,2),('dorm_r1',n1,2),('dorm_r2',n2,2))):
             rows.extend((rank*2+i,label,index) for i,index in enumerate(draw(label,count,width)))
         yield rows
 
 
-def validate_pools(pools,*,benchmark,round_id):
+def validate_pools(pools,*,benchmark,round_id,amendment=None,r1_through_pass=None):
     from .benchmark_pools import prompt_hash
     limits={'bfcl':(160,240,40),'deepplanning':(120,200,24)}
     if benchmark not in limits or round_id not in (1,2):raise ValueError('Unknown benchmark or round')
     lower,upper,min_r2=limits[benchmark];n1=len(pools['wake_r1'])
+    if amendment is not None:
+        from .bfcl_admission import r1_epochs,r2_minimum
+        min_r2=r2_minimum(benchmark,amendment=amendment)
+        r1_epochs(n1,r1_through_pass,amendment);lower,upper=64,240
     if not lower<=n1<=upper or len(pools['dorm_r1'])!=n1:raise ValueError('R1 pool has not met frozen admission')
     roles={};states={}
     for stream,rows in pools.items():
