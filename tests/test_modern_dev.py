@@ -1,7 +1,7 @@
 import copy
 import pytest
 from scripts.run_modern_bfcl_dev import SHARDS,validate_reports
-from scripts.modern_eval_bfcl_final import persist_case,visible_bytes
+from scripts.modern_eval_bfcl_final import persist_case,visible_bytes,cached_case
 from unittest.mock import patch
 
 
@@ -40,3 +40,9 @@ def test_visibility_waits_for_full_expected_bytes_without_rewriting(tmp_path):
         assert visible_bytes(path,expected=b'complete')==b'complete'
     with patch.object(type(path),'read_bytes',return_value=b'stale'),patch('scripts.modern_eval_bfcl_final.time.sleep'):
         with pytest.raises(ValueError):visible_bytes(path,expected=b'complete',attempts=2)
+
+
+def test_cache_reads_object_even_when_exists_metadata_is_false(tmp_path):
+    path=tmp_path/'case.json';path.write_bytes(b'{"cached": true}')
+    with patch.object(type(path),'exists',return_value=False):
+        assert cached_case(path)==b'{"cached": true}'

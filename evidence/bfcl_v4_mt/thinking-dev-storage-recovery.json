@@ -1,5 +1,5 @@
 {
-  "status": "storage_readback_recovery_prepared",
+  "status": "recovered_shards_running_and_reusing_original_cases",
   "failed_control_receipts": [
     {
       "id": "cross-modern-bfcl-main4-dev-391232cc-b4dce9380114-s0",
@@ -28,5 +28,106 @@
   "checkpoints_changed": false,
   "generation_seeds_changed": false,
   "new_test_reads": 0,
-  "cpu_tests_passed": 4
+  "cpu_tests_passed": 6,
+  "first_visibility_retry_insufficient": true,
+  "final_fix": [
+    "disjoint per-shard case directories",
+    "direct final-object write, no rename",
+    "bounded full-byte nonempty readback verification",
+    "read cache object before trusting exists metadata",
+    "archive from verified bytes instead of stale file size metadata"
+  ],
+  "confirmed_original_case_cache_hits": {
+    "Bare:s0": 1,
+    "Bare:s5": 4
+  },
+  "original_cases_regenerated": false,
+  "original_case_visibility_proofs": [
+    {
+      "receipt": {
+        "id": "cross-modern-bfcl-dev-direct-read-probe-slot06",
+        "slot": 6,
+        "exit_code": 0,
+        "error_type": null,
+        "time": 1796945845.277397,
+        "archive_sha256": "f68b6e756d60c9f4306753845973a5a601de3066f073f9c0834acbb7ca7bd000",
+        "archive_size": 747,
+        "full_oss_readback_verified": true
+      },
+      "report": {
+        "rows": [
+          {
+            "name": "multi_turn_base_83.json",
+            "bytes": 587958,
+            "sha256": "f92f682d70d5d11d5deb11f399fe792b73063cecdd42fdc094bddd90c2ebc147",
+            "task_id": "fcbb538db9d71f8e3e5d420a12c0cbaaf2b5e1fe6c34ed24d6c8a50fbf129cc8",
+            "group": "Bare",
+            "role": "dev"
+          },
+          {
+            "name": "multi_turn_base_83.json.writing",
+            "error": "FileNotFoundError"
+          },
+          {
+            "name": "multi_turn_base_134.json",
+            "bytes": 258960,
+            "sha256": "b2a36416eb91f5002c88356712c506759eee90f956a362f950fcd2bda18f0595",
+            "task_id": "68d18665703d81306bec0b30e03ca211c9136bfb1f9f5e6d006ae4a698ff06c9",
+            "group": "Bare",
+            "role": "dev"
+          },
+          {
+            "name": "multi_turn_base_134.json.writing",
+            "error": "FileNotFoundError"
+          }
+        ],
+        "time": 1796945843.5621243,
+        "models_loaded": 0,
+        "new_rollouts": 0
+      }
+    },
+    {
+      "receipt": {
+        "id": "cross-modern-bfcl-dev-direct-read-probe-slot05",
+        "slot": 5,
+        "exit_code": 0,
+        "error_type": null,
+        "time": 1796945844.2196088,
+        "archive_sha256": "0870dbfe965cd85e2f10ce010113e4beb711ff283d7b8b0830f15df887b0b0b8",
+        "archive_size": 747,
+        "full_oss_readback_verified": true
+      },
+      "report": {
+        "rows": [
+          {
+            "name": "multi_turn_base_83.json",
+            "bytes": 587958,
+            "sha256": "f92f682d70d5d11d5deb11f399fe792b73063cecdd42fdc094bddd90c2ebc147",
+            "task_id": "fcbb538db9d71f8e3e5d420a12c0cbaaf2b5e1fe6c34ed24d6c8a50fbf129cc8",
+            "group": "Bare",
+            "role": "dev"
+          },
+          {
+            "name": "multi_turn_base_83.json.writing",
+            "error": "FileNotFoundError"
+          },
+          {
+            "name": "multi_turn_base_134.json",
+            "bytes": 258960,
+            "sha256": "b2a36416eb91f5002c88356712c506759eee90f956a362f950fcd2bda18f0595",
+            "task_id": "68d18665703d81306bec0b30e03ca211c9136bfb1f9f5e6d006ae4a698ff06c9",
+            "group": "Bare",
+            "role": "dev"
+          },
+          {
+            "name": "multi_turn_base_134.json.writing",
+            "error": "FileNotFoundError"
+          }
+        ],
+        "time": 1796945843.5621338,
+        "models_loaded": 0,
+        "new_rollouts": 0
+      }
+    }
+  ]
 }

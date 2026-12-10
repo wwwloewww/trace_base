@@ -37,6 +37,16 @@ def write_case(path,result):
     path.write_bytes((json.dumps(result,ensure_ascii=False)+'\n').encode())
 
 
+def cached_case(path):
+    # exists() may be a stale negative even when the final object is readable.
+    try:
+        data=path.read_bytes()
+        return data if data else visible_bytes(path)
+    except FileNotFoundError:
+        if path.exists() or path.with_name(path.name+'.writing').exists():return visible_bytes(path)
+        return None
+
+
 def archive_cases(directory,files,target,capability,expected):
     from modern_collect_bfcl import verified_archive_upload
     work=Path('/dev/shm/trace-modern-benchmarks-20261210/archives')/Path(os.environ.get('HOSTNAME','worker')).name/str(os.getpid())
@@ -137,9 +147,12 @@ def main():
     for index,row in enumerate(rows):
         identifier=row['task']['id'];file=case_directory/(identifier+'.json');cached=False
         legacy=directory/(identifier+'.json')
-        if not file.exists() and (legacy.exists() or legacy.with_name(legacy.name+'.writing').exists()):file=legacy
-        if file.exists() or file.with_name(file.name+'.writing').exists():
-            data=visible_bytes(file);result=json.loads(data);case_hashes[file.name]=hashlib.sha256(data).hexdigest();cached=True
+        data=cached_case(file)
+        if data is None:
+            data=cached_case(legacy)
+            if data is not None:file=legacy
+        if data is not None:
+            result=json.loads(data);case_hashes[file.name]=hashlib.sha256(data).hexdigest();cached=True
         else:
             original=base/'results/bfcl_dev_bare'/sha(gate_file)[:16]/f'shard{(list(categories).index(identifier)%2):02d}-of-02'/(identifier+'.json')
             if a.role=='dev' and a.group=='Bare' and original.exists():
