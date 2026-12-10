@@ -12,9 +12,15 @@
   },
   "BFCL_train_r1": {
     "tasks": 400,
-    "shards": 3,
-    "reflection_pass": 0,
-    "status": "running"
+    "shards": 5,
+    "reflection_pass": 2,
+    "status": "last_authorized_reflection_seed_running",
+    "active_failed_tasks": 332,
+    "previous_task_seed_cases": 733,
+    "cumulative_strict_flipped_tasks": 21,
+    "unique_wake_candidates": 23,
+    "unique_dorm_candidates": 126,
+    "evidence": "evidence/bfcl_v4_mt/r1-through-pass1.json"
   },
   "R1_pilot": {
     "tasks": 1,
@@ -33,9 +39,23 @@
       1,
       4
     ],
-    "candidate_manifest_positions": "200..399, reverse order, two disjoint shards",
+    "candidate_manifest_positions": "all 400 cached roots verified complete",
     "additional_reflection_calls": 0,
     "bare_successes": 47,
     "evidence": "evidence/bfcl_v4_mt/train-r1-bare.json"
-  }
+  },
+  "completed_reflection_passes": [
+    {
+      "pass": 0,
+      "seed": 17,
+      "tasks": 400,
+      "new_strict_flips": 20
+    },
+    {
+      "pass": 1,
+      "seed": 100017,
+      "tasks": 333,
+      "new_strict_flips": 1
+    }
+  ]
 }

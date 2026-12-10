@@ -1,0 +1,96 @@
+{
+  "all_requested_passes_complete": true,
+  "through_pass": 1,
+  "round": 1,
+  "source_role": "train_r1",
+  "original_training_tasks": 400,
+  "task_seed_cases_completed": 733,
+  "missing_cases": 0,
+  "strict_flipped_tasks": 21,
+  "remaining_failed_tasks": 332,
+  "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
+  "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "status_indices_rebuilt_from_completed_cases": [
+    {
+      "task_id": "5d34a4dd0a7f218de39a7d4bc1142952e2e59ec42129aa6e177afde1c6eeed54",
+      "reflection_pass": 1,
+      "completed_case_sha256": "f39d1887cdccecf6306b8595b346bcfa6752579d71df761e1ecb3923e4cf2ae0",
+      "model_calls": 0
+    }
+  ],
+  "unique_wake_candidates": 23,
+  "unique_dorm_candidates": 126,
+  "dorm_candidate_classes": {
+    "tool": 72,
+    "clarification_or_final": 54
+  },
+  "training_pool_target_unmet": true,
+  "status": "additional_seed_pass_required",
+  "next_pass_proof": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r1/b968826d9c46dd6066d109eabc6255188de91218/9122be615714f446/pass2-proof.json",
+  "source_control_archive_sha256": "f59cbf23c1c2991682056b152cb7450bd9644d7a757c585216e67dd748ec4975",
+  "source_control_archive_full_readback_verified": true,
+  "this_additional_pass": {
+    "tasks": 333,
+    "new_strict_flipped_tasks": 1,
+    "new_wake_candidates": 2,
+    "new_dorm_candidates": 2
+  },
+  "shards": [
+    {
+      "shard": 0,
+      "tasks": 69,
+      "strict_flips": 1,
+      "wake_candidates": 2,
+      "dorm_candidates": 2,
+      "control_archive_sha256": "d023bf0ac22fc294b456820490244675a621167d91d9fbe44c02a68b53cdeedf",
+      "chunks": 14,
+      "all_chunks_full_readback_verified": true
+    },
+    {
+      "shard": 1,
+      "tasks": 65,
+      "strict_flips": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0,
+      "control_archive_sha256": "9e62069a709008d827badaa2ebf6181a4afb7f2afc3ad00475ebefb6f4eaa127",
+      "chunks": 13,
+      "all_chunks_full_readback_verified": true
+    },
+    {
+      "shard": 2,
+      "tasks": 63,
+      "strict_flips": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0,
+      "control_archive_sha256": "e310d1a8a5102ec5848421f11a889fea39a1810759ad00cf1950250c62143a11",
+      "chunks": 13,
+      "all_chunks_full_readback_verified": true
+    },
+    {
+      "shard": 3,
+      "tasks": 67,
+      "strict_flips": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0,
+      "control_archive_sha256": "adb43ebb0753be69031158dcd56032d165fc2550a0ca10bc0c9d48a465b034b3",
+      "chunks": 14,
+      "all_chunks_full_readback_verified": true
+    },
+    {
+      "shard": 4,
+      "tasks": 69,
+      "strict_flips": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0,
+      "control_archive_sha256": "4ec74cdadf05a0e254410c5e33b45cffc08971973eafa1e898c8d2b670938654",
+      "chunks": 14,
+      "all_chunks_full_readback_verified": true
+    }
+  ],
+  "distinct_original_train_tasks": 400,
+  "candidate_counts_are_not_frozen_training_rows": true,
+  "trained_student_results": false
+}
