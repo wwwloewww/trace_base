@@ -1,6 +1,8 @@
 import copy
 import pytest
 from scripts.run_modern_bfcl_dev import SHARDS,validate_reports
+from scripts.modern_eval_bfcl_final import persist_case
+from unittest.mock import patch
 
 
 def test_dev_shards_require_complete_ordered_role_and_artifact_provenance():
@@ -17,3 +19,16 @@ def test_dev_shards_require_complete_ordered_role_and_artifact_provenance():
         with pytest.raises(ValueError):check(bad)
     bad=copy.deepcopy(reports);bad[0]['chunks'][0]['full_oss_readback_verified']=False
     with pytest.raises(ValueError):check(bad)
+
+
+def test_case_rename_visibility_retry_does_not_rewrite_or_regenerate(tmp_path):
+    import json
+    path=tmp_path/'case.json';value={'success':False};writes=[];reads=[]
+    def writer(p,v):writes.append(v)
+    def read(p):
+        reads.append(p)
+        if len(reads)<3:raise FileNotFoundError(p)
+        return (json.dumps(value,ensure_ascii=False)+'\n').encode()
+    with patch.object(type(path),'read_bytes',read),patch('scripts.modern_eval_bfcl_final.time.sleep'):
+        assert len(persist_case(path,value,writer))==64
+    assert len(writes)==1 and len(reads)==3

@@ -39,6 +39,8 @@ R2冻结池manifest SHA-256：`42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91
 
 [M²最终验收](../evidence/bfcl_v4_mt/thinking-m2-final.json)及[最终九组冻结回执](../evidence/bfcl_v4_mt/thinking-final-groups.json)均已归档。M²训练包SHA：`92c8ce6f58f722042f5df72e808692891b82ed13ee2b84077be08cf05c44d59c`。开发工程验收已八卡启动，使用每组120题、8个固定分片，仅评测最终检查点，不选择超参/检查点，不自动解封test。
 
+开发首批s0/s5出现Jindo新写轨迹立即读指纹FileNotFoundError，非模型或判分失败。原回执SHA分别为`b2152c6348e862e613889f06bb79e5aef25618b4941a1f11a82a66dc9b298f74`与`9dca391d2b61a9731761852b7b6ee55285f6265005fe14c6b7cf4910b1d4befe`。只读探针显示同一挂载的目录列表与exists结果不一致，符合Jindo文件名可见性延迟；恢复增加有限读回等待、校验原序列化字节及从已验证字节打包，缓存命中不重新生成。四项相关CPU测试通过，其余运行分片保持。
+
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 
 新探针只使用默认主榜Base、Long-Context、Missing Functions、Missing Parameters四类，各10道train_r1。排除Composite；保持320/160/120/200角色隔离。旧8B no-think的28W准入失败记录不改写。

@@ -1,5 +1,7 @@
 > 当前状态（2026-12-11 07:09 CST）：BFCL六个R1训练组完成46/46；R2原160题完成并冻结25W+25D；M²完成25/25次更新、2 epochs，K/V逐比特回滚例外均为0，训练归档完整OSS回读。最终九组已冻结（391232cc…5b2e60e），开发验收已八卡启动，每组120题、8分片，共1080题。尚无开发/测试成绩；DeepPlanning仍未准入Step 1。八张H20保留，所有测试继续封存。
 
+开发评测首批2分片在Jindo刚写入轨迹后立即读指纹时报FileNotFoundError，原失败回执已保存；恢复仅增加同一字节的有限可见性重试和缓存复用，不改变模型、题目、生成种子或判分。其他运行分片保留，八张H20不释放。
+
 > 当前实验以 `evidence/modern_benchmarks/thinking-probes-progress.json` 与两份新基准报告为准；DeepPlanning共享场景重冻已获授权并完成，不再等待批准。
 > 最新目标（2026-12-10）：BFCL-V4（1000题）与DeepPlanning（360题）两线Step 0已获授权。清理完成后继续；历史A封口/B收尾不重启。新增环境、缓存和数据库必须写Jindo/OSS，不写容器/root或/tmp；已有8B/14B权重复用OSS/Jindo，test保持封存。
 

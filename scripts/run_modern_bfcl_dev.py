@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'scripts'),str(R
 from modern_control import LOCAL,dispatch,capability
 from run_modern_bfcl_thinking_r1 import write
 from run_modern_bfcl_thinking_r2 import receive,available,SlotBusyError
+from cross_model_control import collect
 
 SHARDS=8
 PREFIX='visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/main4-dev/'
@@ -45,12 +46,16 @@ def tick():
     if len(tasks)!=120 or len(set(tasks))!=120:raise ValueError('Expected exactly 120 isolated dev identities')
     spec=json.loads((LOCAL/'bfcl-main4-final-freeze-spec.json').read_text());gate=spec['base_selection']
     if gate['sha256']!=registry['base_selection_sha256']:raise ValueError('Dev base selection changed')
-    pending=[];summary={};completed=0;running=0
+    pending=[];summary={};completed=0;running=0;failed={}
     for group,artifact in registry['groups'].items():
         group_id=hashlib.sha256((group+':'+artifact['sha256']).encode()).hexdigest()
         reports=[]
         for shard in range(SHARDS):
             pointer=LOCAL/f'bfcl-main4-dev-{group_id[:16]}-s{shard}-job.json'
+            receipt=collect(Path(json.loads(pointer.read_text())['plan']))if pointer.exists()else None
+            if receipt and receipt['exit_code']!=0:
+                if receipt.get('full_oss_readback_verified') is not True:raise ValueError('Unverified failed dev receipt')
+                failed[f'{group}:s{shard}']=receipt;reports.append(None);continue
             result=receive(pointer,'eval-complete.json')
             reports.append(result[0]if result else None)
             if result:completed+=1
@@ -74,9 +79,11 @@ def tick():
                 'final_manifest_sha256':final_sha,'test_release_requested':False},timeout=86400)
         except SlotBusyError:continue
         write(pointer,{'plan':str(plan)});running+=1
-    state={'status':'dev_complete_report_required'if completed==len(registry['groups'])*SHARDS else'dev_running',
+    total=len(registry['groups'])*SHARDS
+    stage='dev_complete_report_required'if completed==total else'dev_incomplete_report_required'if completed+len(failed)==total else'dev_running'
+    state={'status':stage,
         'time':time.time(),'final_manifest_sha256':final_sha,'groups':summary,'completed_shards':completed,
-        'running_shards':running,'expected_shards':len(registry['groups'])*SHARDS,
+        'running_shards':running,'failed_shards':failed,'expected_shards':total,
         'dev_tasks_verified':sum(r['tasks_verified']for r in summary.values()),'expected_dev_tasks':len(registry['groups'])*120,
         'checkpoint_or_hyperparameter_selection':False,'test_tasks_read':0,'test_release_requested':False,'paid_API_requests':0}
     write(ROOT/'evidence/bfcl_v4_mt/thinking-dev-progress.json',state)
@@ -90,7 +97,7 @@ def main():
         while True:
             state=tick();write(LOCAL/'bfcl-main4-dev-status.json',state)
             print(json.dumps({k:v for k,v in state.items()if k!='groups'}),flush=True)
-            if state['status']=='dev_complete_report_required':return
+            if state['status'] in ('dev_complete_report_required','dev_incomplete_report_required'):return
             time.sleep(600)
 
 

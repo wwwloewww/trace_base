@@ -4,7 +4,42 @@ import hashlib
 import json
 import os
 import sys
+import time
+import io
+import tarfile
 from pathlib import Path
+
+
+def visible_bytes(path,*,attempts=31):
+    """Jindo rename can succeed before the new name becomes readable."""
+    for attempt in range(attempts):
+        try:return path.read_bytes()
+        except FileNotFoundError:
+            if attempt+1==attempts:raise
+            time.sleep(1)
+
+
+def persist_case(path,result,writer):
+    expected=(json.dumps(result,ensure_ascii=False)+'\n').encode()
+    writer(path,result)
+    observed=visible_bytes(path)
+    if observed!=expected:raise ValueError('Persisted trajectory bytes differ from the generated case')
+    return hashlib.sha256(observed).hexdigest()
+
+
+def archive_cases(directory,files,target,capability,expected):
+    from modern_collect_bfcl import verified_archive_upload
+    work=Path('/dev/shm/trace-modern-benchmarks-20261210/archives')/Path(os.environ.get('HOSTNAME','worker')).name/str(os.getpid())
+    work.mkdir(parents=True,exist_ok=True);temporary=work/target.name
+    try:
+        with tarfile.open(temporary,'w:gz')as archive:
+            for file in files:
+                data=visible_bytes(file)
+                if hashlib.sha256(data).hexdigest()!=expected[file.name]:raise ValueError('Dev case changed before archive')
+                entry=tarfile.TarInfo(str(file.relative_to(directory)));entry.size=len(data)
+                archive.addfile(entry,io.BytesIO(data))
+        return {**verified_archive_upload(temporary,capability),'cases':len(files),'archive_work_disk':'project_tmpfs'}
+    finally:temporary.unlink(missing_ok=True)
 
 
 def main():
@@ -15,7 +50,7 @@ def main():
     p.add_argument('--final-sha256')
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(base/'vendor/bfcl-2026.3.23'),str(Path(__file__).resolve().parent)]
-    from modern_collect_bfcl import sha,write,archive_chunk
+    from modern_collect_bfcl import sha,write
     from dormant_kv.benchmark_data import SealedTaskStore
     from dormant_kv.benchmark_final import validate_registry,validate_release
     from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
@@ -86,10 +121,11 @@ def main():
     group_id=hashlib.sha256((a.group+':'+artifact_sha).encode()).hexdigest()
     directory=base/'results/bfcl_final'/final_sha/a.role/group_id
     directory.mkdir(parents=True,exist_ok=True);out=Path(os.environ['TRACE_JOB_OUTPUT'])
-    capabilities=json.loads(os.environ['MODERN_COLLECTION_CHUNKS']);results=[];pending=[];receipts=[]
+    capabilities=json.loads(os.environ['MODERN_COLLECTION_CHUNKS']);results=[];pending=[];receipts=[];case_hashes={}
     for index,row in enumerate(rows):
         identifier=row['task']['id'];file=directory/(identifier+'.json');cached=False
-        if file.exists():result=json.loads(file.read_text());cached=True
+        if file.exists() or file.with_name(file.name+'.writing').exists():
+            data=visible_bytes(file);result=json.loads(data);case_hashes[file.name]=hashlib.sha256(data).hexdigest();cached=True
         else:
             original=base/'results/bfcl_dev_bare'/sha(gate_file)[:16]/f'shard{(list(categories).index(identifier)%2):02d}-of-02'/(identifier+'.json')
             if a.role=='dev' and a.group=='Bare' and original.exists():
@@ -100,7 +136,7 @@ def main():
             else:result=serializable_details(run_episode(row['task'],row['answer'],policy,seed=17))
             result.update(group=a.group,role=a.role,artifact_sha256=artifact_sha,final_manifest_sha256=final_sha,
                 model_revision=gate['model_revision'],split_sha256=gate['split_sha256'])
-            write(file,result)
+            case_hashes[file.name]=persist_case(file,result,write)
         if (result['artifact_sha256']!=artifact_sha or result['final_manifest_sha256']!=final_sha
                 or result['group']!=a.group or result['role']!=a.role):raise ValueError('Final trajectory cache identity mismatch')
         actual=[sum(len(calls) for calls in turn) for turn in result['decoded']]
@@ -112,13 +148,13 @@ def main():
                 not result['success'] and actual[i]<reference[i] and not step['calls']
                 for i,step in final_by_turn.items())}
         result_row={k:result[k] for k in ['task_id','success','tool_call_attempts','legal_tool_calls','forced_quit']}
-        result_row.update(category=categories[identifier],trajectory_sha256=sha(file),
+        result_row.update(category=categories[identifier],trajectory_sha256=case_hashes[file.name],
             task_identity_sha256=hashlib.sha256(json.dumps(row['task'],sort_keys=True,ensure_ascii=False).encode()).hexdigest(),**counts)
         results.append(result_row);pending.append(file)
         print(json.dumps({'group':a.group,'role':a.role,'completed':index+1,'total':len(rows),'success':result['success'],'cached':cached}),flush=True)
         if len(pending)==5 or index+1==len(rows):
             number=len(receipts);bundle=directory/f'shard{a.shard:02d}-chunk-{number:03d}.tar.gz'
-            receipts.append(archive_chunk(directory,pending,bundle,capabilities[number]));pending=[]
+            receipts.append(archive_cases(directory,pending,bundle,capabilities[number],case_hashes));pending=[]
     report={'passed':True,'group':a.group,'role':a.role,'shard':a.shard,'shards':a.shards,
         'tasks':len(results),'successes':sum(r['success'] for r in results),'rows':results,'chunks':receipts,
         'artifact_sha256':artifact_sha,'final_manifest_sha256':final_sha,'split_sha256':gate['split_sha256'],

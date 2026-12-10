@@ -1,0 +1,32 @@
+{
+  "status": "storage_readback_recovery_prepared",
+  "failed_control_receipts": [
+    {
+      "id": "cross-modern-bfcl-main4-dev-391232cc-b4dce9380114-s0",
+      "slot": 6,
+      "exit_code": 1,
+      "error_type": null,
+      "time": 1796944430.3264194,
+      "archive_sha256": "b2152c6348e862e613889f06bb79e5aef25618b4941a1f11a82a66dc9b298f74",
+      "archive_size": 13558,
+      "full_oss_readback_verified": true
+    },
+    {
+      "id": "cross-modern-bfcl-main4-dev-391232cc-b4dce9380114-s5",
+      "slot": 5,
+      "exit_code": 1,
+      "error_type": null,
+      "time": 1796944740.6622107,
+      "archive_sha256": "9dca391d2b61a9731761852b7b6ee55285f6265005fe14c6b7cf4910b1d4befe",
+      "archive_size": 13650,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "failure": "FileNotFoundError immediately hashing a just-renamed dev trajectory on Jindo",
+  "recovery": "Read back the same serialized bytes with bounded visibility retries; build archives from verified bytes without stale filesystem size metadata; reuse cached trajectories",
+  "scientific_configuration_changed": false,
+  "checkpoints_changed": false,
+  "generation_seeds_changed": false,
+  "new_test_reads": 0,
+  "cpu_tests_passed": 4
+}
