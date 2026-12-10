@@ -89,6 +89,12 @@ def main():
             progress['publication_status']='BFCL_MAIN4_ADMISSION_V2_'+current['status'].upper()
             if current['status']=='frozen' and (ROOT/'evidence/bfcl_v4_mt/thinking-r1-training-launch.json').exists():
                 progress['publication_status']='BFCL_MAIN4_R1_FROZEN_SIX_TRAINING_STARTED'
+    if (ROOT/'evidence/bfcl_v4_mt/thinking-r1-training-final.json').exists():
+        progress['publication_status']='BFCL_MAIN4_R1_TRAINING_COMPLETE'
+        live=ROOT/'evidence/bfcl_v4_mt/thinking-r2-live.json'
+        if live.exists():
+            current=json.loads(live.read_text())
+            progress['publication_status']='BFCL_MAIN4_R1_COMPLETE_R2_'+current['status'].upper()
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

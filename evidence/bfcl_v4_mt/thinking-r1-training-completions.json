@@ -1,5 +1,5 @@
 {
-  "status": "partial_training_matrix",
+  "status": "complete_training_matrix",
   "completed": {
     "unanchored-kv": {
       "passed": true,
@@ -22,6 +22,28 @@
       },
       "physical_world_size": 1,
       "logical_batch": 4
+    },
+    "m1": {
+      "passed": true,
+      "group": "m1",
+      "updates": 46,
+      "checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/m1-oom-recovery-v2/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "42ffbf67c02f46836ac5dcb65faab8f1f300c6244e2605e74805e1f4a8e7bf8a",
+        "bytes": 24214545,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 8
     },
     "unanchored-lora": {
       "passed": true,

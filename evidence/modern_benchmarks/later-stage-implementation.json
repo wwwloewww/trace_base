@@ -1,7 +1,7 @@
 {
-  "status": "main4_R1_five_controls_complete_M1_training",
+  "status": "main4_R1_training_complete_R2_collection_running",
   "date": "2026-12-10",
-  "actual_training_runs": 5,
+  "actual_training_runs": 6,
   "actual_final_group_evaluations": 0,
   "test_tasks_read": 0,
   "entries": {
@@ -16,7 +16,8 @@
     "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py --thinking-main4",
     "DeepPlanning_real_step0": "scripts/modern_planning_step0.py",
     "main4_admission": "scripts/run_modern_bfcl_admission_v2.py",
-    "main4_R2_M2_coordinator": "scripts/run_modern_bfcl_thinking_r2.py"
+    "main4_R2_M2_coordinator": "scripts/run_modern_bfcl_thinking_r2.py",
+    "main4_R2_live_progress": "scripts/modern_bfcl_r2_progress.py"
   },
   "protocol": {
     "R2_tasks": 160,
@@ -90,5 +91,6 @@
     "epochs": 2,
     "updates": 46,
     "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c"
-  }
+  },
+  "R2_current_parent_checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea"
 }

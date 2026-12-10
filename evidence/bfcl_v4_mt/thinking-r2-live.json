@@ -1,0 +1,108 @@
+{
+  "status": "collection_running",
+  "time": 1796926261.9575748,
+  "kind": "live_observed_outcomes_not_final_frozen_pool",
+  "source_role": "train_r2",
+  "tasks": 160,
+  "parent_checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+  "shards": [
+    {
+      "shard": 0,
+      "slot": 6,
+      "stage": "running",
+      "reported_cases": 2,
+      "outcomes_observed": 2,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 24,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 1,
+      "slot": 8,
+      "stage": "running",
+      "reported_cases": 3,
+      "outcomes_observed": 3,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 15,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 2,
+      "slot": 9,
+      "stage": "running",
+      "reported_cases": 3,
+      "outcomes_observed": 3,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 26,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 3,
+      "slot": 3,
+      "stage": "running",
+      "reported_cases": 1,
+      "outcomes_observed": 1,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 5,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 4,
+      "slot": 4,
+      "stage": "running",
+      "reported_cases": 1,
+      "outcomes_observed": 1,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 13,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 5,
+      "slot": 5,
+      "stage": "running",
+      "reported_cases": 2,
+      "outcomes_observed": 2,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 13,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 6,
+      "slot": 2,
+      "stage": "running",
+      "reported_cases": 1,
+      "outcomes_observed": 1,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 7,
+      "verified_finished_shard": false
+    },
+    {
+      "shard": 7,
+      "slot": 1,
+      "stage": "running",
+      "reported_cases": 4,
+      "outcomes_observed": 4,
+      "expected_cases": 20,
+      "finished_exit_code": null,
+      "heartbeat_age_seconds": 17,
+      "verified_finished_shard": false
+    }
+  ],
+  "reported_cases": 17,
+  "outcomes_observed": 17,
+  "root_successes_observed": 8,
+  "strict_flipped_tasks_observed": 3,
+  "wake_candidates_observed": 3,
+  "dorm_candidates_observed": 18,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "new_rollouts": 0
+}

@@ -1,8 +1,8 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，用户授权的原354-token单次生成特例已冻结并完整OSS回读，新增生成0次。当前已完成5个对照的训练，尚无留出评测成绩。**
+**六个R1训练组已全部完成2 epochs、46步，并完整OSS回读；M¹最终检查点已用于八卡R2采集。Text Playbook按用户授权保留原12条、354 tokens，总生成1次、新生成0次。尚无开发/测试成绩。**
 
-> 最新训练核验（2026-12-11 00:37 CST）：五个对照组全部46/46并完整OSS回读，当前5/6完成；M¹=31/46（slot09）仍正常运行。R2等待最终M¹，不使用中途状态；尚无任务成功率评测。
+> 最新阶段核验（2026-12-11 02:11 CST）：R1六组及单次Playbook全部完成；八个R2分片已实际运行，每片20题，当前17/160，仅使用预留train_r2。实时观测为M¹根成功8、严格翻盘3、wake候选3，不能据此提前判定≥24W准入，也不能与R1裸根的不同任务直接当作配对提升。
 
 [当前训练进度](../evidence/bfcl_v4_mt/thinking-r1-training-progress.json) · [已完成检查点与OSS归档](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。
 
@@ -30,6 +30,10 @@ GPU归属检查已确认slot01的额外进程是本项目`cuda-service.py`、`cu
 354-token特例缓存冻结已退出0：12条规则、354 tokens、总生成1次、新生成0次、模型加载0次；原失败归档与授权例外分别保留。
 
 M¹恢复任务已提交slot09，新目录与首轮失败目录隔离；十个核心科学执行文件与原训练逐字节一致，模型、91对样本、顺序、生成种子、2 epochs/46步均不变。运行开始前要求实际空闲显存≥110 GiB。见[M¹资源恢复证据](../evidence/bfcl_v4_mt/thinking-r1-m1-resource-recovery.json)。
+
+R1完成证据：[六组最终归档](../evidence/bfcl_v4_mt/thinking-r1-training-final.json)、[完整训练回执](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。M¹ checkpoint SHA-256为`18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea`，最终训练包SHA为`42ffbf67c02f46836ac5dcb65faab8f1f300c6244e2605e74805e1f4a8e7bf8a`；R2只使用该最终父检查点。
+
+[R2实时观测](../evidence/bfcl_v4_mt/thinking-r2-live.json)通过`modern_bfcl_r2_progress.py`读取OSS心跳与完成回执，保留已观测元数据以免日志滚动丢失早期计数。它不新采样；最终准入仍以160题完整归档、严格去重与均衡dorm审核为准。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 

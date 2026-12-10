@@ -1,6 +1,6 @@
 {
-  "status": "training_in_progress",
-  "time": 1796920665.328533,
+  "status": "training_complete",
+  "time": 1796925488.9113579,
   "groups": {
     "unanchored-kv": {
       "slot": 3,
@@ -9,7 +9,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 9,
+      "heartbeat_age": 24,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "5f439b9d2ac987a4d50ce211e028b61ed2c16c24c0c3e662079ee1b80dba52d7",
@@ -33,18 +33,23 @@
       "execution_code_commit": "ac561596a60c94d64c05d0b7925fd8a457beaa3c",
       "expected_updates": 46,
       "epochs": 2,
-      "state": "running",
-      "heartbeat_age": 11,
-      "last_observed_update": 31,
-      "last_step_metrics": {
-        "step": 31,
-        "samples": 8,
-        "loss_by_stream": {
-          "wake_r1": 0.2718965411186218,
-          "dorm_r1": 0.032334357500076294
-        },
-        "gradient_norm": 0.10691557079553604,
-        "lr": 0.0007095046347941978
+      "state": "complete",
+      "heartbeat_age": 8,
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "ffe3c4c1ff27401d1b9e0eda4a4eb69b2973f33d2c82ccbbbdd6a182c8fbbc90",
+        "archive_size": 16639,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+      "output_archive": {
+        "sha256": "42ffbf67c02f46836ac5dcb65faab8f1f300c6244e2605e74805e1f4a8e7bf8a",
+        "bytes": 24214545,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
       }
     },
     "unanchored-lora": {
@@ -54,7 +59,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 16,
+      "heartbeat_age": 1,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "365b4088d136bfdde03ae2f24a823e31dc51cfc40c965124c3001518789ddc5a",
@@ -79,7 +84,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 16,
+      "heartbeat_age": 1,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "11cb297e59165a80f9d7e5924706209a0b08e09ba625f7680dddf31c9253df81",
@@ -104,7 +109,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 12,
+      "heartbeat_age": 8,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "c44b27be8a5b612d0ad801b1ad187e481d066c14cd27046f1a02021a2cf283fc",
@@ -129,7 +134,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 1,
+      "heartbeat_age": 27,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "49634c8297ef7906cb79cc701bba5e5b1d1b0e1e7395842f3dbce593edd8d241",
@@ -148,7 +153,7 @@
       }
     }
   },
-  "completed_training_groups": 5,
+  "completed_training_groups": 6,
   "total_training_groups": 6,
   "held_H20_allocations": 8,
   "test_tasks_read": 0,

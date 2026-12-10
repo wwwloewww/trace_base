@@ -1,0 +1,85 @@
+{
+  "status": "all_six_training_groups_and_single_playbook_complete",
+  "training_groups": 6,
+  "updates_each": 46,
+  "epochs_each": 2,
+  "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+  "checkpoints": {
+    "m1": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+    "unanchored-kv": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+    "unanchored-lora": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+    "dormant-lora": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+    "offline-sft-kv": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+    "offline-sft-lora": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b"
+  },
+  "playbook": {
+    "sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+    "rule_count": 12,
+    "token_count": 354,
+    "generation_calls": 1,
+    "new_generation_calls": 0,
+    "budget_exception_sha256": "13dca0fa0a5552a3483fd945cfb569f0fe858c73c6cce40abcf4a97a7f5b8add"
+  },
+  "training_archives": {
+    "m1": {
+      "sha256": "42ffbf67c02f46836ac5dcb65faab8f1f300c6244e2605e74805e1f4a8e7bf8a",
+      "bytes": 24214545,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "unanchored-kv": {
+      "sha256": "f56b7c201392f5a08520810282f6740bd29755a1eb1384dbef63c6fb580de4ce",
+      "bytes": 24126735,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "unanchored-lora": {
+      "sha256": "53cb50ac0f427c5eede28c30f86ed47edf69c78ce40993ff186a577a053a6ed3",
+      "bytes": 710166071,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "dormant-lora": {
+      "sha256": "4d826627ec0a786156f2802dcb71d2ce49a8de4a5cd938ac856fdf710806aed2",
+      "bytes": 709733104,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "offline-sft-kv": {
+      "sha256": "10e9135a2a5c9f8437c37a76795450d10c31d2b8c77cd66c74a4b707299dfa66",
+      "bytes": 24163009,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "offline-sft-lora": {
+      "sha256": "a0ab2db884a35ddd77f2327d8aa0527861d84fd57f255c33ae3007a59b150dbd",
+      "bytes": 709646095,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "text-playbook": {
+      "sha256": "5525fffa282dca30d5a99c4422e3e0fefde1ee9ea980ac31cf28c5037374be61",
+      "bytes": 18426,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 4,
+      "archive_work_disk": "project_tmpfs"
+    }
+  },
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "task_success_rates_not_evaluated": true,
+  "m1_resource_recovery_kept_separate": true
+}
