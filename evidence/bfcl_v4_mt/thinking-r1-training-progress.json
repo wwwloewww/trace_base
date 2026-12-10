@@ -1,6 +1,6 @@
 {
   "status": "training_in_progress",
-  "time": 1796915920.5071099,
+  "time": 1796920665.328533,
   "groups": {
     "unanchored-kv": {
       "slot": 3,
@@ -8,17 +8,23 @@
       "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
       "expected_updates": 46,
       "epochs": 2,
-      "state": "running",
-      "heartbeat_age": 12,
-      "last_observed_update": 41,
-      "last_step_metrics": {
-        "step": 41,
-        "samples": 4,
-        "loss_by_stream": {
-          "wake_r1": 0.09468405786901712
-        },
-        "gradient_norm": 0.055361323058605194,
-        "lr": 0.0002622136262202161
+      "state": "complete",
+      "heartbeat_age": 9,
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "5f439b9d2ac987a4d50ce211e028b61ed2c16c24c0c3e662079ee1b80dba52d7",
+        "archive_size": 15662,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+      "output_archive": {
+        "sha256": "f56b7c201392f5a08520810282f6740bd29755a1eb1384dbef63c6fb580de4ce",
+        "bytes": 24126735,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
       }
     },
     "m1": {
@@ -28,17 +34,17 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "running",
-      "heartbeat_age": 6,
-      "last_observed_update": 15,
+      "heartbeat_age": 11,
+      "last_observed_update": 31,
       "last_step_metrics": {
-        "step": 15,
+        "step": 31,
         "samples": 8,
         "loss_by_stream": {
-          "wake_r1": 0.23645859956741333,
-          "dorm_r1": 0.025421044789254665
+          "wake_r1": 0.2718965411186218,
+          "dorm_r1": 0.032334357500076294
         },
-        "gradient_norm": 0.07461655139923096,
-        "lr": 0.0017121554639938274
+        "gradient_norm": 0.10691557079553604,
+        "lr": 0.0007095046347941978
       }
     },
     "unanchored-lora": {
@@ -72,18 +78,23 @@
       "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
       "expected_updates": 46,
       "epochs": 2,
-      "state": "running",
+      "state": "complete",
       "heartbeat_age": 16,
-      "last_observed_update": 30,
-      "last_step_metrics": {
-        "step": 30,
-        "samples": 8,
-        "loss_by_stream": {
-          "wake_r1": 0.24616694822907448,
-          "dorm_r1": 0.025533645879477262
-        },
-        "gradient_norm": 0.22732745110988617,
-        "lr": 3.8559653903512224e-05
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "11cb297e59165a80f9d7e5924706209a0b08e09ba625f7680dddf31c9253df81",
+        "archive_size": 16316,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+      "output_archive": {
+        "sha256": "4d826627ec0a786156f2802dcb71d2ce49a8de4a5cd938ac856fdf710806aed2",
+        "bytes": 709733104,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
       }
     },
     "offline-sft-kv": {
@@ -93,7 +104,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 4,
+      "heartbeat_age": 12,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "c44b27be8a5b612d0ad801b1ad187e481d066c14cd27046f1a02021a2cf283fc",
@@ -118,7 +129,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
-      "heartbeat_age": 22,
+      "heartbeat_age": 1,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "49634c8297ef7906cb79cc701bba5e5b1d1b0e1e7395842f3dbce593edd8d241",
@@ -137,7 +148,7 @@
       }
     }
   },
-  "completed_training_groups": 3,
+  "completed_training_groups": 5,
   "total_training_groups": 6,
   "held_H20_allocations": 8,
   "test_tasks_read": 0,

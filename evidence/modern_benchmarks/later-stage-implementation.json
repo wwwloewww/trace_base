@@ -1,7 +1,7 @@
 {
-  "status": "main4_R1_three_of_six_training_groups_complete",
+  "status": "main4_R1_five_controls_complete_M1_training",
   "date": "2026-12-10",
-  "actual_training_runs": 3,
+  "actual_training_runs": 5,
   "actual_final_group_evaluations": 0,
   "test_tasks_read": 0,
   "entries": {

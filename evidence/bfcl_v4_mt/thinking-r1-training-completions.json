@@ -1,6 +1,28 @@
 {
   "status": "partial_training_matrix",
   "completed": {
+    "unanchored-kv": {
+      "passed": true,
+      "group": "unanchored-kv",
+      "updates": 46,
+      "checkpoint_sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/unanchored-kv/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "f56b7c201392f5a08520810282f6740bd29755a1eb1384dbef63c6fb580de4ce",
+        "bytes": 24126735,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 4
+    },
     "unanchored-lora": {
       "passed": true,
       "group": "unanchored-lora",
@@ -22,6 +44,28 @@
       },
       "physical_world_size": 1,
       "logical_batch": 4
+    },
+    "dormant-lora": {
+      "passed": true,
+      "group": "dormant-lora",
+      "updates": 46,
+      "checkpoint_sha256": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/dormant-lora/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "4d826627ec0a786156f2802dcb71d2ce49a8de4a5cd938ac856fdf710806aed2",
+        "bytes": 709733104,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 8
     },
     "offline-sft-kv": {
       "passed": true,
