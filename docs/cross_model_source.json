@@ -1,8 +1,8 @@
 {
-  "gitlab_code_commit": "6a2910416e990093f1307db40c006d071d968619",
+  "gitlab_code_commit": "40a2fb5abde638c80c3a936f821df872bad522ca",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
-  "status": "BFCL_MAIN4_M2_COMPLETE_REPORT_REQUIRED",
+  "status": "BFCL_MAIN4_DEV_RUNNING",
   "files": [
     "README.md",
     "docs/HANDOFF.md",
@@ -50,6 +50,7 @@
     "evidence/bfcl_v4_mt/r1-through-pass1.json",
     "evidence/bfcl_v4_mt/root-prefill-first100.json",
     "evidence/bfcl_v4_mt/step1-status.json",
+    "evidence/bfcl_v4_mt/thinking-dev-progress.json",
     "evidence/bfcl_v4_mt/thinking-final-groups.json",
     "evidence/bfcl_v4_mt/thinking-m2-final.json",
     "evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json",
@@ -260,8 +261,8 @@
   ],
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
-    "README.md": "fa1de749f0deb4fcaa5e6c2950f49be5442add8b3be16ec6e5b9c37d065922aa",
-    "docs/HANDOFF.md": "9de571508e70eb16c185dbf0dd547bad359d66dd8ec82031d4b715861cfd23cf",
+    "README.md": "8f9e50726cbf5c4391c5f2a61e9fda377ea1457d2dee74a4efa4ee43bb2e3818",
+    "docs/HANDOFF.md": "ab8dd5f01e58a7ed824c2b27f81f37b517f04b4eead9378c41c0f993e233dbc6",
     "docs/bfcl_admission_decision.md": "88aea8e4b17b8641080f62d891feb9a747ce5c3999155074240548867cdc2395",
     "docs/bfcl_main4_admission_v2.md": "10ed8601eeb22a5aa76eb53b3f3062be55f3b9b6f34accecd1e172b6b91c0088",
     "docs/cross_model_reproduction.md": "76806bda8c153ec5a65276d886f14a9c4dc2f48c2d10514fb5d9a4bb30fc4307",
@@ -269,7 +270,7 @@
     "manifests/bfcl_v4_main4_split.json": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
     "manifests/deepplanning_scene_split_v1.json": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
     "reports/alfworld_cross_model_llama31_qwen14b_results.md": "2dc92faa6840abf589bae5eb4081252e8dd2331d96fdd3f9f1b5eb6802d7bedc",
-    "reports/bfcl_v4_multiturn_results.md": "2fbf6360aea49c2992042a0828b538583f15401c9743cfb390d4df2343ccac5b",
+    "reports/bfcl_v4_multiturn_results.md": "6c30c0417e252bbfd6dae67198e6c26d846c8c6c2de6932a85e191a4d387cfcc",
     "reports/deepplanning_results.md": "231e7b626243e0afd1dfbc2396eb23f2258a896b4b3586dba2ed90f85007c3e4",
     "reports/h20_multimodal_benchmark_probe.md": "f663319c36d109f93410a677f4a25f91ed8faf33b1cda19076463dd99d6c7de9",
     "reports/oss_storage_check_2026-12-10.md": "32cddaf8c4da451b9e442c48e554bdf5ce45359a1877cc8ca7414cf9ad5d6434",
@@ -468,6 +469,7 @@
     "evidence/bfcl_v4_mt/r1-through-pass1.json": "7379e1a8df30fe59483600457ff038d848d9c02f6fb44d91a8dd82914fa227c8",
     "evidence/bfcl_v4_mt/root-prefill-first100.json": "97be6e5664e9363379fa918a363d78f2b21724d0559346ec4f9e00f676b4e856",
     "evidence/bfcl_v4_mt/step1-status.json": "631fae5c575a45ee518a8b935bb65edefe279adc7d05a1de1fabf38d7f151885",
+    "evidence/bfcl_v4_mt/thinking-dev-progress.json": "d93fea737f1b9f457092d72e8d3ec53fd745388d86dbebba8f440b6771942c04",
     "evidence/bfcl_v4_mt/thinking-final-groups.json": "e8c1748aac6f5eb77047f8e59c0095b8d9cb3b99fc7f42a33f030151bdc8299b",
     "evidence/bfcl_v4_mt/thinking-m2-final.json": "a111e69ac2f6821da013777d8b99868aadbb71bc0bc7e342a975ee023ee9e59e",
     "evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json": "5e1e72523f42824bfe76289e03b49d23f2c73697bca0210654f0da974ddbae2c",
@@ -512,6 +514,6 @@
     "evidence/deepplanning/thinking4096-authorization.json": "2bf0064f29086b0cae87f2b6ef7d419b967938ab78e9a4a10995846d1de2bff4",
     "evidence/deepplanning/thinking4096-progress.json": "303da7472800fe316303081a86a57e7c1227900716d0034c32ba5ba544dbb9be",
     "evidence/deepplanning/worker-readiness.json": "0bd820bdf5021e034369853c64cce31175054bcd8add162e406c09175ba54ab3",
-    "evidence/alfworld/cross_model/execution-progress.json": "613a643135c9dfbfb2cf5b04ccbc32162b760254a163fb286f2e908afd549302"
+    "evidence/alfworld/cross_model/execution-progress.json": "1527d2203ccea1cf2d347005ffa4aec307440785341ddfea36cd43f129199c08"
   }
 }

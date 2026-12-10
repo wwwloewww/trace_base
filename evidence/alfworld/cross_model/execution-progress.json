@@ -86,7 +86,7 @@
     "GPU_holders_retained": 5,
     "new_sampling_training_evaluation_dispatched": 0
   },
-  "publication_status": "BFCL_MAIN4_M2_COMPLETE_REPORT_REQUIRED",
+  "publication_status": "BFCL_MAIN4_DEV_RUNNING",
   "completed_independent_model_analyses": [
     "A"
   ],

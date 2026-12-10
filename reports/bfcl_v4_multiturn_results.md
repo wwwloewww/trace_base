@@ -37,7 +37,7 @@ R1完成证据：[六组最终归档](../evidence/bfcl_v4_mt/thinking-r1-trainin
 
 R2冻结池manifest SHA-256：`42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38`；池归档SHA：`bde37e7ac2488f61223932489ea860e7f749455b6701799dda553d36ba7f4e91`，已完整OSS回读。见[R2最终池审核](../evidence/bfcl_v4_mt/thinking-r2-pool-status.json)及[M²执行状态](../evidence/bfcl_v4_mt/thinking-r2-execution.json)。M²每步固定2 R2 wake + 2 R1 replay + 4 dorm，训练25步与逐比特回滚均已通过。
 
-[M²最终验收](../evidence/bfcl_v4_mt/thinking-m2-final.json)及[最终九组冻结回执](../evidence/bfcl_v4_mt/thinking-final-groups.json)均已归档。M²训练包SHA：`92c8ce6f58f722042f5df72e808692891b82ed13ee2b84077be08cf05c44d59c`。开发工程验收使用每组120题、8个固定分片，仅评测最终检查点，不选择超参/检查点，不自动解封test。
+[M²最终验收](../evidence/bfcl_v4_mt/thinking-m2-final.json)及[最终九组冻结回执](../evidence/bfcl_v4_mt/thinking-final-groups.json)均已归档。M²训练包SHA：`92c8ce6f58f722042f5df72e808692891b82ed13ee2b84077be08cf05c44d59c`。开发工程验收已八卡启动，使用每组120题、8个固定分片，仅评测最终检查点，不选择超参/检查点，不自动解封test。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 

@@ -1,0 +1,160 @@
+{
+  "status": "dev_running",
+  "time": 1796944233.4565592,
+  "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
+  "groups": {
+    "Bare": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard07-of-08.json"
+      ]
+    },
+    "Unanchored KV": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard07-of-08.json"
+      ]
+    },
+    "Dormant KV M1": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/1812fd87ad45ebfe4e1de991481737215eabc33ba81de16112029d6394896045/summaries/shard07-of-08.json"
+      ]
+    },
+    "Unanchored LoRA": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/27b0b9b089b1d625fe15aa3abfc043d277193bee8fe9a9e96290ac9bc983e19c/summaries/shard07-of-08.json"
+      ]
+    },
+    "Dormant LoRA": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/70e8e3d455b1b7ba32d421b94c3134b2c2267c65896d2d837d1ad8be119235b4/summaries/shard07-of-08.json"
+      ]
+    },
+    "Offline SFT KV": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard07-of-08.json"
+      ]
+    },
+    "Offline SFT LoRA": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard07-of-08.json"
+      ]
+    },
+    "Text Playbook": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard07-of-08.json"
+      ]
+    },
+    "Dormant KV M2": {
+      "tasks_verified": 0,
+      "successes_verified": 0,
+      "completed_shards": 0,
+      "artifact_sha256": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce",
+      "summaries": [
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard00-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard01-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard02-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard03-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard04-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard05-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard06-of-08.json",
+        "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard07-of-08.json"
+      ]
+    }
+  },
+  "completed_shards": 0,
+  "running_shards": 8,
+  "expected_shards": 72,
+  "dev_tasks_verified": 0,
+  "expected_dev_tasks": 1080,
+  "checkpoint_or_hyperparameter_selection": false,
+  "test_tasks_read": 0,
+  "test_release_requested": false,
+  "paid_API_requests": 0
+}
