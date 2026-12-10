@@ -1,0 +1,1791 @@
+{
+  "status": "all_three_authorized_collection_passes_complete",
+  "source_role": "train_r1",
+  "distinct_original_training_tasks": 400,
+  "task_seed_cases": 1065,
+  "passes": [
+    {
+      "reflection_pass": 0,
+      "seed": 17,
+      "task_seed_cases": 400,
+      "root_successes": 47,
+      "new_strict_flipped_tasks": 20,
+      "new_wake_candidates": 21,
+      "new_dorm_candidates": 124,
+      "branches_attempted": 690,
+      "trajectory_chunks": 81
+    },
+    {
+      "reflection_pass": 1,
+      "seed": 100017,
+      "task_seed_cases": 333,
+      "root_successes": 0,
+      "new_strict_flipped_tasks": 1,
+      "new_wake_candidates": 2,
+      "new_dorm_candidates": 2,
+      "branches_attempted": 666,
+      "trajectory_chunks": 68
+    },
+    {
+      "reflection_pass": 2,
+      "seed": 200017,
+      "task_seed_cases": 332,
+      "root_successes": 0,
+      "new_strict_flipped_tasks": 4,
+      "new_wake_candidates": 5,
+      "new_dorm_candidates": 19,
+      "branches_attempted": 661,
+      "trajectory_chunks": 68
+    }
+  ],
+  "categories": {
+    "Base": {
+      "tasks": 80,
+      "bare_successes": 23,
+      "strict_flipped_tasks": 8,
+      "wake_candidates": 10,
+      "dorm_candidates": 50
+    },
+    "Composite": {
+      "tasks": 80,
+      "bare_successes": 0,
+      "strict_flipped_tasks": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0
+    },
+    "Long-Context": {
+      "tasks": 80,
+      "bare_successes": 21,
+      "strict_flipped_tasks": 10,
+      "wake_candidates": 11,
+      "dorm_candidates": 51
+    },
+    "Missing Functions": {
+      "tasks": 80,
+      "bare_successes": 1,
+      "strict_flipped_tasks": 2,
+      "wake_candidates": 2,
+      "dorm_candidates": 19
+    },
+    "Missing Parameters": {
+      "tasks": 80,
+      "bare_successes": 2,
+      "strict_flipped_tasks": 5,
+      "wake_candidates": 5,
+      "dorm_candidates": 25
+    }
+  },
+  "strict_flipped_tasks": 25,
+  "remaining_failed_tasks": 328,
+  "raw_trajectory_chunks": 217,
+  "raw_trajectory_bytes": 353518363,
+  "all_control_and_trajectory_archives_full_OSS_readback_verified": true,
+  "archives": [
+    {
+      "reflection_pass": 0,
+      "logical_shard": 0,
+      "tasks": 134,
+      "code_commit": "92b0c714bb94df7a6ee5535a7aab3de288739140",
+      "control_archive_sha256": "922e9bdc80fb9df4501b3753203340d227a51fb1de9d9e478bd9661b392cc508",
+      "control_archive_bytes": 19113,
+      "trajectory_chunks": [
+        {
+          "sha256": "f673c1b4fe962ae8caf1e22d02bc5b53393fe7bb92e7a5b1245d4d8926d3f380",
+          "bytes": 628247,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "50a787af3a9753e7efb7fa35ac3e00c9e5999538904be756e3758d41e9bcce0e",
+          "bytes": 735293,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "31b80dce8d77f554d532c9dd7e50d661e6f5246ac2c4a3fe27afe94c157f8809",
+          "bytes": 527921,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "2300ca7fd8adf936976d5a58c51cb7850b952da17ea75b78127db45eb5b62227",
+          "bytes": 758409,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "658156aaeb674dfbec494bd1afb93ca9b0d0a9b6012067b42862127f6096a17e",
+          "bytes": 1350298,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "5ade05fb29f4666245effd88799cdacce7458e30e7a0b46feda0e43ce9682d1f",
+          "bytes": 1074857,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "d778392ea5909ed72fc172aab781afc26ea21f340c2369120bb5fd5466c55cec",
+          "bytes": 2695705,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "67fa3300dc215ace181f2e98d9d8dc79189cc3e63fcee2bedb8a193835dc55c5",
+          "bytes": 4501269,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b415817dc1d0aeddb83b880c37a7aa00c181a5a256f2a222bb272d80b042be72",
+          "bytes": 2750622,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "d82888d15b8617064e566f29848eb1b8a1f3498275213fc1c391928c7afb49f1",
+          "bytes": 3189694,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "dcdbc4de4e9a8e9ee8dc0fff3e7595e90defb0c5f94c62c4dc739f01e692b165",
+          "bytes": 3038531,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "f77879b5584419dfd59919f6036505ff650bb3c5e6e2484f53ba0eda4ee8aaff",
+          "bytes": 2522777,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "a44cc94db74f1149104918adfdf2873737d6d7fe10927c3a34940f3637e930f4",
+          "bytes": 1530519,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e7ca492ce3960585b67921264517c371345212a85daab32084f899ca9a44f85f",
+          "bytes": 1225198,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "5541660f4837fa3769485689a5fa713c4c997a3a2e190473ea3a3230de2682e4",
+          "bytes": 2025649,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "7f33d3500672cf8faec2e0c66c91b81cb6fcbdf58156f0ca5debf3d57e69bf77",
+          "bytes": 1650203,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "8d6e9cc8ee9f9327044ff1bdc806840d9161ef795c8b7a9bf8168c43a97c6c70",
+          "bytes": 1073938,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e208c828c0b751391b7266521d8591ff2b9436c1bcecac48c96f7e80e0ce7667",
+          "bytes": 1220879,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "faccf4a55070e9f1c471ac5871e0623ba40d6ca532d3fb4f2f2c306736edd7b7",
+          "bytes": 1583158,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "c80b88e728717f2bb448a900e540251a24cae9f09908a3c6c18fd60c677f27de",
+          "bytes": 863301,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e1b6f2e5af5ec11e34bd06f860886a0cea28d75d75a40978c3a55859915fa3be",
+          "bytes": 1184171,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "56f3e3e6dc852a18df957c0dc2ba631c80263b509ab82cafc78edd31853c53f4",
+          "bytes": 1220683,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "ca6300f436d102d56530468e779d5e98acb5fdb7fcce2db69a905b6d94ee24ac",
+          "bytes": 1326999,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b8926d90be6a2a1641bc787e198d8b6f99c4cf9dca1045c07ef9901e539245a1",
+          "bytes": 1280770,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "2cc8a90044d9f1c07d3664593557ac2cb25345567285cadcaa62eb27088b07c4",
+          "bytes": 1034402,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "3fb9b83050dcf16c7d4e53e82da643e0ea0883848b65820e1fbeb555b1be922b",
+          "bytes": 1393406,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e0f26e513ced44bc92b933a0dcd1d3a0c96f855af668de515a8bdb0942a413a6",
+          "bytes": 767943,
+          "full_oss_readback_verified": true,
+          "cases": 4
+        }
+      ]
+    },
+    {
+      "reflection_pass": 0,
+      "logical_shard": 1,
+      "tasks": 133,
+      "code_commit": "92b0c714bb94df7a6ee5535a7aab3de288739140",
+      "control_archive_sha256": "df78c1765901fae587deedb0bcc80d223ee434bf478e24caad4bdbf057fd51fd",
+      "control_archive_bytes": 15411,
+      "trajectory_chunks": [
+        {
+          "sha256": "e51e829a29d58f446c2f517dc3bfa09255ec8c0635c04886d684d71e51bbf99b",
+          "bytes": 705402,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b8689eeaae3712345f9b928d64a630cc844b4766ba8caba7a46c0672082fa569",
+          "bytes": 849822,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "30697a1da786c9901757347f910df2ead0677a16e45f44ee76557447fb049c07",
+          "bytes": 874319,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "3a2ddbec3c7832a7aef909fde3f60b69de54a4a936a2abfe894b03ff4ee7bfda",
+          "bytes": 868587,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "44e134918bec7890cd8ac2a90f0225d6490cbc71e60eb2dff2e83974a672fdd6",
+          "bytes": 837738,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "dde08d485f4307adc6868813e92a183b35f4cd89bf86c6afe90f609eb084f631",
+          "bytes": 1462595,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "24a830f59a5d5e5a7f9392634197717892de4cf81e830506b4325dd8fe9d58c8",
+          "bytes": 3619359,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e0e29db31539138cc706c7ccf7aec042a3686b9a4467986c42a38faee5295227",
+          "bytes": 4718790,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "a5300d3edbd58fd3ad3c7c05a300db3240662ea7ba29fd0dcc3057234a926b66",
+          "bytes": 2664939,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "4eceb02270b69ab01615caa673b8c7caa14273a5ff4e3236ba72fe5408add17a",
+          "bytes": 1773147,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "9960182678a3b62bb153b8ed9bf6107d9e0f3157744a9089c2f55d98cc0a0f3b",
+          "bytes": 3520504,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "9c31a9345da29c67aad13a7fe82464c97223d3741a58ad9fb363213bd1ce39ae",
+          "bytes": 2918620,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "6d9698047cd7f3541e8ad4efaabed83a802f304678bc3a9766e91c419b43aad0",
+          "bytes": 1350114,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "74e0663945f02faf8d4ad9004f28752146dec34bde04a69bb9c68467eb4c7652",
+          "bytes": 3977289,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "90c838a62239d0111623cd6e5e0d2784a1a3986354f7d78f5c75b99bd5d76462",
+          "bytes": 1387138,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "1d0c1862e23ca0e644fe94558ead6f9c7d0c3878e091042a8c8ba0d145e8f43d",
+          "bytes": 2632018,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "111c148cf08e6e14d0c9ec3b96c5478c932ff0f19a6e6444ec7e2ff16541a1d9",
+          "bytes": 1097135,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "957b1c4a07349ceddefbf3c2eb7f9014b79bce49f16eff42b6ce59959c878633",
+          "bytes": 1258449,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b87c0dbed575b83fdefd5d29dec02eb2d34cb606e5fd9adc7f9efed3995297a7",
+          "bytes": 1224824,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "caf5262cad08d2234f6f37924fab57f36001aaa325844331c06758cec52de7dc",
+          "bytes": 1481976,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "c9a23230e66f5690f9b118daddfdd64d0e4d88f5b4994d9cfa3412ee71baa13d",
+          "bytes": 1230942,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "9613685b00cccfceac4468bea79b6c548ac9e5b804e6556bc4822befa5942151",
+          "bytes": 687352,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "3194065cea84d3bc697d8ded88fdcc69203f955f41571339aa3b1661ec3b6eb4",
+          "bytes": 1384941,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "92b933f8e6dee5a185c740ce4d9d619f0677dcf86adf53df0b168bbf1cebf27d",
+          "bytes": 1379823,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b748e281105535722355690902a6c27eeebb412d5d6b79612a93a32283804b3a",
+          "bytes": 977326,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "5f7afc633effeb58422c96a8f81744266c42ee7a0184d2e06c5ca86685e03089",
+          "bytes": 1216730,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "f93cd87f6966b9b5b115e16ed948cc9fb26fd593ad53e16b29410698d9751e6c",
+          "bytes": 757245,
+          "full_oss_readback_verified": true,
+          "cases": 3
+        }
+      ]
+    },
+    {
+      "reflection_pass": 0,
+      "logical_shard": 2,
+      "tasks": 133,
+      "code_commit": "92b0c714bb94df7a6ee5535a7aab3de288739140",
+      "control_archive_sha256": "f90b958f99e4fd2cdfdbbd048a0587a1e8f16a0a9398f098f6ffaf25438ff9c5",
+      "control_archive_bytes": 15024,
+      "trajectory_chunks": [
+        {
+          "sha256": "b0045d3614f871234c1365c30becbe9895214832e50499f18493b13ad2f0f589",
+          "bytes": 711853,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "e54876b1c1448ce1db5b9db3cfafcaede1cac090b463799a85e521a2fe148886",
+          "bytes": 424511,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b26c1bb59218e82965cac745684ad895ebcc2c0ad2218f9bca3423825a4c33f4",
+          "bytes": 1224011,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "ac46f7b76d0cf9b76ee32cdbb0f497ad3ce94dac4e19835bfd00ace0bdc6b8c3",
+          "bytes": 1124524,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "64c9523dac59aede888631db75b865269ef863d22de359b3d26b2d5938542b18",
+          "bytes": 552480,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "41adab99eaebae0da6dd3792f3653eb0bf3b923a88a21c295c7f7b8ffb795a0d",
+          "bytes": 2497846,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "98765a78fe131dd3e4d78958778994133785bc06682976de2eaf0a61cb6d117d",
+          "bytes": 3395845,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "c3827b24acf06b210652c660070e3ef3005aba0868bc1c460fc33c5b52d806d3",
+          "bytes": 1612196,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "8b2d2b04936f0fb56c8566ddb65880f1184e9ec8f936b4186d83e156337e6e14",
+          "bytes": 2343278,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "656da48633a1fca6ecf316f91e5b6a467ef5bbcb12100b8231db77828e61416f",
+          "bytes": 1908391,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "2b2a203cb7fb3bd9b98d307888821df94bedb927e31c8040d4cdb3c49099826f",
+          "bytes": 3802762,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "2e20e20cd13647a32995271032986c1c5296cdf4bef62a5448752c3ab4badff5",
+          "bytes": 2806411,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "9b4068818243a40e3e3e7f2b0cc1dc7dd507924d8bb26f37d6fd56d5c98abeb8",
+          "bytes": 2326441,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "ef52686689f03ff69d8b88de3f4ada003d600f0051d38853e16c8df79a3c1488",
+          "bytes": 1096123,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "ce80b72ff450a690aefeecc2034115febc88aa73f6f2aece2de14e8f5cdc6cf4",
+          "bytes": 953808,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "f48733a5177e8680342c0523eac921785df1c05d9c6c4d9394a8a2f16c70ef9c",
+          "bytes": 1372744,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "336f55c7aab7b278a23713c7c88e2efc429fd0845c6a5718e4d7b946f63a1f4b",
+          "bytes": 1065243,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "4da5e11e7857f975efea206a74ce2dc6a5ddcdca101d718ba76cee85e43f17f2",
+          "bytes": 1032653,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "52e8bb6ae43546038701806ba0b03c641731b52c2c0cd96a1c464705c118dfed",
+          "bytes": 979057,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "8f7344f65cb38564197557cc28339a82d0b480f2423582f769eb2fba5590c634",
+          "bytes": 1046504,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "723e27bd0a54b45f689210aad398d2616dca111ab0800593139f54c069151c6b",
+          "bytes": 1051815,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "4aa7659433663b851648f5369acf3cc801ae4a2a6d20240f3ee2262b9ddb2004",
+          "bytes": 1464704,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "ad4544e08872f104c1cb29b4a3c4809c1b41dfd81381b6b237c6b2e56a736e90",
+          "bytes": 1299994,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "59d051ba6d7988aed3dc4ad0e54bb74bebe65057461b97ea55b13ae879abe7db",
+          "bytes": 1453678,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "a4c8a87004e0c5265d48b64d332361649282e55915a6ddda853ba6dff8746119",
+          "bytes": 1051282,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "b24d2591a9befd3227baa6338b1d24b3d2743d094a1bcbf92c7e43cffffbf450",
+          "bytes": 925403,
+          "full_oss_readback_verified": true,
+          "cases": 5
+        },
+        {
+          "sha256": "25c64a51984623561f3c97ed9f18b55d3812cf69beb8aef9c71875df15b09176",
+          "bytes": 592427,
+          "full_oss_readback_verified": true,
+          "cases": 3
+        }
+      ]
+    },
+    {
+      "reflection_pass": 1,
+      "logical_shard": 0,
+      "tasks": 69,
+      "code_commit": "0dcd84a59a83c84e0b0365665464f303931e708e",
+      "control_archive_sha256": "d023bf0ac22fc294b456820490244675a621167d91d9fbe44c02a68b53cdeedf",
+      "control_archive_bytes": 15042,
+      "trajectory_chunks": [
+        {
+          "sha256": "b04ebae328b7dbc9076a47aa1c3b9ba7bd5911a70db55ef55fd0f72ce2040de2",
+          "bytes": 779116,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "331eae8985bada7d85007a5f27cfc52d23bcca0beacc7c043dbc78284b52cb93",
+          "bytes": 1602038,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "61f81d48adf90891418e3c51e6c3d0e924a822394056ec772cd476f45e180885",
+          "bytes": 1934720,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "0a65a8771d0d2df917b3c338ab9155babbf6fdaf174924643d27525ac123be5a",
+          "bytes": 2331027,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "c982296d4fdb4dded1310566770ad9d7d5e92e2f44f3ea5b78cf955ab13af72f",
+          "bytes": 2585007,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "5656852d375c791a756ecb5bbd648342a5a5d4c98451e23e5fb00164ef592eb4",
+          "bytes": 2313041,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "dda4d479b450b76216aceec57000d6596fb564c34ac31b051b482489171676e2",
+          "bytes": 3671479,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b255ef9caf6878db0a9f63a5e9c6bc73f87203433e679c1905fa28d667ab8552",
+          "bytes": 2114512,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "e917b4dffcccb47493111bfd10cf723c6d23b1a55b588f59bde1a74a7210420e",
+          "bytes": 1441215,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "31e0fb7ca342992cf92b48d18e06f83cb990937a2cc33f34e9a12a467da81d27",
+          "bytes": 1057745,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "bba7688350d488b8362f0146ca26f4cd85ecde83b158e4028eebdc33051f667a",
+          "bytes": 1587872,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "601c0ecfc79afe3cad1b31553420e7bc8e0959ca8b36d259b4364bfd0cfb149b",
+          "bytes": 1555216,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f585c9165eb29ddf73734e1a281c1b4c443af44fa9a0823a81c576b38a463924",
+          "bytes": 1405344,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "6af551c44ebfbc373fe91b67fc623f2f6d23707b01e398bc8b97a4b7e6987f10",
+          "bytes": 984334,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 4,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 1,
+      "logical_shard": 1,
+      "tasks": 65,
+      "code_commit": "0dcd84a59a83c84e0b0365665464f303931e708e",
+      "control_archive_sha256": "9e62069a709008d827badaa2ebf6181a4afb7f2afc3ad00475ebefb6f4eaa127",
+      "control_archive_bytes": 14917,
+      "trajectory_chunks": [
+        {
+          "sha256": "0edf73b7539b5556fee0a564c20ead87e2fcf16a1324c26441fc69196eb4d27d",
+          "bytes": 1060235,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "996bca6eebcaa8590de3995bbcbb3d439352d4e36611cb0cc0c066b08f683f15",
+          "bytes": 775558,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "34e7bd2589aee888cf27b85871f1182bea8d219af2af193c8f4ae6321574fa55",
+          "bytes": 3143871,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "15661567aabba9aed3e3f3b8ed015a7e83c0febc618be3ef5474a156fc43f7e7",
+          "bytes": 2380615,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "c2458150ceb3e48e8c15570c62dbe857755001f0c9243d794dfcf38499573a57",
+          "bytes": 3157371,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "bf81edb184c5dba6eb2ced6b39daa52a7f6d13cb14eb8a1730a36ddcaf7cc31d",
+          "bytes": 1585983,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f65976cea8fd2d5cbd19457660830df55c87e0c0f8f21a0cbd9163768a73a692",
+          "bytes": 1226470,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "dbef927f96cc79c276e3b0d20d9fca2483ab771850eee3fccb36e3e6bb442f0b",
+          "bytes": 1257682,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "0dff5f10c5cb432595ed74b1615a1866ec0337e734d72e412fe9eb9eb43422e8",
+          "bytes": 942616,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a67af1722a06765b1f601d46f5f51b59a6b2cad27ddc766cef6836043c30ff48",
+          "bytes": 778814,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "68408af84bb1fbf7c81d449175ad0970d6b200b75a221e1c06d1d6a6a5fa9bae",
+          "bytes": 980872,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "6e3365e702af9a2aee3d8ef4694c1b225edfac63af5238e207ec5362be1f0b50",
+          "bytes": 1008339,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "cbc75fbad018579c35a81cd7a2086cf4f3e49f9334ab92a8ddb1e0a55b669bbf",
+          "bytes": 1132612,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 1,
+      "logical_shard": 2,
+      "tasks": 63,
+      "code_commit": "0dcd84a59a83c84e0b0365665464f303931e708e",
+      "control_archive_sha256": "e310d1a8a5102ec5848421f11a889fea39a1810759ad00cf1950250c62143a11",
+      "control_archive_bytes": 14921,
+      "trajectory_chunks": [
+        {
+          "sha256": "d9a84f2d456abd5833146cf806e5b4d717d7934382860170bec5041d40add60e",
+          "bytes": 1268551,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "8328a0e3df538311bff8691b9c7ecbe4a8c9aef3f2da9ec0287c23bc283bb18b",
+          "bytes": 1038372,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "89662f62ed1c20e128f36c39bf67f63646c07cdeee230d1f4938704cbc884b28",
+          "bytes": 3445553,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a4bcc03eebf0e62cfe88dc88348f5d196076379bbc41db0845a9a19137f95f6a",
+          "bytes": 5396914,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "efb2516523625057ea921e47b5bed6bc03f54b8906b9d30070489e3a6dbedc95",
+          "bytes": 2307072,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "123fac7564317f0323aad7a1193c68b92fa6d1ee8d1a54c200d0af224ea0c274",
+          "bytes": 1892255,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "1f5292c066b3ae18e66c56bf6b6b8e2c7a373d143ff740203f3f893565ad9c99",
+          "bytes": 1004452,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "650fea02ec9c374c40bc0bc0977cda34752872bbc0cd9c501ad2a00900ee155d",
+          "bytes": 773072,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "fe7323f984b20a9658b1956339f88805a26296e624731d2f0312dc6ca8a17c83",
+          "bytes": 1390664,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "241c664603d5282c7a0a3263ba30c0373a16876e7ea1bb586b04f4c634beb8ce",
+          "bytes": 1043252,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "2b469b47e3f9b4185a84f3afa3cb6732d3bc1e2ed92a47ee02f4309afa256f40",
+          "bytes": 1625913,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "e2974f20623f37e3ae06f8b50c31fa92fb0a2d4ef82db0fbe5426f314f9e4ec0",
+          "bytes": 1145742,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "192d6ea7af1e5586bdc26e2726ad3ec2d874bd41308c5338cea2f5fdfa644321",
+          "bytes": 613711,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 3,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 1,
+      "logical_shard": 3,
+      "tasks": 67,
+      "code_commit": "0dcd84a59a83c84e0b0365665464f303931e708e",
+      "control_archive_sha256": "adb43ebb0753be69031158dcd56032d165fc2550a0ca10bc0c9d48a465b034b3",
+      "control_archive_bytes": 14955,
+      "trajectory_chunks": [
+        {
+          "sha256": "7209afea5c47ddf23383d0b7c42a87d1431155b59e28b37d92f18a18d8e7e45c",
+          "bytes": 835703,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "25cf0701c4e1288645dfbf708ea638e5cd12c67c31532eb45dec00ab21d37f33",
+          "bytes": 1137807,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f948bd79d0f77694966f4b2731d86a0f0b4cd504b84b78c1ad5971d59c509084",
+          "bytes": 3072469,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f10fbfe4e514340b642d9553f36ee202619316ab994571b2f72898571442f882",
+          "bytes": 4594037,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "d453843f6fcc6db946fc8fb6c4d5af85378a48f5902e2f52fa445f2b48952c18",
+          "bytes": 1929614,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "c9821ee67f391edb77f14a9741655d31175c7faea25a2e75ff3fad55669275c6",
+          "bytes": 4945103,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "498ceb0b4036cf725a792eafd5243338548f88d65075a396d8d3f93d9eb68630",
+          "bytes": 2398598,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "674230b67e7f5ff9f1dd3255942013d5ca0e3c62341f453fab98c3d6eee7c02f",
+          "bytes": 1049863,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "c2a4ddffe11ceda07b3ad0c3321bdf14c827cfb265f6b86b0944e2f60b0e0adc",
+          "bytes": 1121942,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "2d7a6eb2b66b89ca76d1d65b14f9882f691f2cadb0ae74be8bc6e805216abecd",
+          "bytes": 1029376,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "908121cb0bd249d1ef171feda2d40d94602b9838a15ef01e9d102f5288753c4c",
+          "bytes": 1316981,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "7947325f6fe5e658939e683dd35801be499ea54352e7eba6fe988c920e164778",
+          "bytes": 1281809,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "bb7e65cd953efc8f24e2b929ce2363fbc5e448d4718c2a98dfa7b7f03ecc8785",
+          "bytes": 1068614,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a6933623120967a560c6ba0ce82bef1d083aaef7c2e73dc09c2a15162b332a4d",
+          "bytes": 486585,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 2,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 1,
+      "logical_shard": 4,
+      "tasks": 69,
+      "code_commit": "0dcd84a59a83c84e0b0365665464f303931e708e",
+      "control_archive_sha256": "4ec74cdadf05a0e254410c5e33b45cffc08971973eafa1e898c8d2b670938654",
+      "control_archive_bytes": 15077,
+      "trajectory_chunks": [
+        {
+          "sha256": "fcc1da4bb5f492406f4bae476ea9855df698e358d8742547c151f7a05168ce69",
+          "bytes": 743040,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "3cea6b8ebad38380c7aa0c3e163c7e4264615a386f06036ad953a7ba3c9c71c8",
+          "bytes": 1149963,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "c83268879447a512eefd8dd43297946ffcf5370b95b0a61ab799e0dd819c3977",
+          "bytes": 1576285,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "655f3c351a49775176cc6a87c8a1aa61b7f15247c221eb295b17cc1fcf23d6e1",
+          "bytes": 1465400,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "9442d7e4128bed860c874c8d56b59c1d7a4eccb87b7a04f657dbc99517803af8",
+          "bytes": 1498138,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "8f5f30d56f886374d1b60d9b55f8e40de2166632bb0e503c022474a6a41e6c99",
+          "bytes": 2325039,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "177cb43ec8524db1720bfe7f30a357203e607806625389a348e6bc880ec0e3f5",
+          "bytes": 1039518,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "38bc8659a8d985f4dc6f727508067456608277f43b3f6a00c24894d2da9b6cc9",
+          "bytes": 1235794,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "441b665a3a9ec5395dc1d5efb8d338724cd0198e02e905cc3999458e2aec485d",
+          "bytes": 1510050,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "8774c738c5c6354abbed78953495fce0506febfc2ed9d184fbc01243fd7b5d92",
+          "bytes": 1345619,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "4379b91baa7a74d2dcf248762c068fbc576b768d92df2321566dac4632f887b1",
+          "bytes": 1254324,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "fa93df746bb06b2c9d221ab2f0465b302b685c642b1bf0f027201cd780f16869",
+          "bytes": 1304473,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "16269cdac0932a4bd728086497971df77ca3972bebd8c849ea0f20dcf89aa388",
+          "bytes": 818029,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "dc40e3284709376c8009951a18ad79cfdae7cbe5c22adc4a03d700db96a5b30e",
+          "bytes": 913514,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 4,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 2,
+      "logical_shard": 0,
+      "tasks": 68,
+      "code_commit": "4c09f5be1039e50ea9dd037e884d659561457d3b",
+      "control_archive_sha256": "01b15a6d28aa9653d524f74107b1086db7961e1107b43bb0787dc23545c1c114",
+      "control_archive_bytes": 15116,
+      "trajectory_chunks": [
+        {
+          "sha256": "47d05b0915db8d2102c3c286a5c7f4972a2a1661070a88439bc7208717ce013e",
+          "bytes": 760042,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "54aeb1d4ee592464a8020e70a54f2537b753b877bf28f81a0f5c2bbedf55d294",
+          "bytes": 1601759,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "d3f5bf282b77c48e55d5c746175b583ad839583d4c87cb48ad8db3ad6353e631",
+          "bytes": 2961664,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "02ceb77a8815600885b776f4610554dc86a2a4b91433e44b5659b769501a8aa7",
+          "bytes": 1714349,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "4552340a95674e18109e65e1c5fbba1fbbcfa279ca1200258681160a25b06eab",
+          "bytes": 3103764,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "ff980dd67cc0791c8308b8578cde530d447c83dba41e1cde6ae3636ebd2ca627",
+          "bytes": 1141714,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f3306a55112d57465c024cfeb46d21026b4ce53b4ac372580fad446152020f84",
+          "bytes": 3666244,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "0c6917b17cc199e32bd56fe3927828bb1622ea3f649d56171701685ddbd6b56d",
+          "bytes": 2103538,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "2f5c2ecd871c272a2520ae93ff9316c21c515f32210a49c51e2360235379c8ee",
+          "bytes": 1528511,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "98f559c88be58850c6351fb75b4a0cda3e8ff956031b4dd9108779e301c4a477",
+          "bytes": 1254877,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "27ada4700906be6d69b7b03f59cdfd2c87dc4e06d18900bd3aed9cf8de262bd8",
+          "bytes": 1430227,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "4ab2e9ebc596c9409258e6774e4338e991e033ee6404f98696403bc0f4161233",
+          "bytes": 1536729,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b627c308a368042838e2e3da908b154d8a537a1f5b2861a775fb33460e0961fb",
+          "bytes": 1480161,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "35758fe83bbe1b8a4af7c03ff84a050fa03ee51bde2f44d47ea3f107ea31287e",
+          "bytes": 730056,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 3,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 2,
+      "logical_shard": 1,
+      "tasks": 65,
+      "code_commit": "4c09f5be1039e50ea9dd037e884d659561457d3b",
+      "control_archive_sha256": "72168a02a58978da3b9ceb9fd1328ddda5b46fcc6488fe5fa8f81aaa48ab1c1e",
+      "control_archive_bytes": 14910,
+      "trajectory_chunks": [
+        {
+          "sha256": "4421257c4e6756c5b8210a18899312ed3dbb8e4873759be5cf39d8b7ee0f5a6a",
+          "bytes": 1070302,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "38699eed19a9b8f10b7840587cffeaa3588c7ed0c31b50c2f8d09b80660e907d",
+          "bytes": 756045,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "115d172639d2b76dfd717606387be228176ba9032a7db1482df0b6a76d348095",
+          "bytes": 3012230,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "9069a8c01651564e2b0b65323bc722456ab980260ed0e81deb1929dd86c12c3d",
+          "bytes": 2360224,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "97307303b50a33f272c3875bf2817bbacd1583efb2641ff2f5afb2e04606485c",
+          "bytes": 3157363,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f989d38bcbfa6b39a2acc11da7e2ff7dfa0de3596ab2af4237af0bd624579ca8",
+          "bytes": 1586283,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "7cda8ff467543b033263fa8a1079e53edca9d1f96b8a7bc54f09d6290b16d5e5",
+          "bytes": 1226628,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "0858baac9a48f7cce224118465fd139f3abc0f8ec78e2ba90c928218b4df49c8",
+          "bytes": 1257849,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "4039c16687fc4c75f3842405b2d848c7aae644ad879e577a7e4c8901a2977ae1",
+          "bytes": 942507,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "0e4a583f630c8ab8826d54de8f80ba9ae87f85a410ac7e96a5a03fe00dbc07a9",
+          "bytes": 778552,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "d902a5f403d6524bd9c5a2140c03293f4a87b0f103d6316d4245e725898f0a4f",
+          "bytes": 993120,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "26816ec50544c3f7658d6a0731da1206036bcd5f5a226a8ca31d1f5a6e55fff3",
+          "bytes": 1001015,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "7e02a309212fb1b02fd6dfb2300f0f987dbf80936854c8e3a380342d11410102",
+          "bytes": 1132963,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 2,
+      "logical_shard": 2,
+      "tasks": 63,
+      "code_commit": "4c09f5be1039e50ea9dd037e884d659561457d3b",
+      "control_archive_sha256": "a8e0509dc94800d574ecd7be34bbf095621669a54d4cd0f41e054d5e8fd9923a",
+      "control_archive_bytes": 14882,
+      "trajectory_chunks": [
+        {
+          "sha256": "8340d8a1888fcb857ab89cc33a34c6ee436fdb20ae622d63694d20a0dec63adf",
+          "bytes": 1268917,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "5346489e8c66860e165cfcf64d437d00fb5a0d1e998e95e5e897a23cb70f9ce4",
+          "bytes": 1119595,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "80b4d2167dab426f4863569b4a37573b8b3aad2bd74b351db6ce95c88835c10a",
+          "bytes": 3495393,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a947958c41a454b853d5e6882f3c3dc4898f673bf65cf6057760bac6dbf12db8",
+          "bytes": 4755390,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "1cbb1837855c93c8b53ae959afefdd982dcf243695115dd735f0b2d6817ae147",
+          "bytes": 2304878,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "31d39bc3377d40f1a4d34230d12e659aad2ce3d474501c1e4b094ace414bfe0b",
+          "bytes": 1883896,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b6f4bd39a4cdc111249a6cbd61e0d6f659b6dcf276f2b340c0d809157b0af8ae",
+          "bytes": 974898,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "f4dccb0c06f920dca7fd3253b6d3bc21c53369cee5e5e412f46b00eff8ff43f1",
+          "bytes": 803486,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "731f9631bf090a3cf6eca5469a187ba3df9efe779ac290590ea24523d99ec5da",
+          "bytes": 1405602,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b2154dba461e03ac3848ef11ed00118e7d524147247f40451ec6e242ef165f4a",
+          "bytes": 1048363,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "4539edb007e0e2c64cc3b8840fb2e9b8a2f21ad06ba89b1e39c01100d038a4eb",
+          "bytes": 1625799,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "02a2b08312027bf88b077eb3e8cbe1c348339fcc01665d1099cb531506a9b719",
+          "bytes": 1145648,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b53c75e5c59d791fcac5c3c37174ceafa79b3ecddc995e130d4ad6f4eee330ab",
+          "bytes": 630776,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 3,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 2,
+      "logical_shard": 3,
+      "tasks": 67,
+      "code_commit": "4c09f5be1039e50ea9dd037e884d659561457d3b",
+      "control_archive_sha256": "e6cb6d1e93d27b00fc839c8860bf24930820af3aebca7d6c376ae10a988b2b53",
+      "control_archive_bytes": 14982,
+      "trajectory_chunks": [
+        {
+          "sha256": "877507255cdb7f505892530a5d93a1d6c0d0da13511ebca814ee79429bde4ff8",
+          "bytes": 835864,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "53f067c94c4adc3b93e09fda0b7bce2cfaa5e465a5e8b7a2c70dd2d8ec17a584",
+          "bytes": 1108979,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "2d5c870433381713b13729144918c6df66c071786ef261a3a42ddef8238ede0b",
+          "bytes": 3072640,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "2fefbc04734f27e5b315e4ce6face6e65789878383f6285ab418f88a9c1e41b3",
+          "bytes": 4531575,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "08319308d952e6495ae278be2919a4a29e79f771a7c7c8fea775224eb8e0f4bd",
+          "bytes": 1928920,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "21d19a2fca649eba1dfaa558744f6794c2cfc8fdfa59b74d2d899d7b0215fe55",
+          "bytes": 4930228,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "35f3899ef950ceeb08311253055e1fcbe247e4180d56f9220913131b919fffb4",
+          "bytes": 2409372,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "dabcd68683446deef86af286c46734d3f669e9660a1c7d99b986f387ddaba4bd",
+          "bytes": 1020653,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b035f01a5f31b9e409993c98a17adc70f2ae294eb1befdf7ae74856cdf1a19d0",
+          "bytes": 1122321,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a1ca84878381ecd4b2de33d40de77e1d378a74d46d7aae2f5316d7ad56c1673b",
+          "bytes": 1021008,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "8af46f272d018488f0f8b1b3fceb6bc7272719e0ea35f030bed9c31bf62fc2ba",
+          "bytes": 1313920,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "e8f3ac9cc1fd5bf1322999aca608658baf73a2324c8290015957ca48e17c6e6b",
+          "bytes": 1281798,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a648e9e0ba12f7b3c8d299fe026a75e5288e15034d9f1f3472b94aac1425c5f7",
+          "bytes": 1068605,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "b8dbf7d7dc7b5cc00aee7057104f59c2c1e19056d94f03b2107499e27157c189",
+          "bytes": 486720,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 2,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    },
+    {
+      "reflection_pass": 2,
+      "logical_shard": 4,
+      "tasks": 69,
+      "code_commit": "4c09f5be1039e50ea9dd037e884d659561457d3b",
+      "control_archive_sha256": "85c5c9d43baf9e0fbd60e6b4efe8b1ac503f6bd95637bcbd0022e3a4a9fc7727",
+      "control_archive_bytes": 15124,
+      "trajectory_chunks": [
+        {
+          "sha256": "e6d18dd4d456a4d7c7b272328ae7ad2911f56f1bd199bbebe91546afddb3f08f",
+          "bytes": 762145,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "9b613741c1e2228326c2462cf977e1867045c12b3958ebc344929e11d48d575c",
+          "bytes": 1201719,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "e88519c5c41cc14fd308b02baa3750fe1a52b3941fd0a3f5ed545d4ea7246fef",
+          "bytes": 1557063,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "758e50015f617d88eb0145bcb113e154203c91d5b950ecff50badb3efc2fd57f",
+          "bytes": 1465323,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "d23f5984a6549a9bf0e63baaf653facb876a1f8463fa5013f073ba19796bcf3d",
+          "bytes": 1498248,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "ae7353a21c65bae0d6cb455ce03e7bbc732f8b0491721332be8504848ce039a3",
+          "bytes": 2324989,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a4d1b745b7e3d23bfedeccd7a4f9acd18a46c85faba03bf04d932a50ce716bb2",
+          "bytes": 1121958,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "add37a46e195fe2edb19e4a8e5de759bf32f6579edf0c392870bfdd87bd7702f",
+          "bytes": 1241943,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "a8c9eb79a629c54cefbd1f1b25087f0fab1b476a8ed55c86206c380cb0f01ed5",
+          "bytes": 1436245,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "49733fd48c9dce9e1a7f4b3754a9ff73b6c17543f72e7c74f71181d21f6905f3",
+          "bytes": 1345295,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "bd76ba7340eaf213a89373fb8404ac2168e1f6fc9642f0f6f4a5e80924cc5426",
+          "bytes": 1326115,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "03f7dcad64a31d711d77acc8c25588fb549b6e4ff67a6a1325b8bde3561b0947",
+          "bytes": 1298031,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "890dc425b4d40f26f7be652ea4c372c3cc0f8ba93fe15d7d1ed290571a14ddff",
+          "bytes": 818074,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 5,
+          "archive_work_disk": "project_tmpfs"
+        },
+        {
+          "sha256": "586b79cdc855bb3652022a3fb8a36e642f03c40319030810fbc8b201fe70b673",
+          "bytes": 922391,
+          "full_oss_readback_verified": true,
+          "transfer_attempts": 1,
+          "cases": 4,
+          "archive_work_disk": "project_tmpfs"
+        }
+      ]
+    }
+  ],
+  "test_payloads_read": 0,
+  "paid_API_requests": 0
+}

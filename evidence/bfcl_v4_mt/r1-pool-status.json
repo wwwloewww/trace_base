@@ -1,13 +1,13 @@
 {
   "all_requested_passes_complete": true,
-  "through_pass": 1,
+  "through_pass": 2,
   "round": 1,
   "source_role": "train_r1",
   "original_training_tasks": 400,
-  "task_seed_cases_completed": 733,
+  "task_seed_cases_completed": 1065,
   "missing_cases": 0,
-  "strict_flipped_tasks": 21,
-  "remaining_failed_tasks": 332,
+  "strict_flipped_tasks": 25,
+  "remaining_failed_tasks": 328,
   "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
   "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
   "test_tasks_read": 0,
@@ -15,19 +15,18 @@
   "paid_API_requests": 0,
   "status_indices_rebuilt_from_completed_cases": [
     {
-      "task_id": "5d34a4dd0a7f218de39a7d4bc1142952e2e59ec42129aa6e177afde1c6eeed54",
-      "reflection_pass": 1,
-      "completed_case_sha256": "f39d1887cdccecf6306b8595b346bcfa6752579d71df761e1ecb3923e4cf2ae0",
+      "task_id": "a85fc423fe07af299149915e04c821c5a83715062724ed3f11607c4c0f4c4ee5",
+      "reflection_pass": 2,
+      "completed_case_sha256": "4898bed8c287405451409c4442f49963c2d64d24c0b09222451642395145d0f6",
       "model_calls": 0
     }
   ],
-  "unique_wake_candidates": 23,
-  "unique_dorm_candidates": 126,
+  "unique_wake_candidates": 28,
+  "unique_dorm_candidates": 145,
   "dorm_candidate_classes": {
-    "tool": 72,
-    "clarification_or_final": 54
+    "tool": 82,
+    "clarification_or_final": 63
   },
   "training_pool_target_unmet": true,
-  "status": "additional_seed_pass_required",
-  "next_pass_proof": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r1/b968826d9c46dd6066d109eabc6255188de91218/9122be615714f446/pass2-proof.json"
+  "status": "three_passes_exhausted_target_unmet"
 }

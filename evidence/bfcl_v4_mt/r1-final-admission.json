@@ -1,0 +1,135 @@
+{
+  "status": "all_three_authorized_collection_passes_complete",
+  "source_role": "train_r1",
+  "distinct_original_training_tasks": 400,
+  "task_seed_cases": 1065,
+  "passes": [
+    {
+      "reflection_pass": 0,
+      "seed": 17,
+      "task_seed_cases": 400,
+      "root_successes": 47,
+      "new_strict_flipped_tasks": 20,
+      "new_wake_candidates": 21,
+      "new_dorm_candidates": 124,
+      "branches_attempted": 690,
+      "trajectory_chunks": 81
+    },
+    {
+      "reflection_pass": 1,
+      "seed": 100017,
+      "task_seed_cases": 333,
+      "root_successes": 0,
+      "new_strict_flipped_tasks": 1,
+      "new_wake_candidates": 2,
+      "new_dorm_candidates": 2,
+      "branches_attempted": 666,
+      "trajectory_chunks": 68
+    },
+    {
+      "reflection_pass": 2,
+      "seed": 200017,
+      "task_seed_cases": 332,
+      "root_successes": 0,
+      "new_strict_flipped_tasks": 4,
+      "new_wake_candidates": 5,
+      "new_dorm_candidates": 19,
+      "branches_attempted": 661,
+      "trajectory_chunks": 68
+    }
+  ],
+  "categories": {
+    "Base": {
+      "tasks": 80,
+      "bare_successes": 23,
+      "strict_flipped_tasks": 8,
+      "wake_candidates": 10,
+      "dorm_candidates": 50
+    },
+    "Composite": {
+      "tasks": 80,
+      "bare_successes": 0,
+      "strict_flipped_tasks": 0,
+      "wake_candidates": 0,
+      "dorm_candidates": 0
+    },
+    "Long-Context": {
+      "tasks": 80,
+      "bare_successes": 21,
+      "strict_flipped_tasks": 10,
+      "wake_candidates": 11,
+      "dorm_candidates": 51
+    },
+    "Missing Functions": {
+      "tasks": 80,
+      "bare_successes": 1,
+      "strict_flipped_tasks": 2,
+      "wake_candidates": 2,
+      "dorm_candidates": 19
+    },
+    "Missing Parameters": {
+      "tasks": 80,
+      "bare_successes": 2,
+      "strict_flipped_tasks": 5,
+      "wake_candidates": 5,
+      "dorm_candidates": 25
+    }
+  },
+  "strict_flipped_tasks": 25,
+  "remaining_failed_tasks": 328,
+  "raw_trajectory_chunks": 217,
+  "raw_trajectory_bytes": 353518363,
+  "all_control_and_trajectory_archives_full_OSS_readback_verified": true,
+  "test_payloads_read": 0,
+  "paid_API_requests": 0,
+  "final_admission": {
+    "all_requested_passes_complete": true,
+    "through_pass": 2,
+    "round": 1,
+    "source_role": "train_r1",
+    "original_training_tasks": 400,
+    "task_seed_cases_completed": 1065,
+    "missing_cases": 0,
+    "strict_flipped_tasks": 25,
+    "remaining_failed_tasks": 328,
+    "base_selection_sha256": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
+    "split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "status_indices_rebuilt_from_completed_cases": [
+      {
+        "task_id": "a85fc423fe07af299149915e04c821c5a83715062724ed3f11607c4c0f4c4ee5",
+        "reflection_pass": 2,
+        "completed_case_sha256": "4898bed8c287405451409c4442f49963c2d64d24c0b09222451642395145d0f6",
+        "model_calls": 0
+      }
+    ],
+    "unique_wake_candidates": 28,
+    "unique_dorm_candidates": 145,
+    "dorm_candidate_classes": {
+      "tool": 82,
+      "clarification_or_final": 63
+    },
+    "training_pool_target_unmet": true,
+    "status": "three_passes_exhausted_target_unmet"
+  },
+  "source_control_archive_sha256": "898772aad3742450266a55a4de15d54ce41e92e198a09fa335fcc81d073bbfd5",
+  "source_control_archive_full_OSS_readback_verified": true,
+  "complete_raw_archive_index": {
+    "sha256": "bea8bc7256f401fe418f3568913052b802c830323624d8f72daa610d24cc648f",
+    "bytes": 98735,
+    "full_oss_readback_verified": true,
+    "contents": "lightweight complete raw-archive and control-receipt index; no trajectory payloads or credentials"
+  },
+  "training_pool_frozen": false,
+  "training_runs_started": 0,
+  "blind_test_runs_started": 0,
+  "required_minimum_wake": 160,
+  "wake_shortfall": 132,
+  "additional_reflection_seeds_authorized_remaining": 0,
+  "retained_H20": 5,
+  "holder_tasks_released": 0,
+  "goal_completed": false,
+  "next_action_requires_protocol_decision": "Changing the frozen 8B base or lowering 160-wake admission requires explicit user decision; keep the sealed test and original split unchanged."
+}

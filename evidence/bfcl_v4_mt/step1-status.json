@@ -1,5 +1,5 @@
 {
-  "stage": "Step 1 running",
+  "stage": "Step 1 collection complete; original admission not met",
   "date": "2026-12-10",
   "retained_H20": 5,
   "BFCL_dev_Bare": {
@@ -14,13 +14,14 @@
     "tasks": 400,
     "shards": 5,
     "reflection_pass": 2,
-    "status": "last_authorized_reflection_seed_running",
-    "active_failed_tasks": 332,
-    "previous_task_seed_cases": 733,
-    "cumulative_strict_flipped_tasks": 21,
-    "unique_wake_candidates": 23,
-    "unique_dorm_candidates": 126,
-    "evidence": "evidence/bfcl_v4_mt/r1-through-pass1.json"
+    "status": "three_authorized_passes_complete_target_unmet",
+    "active_failed_tasks": 0,
+    "previous_task_seed_cases": 1065,
+    "cumulative_strict_flipped_tasks": 25,
+    "unique_wake_candidates": 28,
+    "unique_dorm_candidates": 145,
+    "evidence": "evidence/bfcl_v4_mt/r1-final-admission.json",
+    "remaining_unresolved_training_tasks": 328
   },
   "R1_pilot": {
     "tasks": 1,
@@ -56,6 +57,15 @@
       "seed": 100017,
       "tasks": 333,
       "new_strict_flips": 1
+    },
+    {
+      "pass": 2,
+      "seed": 200017,
+      "tasks": 332,
+      "new_strict_flips": 4
     }
-  ]
+  ],
+  "required_minimum_wake": 160,
+  "wake_shortfall": 132,
+  "additional_authorized_seed_passes": 0
 }

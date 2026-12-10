@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "stage": "BFCL Step 1 running; DeepPlanning Step 0 blocked on split approval",
+  "stage": "BFCL Step 1 complete but pool admission unmet; DeepPlanning scene decision pending",
   "new_GPU_submissions": 0,
   "retained_H20": 5,
   "paid_API_requests": 0,
@@ -26,7 +26,7 @@
         "sweetspot_qualified": true
       },
       "base_locked": true,
-      "stage": "Step 1: dev Bare complete; R1 final reflection seed pass2 running",
+      "stage": "Step 1: all three passes complete; 28 wake below the fixed 160 minimum",
       "selected_model": "Qwen3-8B no-think",
       "grading_flips": 0,
       "actual_model_determinism_tasks": 40,
@@ -39,13 +39,13 @@
         "tasks": 400,
         "successes": 47,
         "success_rate": 0.1175,
-        "strict_flip_collection_complete": false
+        "strict_flip_collection_complete": true
       },
       "R1_pool_candidates": {
-        "through_pass": 1,
-        "strict_flipped_tasks": 21,
-        "wake": 23,
-        "dorm": 126,
+        "through_pass": 2,
+        "strict_flipped_tasks": 25,
+        "wake": 28,
+        "dorm": 145,
         "frozen": false
       }
     },
