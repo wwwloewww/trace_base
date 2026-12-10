@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from cross_model_control import asset,publish,bucket
+from cross_model_control import asset,publish,bucket,mailboxes
 
 LOCAL=ROOT/'runs/modern_benchmarks'
 REMOTE='/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210'
@@ -19,7 +19,7 @@ def capability(key):
 
 
 def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeout=21600):
-    if slot not in range(1,6):raise ValueError('Only the five retained H20s are authorized')
+    if slot not in range(1,10) or f'slot{slot:02d}' not in mailboxes():raise ValueError('Only registered retained H20 mailboxes may execute experiments')
     commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
     source=LOCAL/'code'/commit;source.mkdir(parents=True,exist_ok=True)
     bundle=source/'modern-runtime.tar'

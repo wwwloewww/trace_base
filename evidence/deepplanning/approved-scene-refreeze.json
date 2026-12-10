@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "active_data_root": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/data/deepplanning-scene-v1",
+  "split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+  "partitions": {
+    "dev": {
+      "rows": 60,
+      "sha256": "151e7c618d5e96f168cab629266cede476a2c10a3fae71e07a5b5691199ec37e"
+    },
+    "test": {
+      "rows": 90,
+      "sha256": "4a7b823f8e0061e14ff30ce1ca7eaa4ca4ab43efe89638eeb1da69a2ab87e2fa"
+    },
+    "train_r1": {
+      "rows": 150,
+      "sha256": "c8e6cc9f5928e780100270b12975412708eb385669d62114231d658ff2f2162b"
+    },
+    "train_r2": {
+      "rows": 60,
+      "sha256": "cace719d1b9ad4a925d16d5b8b0e581350b62bea4c0e1f3a996b8a60edadbcf2"
+    }
+  },
+  "shared_scene_cross_role_count": 0,
+  "old_sealed_test_files_opened": 0,
+  "test_cases_evaluated": 0,
+  "original_source_opaque_partitioning": true,
+  "original_split_preserved": true,
+  "archive": {
+    "sha256": "9ca74002c3b31b75af7c98e078599a1f1048a6b1993806c2608ba8268b4b0499",
+    "bytes": 173005,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 1,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "decision": {
+    "approved_for_research": true,
+    "source": "explicit user split decision",
+    "split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+    "shared_scene_cross_role_count": 0,
+    "original_split_preserved": true,
+    "authorization": "user goal revision 2026-12-10: approve proposed scene isolation"
+  },
+  "paid_API_requests": 0,
+  "source_control_archive_sha256": "b9ffb65d01220378e8c8dea0c82527cb526006cfd3f394109353de4683ccd381",
+  "source_control_archive_full_readback_verified": true
+}

@@ -1,0 +1,34 @@
+{
+  "time": 1796874073.029651,
+  "status": "running",
+  "complete_jobs": 0,
+  "expected_jobs": 10,
+  "pending_not_submitted": [
+    "bfcl-thinking-8b-shard1",
+    "bfcl-thinking-14b-shard1",
+    "bfcl-thinking-8b-shard2",
+    "bfcl-thinking-14b-shard2",
+    "dp-14b-think-reflect10"
+  ],
+  "bfcl": {
+    "8B": {
+      "complete_shards": 0,
+      "tasks_completed_in_finished_shards": 0,
+      "expected_tasks": 40,
+      "root_successes": 0,
+      "strict_flips": 0
+    },
+    "14B": {
+      "complete_shards": 0,
+      "tasks_completed_in_finished_shards": 0,
+      "expected_tasks": 40,
+      "root_successes": 0,
+      "strict_flips": 0
+    }
+  },
+  "planning": {},
+  "paid_API_requests": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "full_R1_or_training_automatically_started": false
+}

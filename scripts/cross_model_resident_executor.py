@@ -15,7 +15,7 @@ def endpoint_identity(config):
 
 def load_control(path, expected=None):
     config = json.loads(path.read_text())
-    assert config['slot'] in range(1, 6)
+    assert config['slot'] in range(1, 10)
     assert all(urllib.parse.urlsplit(config[k]).scheme == 'https'
                for k in ('request_get', 'status_put'))
     if expected is not None:
@@ -24,6 +24,7 @@ def load_control(path, expected=None):
 
 
 def legacy_state(root, identity):
+    if identity is None:return None
     assert re.fullmatch(r'cross-[a-z0-9-]{1,94}', identity)
     job = root / 'jobs' / identity
     receipt = job / 'receipt.json'
@@ -52,7 +53,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--control', type=Path, required=True)
-    parser.add_argument('--wait-for-job', required=True)
+    parser.add_argument('--wait-for-job')
     args = parser.parse_args()
     root = args.root.resolve(); root.mkdir(parents=True, exist_ok=True); os.chdir(root)
     handle = (root / 'cross-executor-v2.lock').open('a')

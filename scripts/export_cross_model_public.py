@@ -26,7 +26,7 @@ def anonymize(value):
 def names():
     code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
     modern=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/modern_*.py','scripts/run_modern_*.py','tests/test_modern_*.py','tests/test_bfcl_v4_env.py','tests/test_deepplanning_env.py','tests/test_benchmark*.py','src/dormant_kv/benchmark_*.py') for p in ROOT.glob(pattern)})
-    return ['README.md','docs/HANDOFF.md','docs/bfcl_admission_decision.md','docs/cross_model_reproduction.md','docs/storage_policy.md','reports/oss_storage_check_2026-12-10.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py','reports/bfcl_v4_multiturn_results.md','reports/deepplanning_results.md','src/dormant_kv/benchmark_data.py','src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py','src/dormant_kv/residual_kv.py','src/trace_base/kv_prefix.py']+code+modern
+    return ['README.md','docs/HANDOFF.md','docs/bfcl_admission_decision.md','docs/cross_model_reproduction.md','docs/storage_policy.md','reports/oss_storage_check_2026-12-10.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/prepare_modern_extra_h20.py','manifests/bfcl_v4_main4_split.json','manifests/deepplanning_scene_split_v1.json','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py','reports/bfcl_v4_multiturn_results.md','reports/deepplanning_results.md','src/dormant_kv/benchmark_data.py','src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py','src/dormant_kv/residual_kv.py','src/trace_base/kv_prefix.py']+code+modern
 
 def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
 
@@ -68,6 +68,11 @@ def main():
         step1=json.loads((ROOT/'evidence/bfcl_v4_mt/step1-status.json').read_text())
         if step1.get('BFCL_train_r1',{}).get('status')=='three_authorized_passes_complete_target_unmet':
             progress['publication_status']='BFCL_R1_ADMISSION_UNMET_DP_SCENE_APPROVAL_PENDING'
+    if (ROOT/'evidence/modern_benchmarks/thinking-probe-authorization.json').exists():
+        progress['publication_status']='APPROVED_BFCL_THINKING_AND_DP_FOUR_MODE_PROBES_IN_PROGRESS'
+    if (ROOT/'evidence/modern_benchmarks/thinking-probes-progress.json').exists():
+        probe=json.loads((ROOT/'evidence/modern_benchmarks/thinking-probes-progress.json').read_text())
+        if probe.get('status')=='completed_report_required':progress['publication_status']='APPROVED_PROBES_COMPLETE_REPORT_REQUIRED_NO_NEW_R1'
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

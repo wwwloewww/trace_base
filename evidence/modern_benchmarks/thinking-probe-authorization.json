@@ -36,5 +36,10 @@
   "new_H20_running": 3,
   "new_H20_failed": 1,
   "test_cases_evaluated": 0,
-  "paid_API_requests": 0
+  "paid_API_requests": 0,
+  "DP_scene_refreeze_complete": true,
+  "personal_H20_quota": 8,
+  "actual_retained_H20": 8,
+  "new_H20_failed_reason": "INSUFFICIENT_TRAINING_PERSONAL_QUOTA: H20-141GB total 8, need 1, left 0",
+  "new_H20_failed_slot": 7
 }

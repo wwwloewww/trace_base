@@ -1,0 +1,1498 @@
+{
+  "allocation_per_stratum": {
+    "dev": 20,
+    "test": 30,
+    "train_r1": 50,
+    "train_r2": 20
+  },
+  "benchmark": "DeepPlanning",
+  "hf_dataset_revision": "213876cce679f993a476d01042e13d111c0e3648",
+  "official_code_commit": "31a4d36d123688581a9e9744427272b33ce940e0",
+  "previous_split_sha256": "e5a1784f7e5cc197c340b0511ef1fad28dd679ca26f738d173964d3c4a525a4b",
+  "roles": {
+    "dev": [
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:19"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:24"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:5"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:7"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:20"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:3"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:8"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:8"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:30"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:15"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:28"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:16"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:30"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:12"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:6"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:18"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:7"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:48"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:20"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:29"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:115"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:109"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:80"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:90"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:34"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:61"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:67"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:84"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:119"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:20"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:91"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:13"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:37"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:0"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:102"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:17"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:62"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:24"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:112"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:46"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:115"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:109"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:80"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:90"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:34"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:61"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:67"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:84"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:119"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:20"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:91"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:13"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:37"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:0"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:102"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:17"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:62"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:24"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:112"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:46"
+      }
+    ],
+    "test": [
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:15"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:8"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:33"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:25"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:2"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:46"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:13"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:11"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:4"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:23"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:20"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:37"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:26"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:10"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:23"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:36"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:5"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:4"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:40"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:19"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:44"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:38"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:6"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:38"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:17"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:21"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:49"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:7"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:35"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:32"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:110"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:88"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:14"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:10"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:57"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:87"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:18"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:43"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:26"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:22"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:59"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:69"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:70"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:82"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:35"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:86"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:53"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:48"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:74"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:41"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:58"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:44"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:107"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:12"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:101"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:77"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:65"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:94"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:28"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:2"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:110"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:88"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:14"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:10"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:57"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:87"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:18"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:43"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:26"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:22"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:59"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:69"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:70"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:82"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:35"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:86"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:53"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:48"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:74"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:41"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:58"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:44"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:107"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:12"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:101"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:77"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:65"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:94"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:28"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:2"
+      }
+    ],
+    "train_r1": [
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:11"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:14"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:16"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:14"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:50"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:46"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:1"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:17"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:28"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:5"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:33"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:24"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:10"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:11"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:37"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:50"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:42"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:15"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:13"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:47"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:27"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:16"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:9"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:44"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:25"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:14"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:40"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:21"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:2"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:43"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:32"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:2"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:36"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:18"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:27"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:42"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:45"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:1"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:22"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:12"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:9"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:18"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:39"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:4"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:17"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:22"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:39"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:34"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:9"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:35"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:42"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:32"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:25"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:30"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:73"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:71"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:6"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:116"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:11"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:60"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:54"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:85"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:106"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:89"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:38"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:72"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:93"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:47"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:63"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:50"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:100"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:4"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:5"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:36"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:49"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:56"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:95"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:79"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:9"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:105"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:83"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:27"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:111"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:31"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:92"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:66"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:16"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:98"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:118"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:39"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:117"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:3"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:104"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:108"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:55"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:97"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:78"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:51"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:33"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:7"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:42"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:32"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:25"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:30"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:73"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:71"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:6"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:116"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:11"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:60"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:54"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:85"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:106"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:89"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:38"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:72"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:93"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:47"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:63"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:50"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:100"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:4"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:5"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:36"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:49"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:56"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:95"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:79"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:9"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:105"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:83"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:27"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:111"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:31"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:92"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:66"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:16"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:98"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:118"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:39"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:117"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:3"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:104"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:108"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:55"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:97"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:78"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:51"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:33"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:7"
+      }
+    ],
+    "train_r2": [
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:31"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:41"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:10"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:34"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:47"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:45"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:31"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:12"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:3"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:19"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:48"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:1"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:13"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:41"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:29"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:49"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level1:3"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level3:6"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:43"
+      },
+      {
+        "category": "Shopping-EN",
+        "id": "Shopping-EN:level2:26"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:81"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:29"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:68"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:1"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:64"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:103"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:113"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:40"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:15"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:96"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:19"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:114"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:99"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:21"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:45"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:23"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:76"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:52"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:75"
+      },
+      {
+        "category": "Travel-EN",
+        "id": "Travel-EN:8"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:81"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:29"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:68"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:1"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:64"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:103"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:113"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:40"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:15"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:96"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:19"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:114"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:99"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:21"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:45"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:23"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:76"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:52"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:75"
+      },
+      {
+        "category": "Travel-ZH",
+        "id": "Travel-ZH:8"
+      }
+    ]
+  },
+  "scene_grouping": "Travel EN/ZH with the same official scene ID share one role",
+  "seed": 17,
+  "selection_uses_task_content": false,
+  "sources": [
+    {
+      "count": 50,
+      "path": "shoppingplanning/data/level_1_query_meta.json",
+      "sha256": "e2e583212e73036755e3dff82883e85cd47530227a57ddc39db40f78708dcc70"
+    },
+    {
+      "count": 50,
+      "path": "shoppingplanning/data/level_2_query_meta.json",
+      "sha256": "d11650af34c5015cb9c8561bbc05c47100c552d1062eaf1dd5ae84c9b4f513b6"
+    },
+    {
+      "count": 20,
+      "path": "shoppingplanning/data/level_3_query_meta.json",
+      "sha256": "a1db687a7f4b1252222a6043e0f0d11ca67b39fbb488b819be6943597c4a6fcc"
+    },
+    {
+      "count": 120,
+      "path": "travelplanning/data/travelplanning_query_en.json",
+      "sha256": "60455bb30bd624b7b2faf436431203ad3df5a16f42a064e70f48e195c5c993c0"
+    },
+    {
+      "count": 120,
+      "path": "travelplanning/data/travelplanning_query_zh.json",
+      "sha256": "c9ecc754851db6a42e376b2720ae07a9711e6f6ff4d8b235d5de71932e066e97"
+    }
+  ],
+  "strata": [
+    "Shopping-EN",
+    "Travel-EN",
+    "Travel-ZH"
+  ],
+  "test_access": "sealed"
+}

@@ -1,5 +1,6 @@
 > 最新明确授权（2026-12-10）：批准DP场景提案816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0；8B/14B各no-think与think四配置24题+前10失败自反思。BFCL执行独立main4四类40题Thinking探针（8B/14B单步1024），旧no-think28W记录保留。新增H20 slot06–09已提交，06/08/09实际holding，07FAILED待tasks认证查因；原五张不动，当前最多授权九张。旧“等待协议决定”段落为已被本条替代的历史状态。
 
+> 当前实验以 `evidence/modern_benchmarks/thinking-probes-progress.json` 与两份新基准报告为准；DeepPlanning共享场景重冻已获授权并完成，不再等待批准。
 > 最新目标（2026-12-10）：BFCL-V4（1000题）与DeepPlanning（360题）两线Step 0已获授权。清理完成后继续；历史A封口/B收尾不重启。新增环境、缓存和数据库必须写Jindo/OSS，不写容器/root或/tmp；已有8B/14B权重复用OSS/Jindo，test保持封存。
 
 > 历史A/B收尾状态（2026-12-10，当前执行新基准见下方）：**A 线 Qwen2.5-7B-Instruct 已完成并封口。B 线 Qwen3-14B 因主实验转向最新多模态/现代基准的策略调整，于 R1 扩采阶段主动暂停收尾，不启动后续训练与评测。** 已保存365局完整采集、184局Bare评测与64局train门控；280份源归档均已回收校验并纳入OSS收尾索引。五卡B actor/client均已退出；按用户最新指令，五张H20平台占卡任务保留，不释放。此前“继续B原协议”的段落仅为历史执行记录。
