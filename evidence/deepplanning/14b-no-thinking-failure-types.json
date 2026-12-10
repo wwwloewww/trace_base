@@ -1,0 +1,276 @@
+{
+  "status": "complete",
+  "source_role": "train_r1",
+  "model_size": "14B",
+  "thinking": false,
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "execution_code_commit": "b78e096bc9d0e87614b962ad30f1237167afbab3",
+  "split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+  "roots": {
+    "episodes": 24,
+    "strict_successes": 0,
+    "forced_quit": 18,
+    "grade:invalid_or_incomplete_trajectory": 18,
+    "steps": 218,
+    "open_thinking": 0,
+    "parse_error_steps": 18,
+    "steps_at_256_token_cap": 17,
+    "steps_at_1024_token_cap": 3,
+    "tool_execution_exception_steps": 30,
+    "episodes_ending_at_token_cap": 19,
+    "grade:invalid_plan_JSON": 2,
+    "grade:normal_grade": 4,
+    "tool_exception:filter_by_range:ValueError": 30,
+    "official_filter_missing_attribute_steps": 30
+  },
+  "reflection_requests": {
+    "requests": 10,
+    "open_thinking": 0,
+    "at_token_cap": 0
+  },
+  "branches": {
+    "episodes": 10,
+    "strict_successes": 0,
+    "forced_quit": 4,
+    "grade:invalid_plan_JSON": 6,
+    "steps": 186,
+    "open_thinking": 0,
+    "parse_error_steps": 4,
+    "steps_at_256_token_cap": 4,
+    "steps_at_1024_token_cap": 6,
+    "tool_execution_exception_steps": 0,
+    "episodes_ending_at_token_cap": 9,
+    "grade:invalid_or_incomplete_trajectory": 4
+  },
+  "cases": [
+    {
+      "task_id": "240dc98af47fdf0afddb97c0bbabbee65186d8b0032dc7928f1785b2a35467e7",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "0efb26cb2b30f9da8d8cac5e0724c571d6f77d58293e38e9f71972f6d4720a7b",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "ad1596c66b982d40f2e62d56fbb81f939bf85c07cf54a5cd779804c18d4a49ff",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 6,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "6ea8c88862d6f1f9ba000c38d4ec00fdddc30a6d32e13d1fd24ba080aed1dd61",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 4,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "efd9e826ea1757deca1faf9d023b0a6d8e9f1d0dd0bc1b085eda4e0bda0377c1",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "7ca5af2243db47f8bb77c05fa47463ee37de5b71eb745a37e177c9d190056c5d",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "4af3c73a906fb8f9fd18fc54053f33888b1c96d9bd5e36c5b27d56f793467674",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "b9659dbbe189d4c1dfc19abe546e389b6ae167ab71b1c294ac0873874b95d686",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 5,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "fc2c4afd646db5d902a078d3279e7155b340ca7f829bd99e3f539e6f5f04356b",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "1e4f1375239fde10a07d316fb50d1e74b8f2d9c8ddd0dd6db3e728ced79a17e1",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "74f28992157e6e7d1664c03a03022c4906cad6254e9485de50708cd67b931abe",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 221,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "32943b4c76b8ff3e186ad7792f739cce82a7e8b338c09ced2611668877d6d092",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 29,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 1024,
+      "failure_type": "invalid_plan_JSON"
+    },
+    {
+      "task_id": "b73161489636b1a65fa92d4820b1125368bc100a3bcc7bbf61aa8a3ba725d407",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "de21961f6baa17fb113738626b7a664a41bb76a3cea85554c0dd14295b4cdd9a",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 3,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 1024,
+      "failure_type": "invalid_plan_JSON"
+    },
+    {
+      "task_id": "a34778aa4c6f3e19fe5a6668eadc83feb8b28c5c459dd2b8a8bd1e98a37a0ffb",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "a57f722f429aaa6cfd4aba5968884680a88f2db2167aa96677a677778425b5a6",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "d40c839afbd385c04090ce7d2c319a4f39abc5409ceb0a5f17751c7b20fa0c74",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 75,
+      "tool_execution_exception_steps": 24,
+      "terminal_tokens": 406,
+      "failure_type": null
+    },
+    {
+      "task_id": "863c8597320fc1dff71830ac430716801f95dfbde7f4d9994a3e1f8e69852ddf",
+      "strict_success": false,
+      "score": 0.2,
+      "steps": 30,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 595,
+      "failure_type": null
+    },
+    {
+      "task_id": "a72151a1bb990ac1a436f7553b685c272897d2920dc99e4cd1e912b1e7c4328d",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 2,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "850fa31c25c8441d59208e4d2b702c429299bf2e1c1d16840af563fafebdd650",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 1,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "5aa739ed846ecc0b5ba9ac79b26fdd9e01e7a9c111150c6538f1a631802f2101",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 32,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 565,
+      "failure_type": null
+    },
+    {
+      "task_id": "6424d4f18984ac39ad14017ce4557e9acfc68601633154090f6d6373525eb14c",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 2,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "3e73b589d8ca69b22f6aeca04fccc474493aa8be86c39dfb1f40ad8e05b5bff3",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 2,
+      "tool_execution_exception_steps": 0,
+      "terminal_tokens": 256,
+      "failure_type": "invalid_or_incomplete_trajectory"
+    },
+    {
+      "task_id": "c70931c79025d5bef7d8a99943ccea46d85087450ec5bf9aa81f82fb78ac41be",
+      "strict_success": false,
+      "score": 0.0,
+      "steps": 16,
+      "tool_execution_exception_steps": 6,
+      "terminal_tokens": 78,
+      "failure_type": null
+    }
+  ],
+  "verified_archive_sha256": [
+    "b607f62e06f89bac7ba462d609dc3904cc420a2529280f99f9aab9bf95cd4f9d",
+    "2315ead0aea0762136e821fc368908b191ec21b8d2f932693a72a2f65929616c",
+    "c041fef01148a609dbfa8071ae9401c6193d17aed8527ff0a970cb393fbcba4d",
+    "79be713a297eec3673928c26415785b0b87edca72a24011c3b14f27b6071cb30",
+    "766074551896e90124be25a17bcdcc32597d608b9b5ba37f5b1dd82a40240ae2",
+    "bf428ef6b4778cf95fa4a5626aeedbb72766885705da6d134e439a061af4ff83",
+    "60e9f4cefb32991b3e3001d759f17434ce973160da677f4f7eec7f7621cfd78e"
+  ],
+  "raw_local_files_created": 0,
+  "new_rollouts": 0,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

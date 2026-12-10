@@ -1,23 +1,118 @@
 {
-  "time": 1796879534.0291042,
+  "time": 1796881340.3344152,
   "status": "running",
-  "complete_jobs": 5,
+  "complete_jobs": 7,
   "expected_jobs": 10,
   "pending_not_submitted": [],
   "bfcl": {
     "8B": {
+      "complete_shards": 3,
+      "tasks_completed_in_finished_shards": 40,
+      "expected_tasks": 40,
+      "root_successes": 10,
+      "strict_flips": 5,
+      "root_success_rate": 0.25,
+      "strict_flip_per_failed_root": 0.16666666666666666,
+      "strict_flip_per_all_tasks": 0.125,
+      "categories": {
+        "Base": {
+          "tasks": 10,
+          "root_successes": 4,
+          "strict_flips": 3
+        },
+        "Long-Context": {
+          "tasks": 10,
+          "root_successes": 3,
+          "strict_flips": 0
+        },
+        "Missing Functions": {
+          "tasks": 10,
+          "root_successes": 2,
+          "strict_flips": 1
+        },
+        "Missing Parameters": {
+          "tasks": 10,
+          "root_successes": 1,
+          "strict_flips": 1
+        }
+      },
+      "carrier_checks": [
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 6.6374714151606895e-06,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        },
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 6.6374714151606895e-06,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        },
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 6.6374714151606895e-06,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        }
+      ],
+      "wake_candidates": 4,
+      "dorm_candidates": 24
+    },
+    "14B": {
       "complete_shards": 2,
       "tasks_completed_in_finished_shards": 27,
       "expected_tasks": 40,
-      "root_successes": 6,
-      "strict_flips": 2
-    },
-    "14B": {
-      "complete_shards": 1,
-      "tasks_completed_in_finished_shards": 14,
-      "expected_tasks": 40,
-      "root_successes": 4,
-      "strict_flips": 2
+      "root_successes": 7,
+      "strict_flips": 5
     }
   },
   "planning": {
