@@ -34,7 +34,7 @@ def main():
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(Path(__file__).resolve().parent)]
     from modern_collect_bfcl import sha,write,archive_chunk
-    from dormant_kv.benchmark_data import freeze_manifest
+    from dormant_kv.benchmark_data import freeze_manifest,canonical
     from dormant_kv.benchmark_pools import balanced_dorm
     from dormant_kv.benchmark_training import validate_pools
     from dormant_kv.bfcl_admission import validate_amendment,validate_base_binding,r2_minimum
@@ -86,8 +86,15 @@ def main():
         'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0,
         'status_indices_rebuilt_from_completed_cases':recovered}
     if amendment:summary['admission_amendment']=amendment
+    def emit():
+        if a.round_id==2 and summary['all_requested_passes_complete']:
+            fingerprint=hashlib.sha256(canonical(summary)).hexdigest()
+            persistent=scope/'audit-reports'/('pool-audit-'+fingerprint+'.json')
+            if freeze_manifest(persistent,summary)!=fingerprint:raise ValueError('Persistent audit identity changed')
+            summary['persistent_audit']={'path':str(persistent),'sha256':fingerprint}
+        write(output/'pool-audit.json',summary)
     if missing:
-        summary['status']='collection_running';write(output/'pool-audit.json',summary);return
+        summary['status']='collection_running';emit();return
     wake=[];dorm=[]
     for result in successful.values():wake.extend(result['wake']);dorm.extend(result['dorm'])
     def unique(rows):
@@ -112,7 +119,7 @@ def main():
         if len(wake)<r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256']):
             summary.update(status='m2_predefined_skip',strict_r2_wake_count=len(wake))
             summary['archive']=archive_chunk(scope,[coverage_file],scope/'r2-coverage.tar.gz',json.loads(os.environ['MODERN_POOL_ARCHIVE']))
-            write(output/'pool-audit.json',summary);print(json.dumps(summary),flush=True);return
+            emit();print(json.dumps(summary),flush=True);return
     admitted=None
     lower=160 if a.round_id==1 else r2_minimum('bfcl',amendment=amendment,split_sha=gate['split_sha256'])
     upper=min(240,len(wake)) if a.round_id==1 else len(wake)
@@ -122,7 +129,10 @@ def main():
         admitted={f'wake_r{a.round_id}':wake[:count],f'dorm_r{a.round_id}':selected_dorm};break
     if admitted is None:
         summary['training_pool_target_unmet']=True
-        if a.round_id==2:summary['status']='r2_dorm_coverage_insufficient'
+        if a.round_id==2:
+            summary['status']='r2_dorm_coverage_insufficient'
+            summary['archive']=archive_chunk(scope,[coverage_file],scope/'r2-unadmitted-coverage.tar.gz',
+                json.loads(os.environ['MODERN_POOL_ARCHIVE']))
         elif a.through_pass<2:
             proof={'previous_full_scan_complete':True,'training_pool_target_unmet':True,
                 'approved_reflection_pass':a.through_pass+1,'base_selection_sha256':gate_sha,
@@ -131,7 +141,7 @@ def main():
             destination=scope/f'pass{a.through_pass+1}-proof.json';write(destination,proof)
             summary.update(status='additional_seed_pass_required',next_pass_proof=str(destination))
         else:summary['status']='three_passes_exhausted_target_unmet'
-        write(output/'pool-audit.json',summary);print(json.dumps(summary),flush=True);return
+        emit();print(json.dumps(summary),flush=True);return
     validation=dict(admitted)
     if r1_manifest:
         for stream,entry in r1_manifest['pools'].items():
@@ -164,7 +174,7 @@ def main():
                           directory/'frozen-pools.tar.gz',capability)
     summary.update(status='frozen',pools=fingerprints,pool_manifest_sha256=proof_sha,archive=receipt,
         frozen_dorm_classes=dict(Counter(r['action_class'] for r in admitted[f'dorm_r{a.round_id}'])))
-    write(output/'pool-audit.json',summary);print(json.dumps(summary),flush=True)
+    emit();print(json.dumps(summary),flush=True)
 
 
 if __name__=='__main__':main()

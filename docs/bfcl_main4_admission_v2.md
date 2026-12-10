@@ -44,3 +44,6 @@ R2 只使用预留 160 道 train_r2，必须绑定最终 M¹。严格 wake_r2 **
 `run_modern_bfcl_thinking_r2.py`等待实际最终M¹检查点及完整OSS归档，不读取中途第4步或未完成目录；父路径取当前M¹回执中的实际checkpoint，覆盖资源恢复后的新目录。随后在空闲保留槽运行8个独立R2分片，共160题，仅1轮seed=17、depth≤2，保持既定Thinking动作/反思配置。R2不足24W按预设跳过M²；达到准入且均衡dorm合格时，`modern_prepare_bfcl_training.py --parent-manifest ...`只生成M²任务，不重跑六个R1对照。M²使用干净的slot06/08/09候选，加载前要求实际空闲显存≥110 GiB；采集要求≥64 GiB。这些是资源门控，不改变输入、解码或训练配方。
 
 M²固定2 epochs及2 R2 wake + 2 R1 replay + 4 dorm，最后回执必须显式携带逐比特回滚keys/values零例外与同一父检查点SHA。整个接续不访问dev/test；最终九组冻结和开发工程验收仍为另一步骤。
+
+
+最终组冻结的跨执行槽接续：R2完整审核会将报告按内容SHA保存到共享Jindo的`audit-reports/`，控制回执返回`persistent_audit`路径与SHA；最终冻结核对该指纹后读取。`modern_freeze_bfcl_finals.py`可接收既有`--spec`文件，或只含路径/指纹的`MODERN_BFCL_FINAL_SPEC`元数据，并在当前四类命名空间冻结执行规格。原五类base-selection文件不再是四类冻结的隐式依赖。已有开发评测摘要本就写入共享Jindo的`summaries/`，无需从另一个容器本地目录读取。冻结组表默认不解封测试；`--release-test`仍是独立步骤，须通过完整开发工程验收。

@@ -2,7 +2,7 @@
 
 **六个R1训练组已全部完成2 epochs、46步，并完整OSS回读；M¹最终检查点已用于八卡R2采集。Text Playbook按用户授权保留原12条、354 tokens，总生成1次、新生成0次。尚无开发/测试成绩。**
 
-> 最新阶段核验（2026-12-11 02:11 CST）：R1六组及单次Playbook全部完成；八个R2分片已实际运行，每片20题，当前17/160，仅使用预留train_r2。实时观测为M¹根成功8、严格翻盘3、wake候选3，不能据此提前判定≥24W准入，也不能与R1裸根的不同任务直接当作配对提升。
+> 最新阶段核验（2026-12-11 03:11 CST）：六组R1及单次Playbook全部完成；八卡R2当前115/160，观测根成功35、严格翻盘18、合格wake候选17。翻盘任务数与符合逐步完整性/合法性要求的wake行数不同；最终准入看完整160题审核后的严格去重wake，尚未达到可确认的24条门槛。
 
 [当前训练进度](../evidence/bfcl_v4_mt/thinking-r1-training-progress.json) · [已完成检查点与OSS归档](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。
 

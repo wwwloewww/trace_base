@@ -13,23 +13,31 @@ GROUPS={'Unanchored KV':'unanchored-kv','Dormant KV M1':'m1','Unanchored LoRA':'
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--code-root',type=Path,required=True)
-    parser.add_argument('--spec',type=Path,required=True);parser.add_argument('--release-test',action='store_true');a=parser.parse_args()
+    parser.add_argument('--spec',type=Path);parser.add_argument('--release-test',action='store_true');a=parser.parse_args()
+    if a.spec is None and 'MODERN_BFCL_FINAL_SPEC' not in os.environ:
+        parser.error('--spec or MODERN_BFCL_FINAL_SPEC is required')
     base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(Path(__file__).resolve().parent)]
     from modern_collect_bfcl import sha,write
-    from dormant_kv.benchmark_data import freeze_manifest
+    from dormant_kv.benchmark_data import freeze_manifest,canonical
     from dormant_kv.benchmark_final import validate_registry,validate_release
     from dormant_kv.benchmark_training import logical_batches
     from dormant_kv.bfcl_admission import validate_base_binding,r2_minimum
-    spec=json.loads(a.spec.read_text());root=base/'data/bfcl_v4_mt';gatefile=root/'base-selection.json';gate=json.loads(gatefile.read_text())
+    spec=json.loads(a.spec.read_text()) if a.spec else json.loads(os.environ['MODERN_BFCL_FINAL_SPEC'])
+    root=base/'data/bfcl_v4_mt';gatefile=root/'base-selection.json'
     if spec.get('base_selection'):
         gatefile=Path(spec['base_selection']['path'])
         if not gatefile.is_relative_to(base) or sha(gatefile)!=spec['base_selection']['sha256']:
             raise ValueError('Final base selection changed')
-        gate=json.loads(gatefile.read_text());root=gatefile.parent
+        root=gatefile.parent
+    gate=json.loads(gatefile.read_text())
     gate_sha=sha(gatefile);split=root/'bfcl_v4_mt_split.json'
     if gate.get('admission_amendment'):split=Path(gate['split_manifest'])
     if not gate.get('passed') or sha(split)!=gate['split_sha256']:raise ValueError('Frozen base/split mismatch')
+    import hashlib
+    spec_sha=hashlib.sha256(canonical(spec)).hexdigest()
+    spec_file=root/'execution-specs'/(('release-'if a.release_test else'final-')+spec_sha+'.json')
+    freeze_manifest(spec_file,spec)
     def project(value):
         path=Path(value)
         if not path.is_relative_to(base):raise ValueError('Final artifact escaped project Jindo disk')
@@ -91,7 +99,10 @@ def main():
             if sha(bookfile.parent/'single-generation.json')!=book.get('source_cache_sha256'):
                 raise ValueError('Approved single playbook generation changed')
             groups['Text Playbook'].update({k:book[k] for k in ['budget_exception','source_cache_sha256','generation_calls']})
-        r2audit=json.loads(project(spec['r2_collection_audit']).read_text());skip=None
+        audit_ref=spec['r2_collection_audit']
+        audit_file=project(audit_ref['path']if isinstance(audit_ref,dict)else audit_ref)
+        if isinstance(audit_ref,dict) and sha(audit_file)!=audit_ref['sha256']:raise ValueError('R2 audit report changed')
+        r2audit=json.loads(audit_file.read_text());skip=None
         if (r2audit.get('all_requested_passes_complete') is not True or r2audit.get('original_training_tasks')!=(160 if amendment else 200)
                 or r2audit.get('source_role')!='train_r2' or r2audit.get('base_selection_sha256')!=gate_sha
                 or r2audit.get('parent_artifact_sha256')!=groups['Dormant KV M1']['sha256']
@@ -112,13 +123,15 @@ def main():
         else:raise PermissionError('R2 coverage is unresolved; cannot freeze a smaller final matrix')
         final={'benchmark':'bfcl','groups':groups,'all_final_checkpoints_frozen':True,'base_selection_sha256':gate_sha,
             'split_sha256':gate['split_sha256'],'r1_pool_manifest_sha256':sha(poolfile),'training_sources':sources,
+            'r2_collection_audit_sha256':sha(audit_file),
             'dev_selection_used':False,'test_tasks_read':0}
         if amendment:final['admission_amendment']=amendment
         if skip:final['m2_skip']=skip
         validate_registry(final,benchmark='bfcl',base_sha=gate_sha,split_sha=gate['split_sha256'])
         fingerprint=freeze_manifest(root/'final-groups.json',final)
         write(Path(os.environ['TRACE_JOB_OUTPUT'])/'final-groups-frozen.json',{'passed':True,'final_manifest_sha256':fingerprint,
-            'groups':{k:v['sha256'] for k,v in groups.items()},'registry':final,'m2_skip':skip,'test_released':False})
+            'groups':{k:v['sha256'] for k,v in groups.items()},'registry':final,'m2_skip':skip,'test_released':False,
+            'execution_spec':{'path':str(spec_file),'sha256':spec_sha}})
         return
     finalfile=root/'final-groups.json';final=json.loads(finalfile.read_text())
     groups=validate_registry(final,benchmark='bfcl',base_sha=gate_sha,split_sha=gate['split_sha256'])
@@ -145,7 +158,8 @@ def main():
     validate_release(release,final,registry_sha=sha(finalfile),split_sha=gate['split_sha256'])
     fingerprint=freeze_manifest(root/'test-release.json',release)
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'test-release-frozen.json',{'passed':True,'sha256':fingerprint,
-        'release':release,'final_manifest_sha256':sha(finalfile),'groups':len(groups),'test_tasks_read':0,'authorized_paired_test_passes':1})
+        'release':release,'final_manifest_sha256':sha(finalfile),'groups':len(groups),'test_tasks_read':0,'authorized_paired_test_passes':1,
+        'execution_spec':{'path':str(spec_file),'sha256':spec_sha}})
 
 
 if __name__=='__main__':main()

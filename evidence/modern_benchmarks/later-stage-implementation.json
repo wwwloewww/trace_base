@@ -57,7 +57,10 @@
     "admission_v2_related_CPU_tests_passed": 57,
     "admission_v2_related_subtests_passed": 2,
     "R2_M2_related_CPU_tests_passed": 44,
-    "R2_M2_related_subtests_passed": 2
+    "R2_M2_related_subtests_passed": 2,
+    "final_spec_handoff_CPU_tests_passed": 9,
+    "final_spec_handoff_subtests_passed": 2,
+    "final_spec_tests_use_synthetic_metadata_only": true
   },
   "legacy_five_category_protocol": {
     "R2_tasks": 200,
