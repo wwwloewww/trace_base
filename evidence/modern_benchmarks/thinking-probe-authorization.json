@@ -1,0 +1,40 @@
+{
+  "status": "explicit_user_revision_authorized",
+  "DP_scene_split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+  "DP_configs": [
+    "8B no-think",
+    "8B think",
+    "14B no-think",
+    "14B think"
+  ],
+  "DP_root_tasks_per_config": 24,
+  "DP_first_failed_tasks_for_reflection": 10,
+  "DP_thinking_step_cap": 1536,
+  "BFCL_main4_counts": {
+    "train_r1": 320,
+    "train_r2": 160,
+    "dev": 120,
+    "test": 200
+  },
+  "BFCL_probe_tasks": 40,
+  "BFCL_probe_per_category": 10,
+  "BFCL_models": [
+    "8B Thinking",
+    "14B Thinking"
+  ],
+  "BFCL_step_cap": 1024,
+  "BFCL_bare_range": [
+    0.15,
+    0.65
+  ],
+  "BFCL_flip_rate_gate": 0.2,
+  "BFCL_14B_flip_rate_stop_threshold": 0.15,
+  "BFCL_reflection_depth_max": 2,
+  "old_8B_no_think_assets_unchanged": true,
+  "authorized_H20_maximum": 9,
+  "new_H20_submitted": 4,
+  "new_H20_running": 3,
+  "new_H20_failed": 1,
+  "test_cases_evaluated": 0,
+  "paid_API_requests": 0
+}
