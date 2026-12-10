@@ -1,6 +1,6 @@
 {
   "status": "dev_running",
-  "time": 1796944233.4565592,
+  "time": 1796945311.3059998,
   "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
   "groups": {
     "Bare": {
@@ -150,6 +150,7 @@
   },
   "completed_shards": 0,
   "running_shards": 8,
+  "failed_shards": {},
   "expected_shards": 72,
   "dev_tasks_verified": 0,
   "expected_dev_tasks": 1080,

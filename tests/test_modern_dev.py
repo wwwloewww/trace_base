@@ -1,7 +1,7 @@
 import copy
 import pytest
 from scripts.run_modern_bfcl_dev import SHARDS,validate_reports
-from scripts.modern_eval_bfcl_final import persist_case
+from scripts.modern_eval_bfcl_final import persist_case,visible_bytes
 from unittest.mock import patch
 
 
@@ -32,3 +32,11 @@ def test_case_rename_visibility_retry_does_not_rewrite_or_regenerate(tmp_path):
     with patch.object(type(path),'read_bytes',read),patch('scripts.modern_eval_bfcl_final.time.sleep'):
         assert len(persist_case(path,value,writer))==64
     assert len(writes)==1 and len(reads)==3
+
+
+def test_visibility_waits_for_full_expected_bytes_without_rewriting(tmp_path):
+    path=tmp_path/'case.json'
+    with patch.object(type(path),'read_bytes',side_effect=[b'',b'stale',b'complete']),patch('scripts.modern_eval_bfcl_final.time.sleep'):
+        assert visible_bytes(path,expected=b'complete')==b'complete'
+    with patch.object(type(path),'read_bytes',return_value=b'stale'),patch('scripts.modern_eval_bfcl_final.time.sleep'):
+        with pytest.raises(ValueError):visible_bytes(path,expected=b'complete',attempts=2)

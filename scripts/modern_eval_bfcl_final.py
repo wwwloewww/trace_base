@@ -10,21 +10,31 @@ import tarfile
 from pathlib import Path
 
 
-def visible_bytes(path,*,attempts=31):
+def visible_bytes(path,*,attempts=31,expected=None):
     """Jindo rename can succeed before the new name becomes readable."""
     for attempt in range(attempts):
-        try:return path.read_bytes()
+        try:
+            data=path.read_bytes()
+            if data and (expected is None or data==expected):return data
+            if attempt+1==attempts:raise ValueError('Jindo object did not become the expected nonempty bytes')
         except FileNotFoundError:
             if attempt+1==attempts:raise
-            time.sleep(1)
+        time.sleep(1)
 
 
 def persist_case(path,result,writer):
     expected=(json.dumps(result,ensure_ascii=False)+'\n').encode()
     writer(path,result)
-    observed=visible_bytes(path)
+    observed=visible_bytes(path,expected=expected)
     if observed!=expected:raise ValueError('Persisted trajectory bytes differ from the generated case')
     return hashlib.sha256(observed).hexdigest()
+
+
+def write_case(path,result):
+    # Jindo can retain the .writing object without publishing a readable rename.
+    # Shards own disjoint case names; close and verify the final object itself.
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes((json.dumps(result,ensure_ascii=False)+'\n').encode())
 
 
 def archive_cases(directory,files,target,capability,expected):
@@ -136,7 +146,7 @@ def main():
             else:result=serializable_details(run_episode(row['task'],row['answer'],policy,seed=17))
             result.update(group=a.group,role=a.role,artifact_sha256=artifact_sha,final_manifest_sha256=final_sha,
                 model_revision=gate['model_revision'],split_sha256=gate['split_sha256'])
-            case_hashes[file.name]=persist_case(file,result,write)
+            case_hashes[file.name]=persist_case(file,result,write_case)
         if (result['artifact_sha256']!=artifact_sha or result['final_manifest_sha256']!=final_sha
                 or result['group']!=a.group or result['role']!=a.role):raise ValueError('Final trajectory cache identity mismatch')
         actual=[sum(len(calls) for calls in turn) for turn in result['decoded']]
@@ -162,7 +172,7 @@ def main():
         'paid_API_requests':0,'hardware':torch.cuda.get_device_name(0),
         'behavior_definition':'Counts relative to official reference call counts; not semantic claims of unnecessary action.'}
     summaries=directory/'summaries';summaries.mkdir(exist_ok=True)
-    write(summaries/f'shard{a.shard:02d}-of-{a.shards:02d}.json',report)
+    persist_case(summaries/f'shard{a.shard:02d}-of-{a.shards:02d}.json',report,write_case)
     write(out/'eval-complete.json',report)
 
 
