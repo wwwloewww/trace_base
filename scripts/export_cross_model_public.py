@@ -76,6 +76,16 @@ def main():
     if (ROOT/'evidence/bfcl_v4_mt/thinking-r1-progress.json').exists():
         r1=json.loads((ROOT/'evidence/bfcl_v4_mt/thinking-r1-progress.json').read_text())
         progress['publication_status']='BFCL_14B_THINKING_R1_'+('COLLECTION_RUNNING' if r1['status']=='running' else 'FROZEN_REPORT_REQUIRED' if r1['status']=='frozen' else 'TARGET_UNMET_REPORT_REQUIRED')
+    # The original coordinator still reports its immutable 160-row gate.
+    # The separately approved main-four amendment takes precedence over it.
+    if (ROOT/'evidence/bfcl_v4_mt/main4-admission-amendment-v2.json').exists():
+        progress['publication_status']='BFCL_MAIN4_ADMISSION_V2_AUDIT_PENDING'
+        amended=ROOT/'evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json'
+        if amended.exists():
+            current=json.loads(amended.read_text())
+            progress['publication_status']='BFCL_MAIN4_ADMISSION_V2_'+current['status'].upper()
+            if current['status']=='frozen' and (ROOT/'evidence/bfcl_v4_mt/thinking-r1-training-launch.json').exists():
+                progress['publication_status']='BFCL_MAIN4_R1_FROZEN_SIX_TRAINING_STARTED'
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

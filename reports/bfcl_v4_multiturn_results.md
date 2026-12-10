@@ -1,6 +1,6 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook的一次生成未通过规则数/token格式门槛，正对缓存做零新增生成诊断；六组训练独立继续。当前尚无训练完成或留出评测成绩。**
+**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，预算特例等待用户决定，六组训练独立继续。当前尚无训练完成或留出评测成绩。**
 
 [生效修订](../docs/bfcl_main4_admission_v2.md) · [冻结审核回执](../evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json) · [训练启动证据](../evidence/bfcl_v4_mt/thinking-r1-training-launch.json)。旧160/40门槛与旧五类28W失败记录保留，不能覆盖本轮修订。
 
@@ -14,6 +14,8 @@
 独立原始任务仍为320，裸根95/320；225道失败根中三轮累计严格翻盘82道（36.44%），不是训练后学生收益。追加两轮全部复用原裸根，没有新采裸根；最后轮的条件翻盘率为10/153（6.54%）。最终从475条候选中选出91条同源均衡dorm（46澄清/最终回复、45工具），未触碰dev/test。
 
 池manifest SHA-256：`ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c`；六组绑定同一wake文件、顺序与生成种子。M¹=slot01、Unanchored KV=slot03、Unanchored LoRA=slot04、Dormant LoRA=slot05、Offline SFT KV=slot06、Offline SFT LoRA=slot08；slot09生成既定Playbook。八张H20全部保留。
+
+Playbook缓存诊断：完整输出789 tokens，思考已闭合且未截断；12条规则按正式拼接格式354 tokens，取前10/11条分别291/326 tokens，不能靠保留完整前缀达到400下限。未补字、重生成或放宽门槛。见[零新增生成诊断](../evidence/bfcl_v4_mt/thinking-r1-playbook-format-diagnostic.json)。失败任务与缓存均保留；协调器已修复为单组失败不阻断其他组回收，禁止自动重跑失败科学训练。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 

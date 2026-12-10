@@ -57,3 +57,21 @@ class TrainingScheduleTests(unittest.TestCase):
             root=Path(directory);pointer=root/'pointer.json';pointer.write_text(json.dumps({'plan':str(root/'plan.json')}))
             with patch.object(pipeline,'collect',return_value={'exit_code':1,'full_oss_readback_verified':True}):
                 with self.assertRaisesRegex(RuntimeError,'not automatically repeated'):pipeline.received(pointer)
+
+    def test_failed_group_is_preserved_without_stopping_other_groups_or_resubmission(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);self.admitted(root)
+            (root/'bfcl-training-prepare-job.json').write_text('{}')
+            failed_plan=root/'failed-m1-plan.json';failed_plan.write_text(json.dumps({'slot':1}))
+            (root/'bfcl-training-m1-job.json').write_text(json.dumps({'plan':str(failed_plan)}))
+            config={'passed':True,'pool_manifest':{'path':'/project/frozen-pools/pool-manifest.json','sha256':'a'*64},
+                'base_selection_sha256':'b'*64,'playbook_manifest':'book',
+                'jobs':{g:{'spec':g+'-spec','output':g+'-output'} for g in pipeline.ORDER if g!='text-playbook'}}
+            failed=pipeline.FailedRun(failed_plan,{'exit_code':1,'archive_sha256':'c'*64,'full_oss_readback_verified':True})
+            with patch.object(pipeline,'LOCAL',root),patch.object(pipeline,'received',side_effect=[Path('prepared'),failed]), \
+                 patch.object(pipeline,'payload',return_value=config),patch.object(pipeline,'idle_slots',return_value=[]), \
+                 patch.object(pipeline,'dispatch') as submit:
+                state=pipeline.advance()
+                self.assertEqual(state['status'],'R1_training_running_with_failed_groups')
+                self.assertIn('m1',state['failed']);self.assertNotIn('m1',state['pending'])
+                self.assertEqual(len(state['pending']),6);submit.assert_not_called()

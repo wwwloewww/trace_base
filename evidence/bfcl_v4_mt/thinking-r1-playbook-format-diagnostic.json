@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "playbook_budget_passed": false,
+  "source_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+  "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+  "source_cache_bytes": 82994,
+  "generation_calls": 1,
+  "new_model_rollouts": 0,
+  "models_loaded": 0,
+  "tokenizer_loaded": true,
+  "completion_tokens": 789,
+  "think_closed": true,
+  "truncated": false,
+  "visible_tokens": 364,
+  "numbered_markers": 12,
+  "consecutive_rules": 12,
+  "whole_rule_prefix_tokens": {
+    "10": 291,
+    "11": 326,
+    "12": 354
+  },
+  "accepted_rules": null,
+  "accepted_tokens": null,
+  "format_error": "Single generated playbook did not meet the 10\u201315 rule / 400\u2013600 token protocol",
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "source_archive": {
+    "sha256": "a7672b8bc5e98418f371c414f785df88b03b7c0b5054553710aa456316a83d79",
+    "bytes": 17251,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 1,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "control_receipt": {
+    "exit_code": 0,
+    "archive_sha256": "53d21e5621bd8b0601924ceac418886d8723c6885df09855ed3ce328a6eb1e68",
+    "archive_size": 1128,
+    "full_oss_readback_verified": true
+  }
+}

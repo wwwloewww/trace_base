@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import time
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'src'),str(ROOT/'scripts')]
@@ -19,11 +20,19 @@ ORDER=('m1','unanchored-kv','unanchored-lora','dormant-lora','offline-sft-kv','o
 PREFIX='visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/'
 
 
-def received(pointer):
+@dataclass
+class FailedRun:
+    plan: Path
+    receipt: dict
+
+
+def received(pointer,*,allow_failed=False):
     plan=Path(json.loads(pointer.read_text())['plan']);record=collect(plan)
     if not record:return None
-    if record['exit_code']!=0:raise RuntimeError('Training-stage task failed; scientific run not automatically repeated: '+plan.parent.name)
     if record.get('full_oss_readback_verified') is not True:raise ValueError('Unverified completion receipt')
+    if record['exit_code']!=0:
+        if allow_failed:return FailedRun(plan,record)
+        raise RuntimeError('Training-stage task failed; scientific run not automatically repeated: '+plan.parent.name)
     return plan
 
 
@@ -73,11 +82,16 @@ def advance(*,thinking_main4=False):
     config=payload(prepared,'training-plan-prepared.json')
     if config.get('passed') is not True or config['pool_manifest']!={'path':pool_path,'sha256':pool_sha}:
         raise ValueError('Prepared plan does not match the admitted pool')
-    running=[];complete={};pending=[];occupied=set()
+    running=[];complete={};failed={};pending=[];occupied=set()
     for group in ORDER:
         pointer=LOCAL/f'{prefix}-training-{group}-job.json'
         if not pointer.exists():pending.append(group);continue
-        plan=received(pointer)
+        plan=received(pointer,allow_failed=True)
+        if isinstance(plan,FailedRun):
+            failed[group]={'plan_name':plan.plan.parent.name,'exit_code':plan.receipt['exit_code'],
+                'archive_sha256':plan.receipt['archive_sha256'],'full_oss_readback_verified':True,
+                'automatically_repeated':False}
+            continue
         if not plan:
             running.append(group);occupied.add(json.loads(Path(json.loads(pointer.read_text())['plan']).read_text())['slot']);continue
         result=payload(plan,'playbook-complete.json' if group=='text-playbook' else 'training-complete.json')
@@ -107,8 +121,11 @@ def advance(*,thinking_main4=False):
         except SlotBusyError:continue
         write(LOCAL/f'{prefix}-training-{group}-job.json',{'plan':str(plan)})
         pending.pop(0);running.append(group);occupied.add(slot)
-    state.update(status='R1_training_and_playbook_complete' if len(complete)==len(ORDER) else 'R1_training_running',
-        pool_manifest_sha256=pool_sha,pool_manifest_path=pool_path,completed=complete,running=running,pending=pending,
+    status=('R1_training_and_playbook_complete' if len(complete)==len(ORDER) else
+            'R1_training_finished_with_failed_groups' if len(complete)+len(failed)==len(ORDER) else
+            'R1_training_running_with_failed_groups' if failed else 'R1_training_running')
+    state.update(status=status,
+        pool_manifest_sha256=pool_sha,pool_manifest_path=pool_path,completed=complete,failed=failed,running=running,pending=pending,
         train_runs={k:v['output'] for k,v in config['jobs'].items()},playbook_manifest=config['playbook_manifest'])
     return state
 
@@ -127,7 +144,7 @@ def main():
                 raise
             write(LOCAL/(prefix+'-training-coordinator-status.json'),state)
             print(json.dumps({k:v for k,v in state.items() if k not in {'completed','pool_audit','train_runs'}}),flush=True)
-            if a.once or state['status'] in {'R1_training_and_playbook_complete','R1_pool_admission_unmet_no_training'}:return
+            if a.once or state['status'] in {'R1_training_and_playbook_complete','R1_pool_admission_unmet_no_training','R1_training_finished_with_failed_groups'}:return
             time.sleep(30 if state['status']=='preparing_admitted_R1_training' else 600)
 
 
