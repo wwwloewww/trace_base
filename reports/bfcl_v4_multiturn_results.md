@@ -1,6 +1,10 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，用户授权的原354-token单次生成特例已冻结并完整OSS回读，新增生成0次。当前尚无训练完成或留出评测成绩。**
+**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，用户授权的原354-token单次生成特例已冻结并完整OSS回读，新增生成0次。当前已完成3个对照的训练，尚无留出评测成绩。**
+
+> 最新训练核验（2026-12-10 23:18 CST）：已完成3/6组（Unanchored LoRA、Offline SFT KV、Offline SFT LoRA），最终检查点均已OSS完整回读；M¹=15/46（slot09），Unanchored KV=41/46，Dormant LoRA=30/46。R2仍等待最终M¹，不读取中途状态；尚无任务成功率评测。
+
+[当前训练进度](../evidence/bfcl_v4_mt/thinking-r1-training-progress.json) · [已完成检查点与OSS归档](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。
 
 [生效修订](../docs/bfcl_main4_admission_v2.md) · [冻结审核回执](../evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json) · [训练启动证据](../evidence/bfcl_v4_mt/thinking-r1-training-launch.json)。旧160/40门槛与旧五类28W失败记录保留，不能覆盖本轮修订。
 

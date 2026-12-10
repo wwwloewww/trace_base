@@ -1,6 +1,50 @@
 {
   "status": "partial_training_matrix",
   "completed": {
+    "unanchored-lora": {
+      "passed": true,
+      "group": "unanchored-lora",
+      "updates": 46,
+      "checkpoint_sha256": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/unanchored-lora/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "53cb50ac0f427c5eede28c30f86ed47edf69c78ce40993ff186a577a053a6ed3",
+        "bytes": 710166071,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 4
+    },
+    "offline-sft-kv": {
+      "passed": true,
+      "group": "offline-sft-kv",
+      "updates": 46,
+      "checkpoint_sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/offline-sft-kv/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "10e9135a2a5c9f8437c37a76795450d10c31d2b8c77cd66c74a4b707299dfa66",
+        "bytes": 24163009,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 8
+    },
     "offline-sft-lora": {
       "passed": true,
       "group": "offline-sft-lora",

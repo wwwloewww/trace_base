@@ -1,6 +1,6 @@
 {
   "status": "training_in_progress",
-  "time": 1796912731.534881,
+  "time": 1796915920.5071099,
   "groups": {
     "unanchored-kv": {
       "slot": 3,
@@ -9,15 +9,16 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "running",
-      "last_observed_update": 24,
+      "heartbeat_age": 12,
+      "last_observed_update": 41,
       "last_step_metrics": {
-        "step": 24,
+        "step": 41,
         "samples": 4,
         "loss_by_stream": {
-          "wake_r1": 0.20131299272179604
+          "wake_r1": 0.09468405786901712
         },
-        "gradient_norm": 0.09748710691928864,
-        "lr": 0.001167257084227782
+        "gradient_norm": 0.055361323058605194,
+        "lr": 0.0002622136262202161
       }
     },
     "m1": {
@@ -27,16 +28,17 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "running",
-      "last_observed_update": 7,
+      "heartbeat_age": 6,
+      "last_observed_update": 15,
       "last_step_metrics": {
-        "step": 7,
+        "step": 15,
         "samples": 8,
         "loss_by_stream": {
-          "wake_r1": 0.5871195867657661,
-          "dorm_r1": 0.009182245819829404
+          "wake_r1": 0.23645859956741333,
+          "dorm_r1": 0.025421044789254665
         },
-        "gradient_norm": 0.2297799438238144,
-        "lr": 0.001977435120963641
+        "gradient_norm": 0.07461655139923096,
+        "lr": 0.0017121554639938274
       }
     },
     "unanchored-lora": {
@@ -45,16 +47,23 @@
       "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
       "expected_updates": 46,
       "epochs": 2,
-      "state": "running",
-      "last_observed_update": 27,
-      "last_step_metrics": {
-        "step": 27,
-        "samples": 4,
-        "loss_by_stream": {
-          "wake_r1": 0.09750744700431824
-        },
-        "gradient_norm": 0.32694390416145325,
-        "lr": 4.8293098022072155e-05
+      "state": "complete",
+      "heartbeat_age": 16,
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "365b4088d136bfdde03ae2f24a823e31dc51cfc40c965124c3001518789ddc5a",
+        "archive_size": 15777,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+      "output_archive": {
+        "sha256": "53cb50ac0f427c5eede28c30f86ed47edf69c78ce40993ff186a577a053a6ed3",
+        "bytes": 710166071,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
       }
     },
     "dormant-lora": {
@@ -64,16 +73,17 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "running",
-      "last_observed_update": 16,
+      "heartbeat_age": 16,
+      "last_observed_update": 30,
       "last_step_metrics": {
-        "step": 16,
+        "step": 30,
         "samples": 8,
         "loss_by_stream": {
-          "wake_r1": 0.12407642975449562,
-          "dorm_r1": 0.055051092989742756
+          "wake_r1": 0.24616694822907448,
+          "dorm_r1": 0.025533645879477262
         },
-        "gradient_norm": 0.1956421285867691,
-        "lr": 8.305704108364301e-05
+        "gradient_norm": 0.22732745110988617,
+        "lr": 3.8559653903512224e-05
       }
     },
     "offline-sft-kv": {
@@ -82,17 +92,23 @@
       "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
       "expected_updates": 46,
       "epochs": 2,
-      "state": "running",
-      "last_observed_update": 31,
-      "last_step_metrics": {
-        "step": 31,
-        "samples": 8,
-        "loss_by_stream": {
-          "wake_r1": 0.489551343023777,
-          "dorm_r1": 0.10321427136659622
-        },
-        "gradient_norm": 0.08138102293014526,
-        "lr": 0.0007095046347941978
+      "state": "complete",
+      "heartbeat_age": 4,
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "c44b27be8a5b612d0ad801b1ad187e481d066c14cd27046f1a02021a2cf283fc",
+        "archive_size": 16018,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+      "output_archive": {
+        "sha256": "10e9135a2a5c9f8437c37a76795450d10c31d2b8c77cd66c74a4b707299dfa66",
+        "bytes": 24163009,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
       }
     },
     "offline-sft-lora": {
@@ -102,6 +118,7 @@
       "expected_updates": 46,
       "epochs": 2,
       "state": "complete",
+      "heartbeat_age": 22,
       "control_receipt": {
         "exit_code": 0,
         "archive_sha256": "49634c8297ef7906cb79cc701bba5e5b1d1b0e1e7395842f3dbce593edd8d241",
@@ -120,7 +137,7 @@
       }
     }
   },
-  "completed_training_groups": 1,
+  "completed_training_groups": 3,
   "total_training_groups": 6,
   "held_H20_allocations": 8,
   "test_tasks_read": 0,

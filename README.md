@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前状态（2026-12-10）：BFCL官方四类Qwen3-14B Thinking三轮R1采集已完整结束：320个独立任务、648个task-seed案例，82个严格翻盘任务、91W/475D候选。按用户新准入规则正式冻结91W+91D（46条澄清/最终回复、45条工具动作），六组均2 epochs、46次更新。五个训练对照继续运行；M¹完成4次正常更新后因同卡四个本项目旧推理服务占用约68GB显存而OOM，保留失败归档，已提交至独立空闲slot09按同配方从零重跑；尚无训练完成或留出评测成绩；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存已归档，用户授权的原354-token单次生成特例已冻结并完整OSS回读，新增生成0次。DeepPlanning 4096复测仍为1/24、反思0/10；既有原生计划格式诊断已完成，转换6条根和4条反思后严格成功仍不变，不进入Step 1。八张H20继续保留；所有测试继续封存。
+> 当前状态（2026-12-10 23:18 CST）：BFCL官方四类划分320/160/120/200，三轮R1已冻结91W+91D，六组统一2 epochs、46步；已完成3/6组（Unanchored LoRA、Offline SFT KV、Offline SFT LoRA）。M¹在干净slot09正常运行15/46，Unanchored KV为41/46、Dormant LoRA为30/46，尚无留出评测成绩。用户授权的12条/354-token单次Playbook已冻结。R2等待最终M¹完整OSS归档，再采原160题；≥24W才启动固定32槽M²的2 epochs及零误差逐比特回滚。DeepPlanning格式诊断后仍1/24、反思0/10，不进入Step 1。八张H20保留，所有测试封存。
 
 [当前BFCL准入与训练修订](docs/bfcl_main4_admission_v2.md)
 
