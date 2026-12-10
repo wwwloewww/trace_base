@@ -124,9 +124,14 @@ def advance(*,thinking_main4=False):
     status=('R1_training_and_playbook_complete' if len(complete)==len(ORDER) else
             'R1_training_finished_with_failed_groups' if len(complete)+len(failed)==len(ORDER) else
             'R1_training_running_with_failed_groups' if failed else 'R1_training_running')
+    outputs={}
+    for key,entry in config['jobs'].items():
+        pointer=LOCAL/f'{prefix}-training-{key}-job.json'
+        override=json.loads(pointer.read_text()).get('replacement_output') if pointer.exists() else None
+        outputs[key]=str(Path(complete[key]['checkpoint']).parent) if key in complete else override or entry['output']
     state.update(status=status,
         pool_manifest_sha256=pool_sha,pool_manifest_path=pool_path,completed=complete,failed=failed,running=running,pending=pending,
-        train_runs={k:v['output'] for k,v in config['jobs'].items()},playbook_manifest=config['playbook_manifest'])
+        train_runs=outputs,playbook_manifest=config['playbook_manifest'])
     return state
 
 

@@ -87,6 +87,10 @@ def main():
         if (not book.get('passed') or book['source_pool_manifest_sha256']!=sha(poolfile)
                 or book['generation_calls']!=1 or sha(project(book['path']))!=book['sha256']):raise ValueError('Playbook provenance mismatch')
         groups['Text Playbook']={k:book[k] for k in ['kind','path','sha256','rule_count','token_count']}
+        if book.get('budget_exception') is not None:
+            if sha(bookfile.parent/'single-generation.json')!=book.get('source_cache_sha256'):
+                raise ValueError('Approved single playbook generation changed')
+            groups['Text Playbook'].update({k:book[k] for k in ['budget_exception','source_cache_sha256','generation_calls']})
         r2audit=json.loads(project(spec['r2_collection_audit']).read_text());skip=None
         if (r2audit.get('all_requested_passes_complete') is not True or r2audit.get('original_training_tasks')!=(160 if amendment else 200)
                 or r2audit.get('source_role')!='train_r2' or r2audit.get('base_selection_sha256')!=gate_sha

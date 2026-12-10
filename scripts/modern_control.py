@@ -53,6 +53,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
     assets={'cross/modern/'+asset_name:asset(bundle)}
     support={'modern_collect_bfcl.py'}
     if script=='modern_bfcl_thinking_r1.py':support.add('modern_bfcl_thinking_probe.py')
+    if script=='modern_recover_m1.py':support.add('modern_train_benchmark.py')
     for name in {script,*support}:
         contents=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':scripts/'+name])
         file=source/name

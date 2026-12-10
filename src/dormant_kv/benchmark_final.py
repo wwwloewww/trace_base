@@ -30,7 +30,14 @@ def validate_registry(final,*,benchmark,base_sha,split_sha):
         if entry['kind'] in {'kv','lora'} and entry.get('final_checkpoint_only') is not True:
             raise PermissionError('Intermediate checkpoints cannot enter final evaluation')
         if entry['kind']=='playbook':
-            if not 10<=entry.get('rule_count',0)<=15 or not 400<=entry.get('token_count',0)<=600:
+            if entry.get('budget_exception') is not None:
+                from .benchmark_playbook import validate_playbook_exception
+                if benchmark!='bfcl':raise PermissionError('BFCL Playbook exception cannot change another benchmark')
+                validate_playbook_exception(entry['budget_exception'],source_cache_sha256=entry.get('source_cache_sha256'),
+                    pool_sha256=final.get('r1_pool_manifest_sha256'),base_sha256=base_sha,split_sha256=split_sha)
+                if entry.get('rule_count')!=12 or entry.get('token_count')!=354 or entry.get('generation_calls')!=1:
+                    raise PermissionError('Approved playbook exact count or single-generation provenance changed')
+            elif not 10<=entry.get('rule_count',0)<=15 or not 400<=entry.get('token_count',0)<=600:
                 raise PermissionError('Playbook violates its frozen rule/token budget')
     return groups
 

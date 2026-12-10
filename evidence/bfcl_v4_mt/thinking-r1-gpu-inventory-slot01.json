@@ -1,0 +1,116 @@
+{
+  "gpu_name": "NVIDIA H20-3e",
+  "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+  "free_GPU_bytes": 77144653824,
+  "total_GPU_bytes": 150110011392,
+  "visible_device_count": 1,
+  "processes": [
+    {
+      "pid": 349,
+      "used_memory_MiB": "17970",
+      "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "/workspace/trace-base-closure-cuda/runtime/cuda-service.py",
+      "status": {
+        "Name": "python",
+        "State": "S (sleeping)",
+        "PPid": "1",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    },
+    {
+      "pid": 372,
+      "used_memory_MiB": "17376",
+      "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "/workspace/trace-base-closure-cuda/runtime/cuda-service-v2.py",
+      "status": {
+        "Name": "python",
+        "State": "S (sleeping)",
+        "PPid": "1",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    },
+    {
+      "pid": 482,
+      "used_memory_MiB": "18298",
+      "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "/workspace/trace-base-closure-cuda/cross/runtime/cross_model_service.py",
+      "status": {
+        "Name": "python",
+        "State": "R (running)",
+        "PPid": "1",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    },
+    {
+      "pid": 949,
+      "used_memory_MiB": "15590",
+      "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "/workspace/trace-base-closure-cuda/cross/runtime/cross_model_final_service.py",
+      "status": {
+        "Name": "python",
+        "State": "S (sleeping)",
+        "PPid": "1",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    },
+    {
+      "pid": 2296,
+      "used_memory_MiB": "318",
+      "gpu_uuid_sha256": "c76d0baafe159f119df0eb88a2cfc4c441fd294e50687f64e4125c724f570853",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "-c",
+      "status": {
+        "Name": "python",
+        "State": "R (running)",
+        "PPid": "945",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    }
+  ],
+  "processes_stopped": 0,
+  "models_loaded": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "failed_attempt_files": {
+    "training.json": {
+      "sha256": "b422d9ea10034f22a96878cbdd91ec5628e86c93df767cf12a7f7f354253d856",
+      "bytes": 1759
+    },
+    "steps.jsonl": {
+      "sha256": "8defa2be3c165682dba4f1c02e213cf72c9c67833764bdf9a7d404ce70345414",
+      "bytes": 649
+    },
+    "draws.jsonl": {
+      "sha256": "677338f5309d643fba33085a70cece5f102d75b540f658e93402ef06d7aab8e0",
+      "bytes": 85843
+    }
+  },
+  "failed_attempt_archive": {
+    "sha256": "c1a5e4428c720a7941f6653727a6294c1bfb2a5c5186c399507f6cf5e2d5ebfa",
+    "bytes": 21704,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 3,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "control_receipt": {
+    "exit_code": 0,
+    "archive_sha256": "b1a38a3d7c356edf620e12c70d7df5a23bd1187353cc1ebcb3c499de8724e258",
+    "archive_size": 1462,
+    "full_oss_readback_verified": true
+  }
+}

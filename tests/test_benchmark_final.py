@@ -37,3 +37,15 @@ class FrozenFinalTests(unittest.TestCase):
             elif change=='registry':bad['final_manifest_sha256']='5'*64
             else:bad['dev_engineering_checks_passed']=False
             with self.assertRaises(PermissionError):validate_release(bad,record,registry_sha='4'*64,split_sha='3'*64)
+
+    def test_354_token_exception_is_bound_to_one_pool_base_split_and_cache(self):
+        from dormant_kv.benchmark_playbook import PLAYBOOK_BUDGET_EXCEPTION as e
+        record=self.registry();record.update(base_selection_sha256=e['base_selection_sha256'],
+            split_sha256=e['split_sha256'],r1_pool_manifest_sha256=e['source_pool_manifest_sha256'])
+        record['groups']['Bare']['sha256']=e['base_selection_sha256']
+        entry=record['groups']['Text Playbook'];entry.update(budget_exception=e,source_cache_sha256=e['source_cache_sha256'],
+            token_count=354,rule_count=12,generation_calls=1)
+        validate_registry(record,benchmark='bfcl',base_sha=e['base_selection_sha256'],split_sha=e['split_sha256'])
+        for key,value in [('token_count',355),('generation_calls',2),('source_cache_sha256','0'*64)]:
+            bad=copy.deepcopy(record);bad['groups']['Text Playbook'][key]=value
+            with self.assertRaises(PermissionError):validate_registry(bad,benchmark='bfcl',base_sha=e['base_selection_sha256'],split_sha=e['split_sha256'])

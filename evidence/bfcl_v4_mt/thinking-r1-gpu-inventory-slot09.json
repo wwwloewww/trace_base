@@ -1,0 +1,34 @@
+{
+  "gpu_name": "NVIDIA H20-3e",
+  "gpu_uuid_sha256": "2f050f5b1f51fee593ac84353e351fcd108226ee5976358f2f7a4daf7d8c41ff",
+  "free_GPU_bytes": 149767323648,
+  "total_GPU_bytes": 150110011392,
+  "visible_device_count": 1,
+  "processes": [
+    {
+      "pid": 1025,
+      "used_memory_MiB": "318",
+      "gpu_uuid_sha256": "2f050f5b1f51fee593ac84353e351fcd108226ee5976358f2f7a4daf7d8c41ff",
+      "process_name": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_program": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+      "argv_script_or_mode": "-c",
+      "status": {
+        "Name": "python",
+        "State": "R (running)",
+        "PPid": "159",
+        "Uid": "0\t0\t0\t0"
+      },
+      "cwd_is_project": true
+    }
+  ],
+  "processes_stopped": 0,
+  "models_loaded": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "control_receipt": {
+    "exit_code": 0,
+    "archive_sha256": "e0469cc70a4f47a75d72fb102b9b54fbbf5f212f0b1c589765060a28da3ca3c0",
+    "archive_size": 825,
+    "full_oss_readback_verified": true
+  }
+}

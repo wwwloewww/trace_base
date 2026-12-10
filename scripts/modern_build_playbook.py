@@ -28,12 +28,24 @@ def main():
     if len(rows)!=pool['rows'] or any(r['source_split']!='train_r1' or not r['strict_branch_success'] for r in rows):
         raise ValueError('Invalid playbook training provenance')
     directory=a.pool_manifest.parent/'text-playbook';directory.mkdir(exist_ok=True)
-    import torch
-    torch.set_num_threads(2);policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    cached=directory/'single-generation.json';cached_existed=cached.exists()
+    exception=json.loads(os.environ['MODERN_PLAYBOOK_BUDGET_EXCEPTION']) if os.environ.get('MODERN_PLAYBOOK_BUDGET_EXCEPTION') else None
+    exception_sha=None
+    if exception is not None:
+        from dormant_kv.benchmark_playbook import validate_playbook_exception
+        if not cached_existed:raise PermissionError('Budget exception cannot generate a new playbook')
+        validate_playbook_exception(exception,source_cache_sha256=sha(cached),pool_sha256=a.pool_sha256,
+            base_sha256=sha(a.prerequisites),split_sha256=gate['split_sha256'])
+        from transformers import AutoTokenizer
+        tokenizer=AutoTokenizer.from_pretrained(gate['model'],local_files_only=True);policy=None
+        exception_sha=freeze_manifest(directory/'budget-exception-v1.json',exception)
+    else:
+        import torch
+        torch.set_num_threads(2);policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking']);tokenizer=policy.tokenizer
     examples=[];seen=set()
     for row in rows:
         privilege=privileged_difference(row['student_prompt'],row['teacher_prompt'])
-        action=visible_reply(policy.tokenizer.decode(row['completion_ids'],skip_special_tokens=False))
+        action=visible_reply(tokenizer.decode(row['completion_ids'],skip_special_tokens=False))
         key=(privilege,action)
         if key in seen:continue
         seen.add(key);examples.append({'corrective_strategy':privilege,'successful_action':action})
@@ -41,15 +53,16 @@ def main():
         'Use only their evidence. Write 400–600 tokens in total, approximately 35–45 tokens per rule. '
         'Use numbered lines 1. through 12. with no preamble. Avoid scenario-specific identifiers or memorized answers.'},
         {'role':'user','content':json.dumps(examples,ensure_ascii=False)}]
-    cached=directory/'single-generation.json'
     if cached.exists():generated=json.loads(cached.read_text())
     else:
+        if exception is not None:raise PermissionError('Budget exception cannot generate a new playbook')
         generated=policy.generate(messages,None,seed=17,max_new_tokens=1536 if gate['thinking'] else 768)
         generated.update(source_pool_manifest_sha256=a.pool_sha256,
                          prompt_tokens=len(policy.encode(messages).input_ids[0]))
         write(cached,generated)
     if generated['source_pool_manifest_sha256']!=a.pool_sha256:raise ValueError('Playbook generation cache belongs to a different pool')
-    value,count,tokens=whole_rule_playbook(visible_reply(generated['text']),policy.tokenizer)
+    value,count,tokens=whole_rule_playbook(visible_reply(generated['text']),tokenizer,budget_exception=exception,
+        source_cache_sha256=sha(cached),pool_sha256=a.pool_sha256,base_sha256=sha(a.prerequisites),split_sha256=gate['split_sha256'])
     dest=directory/'playbook.txt';data=value.encode()
     if dest.exists():
         if dest.read_bytes()!=data:raise ValueError('Refusing to alter frozen playbook')
@@ -61,9 +74,12 @@ def main():
         'wake_rows':len(rows),'unique_correction_pairs':len(examples),'generation_calls':1,'seed':17,
         'input_tokens':generated['prompt_tokens'],'input_truncation_applied':False,
         'generation_thinking':gate['thinking'],
+        'new_generation_calls':0 if cached_existed else 1,'models_loaded':0 if exception else 1,
         'dev_tasks_read':0,'test_tasks_read':0,'paid_API_requests':0}
+    if exception is not None:
+        summary.update(budget_exception=exception,budget_exception_sha256=exception_sha,source_cache_sha256=sha(cached))
     freeze_manifest(directory/'playbook-manifest.json',summary)
-    receipt=archive_chunk(directory,[dest,cached,directory/'playbook-manifest.json'],directory/'playbook.tar.gz',
+    receipt=archive_chunk(directory,[dest,cached,directory/'playbook-manifest.json']+([directory/'budget-exception-v1.json'] if exception else []),directory/'playbook.tar.gz',
                           json.loads(os.environ['MODERN_PLAYBOOK_ARCHIVE']))
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'playbook-complete.json',{**summary,'archive':receipt})
 

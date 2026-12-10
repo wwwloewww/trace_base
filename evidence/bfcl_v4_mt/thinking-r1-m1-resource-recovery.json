@@ -1,0 +1,29 @@
+{
+  "status": "recovery_submitted",
+  "slot": 9,
+  "restart_from_initialization": true,
+  "epochs": 2,
+  "updates": 46,
+  "scientific_parameters_changed": false,
+  "old_execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+  "new_execution_code_commit": "ac561596a60c94d64c05d0b7925fd8a457beaa3c",
+  "scientific_file_sha256": {
+    "scripts/modern_train_benchmark.py": "94af3358fa2ad5324a6de037efa5d4683d5d8433042ea4cad7c8a4d491ef3ff7",
+    "src/dormant_kv/benchmark_training.py": "1ed6e3371116da174f96966c745636241323db513e9bee0281a08b5f39686dc2",
+    "src/dormant_kv/benchmark_data.py": "66462af1fc3691773374481b34e903dbd409f2159bf72d94b88c2e60ca90a1f1",
+    "src/dormant_kv/bfcl_admission.py": "0bbfba1a9eae78d8c73c7b7f824d57c9484055427d616c4a9f4d75581fcc7bd1",
+    "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+    "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+    "src/dormant_kv/online_distill.py": "f5ebeb0f21f3fea2777f4c9a68cbc4199d96ac623c1b7259f5c2d68ce2efb23c",
+    "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+    "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e",
+    "src/trace_base/lora.py": "2e07f3e70b7986792e5edd4deef2beee5821f78523fbd6dd651deeab53ae924b"
+  },
+  "failed_control_archive_sha256": "f5d1ab5603a104f05bd55989ea83c24a818b7b023252f41d3cd107063edfb36f",
+  "failed_partial_archive_sha256": "c1a5e4428c720a7941f6653727a6294c1bfb2a5c5186c399507f6cf5e2d5ebfa",
+  "worker_free_memory_guard_GiB": 110,
+  "old_processes_stopped": 0,
+  "GPU_allocations_released": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0
+}

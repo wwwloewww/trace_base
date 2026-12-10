@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "group": "Text Playbook",
+  "kind": "playbook",
+  "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/text-playbook/playbook.txt",
+  "sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+  "rule_count": 12,
+  "token_count": 354,
+  "source_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+  "wake_rows": 91,
+  "unique_correction_pairs": 87,
+  "generation_calls": 1,
+  "seed": 17,
+  "input_tokens": 13010,
+  "input_truncation_applied": false,
+  "generation_thinking": true,
+  "new_generation_calls": 0,
+  "models_loaded": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "budget_exception": {
+    "name": "bfcl-main4-text-playbook354-v1-20261210",
+    "authorization": "User accepted the existing 354-token twelve-rule single generation on 2026-12-10",
+    "source_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+    "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+    "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+    "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+    "rule_count": 12,
+    "token_count": 354,
+    "generation_calls": 1,
+    "new_generation_allowed": false,
+    "original_token_budget": [
+      400,
+      600
+    ]
+  },
+  "budget_exception_sha256": "13dca0fa0a5552a3483fd945cfb569f0fe858c73c6cce40abcf4a97a7f5b8add",
+  "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+  "archive": {
+    "sha256": "5525fffa282dca30d5a99c4422e3e0fefde1ee9ea980ac31cf28c5037374be61",
+    "bytes": 18426,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 4,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "control_receipt": {
+    "exit_code": 0,
+    "archive_sha256": "3ad93655c0281f33bab5dd8996801fd88a366671c6aedba04877e850b4ad2140",
+    "archive_size": 1432,
+    "full_oss_readback_verified": true
+  }
+}

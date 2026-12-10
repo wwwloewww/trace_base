@@ -19,7 +19,10 @@ def redact_values(value):
 
 def anonymize(value):
     if isinstance(value,dict):
-        return {k:hashlib.sha256(v.encode()).hexdigest() if k=='task_id' else [hashlib.sha256(i.encode()).hexdigest() for i in v] if k.endswith('task_ids') else anonymize(v) for k,v in value.items()}
+        return {('gpu_uuid_sha256' if k=='gpu_uuid' else k):
+            hashlib.sha256(str(v).removeprefix('GPU-').encode()).hexdigest() if k=='gpu_uuid' else
+            hashlib.sha256(v.encode()).hexdigest() if k=='task_id' else
+            [hashlib.sha256(i.encode()).hexdigest() for i in v] if k.endswith('task_ids') else anonymize(v) for k,v in value.items()}
     if isinstance(value,list):return [anonymize(v) for v in value]
     return value
 

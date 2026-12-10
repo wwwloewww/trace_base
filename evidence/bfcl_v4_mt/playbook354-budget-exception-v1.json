@@ -1,0 +1,16 @@
+{
+  "authorization": "User accepted the existing 354-token twelve-rule single generation on 2026-12-10",
+  "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+  "generation_calls": 1,
+  "name": "bfcl-main4-text-playbook354-v1-20261210",
+  "new_generation_allowed": false,
+  "original_token_budget": [
+    400,
+    600
+  ],
+  "rule_count": 12,
+  "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+  "source_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+  "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+  "token_count": 354
+}

@@ -1,6 +1,6 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，预算特例等待用户决定，六组训练独立继续。当前尚无训练完成或留出评测成绩。**
+**三轮R1采集已全部完成并按修订冻结91W+91D。M¹及五个对照已启动训练，统一2 epochs、46次更新；Text Playbook一次生成的12条完整规则为354 tokens，低于400-token下限；缓存及诊断已OSS完整回读，用户授权的原354-token单次生成特例已冻结并完整OSS回读，新增生成0次。当前尚无训练完成或留出评测成绩。**
 
 [生效修订](../docs/bfcl_main4_admission_v2.md) · [冻结审核回执](../evidence/bfcl_v4_mt/thinking-r1-amended-pool-status.json) · [训练启动证据](../evidence/bfcl_v4_mt/thinking-r1-training-launch.json)。旧160/40门槛与旧五类28W失败记录保留，不能覆盖本轮修订。
 
@@ -16,6 +16,16 @@
 池manifest SHA-256：`ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c`；六组绑定同一wake文件、顺序与生成种子。M¹=slot01、Unanchored KV=slot03、Unanchored LoRA=slot04、Dormant LoRA=slot05、Offline SFT KV=slot06、Offline SFT LoRA=slot08；slot09生成既定Playbook。八张H20全部保留。
 
 Playbook缓存诊断：完整输出789 tokens，思考已闭合且未截断；12条规则按正式拼接格式354 tokens，取前10/11条分别291/326 tokens，不能靠保留完整前缀达到400下限。未补字、重生成或放宽门槛。见[零新增生成诊断](../evidence/bfcl_v4_mt/thinking-r1-playbook-format-diagnostic.json)。失败任务与缓存均保留；协调器已修复为单组失败不阻断其他组回收，禁止自动重跑失败科学训练。
+
+M¹首次尝试完成4次正常更新后，在后续生成前填充阶段CUDA OOM。错误显示该GPU另有4个进程占67.61 GiB，本训练进程占70.57 GiB，无法再分配3.34 GiB；其余五组仍运行。此为首次尝试的资源失败，不能当作方法性能结果。失败控制归档SHA为`f5d1ab5603a104f05bd55989ea83c24a818b7b023252f41d3cd107063edfb36f`；先核验空闲GPU和归档部分日志，再按相同样本、顺序、生成种子和配方从零重跑，原尝试保留。
+
+用户已明确接受原12条规则、354-token的单次生成预算特例，例外只绑定当前池、基座与原缓存SHA，不改变其他Playbook的400–600预算，不追加生成。
+
+GPU归属检查已确认slot01的额外进程是本项目`cuda-service.py`、`cuda-service-v2.py`、`cross_model_service.py`、`cross_model_final_service.py`，未终止这些旧服务或释放占卡任务。slot09为另一张独立H20-3e，实际空闲139.48 GiB。旧M¹训练配置、4步日志及部分draws已单独OSS完整回读，SHA为`c1a5e4428c720a7941f6653727a6294c1bfb2a5c5186c399507f6cf5e2d5ebfa`。恢复入口在至少110 GiB实际空闲时才加载模型，新目录从同一初始状态重跑46步，样本、顺序、种子和配方不变。
+
+354-token特例缓存冻结已退出0：12条规则、354 tokens、总生成1次、新生成0次、模型加载0次；原失败归档与授权例外分别保留。
+
+M¹恢复任务已提交slot09，新目录与首轮失败目录隔离；十个核心科学执行文件与原训练逐字节一致，模型、91对样本、顺序、生成种子、2 epochs/46步均不变。运行开始前要求实际空闲显存≥110 GiB。见[M¹资源恢复证据](../evidence/bfcl_v4_mt/thinking-r1-m1-resource-recovery.json)。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 
