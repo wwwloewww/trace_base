@@ -3,9 +3,9 @@ import argparse,json,os,re,signal,time
 from pathlib import Path
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--slot',type=int,choices=(5,6,8,9),default=5);parser.add_argument('--run-id',default='trace-h20-hold-20261207-slot05');args=parser.parse_args()
-    targets=[];run_id=args.run_id
-    assert re.fullmatch(r'trace-h20-hold-[0-9]{8}-slot'+f'{args.slot:02d}',run_id), 'Holder identity must match this explicitly retained slot'
+    parser=argparse.ArgumentParser();parser.add_argument('--slot',type=int,choices=(5,6,8,9),default=5);parser.add_argument('--run-id',default='trace-h20-hold-20261207-slot05');options=parser.parse_args()
+    targets=[];run_id=options.run_id
+    assert re.fullmatch(r'trace-h20-hold-[0-9]{8}-slot'+f'{options.slot:02d}',run_id), 'Holder identity must match this explicitly retained slot'
     for folder in Path('/proc').iterdir():
         if not folder.name.isdecimal() or int(folder.name)<=1:continue
         try:args=folder.joinpath('cmdline').read_bytes().decode().strip('\0').split('\0')
@@ -26,7 +26,7 @@ def main():
         if state() in ('T','t'):break
         time.sleep(.05)
     assert state() in ('T','t')
-    value={'slot':args.slot,'run_id':run_id,'original_infrastructure_holder_pid':pid,'previous_holder_state':previous,'holder_state':state(),
+    value={'slot':options.slot,'run_id':run_id,'original_infrastructure_holder_pid':pid,'previous_holder_state':previous,'holder_state':state(),
         'self_imposed_24h_exit_prevented':True,'holder_process_terminated':False,'resident_model_workers_signalled':False,'platform_GPU_job_cancelled':False,
         'release_policy':'explicit user instruction to release this retained H20'}
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'retention.json').write_text(json.dumps(value)+'\n');print(json.dumps(value),flush=True)

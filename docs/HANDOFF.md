@@ -1,4 +1,4 @@
-> 最新明确授权（2026-12-10）：批准DP场景提案816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0；8B/14B各no-think与think四配置24题+前10失败自反思。BFCL执行独立main4四类40题Thinking探针（8B/14B单步1024），旧no-think28W记录保留。新增H20 slot06–09已提交，06/08/09实际holding，07FAILED待tasks认证查因；原五张不动，当前最多授权九张。旧“等待协议决定”段落为已被本条替代的历史状态。
+> 最新明确授权与运行状态（2026-12-10）：DP共享场景方案816328b4…已实际重冻，8B/14B×no-think/think四配置24题及前10失败反思正在推进。BFCL独立main4四类40题Thinking探针已运行8B/14B首分片，旧no-think28W记录保持不动。新增06/08/09三张H20实际holding，07因个人H20配额上限8张失败；现共保留8张，slot06已完成环境与持续保卡验收并提交14B Thinking，08/09等待首次终端接入，原五张继续实验。两组DP启动时的共享缓存冲突已修复并恢复。旧“等待批准/等待tasks认证/上限五张”均为历史状态。
 
 > 当前实验以 `evidence/modern_benchmarks/thinking-probes-progress.json` 与两份新基准报告为准；DeepPlanning共享场景重冻已获授权并完成，不再等待批准。
 > 最新目标（2026-12-10）：BFCL-V4（1000题）与DeepPlanning（360题）两线Step 0已获授权。清理完成后继续；历史A封口/B收尾不重启。新增环境、缓存和数据库必须写Jindo/OSS，不写容器/root或/tmp；已有8B/14B权重复用OSS/Jindo，test保持封存。

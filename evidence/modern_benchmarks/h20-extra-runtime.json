@@ -1,0 +1,51 @@
+{
+  "actual_retained_H20": 8,
+  "scientific_workers_connected": 6,
+  "remaining_first_bootstrap_slots": [
+    8,
+    9
+  ],
+  "failed_quota_slot": 7,
+  "personal_H20_quota": 8,
+  "new_slot06": {
+    "runtime_verified": true,
+    "hardware": "NVIDIA H20-3e",
+    "torch": "2.6.0+cu124",
+    "transformers": "5.2.0",
+    "official_image_torch_reused": true,
+    "independent_project_uv_environment": true,
+    "software_work_disk": "existing executable /dev/shm work disk (Jindo is noexec)",
+    "model_data_trajectory_locations": "project Jindo and OSS only",
+    "original_holder_suspended_not_terminated": true,
+    "allocation_released": false,
+    "planning_tools": [
+      9,
+      9,
+      15
+    ],
+    "DP_14B_thinking_submitted": true,
+    "receipts": {
+      "runtime": {
+        "archive_sha256": "84488bc47e5a47a5d14d9de6a8d1987e5183aefa185e383c5cedb35bae8febbe",
+        "archive_size": 1270,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      },
+      "retention": {
+        "archive_sha256": "2c10a4470b42da833d71880de8ea784bf3b17922ed49294bc6fe91dc8105ae68",
+        "archive_size": 682,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      },
+      "planning_dependencies": {
+        "archive_sha256": "9c5dc60326e387495eb02826c2bdd95378ba1aad646b675557e1e38422324536",
+        "archive_size": 970,
+        "exit_code": 0,
+        "full_oss_readback_verified": true
+      }
+    }
+  },
+  "remaining_terminal_issue": "ASI Pod detail and search errors; StarAgent requires user login-role choice",
+  "paid_API_requests": 0,
+  "test_tasks_read": 0
+}
