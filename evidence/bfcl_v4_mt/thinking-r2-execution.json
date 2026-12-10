@@ -1,0 +1,125 @@
+{
+  "status": "M2_training_running",
+  "time": 1796934561.208898,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0,
+  "parent_checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+  "parent_manifest": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/m1-oom-recovery-v2/completed.json",
+  "parent_control_archive_sha256": "ffe3c4c1ff27401d1b9e0eda4a4eb69b2973f33d2c82ccbbbdd6a182c8fbbc90",
+  "R2_tasks": 160,
+  "expected_updates": 25,
+  "pool_audit": {
+    "all_requested_passes_complete": true,
+    "through_pass": 0,
+    "round": 2,
+    "source_role": "train_r2",
+    "original_training_tasks": 160,
+    "task_seed_cases_completed": 160,
+    "missing_cases": 0,
+    "strict_flipped_tasks": 24,
+    "remaining_failed_tasks": 90,
+    "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+    "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "status_indices_rebuilt_from_completed_cases": [],
+    "admission_amendment": {
+      "authorization": "User explicitly revised main-four R1/R2 admission on 2026-12-10",
+      "m2_bitwise_rollback_exceptions": 0,
+      "m2_slots": 32,
+      "maximum_rollback_depth": 2,
+      "name": "bfcl-main4-admission-v2-20261210",
+      "original_protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+      "r1_early_freeze": 120,
+      "r1_epochs_at_least_120": 1,
+      "r1_epochs_below_120": 2,
+      "r1_low_pool_requires_all_three_passes": true,
+      "r1_maximum": 240,
+      "r1_minimum": 64,
+      "r1_target": [
+        80,
+        160
+      ],
+      "r2_epochs": 2,
+      "r2_logical_batch": {
+        "dorm_r1": 2,
+        "dorm_r2": 2,
+        "wake_r1": 2,
+        "wake_r2": 2
+      },
+      "r2_minimum": 24,
+      "reflection_seeds": [
+        17,
+        100017,
+        200017
+      ],
+      "role_counts": {
+        "dev": 120,
+        "test": 200,
+        "train_r1": 320,
+        "train_r2": 160
+      },
+      "seed": 17,
+      "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+      "unchanged": [
+        "role isolation",
+        "grading",
+        "nine final groups",
+        "paired statistics",
+        "decode and generation seeds",
+        "sealed test and Retail independent test"
+      ],
+      "wake_dorm_ratio": "1:1"
+    },
+    "unique_wake_candidates": 25,
+    "unique_dorm_candidates": 156,
+    "dorm_candidate_classes": {
+      "tool": 91,
+      "clarification_or_final": 65
+    },
+    "collection_receipt_sha256": "e67ef88733bace814c5e6f18e88c62d4b82c76167aad1bd014466fb7be979d26",
+    "parent_artifact_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+    "status": "frozen",
+    "pools": {
+      "wake_r2": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r2/40c069824f4251a91eefaf281ebe4c544efd3e18/265a621ae153ebb0/18587bb1e740da75/frozen-pools/wake_r2.jsonl",
+        "sha256": "b4274df780328c1ff74f612aa8d5a287a268656ee09143f596ac332e3286704f",
+        "rows": 25
+      },
+      "dorm_r2": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r2/40c069824f4251a91eefaf281ebe4c544efd3e18/265a621ae153ebb0/18587bb1e740da75/frozen-pools/dorm_r2.jsonl",
+        "sha256": "cd2f46861943120429d98136cf4e97dedad4927147726bfca2530033fc0e30bd",
+        "rows": 25
+      },
+      "dorm_r1": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/dorm_r1.jsonl",
+        "rows": 91,
+        "sha256": "d8d72630e9dd624e62c607dfbf9c6278177a75be5a1dfaf1f25baacc83a2efd5"
+      },
+      "wake_r1": {
+        "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/wake_r1.jsonl",
+        "rows": 91,
+        "sha256": "c40b113103cac4ef0be32de76f4fbb504c305add6864cb8256218b705e0b3269"
+      }
+    },
+    "pool_manifest_sha256": "42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38",
+    "archive": {
+      "sha256": "bde37e7ac2488f61223932489ea860e7f749455b6701799dda553d36ba7f4e91",
+      "bytes": 961999,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 4,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "frozen_dorm_classes": {
+      "clarification_or_final": 13,
+      "tool": 12
+    },
+    "persistent_audit": {
+      "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_r2/40c069824f4251a91eefaf281ebe4c544efd3e18/265a621ae153ebb0/18587bb1e740da75/audit-reports/pool-audit-2c7ea00c02aa08b1ac02a011d074e22f004cae9e3ec8ac82d0e583a8eacec85e.json",
+      "sha256": "2c7ea00c02aa08b1ac02a011d074e22f004cae9e3ec8ac82d0e583a8eacec85e"
+    }
+  }
+}

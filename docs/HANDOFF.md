@@ -1,4 +1,4 @@
-> 当前状态（2026-12-11 03:11 CST）：BFCL六个R1训练组全部完成46/46（91W+91D、2 epochs），检查点均已OSS完整回读；M¹最终SHA为18587bb1…e86f3ea。原12条/354-token单次Playbook按授权冻结。八卡R2正在采原160题，当前115/160，观测35个M¹根成功、18个严格翻盘任务和17条wake候选；候选尚未全局去重冻结。全量完成后按≥24W及等量均衡dorm准入M²，固定32槽、2 epochs和零误差逐比特回滚。尚无开发/测试成绩；DeepPlanning仍未准入Step 1。所有测试继续封存。
+> 当前状态（2026-12-11 04:29 CST）：BFCL六个R1训练组全部完成46/46（91W+91D、2 epochs），检查点均已OSS完整回读；M¹最终SHA为18587bb1…e86f3ea。原12条/354-token单次Playbook按授权冻结。R2原160题已全部完成：M¹根成功46/160、24个严格翻盘任务；正式冻结25W+25D并完整OSS回读。M²已在slot06启动，固定32槽、2 epochs、25次更新，结束后须通过零误差逐比特回滚。尚无开发/测试成绩；DeepPlanning仍未准入Step 1。八张H20保留，所有测试继续封存。
 
 > 当前实验以 `evidence/modern_benchmarks/thinking-probes-progress.json` 与两份新基准报告为准；DeepPlanning共享场景重冻已获授权并完成，不再等待批准。
 > 最新目标（2026-12-10）：BFCL-V4（1000题）与DeepPlanning（360题）两线Step 0已获授权。清理完成后继续；历史A封口/B收尾不重启。新增环境、缓存和数据库必须写Jindo/OSS，不写容器/root或/tmp；已有8B/14B权重复用OSS/Jindo，test保持封存。

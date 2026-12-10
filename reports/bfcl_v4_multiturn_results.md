@@ -2,7 +2,7 @@
 
 **六个R1训练组已全部完成2 epochs、46步，并完整OSS回读；M¹最终检查点已用于八卡R2采集。Text Playbook按用户授权保留原12条、354 tokens，总生成1次、新生成0次。尚无开发/测试成绩。**
 
-> 最新阶段核验（2026-12-11 03:11 CST）：六组R1及单次Playbook全部完成；八卡R2当前115/160，观测根成功35、严格翻盘18、合格wake候选17。翻盘任务数与符合逐步完整性/合法性要求的wake行数不同；最终准入看完整160题审核后的严格去重wake，尚未达到可确认的24条门槛。
+> 最新阶段核验（2026-12-11 04:29 CST）：R2原160题全部完成并归档，M¹根成功46/160（28.75%），114道失败根中24题严格翻盘（21.05%），形成25条严格去重wake；从156条dorm候选选出25条（13澄清/最终回复、12工具）。25W+25D达到修订准入，M²已启动固定32槽、2 epochs、25步。此处根成功与反思翻盘属于train_r2采集结果，不能作为训练后留出收益。
 
 [当前训练进度](../evidence/bfcl_v4_mt/thinking-r1-training-progress.json) · [已完成检查点与OSS归档](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。
 
@@ -34,6 +34,8 @@ M¹恢复任务已提交slot09，新目录与首轮失败目录隔离；十个�
 R1完成证据：[六组最终归档](../evidence/bfcl_v4_mt/thinking-r1-training-final.json)、[完整训练回执](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。M¹ checkpoint SHA-256为`18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea`，最终训练包SHA为`42ffbf67c02f46836ac5dcb65faab8f1f300c6244e2605e74805e1f4a8e7bf8a`；R2只使用该最终父检查点。
 
 [R2实时观测](../evidence/bfcl_v4_mt/thinking-r2-live.json)通过`modern_bfcl_r2_progress.py`读取OSS心跳与完成回执，保留已观测元数据以免日志滚动丢失早期计数。它不新采样；最终准入仍以160题完整归档、严格去重与均衡dorm审核为准。
+
+R2冻结池manifest SHA-256：`42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38`；池归档SHA：`bde37e7ac2488f61223932489ea860e7f749455b6701799dda553d36ba7f4e91`，已完整OSS回读。见[R2最终池审核](../evidence/bfcl_v4_mt/thinking-r2-pool-status.json)及[M²执行状态](../evidence/bfcl_v4_mt/thinking-r2-execution.json)。M²每步固定2 R2 wake + 2 R1 replay + 4 dorm，尚未完成训练与回滚验收。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 
