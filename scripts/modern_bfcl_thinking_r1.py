@@ -110,8 +110,14 @@ def collect(a,config,scope,protocol_sha,source):
             source_kind='new_train_root'
             if rootfile.exists():root=json.loads(rootfile.read_text());source_kind='resumed_case'
             elif canonical.exists():root=json.loads(canonical.read_text());source_kind='cached_train_root'
+            elif a.reflection_pass:
+                owner=next(i%8 for i,r in enumerate(cohort) if r['id']==item['id'])
+                original=scope/'pass0'/f'shard{owner:02d}-of-08'/item['id']/'root.json'
+                root=json.loads(original.read_text());source_kind='recovered_original_train_root'
             elif probe is not None:root=json.loads((probe/'root.json').read_text());source_kind='verified_matching_thinking_probe'
             else:root=serializable_details(run_episode(row['task'],row['answer'],policy,seed=17))
+            if root['task_id']!=item['id'] or a.reflection_pass and root['success']:
+                raise ValueError('A later scan must reuse the original still-failed root')
             if not rootfile.exists():write(rootfile,root)
             if not canonical.exists():write(canonical,root)
             wake=[];dorm=[];attempts=0;flipped=False;reused=False
@@ -157,18 +163,27 @@ def audit(a,config,scope,protocol_sha):
     from dormant_kv.benchmark_data import freeze_manifest
     from dormant_kv.benchmark_pools import balanced_dorm
     from dormant_kv.benchmark_training import validate_pools
-    cohort=config['definition']['split']['roles']['train_r1'];ids={r['id'] for r in cohort};pending=set(ids);successful={};records=[]
+    cohort=config['definition']['split']['roles']['train_r1'];ids={r['id'] for r in cohort};pending=set(ids);successful={};records=[];recovered=[]
     for number in range(a.reflection_pass+1):
+        ordered=[r['id'] for r in cohort if r['id'] in pending];owners={identifier:index%8 for index,identifier in enumerate(ordered)}
         for identifier in sorted(pending):
-            r=json.loads((scope/'status'/f'pass{number}'/(identifier+'.json')).read_text())
+            index_file=scope/'status'/f'pass{number}'/(identifier+'.json')
+            case=scope/f'pass{number}'/f'shard{owners[identifier]:02d}-of-08'/identifier
+            if index_file.exists():r=json.loads(index_file.read_text())
+            else:
+                source=case/'completed.json';data=source.read_bytes();r=json.loads(data)
+                if (r['task_id']!=identifier or r['source_split']!='train_r1' or r['protocol_sha256']!=protocol_sha
+                        or r['model_revision']!=REVISION or r['reflection_pass']!=number):
+                    raise ValueError('Completed case cannot restore an index with a different identity')
+                write(index_file,r)
+                if json.loads(index_file.read_text())!=r:raise OSError('Restored outcome index did not read back identically')
+                recovered.append({'task_id':identifier,'reflection_pass':number,'completed_case_sha256':hashlib.sha256(data).hexdigest(),'model_calls':0})
             if (r['task_id']!=identifier or r['source_split']!='train_r1' or r['protocol_sha256']!=protocol_sha
                     or r['model_revision']!=REVISION or r['reflection_pass']!=number):raise ValueError('Global collection identity mismatch')
             records.append(r)
             if r['root_success'] or r['strict_flip']:pending.remove(identifier)
             if r['strict_flip']:
-                files=list((scope/f'pass{number}').glob(f'shard*-of-08/{identifier}/pool-candidates.json'))
-                if len(files)!=1:raise ValueError('Ambiguous successful candidate source')
-                successful[identifier]=json.loads(files[0].read_text())
+                successful[identifier]=json.loads((case/'pool-candidates.json').read_text())
     def unique(rows):
         values={}
         for r in rows:
@@ -183,10 +198,17 @@ def audit(a,config,scope,protocol_sha):
     report={'passed':True,'through_pass':a.reflection_pass,'protocol_sha256':protocol_sha,'original_tasks':320,
         'task_seed_cases_completed':len(records),'strict_flipped_tasks':len(successful),'remaining_failed_tasks':len(pending),
         'unique_wake_candidates':len(wake),'unique_dorm_candidates':len(dorm),'model_revision':REVISION,
+        'dorm_candidate_classes':dict(collections.Counter(r['action_class'] for r in dorm)),
+        'wake_dorm_pool_admitted':admitted is not None,
+        'status_indices_rebuilt_from_completed_cases':recovered,
         'dev_tasks_read':0,'test_tasks_read':0,'paid_API_requests':0,'automatic_training_started':False}
     if admitted is None:
         report['status']='three_passes_exhausted_target_unmet' if a.reflection_pass==2 else 'additional_seed_pass_required'
         if a.reflection_pass<2:
+            # Create shared parents once, before independent workers write
+            # their distinct files on the next globally approved scan.
+            (scope/'status'/f'pass{a.reflection_pass+1}').mkdir(parents=True,exist_ok=True)
+            for shard in range(8):(scope/f'pass{a.reflection_pass+1}'/f'shard{shard:02d}-of-08').mkdir(parents=True,exist_ok=True)
             freeze_manifest(scope/f'pass{a.reflection_pass+1}-proof.json',{'approved_reflection_pass':a.reflection_pass+1,'protocol_sha256':protocol_sha,
                 'previous_global_scan_complete':True,'target_wake_unmet':True,'remaining_failed_tasks':len(pending)})
     else:
@@ -200,6 +222,7 @@ def audit(a,config,scope,protocol_sha):
             'pools':fingerprints,'all_requested_passes_complete':True,'strict_flipped_tasks':len(successful),'seed':17}
         fingerprint=freeze_manifest(directory/'pool-manifest.json',proof)
         report.update(status='frozen',pools=fingerprints,pool_manifest_sha256=fingerprint,
+            frozen_dorm_classes=dict(collections.Counter(r['action_class'] for r in admitted['dorm_r1'])),
             archive=archive_chunk(scope,[*directory.glob('*.jsonl'),directory/'pool-manifest.json',scope/'protocol.json',scope/'main4-split.json'],
                 scope/'frozen-pools.tar.gz',json.loads(os.environ['MODERN_POOL_ARCHIVE'])))
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'thinking-r1-audit.json',report);print(json.dumps(report),flush=True)

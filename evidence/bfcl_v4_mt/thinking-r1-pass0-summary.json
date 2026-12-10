@@ -1,0 +1,93 @@
+{
+  "status": "complete_first_global_scan",
+  "tasks": 320,
+  "bare_successes": 95,
+  "bare_success_rate": 0.296875,
+  "failed_roots": 225,
+  "strict_flips": 50,
+  "strict_flip_per_failed_root": 0.2222222222222222,
+  "strict_flip_per_all_tasks": 0.15625,
+  "wake_candidates_before_global_dedup": 55,
+  "dorm_candidates_before_global_dedup": 313,
+  "remaining_failed_tasks": 175,
+  "categories": {
+    "Base": {
+      "tasks": 80,
+      "bare_successes": 41,
+      "strict_flips": 12,
+      "wake_candidates": 15
+    },
+    "Long-Context": {
+      "tasks": 80,
+      "bare_successes": 30,
+      "strict_flips": 13,
+      "wake_candidates": 15
+    },
+    "Missing Functions": {
+      "tasks": 80,
+      "bare_successes": 9,
+      "strict_flips": 12,
+      "wake_candidates": 11
+    },
+    "Missing Parameters": {
+      "tasks": 80,
+      "bare_successes": 15,
+      "strict_flips": 13,
+      "wake_candidates": 14
+    }
+  },
+  "source_receipts": [
+    {
+      "archive_sha256": "1fb3db533a850dc95d7c9bb8aee67b119d35afc84f9735d03f4dc238028d5479",
+      "archive_size": 12930,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "0432c1a95f6dfe2830e4ec8e097a73241ab2090a224c35b0ce1e341479b886dc",
+      "archive_size": 17170,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "4101bd146cfc4f1dc87ffb91cc8cd22d025a0669f04294142c2455a8f9fc6b8b",
+      "archive_size": 16923,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "45ca6fb178bd4cbe86db26bfc0d82d87eb165d55d83c21965c7c4f9c4631ac48",
+      "archive_size": 17288,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "0b8c8530b4521279d4b67a0a61b8a5f5a35a3acd4a1e7e99e00505bbcd6015a8",
+      "archive_size": 17310,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "edffe14c09a48775384de4a3a204894148707b1652a9fea6218ac2ac2f671fd3",
+      "archive_size": 17316,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "c2be35d5374a8c20259c3067cd4dd44ef1b092d21d3722bc28300bea40c20775",
+      "archive_size": 17227,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    },
+    {
+      "archive_sha256": "39d13e30c6a21606e78d95fc0783f082bcff89df2babbfb42aace66d5b1c6f61",
+      "archive_size": 13634,
+      "exit_code": 0,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "no_training_started": true,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "paid_API_requests": 0
+}
