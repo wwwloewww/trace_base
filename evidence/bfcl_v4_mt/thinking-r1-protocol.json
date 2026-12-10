@@ -1,0 +1,42 @@
+{
+  "authorization": "User continued after complete forty-task Thinking probe admission report, 2026-12-10",
+  "auto_training": false,
+  "dev_access": false,
+  "main4_split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+  "matching_probe_cases_reused": 40,
+  "maximum_frozen_wake": 240,
+  "maximum_global_passes": 3,
+  "maximum_rollback_depth": 2,
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "name": "bfcl-main4-thinking-r1-v1",
+  "next_seed_requires_complete_global_scan_and_unmet_pool": true,
+  "paid_API_requests": 0,
+  "probe_admission_sha256": "d50d1ff0a908d8de3be199b1cb55aaf5501b64f4b141f373463552b3dc9006ba",
+  "reflection_seeds": [
+    17,
+    100017,
+    200017
+  ],
+  "reflection_temperature": 0.7,
+  "role_counts": {
+    "dev": 120,
+    "test": 200,
+    "train_r1": 320,
+    "train_r2": 160
+  },
+  "root_seed": 17,
+  "shards": 8,
+  "source_role": "train_r1",
+  "source_split_sha256": "64ba2279810a88804238de98e9a8dd1d3bdfc61e73a75dbc83aaed4e4afa6262",
+  "step_token_cap": 1024,
+  "target_wake": 160,
+  "task_decode": {
+    "temperature": 0.6,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "tasks": 320,
+  "test_access": "sealed",
+  "thinking": true,
+  "wake_dorm_ratio": "1:1, matched action-class balanced dorm"
+}

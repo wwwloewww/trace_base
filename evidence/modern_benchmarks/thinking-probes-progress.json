@@ -1,7 +1,7 @@
 {
-  "time": 1796881340.3344152,
+  "time": 1796883146.006894,
   "status": "running",
-  "complete_jobs": 7,
+  "complete_jobs": 9,
   "expected_jobs": 10,
   "pending_not_submitted": [],
   "bfcl": {
@@ -108,11 +108,106 @@
       "dorm_candidates": 24
     },
     "14B": {
-      "complete_shards": 2,
-      "tasks_completed_in_finished_shards": 27,
+      "complete_shards": 3,
+      "tasks_completed_in_finished_shards": 40,
       "expected_tasks": 40,
-      "root_successes": 7,
-      "strict_flips": 5
+      "root_successes": 9,
+      "strict_flips": 10,
+      "root_success_rate": 0.225,
+      "strict_flip_per_failed_root": 0.3225806451612903,
+      "strict_flip_per_all_tasks": 0.25,
+      "categories": {
+        "Base": {
+          "tasks": 10,
+          "root_successes": 7,
+          "strict_flips": 2
+        },
+        "Long-Context": {
+          "tasks": 10,
+          "root_successes": 2,
+          "strict_flips": 3
+        },
+        "Missing Functions": {
+          "tasks": 10,
+          "root_successes": 0,
+          "strict_flips": 3
+        },
+        "Missing Parameters": {
+          "tasks": 10,
+          "root_successes": 0,
+          "strict_flips": 2
+        }
+      },
+      "carrier_checks": [
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 7.863842620281503e-05,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        },
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 7.863842620281503e-05,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        },
+        {
+          "passed": true,
+          "thinking_template": true,
+          "slots": 32,
+          "skip_tokens": 0,
+          "all_six_positions_scored": true,
+          "max_native_segmented_logit_error": 0.0,
+          "six_tokens": [
+            151667,
+            198,
+            32313,
+            11,
+            279,
+            1196
+          ],
+          "six_token_full_prefix_alignment": true,
+          "full_sequence_forward_KL": 7.863842620281503e-05,
+          "parity_decode": "greedy only for equivalence; task rollouts use 0.6/0.95/20",
+          "hardware": "NVIDIA H20-3e",
+          "torch": "2.6.0+cu124",
+          "transformers": "5.2.0"
+        }
+      ],
+      "wake_candidates": 10,
+      "dorm_candidates": 54
     }
   },
   "planning": {
@@ -280,6 +375,165 @@
       "successes": 0,
       "success_rate": 0.0,
       "tool_parse_rate": 0.9586776859504132,
+      "reflection_probe": {
+        "requested_first_failed_tasks": 10,
+        "actual_failed_tasks": 10,
+        "strict_flips": 0,
+        "strict_flip_rate": 0.0,
+        "rollback_depth_max": 1,
+        "reflection_seeds": 1,
+        "wake_candidates": 0,
+        "dorm_candidates": 0,
+        "hidden_expected_answers_in_reflection": false,
+        "rows": [
+          {
+            "task_id": "240dc98af47fdf0afddb97c0bbabbee65186d8b0032dc7928f1785b2a35467e7",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "e4420d0c98a66fa39edfa050c93d8878280d7c14334f53a28a8298af67ed1526"
+          },
+          {
+            "task_id": "0efb26cb2b30f9da8d8cac5e0724c571d6f77d58293e38e9f71972f6d4720a7b",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "f38d70fdbbe6625612058bf054d3912195e1d476b642126a380c462d20c2aade"
+          },
+          {
+            "task_id": "ad1596c66b982d40f2e62d56fbb81f939bf85c07cf54a5cd779804c18d4a49ff",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "7ba77142cf0a2f9c34b273f40c6fa03af1c97ae67ec7ef4f359738e71c784399"
+          },
+          {
+            "task_id": "6ea8c88862d6f1f9ba000c38d4ec00fdddc30a6d32e13d1fd24ba080aed1dd61",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "0aad198c95644051e8053ae20da756d51308b4c7f472c546cb8ce7bf8c87c7ee"
+          },
+          {
+            "task_id": "efd9e826ea1757deca1faf9d023b0a6d8e9f1d0dd0bc1b085eda4e0bda0377c1",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "905bdcf3cdd5f1ab049340c59dfe0a462f3d446fcc72105afa4100ecb28bb8ff"
+          },
+          {
+            "task_id": "7ca5af2243db47f8bb77c05fa47463ee37de5b71eb745a37e177c9d190056c5d",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "f515496506456b51a671aef430e2f0e5962e0a1d40e664c2806c3d37bbb3cc04"
+          },
+          {
+            "task_id": "4af3c73a906fb8f9fd18fc54053f33888b1c96d9bd5e36c5b27d56f793467674",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "95e293f95b01ee43b579a6e9f4d926891c76799582c43768bf10981a0c82d1bf"
+          },
+          {
+            "task_id": "b9659dbbe189d4c1dfc19abe546e389b6ae167ab71b1c294ac0873874b95d686",
+            "category": "Travel-EN",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "01dd7c93fcf142471660d4d474f8b132eee2b077b4b501b6de5b3261f59b514a"
+          },
+          {
+            "task_id": "fc2c4afd646db5d902a078d3279e7155b340ca7f829bd99e3f539e6f5f04356b",
+            "category": "Travel-ZH",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "99eb3ce83517bf6516d4ce4250f05696ce563ccec6c0bd782a96aca6e57ec527"
+          },
+          {
+            "task_id": "1e4f1375239fde10a07d316fb50d1e74b8f2d9c8ddd0dd6db3e728ced79a17e1",
+            "category": "Travel-ZH",
+            "root_success": false,
+            "strict_flip": false,
+            "root_constraint_score": 0.0,
+            "branch_constraint_score": 0.0,
+            "wake_candidates": 0,
+            "dorm_candidates": 0,
+            "rollback_depth": 1,
+            "reflection_completed": true,
+            "hidden_expected_answers_in_reflection": false,
+            "result_sha256": "37789f7eb19b28024923ded4530bc372f5bc244e4c33225a12319a7f9cd7ed3d"
+          }
+        ]
+      }
+    },
+    "dp-14b-think-reflect10": {
+      "tasks": 24,
+      "successes": 1,
+      "success_rate": 0.041666666666666664,
+      "tool_parse_rate": 0.9517543859649122,
       "reflection_probe": {
         "requested_first_failed_tasks": 10,
         "actual_failed_tasks": 10,

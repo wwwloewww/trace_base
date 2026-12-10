@@ -21,7 +21,7 @@
     "grade:invalid_plan_JSON": 2,
     "grade:normal_grade": 4,
     "tool_exception:filter_by_range:ValueError": 30,
-    "official_filter_missing_attribute_steps": 30
+    "official_filter_missing_attribute_calls": 30
   },
   "reflection_requests": {
     "requests": 10,

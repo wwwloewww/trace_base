@@ -1,5 +1,5 @@
 """Summarize only completed approved probes; never launch further sampling/training."""
-import argparse,hashlib,json,sys
+import argparse,hashlib,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from run_modern_thinking_probes import jobs,payload
@@ -30,7 +30,15 @@ def summarize(*,benchmark='all'):
     if missing:return {'status':'incomplete','scope':benchmark,'missing':missing,'completed_jobs':len(loaded),'expected_jobs':len(required)}
     definition=json.loads((local/'bfcl-thinking-probe-definition.json').read_text());cohort=definition['cohort']
     expected={x['id'] for x in cohort['tasks']};cohort_sha=hashlib.sha256((json.dumps(cohort,sort_keys=True,ensure_ascii=False,indent=2)+'\n').encode()).hexdigest()
-    bfcl={}
+    bfcl={};execution_files=('scripts/modern_bfcl_thinking_probe.py','src/dormant_kv/benchmark_policy.py',
+        'src/dormant_kv/bfcl_env.py','src/dormant_kv/benchmark_pools.py','src/dormant_kv/generation.py',
+        'src/dormant_kv/residual_kv.py','src/trace_base/kv_prefix.py')
+    for name in execution_files:
+        hashes={hashlib.sha256(subprocess.check_output(['git','-C',str(ROOT),'show',record['code_commit']+':'+name])).hexdigest()
+            for key,record in sources.items() if key.startswith('bfcl-')}
+        if len(hashes)!=1:raise ValueError('BFCL shards used different scientific execution code: '+name)
+        for key,record in sources.items():
+            if key.startswith('bfcl-'):record.setdefault('execution_file_sha256',{})[name]=next(iter(hashes))
     for size in ('8B','14B'):
         parts=[loaded[f'bfcl-thinking-{size.lower()}-shard{i}'] for i in range(3)];rows=[r for p in parts for r in p['rows']]
         if len(rows)!=40 or {r['task_id'] for r in rows}!=expected:raise ValueError('BFCL exact forty-task cohort mismatch')

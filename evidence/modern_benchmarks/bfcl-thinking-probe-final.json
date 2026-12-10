@@ -1,0 +1,370 @@
+{
+  "status": "complete",
+  "scope": "bfcl",
+  "source_receipts": {
+    "bfcl-thinking-8b-shard0": {
+      "archive_sha256": "fa84ce278a434f02ef6c000f03f74bd8fcc0f798b4276b8e35fc41b0d882f43f",
+      "archive_size": 10156,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "48d3336d3d07221ed46481eee931a0c5e654772d",
+      "raw_archives": [
+        {
+          "sha256": "d92effae060836cce9f9b6490283b5e2b0fd9342d46bca462d38dec88d7d7aa1",
+          "bytes": 1139144,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "1cb34095f59d1200eb6f1e1b1ad57fc49d1330945fa614ad0c1c064a768c2bcc",
+          "bytes": 923276,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "b98be2511f7f27d4424798d92f589e50332919f9b69584d56454c0c774acfd70",
+          "bytes": 791472,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796872901.9837737,
+      "executor_receipt_time": 1796875971.2208831,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    },
+    "bfcl-thinking-14b-shard0": {
+      "archive_sha256": "9232182b66756198eb03f8a6e83f31a6820d2519a68c5ddc5e2daaffcbe10210",
+      "archive_size": 15602,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "48d3336d3d07221ed46481eee931a0c5e654772d",
+      "raw_archives": [
+        {
+          "sha256": "b03f46894fc20b7dc829303c8bbecf2ead8b620758c26aceb470eb355755c0a3",
+          "bytes": 1220922,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "52f2f3f9e1e8b4fd8d00a6b690314287b73dd5a8b593743fef34ed0824144381",
+          "bytes": 963736,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e0a612d3e6817688ec6f9422c75c83e21877c7bbed94a213506760e92d2634ea",
+          "bytes": 1400471,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796872903.7944207,
+      "executor_receipt_time": 1796876872.6587834,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    },
+    "bfcl-thinking-8b-shard1": {
+      "archive_sha256": "1a2552c94e25a5ddec630fe39d949943265a0683033f3d035608b5012c1d555f",
+      "archive_size": 9484,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "b9a2120eeff25623afca2053d1e98473c047b31c",
+      "raw_archives": [
+        {
+          "sha256": "eb749e5c2d8671b5018affe954389fa2e638113909d47b517c5b718a0e87d5a0",
+          "bytes": 3334773,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "6bc2cde65d5995123257207f7f822810fc747fe1a7c1f8911db7ac843bf9780e",
+          "bytes": 856829,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "c33a4aba13c773c18f6fe5a183de3450dc586c29e93490fd63e65be2514dca09",
+          "bytes": 581981,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796876154.1879835,
+      "executor_receipt_time": 1796879096.748402,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    },
+    "bfcl-thinking-14b-shard1": {
+      "archive_sha256": "e48f18ab0f44aee5c3a577e3f9d0546eec88e9276adea7fa8118a3dec502534d",
+      "archive_size": 15889,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "b9a2120eeff25623afca2053d1e98473c047b31c",
+      "raw_archives": [
+        {
+          "sha256": "93b24ee76ce8710bdc0f82bd1d38e9936eaa49cb0e2c4c9cbd468c52f6419a37",
+          "bytes": 3149298,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "d61e600e382fb8619228c74caf12674e6bdbd7026b670e831b1bc2e2dc69ff56",
+          "bytes": 1272378,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4bdadc7c1e29dbdf96a3ed4c395ecc8b3b083f874dde7a5f592e07a071ee8cf9",
+          "bytes": 780837,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796877121.6326644,
+      "executor_receipt_time": 1796881054.3464766,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    },
+    "bfcl-thinking-8b-shard2": {
+      "archive_sha256": "5450e3c0852a2b98955a4c76d3af02552e9204f227ae2e41ee24d9112b7f586a",
+      "archive_size": 14641,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "0935af2c1aa0d9a961185dcffb37201b066939ed",
+      "raw_archives": [
+        {
+          "sha256": "a9897d9471552db9a05a202b2aef5eda14f3c2eabcc52533561d855af075009e",
+          "bytes": 1175346,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "fca28a18012ead9db4531a2f552b4c71d5bef5595a687296d9f460902fca8d6b",
+          "bytes": 1232404,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "56c30c90f750ad008c12a402fc2e3f4abce20bee41fefac3a46ab016825a3890",
+          "bytes": 267555,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796878326.5028532,
+      "executor_receipt_time": 1796880647.1689134,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    },
+    "bfcl-thinking-14b-shard2": {
+      "archive_sha256": "af3b1fff2afc1f8e93c4d64a52a2eb8dc3de9e5bbd3c30e5f58ca20a2dc053c4",
+      "archive_size": 11616,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "code_commit": "2fa1bc25dd194b80c76774a459e6f1ecea4566f3",
+      "raw_archives": [
+        {
+          "sha256": "6ef9d2f179ba77622196621703d5363d5b3e436ef4d6a8a66d55874c3147443e",
+          "bytes": 834982,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e0b500bc403f18464de99ec054c921dc1e757c79f3f30613a646de74832e0e8c",
+          "bytes": 2321238,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "ce8aec15d9b0777cca1553661bf0dab120c4874cdafa517c86da4923196e0c82",
+          "bytes": 387868,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "published_marker_mtime": 1796879162.5326617,
+      "executor_receipt_time": 1796882224.9222631,
+      "execution_file_sha256": {
+        "scripts/modern_bfcl_thinking_probe.py": "9c4c63ca45a2f355564b177c5fec37a5adc7e87f6c37375b4b50dfa79881da04",
+        "src/dormant_kv/benchmark_policy.py": "e5eb779db03b916ecadf9b00ce0ceeb6ecd40c9ca81be8d7768e85adb8c039d4",
+        "src/dormant_kv/bfcl_env.py": "d68a3a7745b242949b0a937a1b8b6f637434f1a460d84337db135774b57a5233",
+        "src/dormant_kv/benchmark_pools.py": "0f6c8140daca50a5801469987d11b5e8f856c37c46da2af68412417a550ce99a",
+        "src/dormant_kv/generation.py": "1836ae7f99347c53d3ad51019c91e52068119126e5a7dbeb99d806676b913ddd",
+        "src/dormant_kv/residual_kv.py": "c6156fe6a4666f97a4361facbc12c47b1515c08e93a299c4fe45d7e7d50f05c4",
+        "src/trace_base/kv_prefix.py": "69f6cb91e50882b29415e3e6b6fd4201b12e0dff695013f341f4540dcab95c9e"
+      }
+    }
+  },
+  "bfcl": {
+    "8B": {
+      "tasks": 40,
+      "bare_successes": 10,
+      "bare_success_rate": 0.25,
+      "failed_roots": 30,
+      "strict_flips": 5,
+      "strict_flip_per_failed_root": 0.16666666666666666,
+      "strict_flip_per_all_tasks": 0.125,
+      "wake_candidates": 4,
+      "dorm_candidates": 24,
+      "categories": {
+        "Base": {
+          "tasks": 10,
+          "bare_successes": 4,
+          "strict_flips": 3,
+          "failed_roots": 6,
+          "flip_per_failed_root": 0.5
+        },
+        "Long-Context": {
+          "tasks": 10,
+          "bare_successes": 3,
+          "strict_flips": 0,
+          "failed_roots": 7,
+          "flip_per_failed_root": 0.0
+        },
+        "Missing Functions": {
+          "tasks": 10,
+          "bare_successes": 2,
+          "strict_flips": 1,
+          "failed_roots": 8,
+          "flip_per_failed_root": 0.125
+        },
+        "Missing Parameters": {
+          "tasks": 10,
+          "bare_successes": 1,
+          "strict_flips": 1,
+          "failed_roots": 9,
+          "flip_per_failed_root": 0.1111111111111111
+        }
+      },
+      "bare_range_gate_passed": true,
+      "conditional_flip_gate_passed": false,
+      "native_and_six_token_gate_passed": true,
+      "maximum_rollback_depth": 2,
+      "expected_wake_pool_under_constant_conditional_flip_rate": [
+        {
+          "rounds": 1,
+          "expected_distinct_flipped_tasks": 39.99999999999999,
+          "expected_wake_candidates": 31.999999999999996
+        },
+        {
+          "rounds": 2,
+          "expected_distinct_flipped_tasks": 73.33333333333331,
+          "expected_wake_candidates": 58.66666666666666
+        },
+        {
+          "rounds": 3,
+          "expected_distinct_flipped_tasks": 101.11111111111109,
+          "expected_wake_candidates": 80.88888888888887
+        }
+      ],
+      "projection_is_not_a_guarantee": "Assumes the 40-task rates transfer to R1 and independent rounds keep the same conditional rate; no evidence of stability from this small probe.",
+      "shard_elapsed_seconds": [
+        2931.2831671237946,
+        2819.364205598831,
+        2233.123461484909
+      ],
+      "requested_wall_target_seconds": 900,
+      "dispatch_to_receipt_seconds": 7745.185139656067,
+      "any_shard_exceeded_wall_target": true,
+      "admitted": false
+    },
+    "14B": {
+      "tasks": 40,
+      "bare_successes": 9,
+      "bare_success_rate": 0.225,
+      "failed_roots": 31,
+      "strict_flips": 10,
+      "strict_flip_per_failed_root": 0.3225806451612903,
+      "strict_flip_per_all_tasks": 0.25,
+      "wake_candidates": 10,
+      "dorm_candidates": 54,
+      "categories": {
+        "Base": {
+          "tasks": 10,
+          "bare_successes": 7,
+          "strict_flips": 2,
+          "failed_roots": 3,
+          "flip_per_failed_root": 0.6666666666666666
+        },
+        "Long-Context": {
+          "tasks": 10,
+          "bare_successes": 2,
+          "strict_flips": 3,
+          "failed_roots": 8,
+          "flip_per_failed_root": 0.375
+        },
+        "Missing Functions": {
+          "tasks": 10,
+          "bare_successes": 0,
+          "strict_flips": 3,
+          "failed_roots": 10,
+          "flip_per_failed_root": 0.3
+        },
+        "Missing Parameters": {
+          "tasks": 10,
+          "bare_successes": 0,
+          "strict_flips": 2,
+          "failed_roots": 10,
+          "flip_per_failed_root": 0.2
+        }
+      },
+      "bare_range_gate_passed": true,
+      "conditional_flip_gate_passed": true,
+      "native_and_six_token_gate_passed": true,
+      "maximum_rollback_depth": 2,
+      "expected_wake_pool_under_constant_conditional_flip_rate": [
+        {
+          "rounds": 1,
+          "expected_distinct_flipped_tasks": 79.99999999999999,
+          "expected_wake_candidates": 79.99999999999999
+        },
+        {
+          "rounds": 2,
+          "expected_distinct_flipped_tasks": 134.19354838709677,
+          "expected_wake_candidates": 134.19354838709677
+        },
+        {
+          "rounds": 3,
+          "expected_distinct_flipped_tasks": 170.90530697190422,
+          "expected_wake_candidates": 170.90530697190422
+        }
+      ],
+      "projection_is_not_a_guarantee": "Assumes the 40-task rates transfer to R1 and independent rounds keep the same conditional rate; no evidence of stability from this small probe.",
+      "shard_elapsed_seconds": [
+        3871.076263666153,
+        3841.960732936859,
+        2885.4533116817474
+      ],
+      "requested_wall_target_seconds": 900,
+      "dispatch_to_receipt_seconds": 9321.1278424263,
+      "any_shard_exceeded_wall_target": true,
+      "admitted": true
+    }
+  },
+  "BFCL_selected_model": "14B",
+  "flip_rate_primary_denominator": "failed bare roots; also report all forty tasks explicitly",
+  "BFCL_pause_after_32B_feasibility_required": false,
+  "planning_probes_not_required_for_this_BFCL_report": true,
+  "no_new_full_R1_or_training_started": true,
+  "paid_API_requests": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0
+}

@@ -33,7 +33,9 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
         'src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py']
     if not bundle.exists():subprocess.run(['git','-C',str(ROOT),'archive','--format=tar','--output',str(bundle),commit,*required],check=True)
     assets={'cross/modern/src-'+commit+'.tar':asset(bundle)}
-    for name in {script,'modern_collect_bfcl.py'}:
+    support={'modern_collect_bfcl.py'}
+    if script=='modern_bfcl_thinking_r1.py':support.add('modern_bfcl_thinking_probe.py')
+    for name in {script,*support}:
         contents=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':scripts/'+name])
         file=source/name
         if file.exists() and file.read_bytes()!=contents:raise ValueError('Committed source snapshot changed')

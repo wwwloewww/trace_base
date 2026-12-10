@@ -73,6 +73,9 @@ def main():
     if (ROOT/'evidence/modern_benchmarks/thinking-probes-progress.json').exists():
         probe=json.loads((ROOT/'evidence/modern_benchmarks/thinking-probes-progress.json').read_text())
         if probe.get('status')=='completed_report_required':progress['publication_status']='APPROVED_PROBES_COMPLETE_REPORT_REQUIRED_NO_NEW_R1'
+    if (ROOT/'evidence/bfcl_v4_mt/thinking-r1-progress.json').exists():
+        r1=json.loads((ROOT/'evidence/bfcl_v4_mt/thinking-r1-progress.json').read_text())
+        progress['publication_status']='BFCL_14B_THINKING_R1_'+('COLLECTION_RUNNING' if r1['status']=='running' else 'FROZEN_REPORT_REQUIRED' if r1['status']=='frozen' else 'TARGET_UNMET_REPORT_REQUIRED')
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

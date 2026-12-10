@@ -23,7 +23,7 @@ def analyze(size,thinking):
                 if str(result).startswith('Error during execution:'):
                     kind=str(result).split(': ',2)[1];counter['tool_exception:'+call['name']+':'+kind]+=1
                     if call['name']=='filter_by_range' and str(result)=='Error during execution: ValueError: condition_key cannot be found in product data, please check again.':
-                        counter['official_filter_missing_attribute_steps']+=1
+                        counter['official_filter_missing_attribute_calls']+=1
         if v['steps']:
             n=len(v['steps'][-1]['token_ids']);counter['episodes_ending_at_token_cap']+=n in ((1536,) if thinking else (256,1024))
     for chunk in report['chunks']:
