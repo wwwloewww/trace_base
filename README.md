@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前状态（2026-12-11 04:29 CST）：BFCL六个R1训练组全部完成46/46（91W+91D、2 epochs），检查点均已OSS完整回读；M¹最终SHA为18587bb1…e86f3ea。原12条/354-token单次Playbook按授权冻结。R2原160题已全部完成：M¹根成功46/160、24个严格翻盘任务；正式冻结25W+25D并完整OSS回读。M²已在slot06启动，固定32槽、2 epochs、25次更新，结束后须通过零误差逐比特回滚。尚无开发/测试成绩；DeepPlanning仍未准入Step 1。八张H20保留，所有测试继续封存。
+> 当前状态（2026-12-11 07:09 CST）：BFCL六个R1训练组完成46/46；R2原160题完成并冻结25W+25D；M²完成25/25次更新、2 epochs，K/V逐比特回滚例外均为0，训练归档完整OSS回读。最终九组已冻结（391232cc…5b2e60e），开发验收入口就绪，每组120题、8分片，共1080题。尚无开发/测试成绩；DeepPlanning仍未准入Step 1。八张H20保留，所有测试继续封存。
 
 [当前BFCL准入与训练修订](docs/bfcl_main4_admission_v2.md)
 
@@ -8,7 +8,7 @@
 
 BFCL 当前使用官方四类800题，R1/R2/dev/test 为320/160/120/200；旧五类1000题记录单独保留。DeepPlanning三类360题，为150/60/60/90。仅身份与哈希进入本地记录，题目、答案、数据库和轨迹保留在 Jindo/OSS。新阶段零付费外部 API，不重复下载已有 8B/14B 模型；测试集仍封存。
 
-R1六组训练与Text Playbook已完成，R2已冻结25W+25D并启动M²；固定九组评测与盲测放行入口已实现，尚未执行最终评测；[实现状态](evidence/modern_benchmarks/later-stage-implementation.json)与实际结果分开记录。
+R1六组训练与Text Playbook已完成，R2已冻结25W+25D且M²已完成；固定九组评测与盲测放行入口已实现，最终九组已冻结，尚未执行开发/测试评测；[实现状态](evidence/modern_benchmarks/later-stage-implementation.json)与实际结果分开记录。
 
 [BFCL 进度](reports/bfcl_v4_multiturn_results.md) · [DeepPlanning 进度](reports/deepplanning_results.md) · [Step 0 证据](evidence/modern_benchmarks/step0-status.json) · [预设统计协议](evidence/modern_benchmarks/statistical-protocol.json) · [接手说明](docs/HANDOFF.md)。本机已清理约 57.15 GiB 原缓存，必要时按 OSS 索引显式恢复。
 

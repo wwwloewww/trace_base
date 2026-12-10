@@ -12,6 +12,7 @@ def main():
     p.add_argument('--group',required=True);p.add_argument('--role',choices=['dev','test'],required=True)
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
     p.add_argument('--base-selection',type=Path)
+    p.add_argument('--final-sha256')
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(base/'vendor/bfcl-2026.3.23'),str(Path(__file__).resolve().parent)]
     from modern_collect_bfcl import sha,write,archive_chunk
@@ -19,12 +20,14 @@ def main():
     from dormant_kv.benchmark_final import validate_registry,validate_release
     from dormant_kv.benchmark_policy import LocalBenchmarkPolicy
     from dormant_kv.bfcl_env import run_episode,serializable_details
-    root=base/'data/bfcl_v4_mt';gate_file=root/'base-selection.json';gate=json.loads(gate_file.read_text())
+    root=base/'data/bfcl_v4_mt';gate_file=root/'base-selection.json'
     data_root=root
     if a.base_selection:
         if not a.base_selection.is_relative_to(base):raise ValueError('Base selection escaped project disk')
-        gate_file=a.base_selection;root=gate_file.parent;gate=json.loads(gate_file.read_text())
+        gate_file=a.base_selection;root=gate_file.parent
+    gate=json.loads(gate_file.read_text())
     final_file=root/'final-groups.json';final=json.loads(final_file.read_text());final_sha=sha(final_file)
+    if a.final_sha256 and final_sha!=a.final_sha256:raise ValueError('Final registry differs from the dispatched identity')
     groups=validate_registry(final,benchmark='bfcl',base_sha=sha(gate_file),split_sha=gate['split_sha256'])
     if a.group not in groups:raise PermissionError('Group is not in the frozen final registry')
     if not gate.get('passed') or gate.get('history_protocol')!='history-clean-v1':raise PermissionError('Invalid model gate')
@@ -44,7 +47,11 @@ def main():
     from safetensors.torch import load_file
     from trace_base.kv_prefix import FrozenKVPrefix
     from trace_base.lora import FrozenLoRA
-    torch.set_num_threads(2);policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    torch.set_num_threads(2)
+    required_free=float(os.environ.get('MODERN_REQUIRED_INFERENCE_FREE_GIB','0'))
+    if required_free and torch.cuda.mem_get_info()[0]<required_free*1024**3:
+        raise RuntimeError('Allocated GPU does not have the required actually free inference memory')
+    policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
     if gate.get('admission_amendment'):
         generate=policy.generate
         def fixed_cap(*args,**kwargs):

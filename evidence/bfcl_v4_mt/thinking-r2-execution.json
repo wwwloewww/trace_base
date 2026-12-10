@@ -1,6 +1,6 @@
 {
-  "status": "M2_training_running",
-  "time": 1796934561.208898,
+  "status": "M2_complete_report_required",
+  "time": 1796944170.251621,
   "test_tasks_read": 0,
   "dev_tasks_read": 0,
   "paid_API_requests": 0,
@@ -8,7 +8,35 @@
   "parent_manifest": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/m1-oom-recovery-v2/completed.json",
   "parent_control_archive_sha256": "ffe3c4c1ff27401d1b9e0eda4a4eb69b2973f33d2c82ccbbbdd6a182c8fbbc90",
   "R2_tasks": 160,
-  "expected_updates": 25,
+  "training": {
+    "passed": true,
+    "group": "m2",
+    "updates": 25,
+    "checkpoint_sha256": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce",
+    "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/42f295bea47f8daf/m2/final.safetensors",
+    "final_checkpoint_only": true,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+    "pool_manifest_sha256": "42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38",
+    "bitwise_rollback_verified": true,
+    "rollback_exception_elements": {
+      "keys": 0,
+      "values": 0
+    },
+    "parent_checkpoint_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+    "archive": {
+      "sha256": "92c8ce6f58f722042f5df72e808692891b82ed13ee2b84077be08cf05c44d59c",
+      "bytes": 35802319,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "physical_world_size": 1,
+    "logical_batch": 8
+  },
   "pool_audit": {
     "all_requested_passes_complete": true,
     "through_pass": 0,

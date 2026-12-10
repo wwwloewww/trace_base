@@ -1,0 +1,201 @@
+{
+  "final": {
+    "passed": true,
+    "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
+    "groups": {
+      "Bare": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "Unanchored KV": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+      "Dormant KV M1": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+      "Unanchored LoRA": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+      "Dormant LoRA": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+      "Offline SFT KV": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+      "Offline SFT LoRA": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+      "Text Playbook": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+      "Dormant KV M2": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce"
+    },
+    "registry": {
+      "benchmark": "bfcl",
+      "groups": {
+        "Bare": {
+          "kind": "bare",
+          "sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06"
+        },
+        "Unanchored KV": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/unanchored-kv/final.safetensors",
+          "sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "8b7c357ff0a8ea4ad6006b3c1c1d2a826272d0de4e449c49e7c664eb53a0f887"
+        },
+        "Dormant KV M1": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/m1-oom-recovery-v2/final.safetensors",
+          "sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "d83c6395f6e67249feb186728b03c8740510d17786038a14df424ca99e8dd14d"
+        },
+        "Unanchored LoRA": {
+          "kind": "lora",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/unanchored-lora/final.safetensors",
+          "sha256": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "bb99be34074122067f69c00307bd9893077376ea135f8dc793f62878c71ca22c"
+        },
+        "Dormant LoRA": {
+          "kind": "lora",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/dormant-lora/final.safetensors",
+          "sha256": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "e5a67c0a087f55f735ca5b814f44c3914e9f505d685f6e36e285ca4264261d40"
+        },
+        "Offline SFT KV": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/offline-sft-kv/final.safetensors",
+          "sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "23a7f64c8a6e1e8346ab4ee46af8095ad2b17b618e62585db8ecff471bcda902"
+        },
+        "Offline SFT LoRA": {
+          "kind": "lora",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/offline-sft-lora/final.safetensors",
+          "sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "c5faa111f2919006d4b4338bc7e854b7c8013a29903138c30997ff9e8fbc28cd"
+        },
+        "Text Playbook": {
+          "kind": "playbook",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/frozen-pools-v2/text-playbook/playbook.txt",
+          "sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+          "rule_count": 12,
+          "token_count": 354,
+          "budget_exception": {
+            "authorization": "User accepted the existing 354-token twelve-rule single generation on 2026-12-10",
+            "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+            "generation_calls": 1,
+            "name": "bfcl-main4-text-playbook354-v1-20261210",
+            "new_generation_allowed": false,
+            "original_token_budget": [
+              400,
+              600
+            ],
+            "rule_count": 12,
+            "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+            "source_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+            "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+            "token_count": 354
+          },
+          "source_cache_sha256": "3f3ce1c5bfd6ecef6d789ace08ae254fc3dda41383725d54bc958bdcefa8273a",
+          "generation_calls": 1
+        },
+        "Dormant KV M2": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/42f295bea47f8daf/m2/final.safetensors",
+          "sha256": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "4f1de0876c24fcfd07da401e59c85698e00905ea64d74d87500b57be611d8e07"
+        }
+      },
+      "all_final_checkpoints_frozen": true,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+      "r1_pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "training_sources": {
+        "Unanchored KV": {
+          "training_config_sha256": "52cdcde7a19526570257b9f9524215e8921c8d0d72bac97ed6f250507f8ffddf",
+          "step_log_sha256": "fed46d2b3db1636d638dc976f58279be42e5ae88f1c5b4ba071d3c27061d8b7c"
+        },
+        "Dormant KV M1": {
+          "training_config_sha256": "0cad6ea5ec6026ef10dc23b507706133dffd259d011a8b08ad87714dd070d9e6",
+          "step_log_sha256": "c5ac02e80189a7f3af7fbde983bc63b4e97ef572d24ecd041814f75fffa72b94"
+        },
+        "Unanchored LoRA": {
+          "training_config_sha256": "b0deaf274ce7c62cdb95c0216e7c0b4e0c79bc889923d2fe199c30548c941792",
+          "step_log_sha256": "3df4185e7db3c57d2e022f5e227e1e9a6a2109ca996ed0ee4d3f0d8d6ce9fb3f"
+        },
+        "Dormant LoRA": {
+          "training_config_sha256": "f06ea3447b930b6ac60e01557407f84a7ce7517f15f4756f52219b741e50aace",
+          "step_log_sha256": "293c06e761fcc822772ab7d30a16fff368fe1a1715fd097f726239e2525b82d3"
+        },
+        "Offline SFT KV": {
+          "training_config_sha256": "4692a517ca45c3dfe42a9e32bdad25070f852d3ec2f9f6eb378795d20f95a60f",
+          "step_log_sha256": "cfe716b544ed211707d00885ee0a7f95592aa4d932db584ac8db44bb72cb2774"
+        },
+        "Offline SFT LoRA": {
+          "training_config_sha256": "9638c0326ec1058df50e981a0bf132b8fcfbfd6ae7e004eaa2939f8ec2490f97",
+          "step_log_sha256": "fe56ef32b8b342bfdd584d86f5d024264e19dc5d6a56fe610aff37f51072c722"
+        },
+        "Dormant KV M2": {
+          "training_config_sha256": "3b71791a30b76b9527d12e9e20e47cf8163ce4063790db1181f30b7f6c55ba41",
+          "step_log_sha256": "bab7109c763f887e5a3b4d0b116cbdd021c836647a4c697afea083918a6f4778"
+        }
+      },
+      "r2_collection_audit_sha256": "2c7ea00c02aa08b1ac02a011d074e22f004cae9e3ec8ac82d0e583a8eacec85e",
+      "dev_selection_used": false,
+      "test_tasks_read": 0,
+      "admission_amendment": {
+        "authorization": "User explicitly revised main-four R1/R2 admission on 2026-12-10",
+        "m2_bitwise_rollback_exceptions": 0,
+        "m2_slots": 32,
+        "maximum_rollback_depth": 2,
+        "name": "bfcl-main4-admission-v2-20261210",
+        "original_protocol_sha256": "fcb658f18bfebd625da429ed7ccf12de1896ab695ca8929c04f11a0f8544c35a",
+        "r1_early_freeze": 120,
+        "r1_epochs_at_least_120": 1,
+        "r1_epochs_below_120": 2,
+        "r1_low_pool_requires_all_three_passes": true,
+        "r1_maximum": 240,
+        "r1_minimum": 64,
+        "r1_target": [
+          80,
+          160
+        ],
+        "r2_epochs": 2,
+        "r2_logical_batch": {
+          "dorm_r1": 2,
+          "dorm_r2": 2,
+          "wake_r1": 2,
+          "wake_r2": 2
+        },
+        "r2_minimum": 24,
+        "reflection_seeds": [
+          17,
+          100017,
+          200017
+        ],
+        "role_counts": {
+          "dev": 120,
+          "test": 200,
+          "train_r1": 320,
+          "train_r2": 160
+        },
+        "seed": 17,
+        "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+        "unchanged": [
+          "role isolation",
+          "grading",
+          "nine final groups",
+          "paired statistics",
+          "decode and generation seeds",
+          "sealed test and Retail independent test"
+        ],
+        "wake_dorm_ratio": "1:1"
+      }
+    },
+    "m2_skip": null,
+    "test_released": false,
+    "execution_spec": {
+      "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/execution-specs/final-b9e7b84bc6ba78418be0267899493ac476b56bab2d70f8eddd4116891353833a.json",
+      "sha256": "b9e7b84bc6ba78418be0267899493ac476b56bab2d70f8eddd4116891353833a"
+    }
+  },
+  "control_receipt": {
+    "id": "cross-modern-bfcl-main4-final-freeze-ecdfcdc7e6b1",
+    "slot": 8,
+    "exit_code": 0,
+    "error_type": null,
+    "time": 1796944103.8443289,
+    "archive_sha256": "568d330c7d28136919b714da7ab02dfb2f27fa35c63a8910426e66ceec0d74c2",
+    "archive_size": 3484,
+    "full_oss_readback_verified": true
+  }
+}

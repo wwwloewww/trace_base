@@ -98,6 +98,9 @@ def main():
     r2_execution=ROOT/'evidence/bfcl_v4_mt/thinking-r2-execution.json'
     if r2_execution.exists():
         progress['publication_status']='BFCL_MAIN4_'+json.loads(r2_execution.read_text())['status'].upper()
+    dev_progress=ROOT/'evidence/bfcl_v4_mt/thinking-dev-progress.json'
+    if dev_progress.exists():
+        progress['publication_status']='BFCL_MAIN4_'+json.loads(dev_progress.read_text())['status'].upper()
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))
