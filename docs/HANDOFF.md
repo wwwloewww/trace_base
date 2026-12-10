@@ -15,6 +15,8 @@
 
 DeepPlanning格式诊断恢复入口为`run_modern_planning_native_diagnostic.py`，只处理既有4096输出，保留原主结果与失败尝试，使用空闲且已准备依赖的槽，不新增模型调用。
 
+当前R2接续入口为`run_modern_bfcl_thinking_r2.py`：只等待当前M¹最终已归档回执，随后使用原160道R2与固定M¹；不可用首轮失败目录作父。M²只在≥24条严格wake_r2且等量dorm合格后启动2 epochs，最后强制零误差逐比特回滚。独立测试仍封存。
+
 下列8B/五类及旧“待场景确认”的段落为历史执行记录，由上方当前状态覆盖；DeepPlanning场景重冻已完成，当前无合格训练基座。
 
 - 两线冻结清单：`manifests/bfcl_v4_mt_split.json`、`manifests/deepplanning_split.json`，只读，数量分别 400/200/150/250 与 150/60/60/90。身份/哈希允许检查，测试正文/答案禁止研究访问。

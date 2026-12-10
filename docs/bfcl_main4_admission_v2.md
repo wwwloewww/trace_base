@@ -37,3 +37,10 @@ R2 只使用预留 160 道 train_r2，必须绑定最终 M¹。严格 wake_r2 **
 训练入口为 `run_modern_bfcl_training.py --thinking-main4`；只读取本修订的已验证冻结池状态，独立于旧五类训练队列。训练准备和执行均重新推导 epochs，不能通过 job spec 偷改。R2 沿用 `modern_collect_bfcl.py --round 2` 和 `modern_finalize_bfcl_pool.py --round 2`，显式传入新冻结的 `base-selection-v2.json` 与最终 M¹。
 
 本文件是修订后的执行依据；原协议、旧门槛及历史报告保留用于追溯。任何尚未完成的采集、训练或评测不得记为实验成绩。
+
+
+## R2 → M²自动接续
+
+`run_modern_bfcl_thinking_r2.py`等待实际最终M¹检查点及完整OSS归档，不读取中途第4步或未完成目录；父路径取当前M¹回执中的实际checkpoint，覆盖资源恢复后的新目录。随后在空闲保留槽运行8个独立R2分片，共160题，仅1轮seed=17、depth≤2，保持既定Thinking动作/反思配置。R2不足24W按预设跳过M²；达到准入且均衡dorm合格时，`modern_prepare_bfcl_training.py --parent-manifest ...`只生成M²任务，不重跑六个R1对照。M²使用干净的slot06/08/09候选，加载前要求实际空闲显存≥110 GiB；采集要求≥64 GiB。这些是资源门控，不改变输入、解码或训练配方。
+
+M²固定2 epochs及2 R2 wake + 2 R1 replay + 4 dorm，最后回执必须显式携带逐比特回滚keys/values零例外与同一父检查点SHA。整个接续不访问dev/test；最终九组冻结和开发工程验收仍为另一步骤。

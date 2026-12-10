@@ -1,7 +1,7 @@
 {
-  "status": "main4_R1_six_training_runs_started_not_completed",
+  "status": "main4_R1_training_in_progress",
   "date": "2026-12-10",
-  "actual_training_runs": 0,
+  "actual_training_runs": 1,
   "actual_final_group_evaluations": 0,
   "test_tasks_read": 0,
   "entries": {
@@ -15,7 +15,8 @@
     "R1_training_plan": "scripts/modern_prepare_bfcl_training.py",
     "R1_dynamic_coordinator": "scripts/run_modern_bfcl_training.py --thinking-main4",
     "DeepPlanning_real_step0": "scripts/modern_planning_step0.py",
-    "main4_admission": "scripts/run_modern_bfcl_admission_v2.py"
+    "main4_admission": "scripts/run_modern_bfcl_admission_v2.py",
+    "main4_R2_M2_coordinator": "scripts/run_modern_bfcl_thinking_r2.py"
   },
   "protocol": {
     "R2_tasks": 160,
@@ -53,7 +54,9 @@
     "CPU_tests_passed": 59,
     "GPU_training_or_final_eval_validated": false,
     "admission_v2_related_CPU_tests_passed": 57,
-    "admission_v2_related_subtests_passed": 2
+    "admission_v2_related_subtests_passed": 2,
+    "R2_M2_related_CPU_tests_passed": 44,
+    "R2_M2_related_subtests_passed": 2
   },
   "legacy_five_category_protocol": {
     "R2_tasks": 200,

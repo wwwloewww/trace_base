@@ -144,6 +144,9 @@ def main():
             'shard':a.shard,'shards':a.shards,'reflection_pass':a.reflection_pass,'chunks':[],'rows':[],
             'model_revision':gate['model_revision'],'reason':'No still-failed tasks in this shard'})
         return
+    required_free=float(os.environ.get('MODERN_REQUIRED_INFERENCE_FREE_GIB','0'))
+    if required_free and torch.cuda.mem_get_info()[0]<required_free*1024**3:
+        raise RuntimeError('Allocated GPU does not have the required actually free inference memory')
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
     if amended:
         generate=policy.generate
@@ -234,6 +237,8 @@ def main():
                 'chunks':receipts,'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0})
     write(output/'collection-complete.json',{'passed':True,'tasks':len(rows),'shard':a.shard,
         'shards':a.shards,'round':a.round_id,'reflection_pass':a.reflection_pass,'chunks':receipts,'rows':summaries,'model_revision':gate['model_revision'],
+        'source_role':role,'base_selection_sha256':sha(a.prerequisites),'split_sha256':gate['split_sha256'],
+        'test_tasks_read':0,'dev_tasks_read':0,'paid_API_requests':0,
         'parent_artifact_sha256':parent_manifest['checkpoint_sha256'] if parent_manifest else None})
 
 

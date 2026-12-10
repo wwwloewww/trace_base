@@ -82,6 +82,9 @@ def main():
             'logical_batch':len(sequence[0]),'recovered_archive_without_retraining':True})
         return
     if any(out.iterdir()):raise FileExistsError('Refusing to overwrite an existing training attempt')
+    required_free=float(os.environ.get('MODERN_TRAIN_REQUIRED_FREE_GIB','0'))
+    if required_free and torch.cuda.mem_get_info()[0]<required_free*1024**3:
+        raise RuntimeError('Allocated GPU does not have the required actually free training memory')
     torch.set_num_threads(2);torch.manual_seed(17)
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
     teacher=copy.deepcopy(policy.model).requires_grad_(False).eval()
@@ -176,7 +179,10 @@ def main():
             'arithmetic':'final BF16 child minus FP64 effective delta, then BF16 cast; learned FP32 delta saved separately'})
     summary={'passed':True,'group':group,'updates':updates,'checkpoint_sha256':digest(checkpoint),
         'checkpoint':str(checkpoint),'final_checkpoint_only':True,'test_tasks_read':0,'dev_tasks_read':0,
+        'paid_API_requests':0,
         'base_selection_sha256':spec['base_selection']['sha256'],'pool_manifest_sha256':spec['pool_manifest']['sha256']}
+    if round_id==2:summary.update(bitwise_rollback_verified=True,rollback_exception_elements=exceptions,
+        parent_checkpoint_sha256=spec['parent']['sha256'])
     write(out/'completed.json',summary)
     capability=json.loads(os.environ['MODERN_TRAIN_ARCHIVE'])
     receipt=archive_chunk(out,list(out.iterdir()),out/'training.tar.gz',capability)

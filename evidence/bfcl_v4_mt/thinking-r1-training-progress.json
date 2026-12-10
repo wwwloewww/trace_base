@@ -1,0 +1,129 @@
+{
+  "status": "training_in_progress",
+  "time": 1796912731.534881,
+  "groups": {
+    "unanchored-kv": {
+      "slot": 3,
+      "command_name": "cross-modern-bfcl-main4-r1-unanchored-kv-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "running",
+      "last_observed_update": 24,
+      "last_step_metrics": {
+        "step": 24,
+        "samples": 4,
+        "loss_by_stream": {
+          "wake_r1": 0.20131299272179604
+        },
+        "gradient_norm": 0.09748710691928864,
+        "lr": 0.001167257084227782
+      }
+    },
+    "m1": {
+      "slot": 9,
+      "command_name": "cross-modern-bfcl-main4-r1-m1-resource-recovery-v2",
+      "execution_code_commit": "ac561596a60c94d64c05d0b7925fd8a457beaa3c",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "running",
+      "last_observed_update": 7,
+      "last_step_metrics": {
+        "step": 7,
+        "samples": 8,
+        "loss_by_stream": {
+          "wake_r1": 0.5871195867657661,
+          "dorm_r1": 0.009182245819829404
+        },
+        "gradient_norm": 0.2297799438238144,
+        "lr": 0.001977435120963641
+      }
+    },
+    "unanchored-lora": {
+      "slot": 4,
+      "command_name": "cross-modern-bfcl-main4-r1-unanchored-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "running",
+      "last_observed_update": 27,
+      "last_step_metrics": {
+        "step": 27,
+        "samples": 4,
+        "loss_by_stream": {
+          "wake_r1": 0.09750744700431824
+        },
+        "gradient_norm": 0.32694390416145325,
+        "lr": 4.8293098022072155e-05
+      }
+    },
+    "dormant-lora": {
+      "slot": 5,
+      "command_name": "cross-modern-bfcl-main4-r1-dormant-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "running",
+      "last_observed_update": 16,
+      "last_step_metrics": {
+        "step": 16,
+        "samples": 8,
+        "loss_by_stream": {
+          "wake_r1": 0.12407642975449562,
+          "dorm_r1": 0.055051092989742756
+        },
+        "gradient_norm": 0.1956421285867691,
+        "lr": 8.305704108364301e-05
+      }
+    },
+    "offline-sft-kv": {
+      "slot": 6,
+      "command_name": "cross-modern-bfcl-main4-r1-offline-sft-kv-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "running",
+      "last_observed_update": 31,
+      "last_step_metrics": {
+        "step": 31,
+        "samples": 8,
+        "loss_by_stream": {
+          "wake_r1": 0.489551343023777,
+          "dorm_r1": 0.10321427136659622
+        },
+        "gradient_norm": 0.08138102293014526,
+        "lr": 0.0007095046347941978
+      }
+    },
+    "offline-sft-lora": {
+      "slot": 8,
+      "command_name": "cross-modern-bfcl-main4-r1-offline-sft-lora-ac6b0fb3bb38",
+      "execution_code_commit": "aaea87f6e9966e3792034361866568070ef652c6",
+      "expected_updates": 46,
+      "epochs": 2,
+      "state": "complete",
+      "control_receipt": {
+        "exit_code": 0,
+        "archive_sha256": "49634c8297ef7906cb79cc701bba5e5b1d1b0e1e7395842f3dbce593edd8d241",
+        "archive_size": 16174,
+        "full_oss_readback_verified": true
+      },
+      "last_observed_update": 46,
+      "checkpoint_sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+      "output_archive": {
+        "sha256": "a0ab2db884a35ddd77f2327d8aa0527861d84fd57f255c33ae3007a59b150dbd",
+        "bytes": 709646095,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      }
+    }
+  },
+  "completed_training_groups": 1,
+  "total_training_groups": 6,
+  "held_H20_allocations": 8,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "task_success_rates_not_evaluated": true
+}

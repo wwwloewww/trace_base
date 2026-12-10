@@ -1,0 +1,29 @@
+{
+  "status": "partial_training_matrix",
+  "completed": {
+    "offline-sft-lora": {
+      "passed": true,
+      "group": "offline-sft-lora",
+      "updates": 46,
+      "checkpoint_sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+      "checkpoint": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/training/bfcl/ac6b0fb3bb388816/offline-sft-lora/final.safetensors",
+      "final_checkpoint_only": true,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "archive": {
+        "sha256": "a0ab2db884a35ddd77f2327d8aa0527861d84fd57f255c33ae3007a59b150dbd",
+        "bytes": 709646095,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 6,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "physical_world_size": 1,
+      "logical_batch": 8
+    }
+  },
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0
+}
