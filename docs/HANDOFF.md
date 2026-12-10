@@ -11,7 +11,9 @@
 
 ## 当前新基准入口（2026-12-10）
 
-当前执行依据为 [BFCL官方四类准入修订](bfcl_main4_admission_v2.md)、`evidence/bfcl_v4_mt/main4-admission-amendment-v2.json` 与当前两基准报告。M¹尚未训练；第三轮完成后按修订冻结新池。原采集协调器保持运行，新`run_modern_bfcl_admission_v2.py`独立等待并归档修订审核，不重新采样。六组训练由`run_modern_bfcl_training.py --thinking-main4`读取新的已验证冻结池；不得接入旧8B base-selection 或旧28W池。
+当前执行依据为 [BFCL官方四类准入修订](bfcl_main4_admission_v2.md)、`evidence/bfcl_v4_mt/main4-admission-amendment-v2.json` 与当前两基准报告。M¹尚未训练；第三轮完成后按修订冻结新池。原采集协调器保持运行，新`run_modern_bfcl_admission_v2.py`独立等待并归档修订审核，不重新采样。按用户继续指令，六组训练协调器`run_modern_bfcl_training.py --thinking-main4`等待并读取新的已验证冻结池，随后直接启动六组匹配训练与既定Playbook；不得接入旧8B base-selection 或旧28W池。
+
+DeepPlanning格式诊断恢复入口为`run_modern_planning_native_diagnostic.py`，只处理既有4096输出，保留原主结果与失败尝试，使用空闲且已准备依赖的槽，不新增模型调用。
 
 下列8B/五类及旧“待场景确认”的段落为历史执行记录，由上方当前状态覆盖；DeepPlanning场景重冻已完成，当前无合格训练基座。
 
