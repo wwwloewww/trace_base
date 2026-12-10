@@ -1,29 +1,26 @@
 {
-  "time": 1796875309.814251,
+  "time": 1796877121.635417,
   "status": "running",
-  "complete_jobs": 0,
+  "complete_jobs": 2,
   "expected_jobs": 10,
   "pending_not_submitted": [
-    "bfcl-thinking-8b-shard1",
-    "bfcl-thinking-14b-shard1",
     "bfcl-thinking-8b-shard2",
-    "bfcl-thinking-14b-shard2",
-    "dp-14b-think-reflect10"
+    "bfcl-thinking-14b-shard2"
   ],
   "bfcl": {
     "8B": {
-      "complete_shards": 0,
-      "tasks_completed_in_finished_shards": 0,
+      "complete_shards": 1,
+      "tasks_completed_in_finished_shards": 14,
       "expected_tasks": 40,
-      "root_successes": 0,
-      "strict_flips": 0
+      "root_successes": 2,
+      "strict_flips": 1
     },
     "14B": {
-      "complete_shards": 0,
-      "tasks_completed_in_finished_shards": 0,
+      "complete_shards": 1,
+      "tasks_completed_in_finished_shards": 14,
       "expected_tasks": 40,
-      "root_successes": 0,
-      "strict_flips": 0
+      "root_successes": 4,
+      "strict_flips": 2
     }
   },
   "planning": {},

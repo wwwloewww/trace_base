@@ -45,7 +45,7 @@
       }
     }
   },
-  "remaining_terminal_issue": "ASI Pod detail and search errors; StarAgent requires user login-role choice",
+  "remaining_terminal_issue": "ASI Pod detail and search fail; retry the existing container login workflow without changing any global login role",
   "paid_API_requests": 0,
   "test_tasks_read": 0
 }

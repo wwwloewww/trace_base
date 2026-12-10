@@ -2,7 +2,7 @@
 
 共享场景隔离方案已获明确授权并实际重冻，SHA-256为`816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0`，分区150/60/60/90，跨角色共享场景为0。原分区保持历史只读。实际归档与回读证明见[重冻回执](../evidence/deepplanning/approved-scene-refreeze.json)。
 
-8B no-think、8B Thinking、14B no-think已实际产出轨迹；14B Thinking已在新增slot06派发，等待首条实际输出。每组固定24条train_r1，随后对前10个失败题各做一次自反思回滚；Thinking每步思考与动作合计上限1536 tokens。两组首次尝试在模型任务开始前发生共享缓存写入冲突，已保留失败回执并按worker隔离缓存恢复，不计模型失败。尚无四组完整成绩，不据部分输出选基座。
+8B no-think、8B Thinking、14B no-think已实际产出轨迹；14B Thinking已在新增slot06派发，等待首条实际输出。每组固定24条train_r1，随后对前10个失败题各做一次自反思回滚；Thinking每步思考与动作合计上限1536 tokens。两组首次尝试在模型任务开始前发生共享缓存写入冲突，已保留失败回执并按worker隔离缓存恢复，不计模型失败。尚无四组完整成绩，不据部分输出选基座。8B Thinking的24条裸根已完成，严格成功0/24；共70个决策步、24步命中1536-token上限、14步思考未闭合，15局轨迹不完整、9局无合法计划JSON，工具执行异常0。此为根轨迹诊断，首10失败题反思仍未完成；不修改预算、不据此启动R1。详见[失败类型计数](../evidence/deepplanning/8b-thinking-root-failure-types.json)。
 
 `run_modern_thinking_probes.py`仅回收并调度已批准的10个探针作业（6个BFCL分片、4个规划配置），完成后要求汇报，不自动启动R1训练。新增slot06已完成独立uv、CUDA框架与规划工具验收，现有六卡执行任务；08/09仍保留、等待首次终端接入。下方旧“待批准”段落为历史记录，已由本段及实际重冻回执取代。
 
