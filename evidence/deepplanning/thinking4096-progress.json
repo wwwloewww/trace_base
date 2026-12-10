@@ -1,5 +1,5 @@
 {
-  "time": 1796885675.618192,
+  "time": 1796891579.436718,
   "status": "running",
   "thinking_output_cap": 4096,
   "tasks": 24,
@@ -9,6 +9,6 @@
   "paid_API_requests": 0,
   "dev_tasks_read": 0,
   "test_tasks_read": 0,
-  "stage": "local_queue_waiting_for_first_available_retained_slot",
-  "live_occupied_slots": 8
+  "stage": "rerun_submitted",
+  "slot": 3
 }

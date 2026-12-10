@@ -1,5 +1,5 @@
 {
-  "time": 1796885429.5730891,
+  "time": 1796891425.4161222,
   "status": "running",
   "reflection_pass": 0,
   "expected_shards": 8,
@@ -9,11 +9,11 @@
   "paid_API_requests": 0,
   "retained_slots": 8,
   "stage": "collecting",
-  "complete_shards": 0,
-  "tasks_in_completed_shards": 0,
-  "root_successes_in_completed_shards": 0,
-  "strict_flips_in_completed_shards": 0,
-  "wake_candidates_in_completed_shards": 0,
+  "complete_shards": 1,
+  "tasks_in_completed_shards": 40,
+  "root_successes_in_completed_shards": 13,
+  "strict_flips_in_completed_shards": 6,
+  "wake_candidates_in_completed_shards": 6,
   "previous_global_scans": [],
   "submitted_shards": 8
 }

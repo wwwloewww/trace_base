@@ -74,6 +74,12 @@ def tick():
     slot=json.loads(deps_plan.read_text())['slot']
     if deps_receipt is None:result.update(stage='restoring_worker_dependencies',slot=slot);return result
     if payload(deps_plan,'deepplanning-ready.json').get('passed')is not True:raise ValueError('Worker dependency restore did not pass')
+    if slot not in available:
+        # collect() may just have cleared the outstanding dependency receipt;
+        # do not spend a full stable polling interval on that stale snapshot.
+        fresh=oss_json(mailboxes()[f'slot{slot:02d}']['status_object'])
+        current=[(p,json.loads(p.read_text()))for p in (RUN/'jobs').glob('slot*-*/plan.json')]
+        if slot_ready(slot,fresh,current):available.append(slot)
     if slot not in available:result.update(stage='waiting_for_prepared_slot',slot=slot);return result
     identity='cross-modern-dp-14b-think4096-reflect10-v1'
     chunks=[capability(f'visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/thinking4096/{identity}/chunk-{i:03d}.tar.gz')for i in range(8)]
