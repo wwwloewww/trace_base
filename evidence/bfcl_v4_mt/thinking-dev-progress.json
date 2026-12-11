@@ -1,12 +1,12 @@
 {
   "status": "dev_running",
-  "time": 1796945928.0133839,
+  "time": 1796948361.8924239,
   "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
   "groups": {
     "Bare": {
-      "tasks_verified": 15,
-      "successes_verified": 5,
-      "completed_shards": 1,
+      "tasks_verified": 120,
+      "successes_verified": 27,
+      "completed_shards": 8,
       "artifact_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/b4dce9380114c8560ba45241f690b55ddd4e2a10d194c51f0c2e881803d21315/summaries/shard00-of-08.json",
@@ -20,9 +20,9 @@
       ]
     },
     "Unanchored KV": {
-      "tasks_verified": 0,
-      "successes_verified": 0,
-      "completed_shards": 0,
+      "tasks_verified": 30,
+      "successes_verified": 7,
+      "completed_shards": 2,
       "artifact_sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/7228903bf352194d6ab95d5c255af4df60167856f07efd306aacf1d754c9a0bc/summaries/shard00-of-08.json",
@@ -148,32 +148,11 @@
       ]
     }
   },
-  "completed_shards": 1,
+  "completed_shards": 10,
   "running_shards": 8,
-  "failed_shards": {
-    "Bare:s0": {
-      "id": "cross-modern-bfcl-main4-dev-391232cc-b4dce9380114-s0-storage-v1",
-      "slot": 6,
-      "exit_code": 1,
-      "error_type": null,
-      "time": 1796945454.5134096,
-      "archive_sha256": "438e2c451f963dd252462ffb4e3fe51deba4f97e8935c9396a3c094dfb9cb507",
-      "archive_size": 13621,
-      "full_oss_readback_verified": true
-    },
-    "Bare:s5": {
-      "id": "cross-modern-bfcl-main4-dev-391232cc-b4dce9380114-s5-storage-v1",
-      "slot": 5,
-      "exit_code": 1,
-      "error_type": null,
-      "time": 1796945453.5587544,
-      "archive_sha256": "988760ef321a0009d61d9c15d260bd0f70ff2e5b8ea211210314c4454869e630",
-      "archive_size": 13778,
-      "full_oss_readback_verified": true
-    }
-  },
+  "failed_shards": {},
   "expected_shards": 72,
-  "dev_tasks_verified": 15,
+  "dev_tasks_verified": 150,
   "expected_dev_tasks": 1080,
   "checkpoint_or_hyperparameter_selection": false,
   "test_tasks_read": 0,

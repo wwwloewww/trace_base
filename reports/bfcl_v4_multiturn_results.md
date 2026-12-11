@@ -1,8 +1,8 @@
 # 当前独立 Thinking 探针与全量R1（2026-12-10）
 
-**六个R1训练组已全部完成2 epochs、46步，并完整OSS回读；M¹最终检查点已用于八卡R2采集。Text Playbook按用户授权保留原12条、354 tokens，总生成1次、新生成0次。尚无开发/测试成绩。**
+**六个R1训练组已全部完成2 epochs、46步，并完整OSS回读；M¹最终检查点已用于八卡R2采集。Text Playbook按用户授权保留原12条、354 tokens，总生成1次、新生成0次。开发Bare已完成27/120；完整训练组对比与测试尚未完成。**
 
-> 最新阶段核验（2026-12-11 07:09 CST）：M²已完成25/25次更新并完整OSS回读；最终子检查点SHA为`ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce`，逐比特回滚K/V例外数均为0。最终九组冻结SHA为`391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e`。尚无开发/测试成绩。
+> 最新阶段核验（2026-12-11 07:09 CST）：M²已完成25/25次更新并完整OSS回读；最终子检查点SHA为`ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce`，逐比特回滚K/V例外数均为0。最终九组冻结SHA为`391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e`。开发Bare已完成27/120（22.5%），累计验收150/1080条；M¹及Unanchored KV评测运行，其余组按固定队列接续。无测试成绩。
 
 [当前训练进度](../evidence/bfcl_v4_mt/thinking-r1-training-progress.json) · [已完成检查点与OSS归档](../evidence/bfcl_v4_mt/thinking-r1-training-completions.json)。
 
@@ -40,6 +40,8 @@ R2冻结池manifest SHA-256：`42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91
 [M²最终验收](../evidence/bfcl_v4_mt/thinking-m2-final.json)及[最终九组冻结回执](../evidence/bfcl_v4_mt/thinking-final-groups.json)均已归档。M²训练包SHA：`92c8ce6f58f722042f5df72e808692891b82ed13ee2b84077be08cf05c44d59c`。开发工程验收已八卡启动，使用每组120题、8个固定分片，仅评测最终检查点，不选择超参/检查点，不自动解封test。
 
 开发首批s0/s5出现Jindo新写轨迹立即读指纹FileNotFoundError，非模型或判分失败。原回执SHA分别为`b2152c6348e862e613889f06bb79e5aef25618b4941a1f11a82a66dc9b298f74`与`9dca391d2b61a9731761852b7b6ee55285f6265005fe14c6b7cf4910b1d4befe`。只读探针显示同一挂载的目录列表与exists结果不一致，符合Jindo文件名可见性延迟；恢复增加有限读回等待、校验原序列化字节及从已验证字节打包，缓存命中不重新生成。首次30秒可见性等待仍失败，随后两个挂载均直接读回原83/134文件，SHA与此前writing字节相同。最终实现改为分片独立目录、直接写入最终对象、有限完整字节验证及先直读缓存再判断exists；恢复s0/s5确认命中原1/4条缓存后继续新题。六项相关CPU测试通过，其余运行分片保持。
+
+开发首个完整参照：Bare固定120题成功27题（22.5%），八个分片均退出0、OSS全量回读及角色/任务/检查点指纹验收通过。该值仅为dev工程验收结果，不与R1/R2采集成功率直接作训练收益比较。当前无失败分片、累计完整验收150/1080；完整九组结果出齐后再作固定配对统计。
 
 以下为已完成探针与各历史阶段的记录；前面的当前冻结与启动状态优先。
 
