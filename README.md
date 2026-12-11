@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前状态（2026-12-11，最新双轨）：A三组Decision-Focused训练运行，已核验步数Unanchored KV5/46、Dormant KV M¹3/46、Dormant LoRA2/46；DF专用dev尚未运行。B三域身份与角色已冻结并OSS完整回读，32B已有OSS权重正恢复至共享Jindo；本地模拟器确定性和翻盘探针尚未开始。旧九组dev已完成；新目标仅允许本轮A-dev与B-train Step 0，BFCL test-200、Retail独立测试仍禁止触碰，DeepPlanning仍关闭。
+> 当前状态（2026-12-11，最新双轨）：A三组Decision-Focused训练运行，最近核验Unanchored KV12/46、Dormant KV M¹5/46、Dormant LoRA6/46；已实现独立三组final冻结与原120题dev接续，尚无DF dev成绩。B三域角色清单已冻结并OSS完整回读，32B全部17权重分片已恢复共享Jindo并校验；本地模拟器确定性与翻盘探针尚未开始。新目标仅允许A-dev与B-train Step 0；BFCL test-200、Retail独立测试禁止触碰，DeepPlanning仍关闭。
 
 **用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](docs/bfcl_df_and_tau2_step0.md)。
 

@@ -1,6 +1,7 @@
 import torch
 from types import SimpleNamespace
-from dormant_kv.benchmark_decision_focused import decision_weights
+from dormant_kv.benchmark_decision_focused import decision_weights,validate_df_registry,GROUPS,POOL_SHA,VARIANT
+import pytest
 from dormant_kv.online_distill import completion_forward_kl
 
 
@@ -27,3 +28,13 @@ def test_uniform_dorm_weights_are_exactly_the_original_objective():
     s=Tiny(1.);t=Tiny(0.);p=torch.tensor([0]);c=torch.tensor([1,0])
     a=completion_forward_kl(s,t,p,p,c);b=completion_forward_kl(s,t,p,p,c,token_weights=torch.ones(2))
     torch.testing.assert_close(a,b,rtol=0,atol=0)
+
+
+def test_df_registry_cannot_select_other_carriers_or_old_output_paths(tmp_path):
+    registry={'experiment_variant':VARIANT,'pool_manifest_sha256':POOL_SHA,'base_selection_sha256':'a',
+        'split_sha256':'b','all_final_checkpoints_frozen':True,'dev_selection_used':False,
+        'groups':{name:{'kind':'lora'if key.endswith('lora')else'kv','path':str(tmp_path/'training'/key/'final.safetensors'),
+            'final_checkpoint_only':True}for key,name in GROUPS.items()}}
+    assert len(validate_df_registry(registry,base_sha='a',split_sha='b',root=tmp_path))==3
+    registry['groups']['DF-Dormant KV M1']['path']=str(tmp_path/'old-M1/final.safetensors')
+    with pytest.raises(ValueError):validate_df_registry(registry,base_sha='a',split_sha='b',root=tmp_path)

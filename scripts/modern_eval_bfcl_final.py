@@ -68,6 +68,7 @@ def main():
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,required=True)
     p.add_argument('--base-selection',type=Path)
     p.add_argument('--final-sha256')
+    p.add_argument('--decision-focused-registry',type=Path)
     a=p.parse_args();base=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210')
     sys.path[:0]=[str(a.code_root/'src'),str(base/'vendor/bfcl-2026.3.23'),str(Path(__file__).resolve().parent)]
     from modern_collect_bfcl import sha,write
@@ -81,9 +82,15 @@ def main():
         if not a.base_selection.is_relative_to(base):raise ValueError('Base selection escaped project disk')
         gate_file=a.base_selection;root=gate_file.parent
     gate=json.loads(gate_file.read_text())
-    final_file=root/'final-groups.json';final=json.loads(final_file.read_text());final_sha=sha(final_file)
+    df_root=base/'bfcl-thinking-action-focused-v1'
+    if a.decision_focused_registry:
+        if a.role!='dev'or a.decision_focused_registry!=df_root/'final-groups.json':raise PermissionError('DF authorizes only the existing dev cohort')
+    final_file=a.decision_focused_registry or root/'final-groups.json';final=json.loads(final_file.read_text());final_sha=sha(final_file)
     if a.final_sha256 and final_sha!=a.final_sha256:raise ValueError('Final registry differs from the dispatched identity')
-    groups=validate_registry(final,benchmark='bfcl',base_sha=sha(gate_file),split_sha=gate['split_sha256'])
+    if a.decision_focused_registry:
+        from dormant_kv.benchmark_decision_focused import validate_df_registry
+        groups=validate_df_registry(final,base_sha=sha(gate_file),split_sha=gate['split_sha256'],root=df_root)
+    else:groups=validate_registry(final,benchmark='bfcl',base_sha=sha(gate_file),split_sha=gate['split_sha256'])
     if a.group not in groups:raise PermissionError('Group is not in the frozen final registry')
     if not gate.get('passed') or gate.get('history_protocol')!='history-clean-v1':raise PermissionError('Invalid model gate')
     manifest=Path(gate['split_manifest']) if gate.get('admission_amendment') else root/'bfcl_v4_mt_split.json'
@@ -139,7 +146,7 @@ def main():
     # One immutable location per role/group/task permits infrastructure resume
     # without resampling any completed final-test trajectory.
     group_id=hashlib.sha256((a.group+':'+artifact_sha).encode()).hexdigest()
-    directory=base/'results/bfcl_final'/final_sha/a.role/group_id
+    directory=(df_root/'results'if a.decision_focused_registry else base/'results/bfcl_final')/final_sha/a.role/group_id
     directory.mkdir(parents=True,exist_ok=True);out=Path(os.environ['TRACE_JOB_OUTPUT'])
     case_directory=directory/f'cases-shard{a.shard:02d}-of-{a.shards:02d}'
     case_directory.mkdir(parents=True,exist_ok=True)

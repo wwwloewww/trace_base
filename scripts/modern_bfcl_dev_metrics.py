@@ -19,8 +19,9 @@ from modern_control import LOCAL
 
 
 def oss_archive(chunk):
-    if not chunk.get('full_oss_readback_verified')or not chunk['object_key'].startswith(
-        'visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/main4-dev/'):
+    if not chunk.get('full_oss_readback_verified')or not chunk['object_key'].startswith((
+        'visual-intelligence/PROJECT_USER/trace-base/modern-benchmarks-20261210/main4-dev/',
+        'visual-intelligence/PROJECT_USER/trace-base/bfcl-thinking-action-focused-v1/cross-modern-bfcl-df-v1-dev-')):
         raise PermissionError('Only verified dev archives may be analyzed')
     env={k:v for k,v in os.environ.items()if k.lower()not in ('http_proxy','https_proxy','all_proxy')}
     for attempt in range(3):
@@ -63,8 +64,8 @@ def shard_metrics(report,receipt,definition_sha):
         'metric_definition_sha256':definition_sha,'raw_archives_full_oss_readback_verified':True}
 
 
-def analyze(only_group=None):
-    frozen=json.loads((ROOT/'evidence/bfcl_v4_mt/thinking-final-groups.json').read_text())['final']
+def analyze(only_group=None,*,decision_focused=False):
+    frozen=json.loads((ROOT/'evidence/bfcl_v4_mt'/('df-v1-final-groups.json'if decision_focused else'thinking-final-groups.json')).read_text())['final']
     final_sha=frozen['final_manifest_sha256'];registry=frozen['registry']
     splitfile=ROOT/'manifests/bfcl_v4_main4_split.json'
     if hashlib.sha256(splitfile.read_bytes()).hexdigest()!=registry['split_sha256']:raise ValueError('Dev split identity changed')
@@ -75,7 +76,7 @@ def analyze(only_group=None):
         if only_group and group!=only_group:continue
         group_id=hashlib.sha256((group+':'+artifact['sha256']).encode()).hexdigest();rows=[];proofs=[]
         for shard in range(8):
-            pointer=LOCAL/f'bfcl-main4-dev-{group_id[:16]}-s{shard}-job.json'
+            pointer=LOCAL/f'{"bfcl-df-v1"if decision_focused else"bfcl-main4"}-dev-{group_id[:16]}-s{shard}-job.json'
             if not pointer.exists():continue
             plan=Path(json.loads(pointer.read_text())['plan']);receiptfile=plan.parent/'retrieval.json'
             if not receiptfile.exists():continue
@@ -102,27 +103,33 @@ def analyze(only_group=None):
             'categories':{c:summarize([r for r in rows if r['category']==c])for c in CATEGORIES}}
         if groups[group]['complete']and any(v['tasks']!=30 for v in groups[group]['categories'].values()):raise ValueError('Expected 30 dev tasks per official category')
         all_receipts[group]=proofs
-    complete=len(groups)==9 and all(v['complete']for v in groups.values())
+    expected_groups=3 if decision_focused else 9
+    complete=len(groups)==expected_groups and all(v['complete']for v in groups.values())
     result={'status':'complete_report_and_pause_required'if complete else'metrics_in_progress','time':time.time(),
         'role':'dev','final_manifest_sha256':final_sha,'split_sha256':registry['split_sha256'],
         'metric_definition_sha256':definition_sha,'definitions':DEFINITIONS,'groups':groups,'source_archives':all_receipts,
-        'tasks_verified':sum(g['overall']['tasks']for g in groups.values()),'expected_tasks':1080,
+        'tasks_verified':sum(g['overall']['tasks']for g in groups.values()),'expected_tasks':expected_groups*120,
         'test_tasks_read':0,'test_release_requested':False,'new_model_inference_requests':0,
         'paid_API_requests':0,'raw_local_files_created':0,'model_or_scientific_configuration_changed':False}
     if only_group:
         if only_group not in groups:raise ValueError('Unknown final group')
         write(LOCAL/'dev-metrics-smoke.json',result)
-    else:write(ROOT/'evidence/bfcl_v4_mt/thinking-dev-metrics.json',result)
+    else:write(ROOT/'evidence/bfcl_v4_mt'/('df-v1-dev-metrics.json'if decision_focused else'thinking-dev-metrics.json'),result)
     return result
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--once',action='store_true');p.add_argument('--group');a=p.parse_args()
-    with (LOCAL/'bfcl-main4-dev-metrics.lock').open('a')as lock:
+    p=argparse.ArgumentParser();p.add_argument('--once',action='store_true');p.add_argument('--group');p.add_argument('--decision-focused',action='store_true');a=p.parse_args()
+    name='bfcl-df-v1'if a.decision_focused else'bfcl-main4'
+    with (LOCAL/f'{name}-dev-metrics.lock').open('a')as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        write(LOCAL/'bfcl-main4-dev-metrics-process.json',{'pid':os.getpid()})
+        write(LOCAL/f'{name}-dev-metrics-process.json',{'pid':os.getpid()})
         while True:
-            r=analyze(a.group);print(json.dumps({k:r[k]for k in ('status','tasks_verified','raw_local_files_created','new_model_inference_requests')}),flush=True)
+            if a.decision_focused and not (ROOT/'evidence/bfcl_v4_mt/df-v1-final-groups.json').exists():
+                print(json.dumps({'status':'waiting_for_DF_final_registry'}),flush=True)
+                if a.once:return
+                time.sleep(600);continue
+            r=analyze(a.group,decision_focused=a.decision_focused);print(json.dumps({k:r[k]for k in ('status','tasks_verified','raw_local_files_created','new_model_inference_requests')}),flush=True)
             if a.once or a.group or r['status']=='complete_report_and_pause_required':return
             time.sleep(600)
 

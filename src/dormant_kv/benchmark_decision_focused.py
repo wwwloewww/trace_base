@@ -23,3 +23,17 @@ def decision_weights(completion,token_id):
     return weights,{'think_closed':closed,'closing_marker_count':int(positions.numel()),
         'thought_and_boundary_tokens':end+1,'decision_tokens':completion.numel()-end-1,
         'weight_sum':float(weights.sum()),'weight_normalization':'original_completion_token_count'}
+
+
+def validate_df_registry(registry,*,base_sha,split_sha,root):
+    from pathlib import Path
+    if (registry.get('experiment_variant')!=VARIANT or registry.get('pool_manifest_sha256')!=POOL_SHA
+            or registry.get('base_selection_sha256')!=base_sha or registry.get('split_sha256')!=split_sha
+            or registry.get('all_final_checkpoints_frozen')is not True or registry.get('dev_selection_used')is not False
+            or set(registry.get('groups',{}))!=set(GROUPS.values())):raise ValueError('Not the frozen three-group DF registry')
+    for key,name in GROUPS.items():
+        entry=registry['groups'][name]
+        if (Path(entry['path'])!=Path(root)/'training'/key/'final.safetensors'
+                or entry.get('kind')!=('lora'if key.endswith('lora')else'kv')
+                or entry.get('final_checkpoint_only')is not True):raise ValueError('DF carrier escaped its independent namespace')
+    return registry['groups']
