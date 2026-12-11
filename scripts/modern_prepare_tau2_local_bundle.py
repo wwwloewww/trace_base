@@ -27,6 +27,8 @@ def prepare():
     retail=json.loads((ROOT/'manifests/tau2_local_retail_train_scope_v1.json').read_text())['task_ids'][:20]
     airline=json.loads((ROOT/'manifests/tau2_local_airline_seed17_v1.json').read_text())['roles']['train'][:15]
     selected={'retail':retail,'airline':airline}
+    # Header/persona scaffold only. Never bundle language-pack task overlays.
+    members['data/tau2/multilingual/en/pack.yaml']=(upstream/'data/tau2/multilingual/en/pack.yaml').read_bytes()
     for domain,ids in selected.items():
         base=upstream/'data/tau2/domains'/domain
         for name in ('db.json','policy.md'):members[f'data/tau2/domains/{domain}/{name}']=(base/name).read_bytes()
