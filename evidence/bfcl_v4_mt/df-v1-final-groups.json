@@ -1,0 +1,56 @@
+{
+  "final": {
+    "passed": true,
+    "registry": {
+      "benchmark": "bfcl",
+      "experiment_variant": "decision_focused_wake_v1",
+      "pool_manifest_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+      "base_selection_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+      "groups": {
+        "DF-Unanchored KV": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/bfcl-thinking-action-focused-v1/training/unanchored-kv/final.safetensors",
+          "sha256": "574d59bc5bbfb4ec852b6109874aa675b7773909a951c931ed473e0a3fa1db4f",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "9a70604e041973cc28e49cc93bd2e8a6d1706c0987557adae03e143551775e2b"
+        },
+        "DF-Dormant KV M1": {
+          "kind": "kv",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/bfcl-thinking-action-focused-v1/training/m1-world4-recovery-v3/final.safetensors",
+          "sha256": "f183e0d0fd75b5e4cea9e05e344d1e437759265db2bc663cae41dc7d1694e013",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "49fe957e386838ef1faef4826ebdda8fdcb83b65895d975937c9138550876b18"
+        },
+        "DF-Dormant LoRA": {
+          "kind": "lora",
+          "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/bfcl-thinking-action-focused-v1/training/dormant-lora/final.safetensors",
+          "sha256": "40f231743f417c701dd9d2378f88a91723bce1f79548e767e1ba155ee60e4f81",
+          "final_checkpoint_only": true,
+          "training_receipt_sha256": "35a03f8783cc592298ede1acd40f73864b01e0eb12a418f4db9faacd714e6e32"
+        }
+      },
+      "all_final_checkpoints_frozen": true,
+      "dev_selection_used": false,
+      "test_tasks_read": 0
+    },
+    "final_manifest_sha256": "6ff236300d5a6decc6872cdaba52c434467ec0f35e2ad3bb31069c11a3670e52",
+    "base_selection": {
+      "path": "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl-main4-thinking-r1-v1/40c069824f4251a91eefaf281ebe4c544efd3e18/base-selection-v2.json",
+      "sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06"
+    },
+    "test_released": false,
+    "models_loaded": 0,
+    "test_tasks_read": 0
+  },
+  "control_receipt": {
+    "id": "cross-modern-bfcl-df-v1-freeze",
+    "slot": 9,
+    "exit_code": 0,
+    "error_type": null,
+    "time": 1796995884.504356,
+    "archive_sha256": "ba6eb9eabe1847de12e68d6e0c7b3fb58a4045c71e47299bb6528a124c10814a",
+    "archive_size": 1367,
+    "full_oss_readback_verified": true
+  }
+}

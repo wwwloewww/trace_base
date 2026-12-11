@@ -1,0 +1,16 @@
+{
+  "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/bfcl-thinking-action-focused-v1/evidence/final-summary-c1203091d7c948019226771318012b1fd58ccb50b27680fe5b63f0aa125f6469.tar.gz",
+  "sha256": "c1203091d7c948019226771318012b1fd58ccb50b27680fe5b63f0aa125f6469",
+  "bytes": 12782,
+  "member_sha256": {
+    "reports/bfcl_v4_decision_focused_diagnostic.md": "1734508ff56202327ec70a034550a37d15191a92a5e3de8dd3a08d8512aef247",
+    "evidence/bfcl_v4_mt/df-v1-training-final.json": "a3461b6734c0ea23d2238567fb377805479168a342dfcc4c2121ad5db48fef0e",
+    "evidence/bfcl_v4_mt/df-v1-final-groups.json": "57495ad73abc341058596e464a558874a1de9d8b52a174c6473c5b7e97fb995f",
+    "evidence/bfcl_v4_mt/df-v1-dev-metrics.json": "c36af80e9f79d89e9bb6166914cb605a31910baae6e5b0441f55c88dfba69bed",
+    "evidence/bfcl_v4_mt/df-v1-progress.json": "ee54dd36c6c855b1b947ec2e14c375c926dd7b86a7eb250fcd6e1d382fcafd05",
+    "evidence/bfcl_v4_mt/df-v1-decision.json": "c7378d9bc5f8a410a50b990b65e5044d0dc57a64c436f8c0a39034dd57a385ad",
+    "evidence/bfcl_v4_mt/df-world4-smoke.json": "1ea97dd2d7115b77b6a77a8b02d695f1254a4928b2cb5555842078e732440897",
+    "evidence/bfcl_v4_mt/df-world4-final.json": "85e23f6ee70666b647f3228f8ae431469d164b490a309c453b30c07e74680b66"
+  },
+  "full_oss_readback_verified": true
+}

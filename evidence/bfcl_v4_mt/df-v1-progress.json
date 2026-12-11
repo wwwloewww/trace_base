@@ -1,0 +1,30 @@
+{
+  "time": 1797005825.358807,
+  "test_tasks_read": 0,
+  "test_release_requested": false,
+  "paid_API_requests": 0,
+  "status": "dev_complete_report_and_pause_required",
+  "final_manifest_sha256": "6ff236300d5a6decc6872cdaba52c434467ec0f35e2ad3bb31069c11a3670e52",
+  "groups": {
+    "DF-Unanchored KV": {
+      "tasks_verified": 120,
+      "successes_verified": 23,
+      "artifact_sha256": "574d59bc5bbfb4ec852b6109874aa675b7773909a951c931ed473e0a3fa1db4f"
+    },
+    "DF-Dormant KV M1": {
+      "tasks_verified": 120,
+      "successes_verified": 29,
+      "artifact_sha256": "f183e0d0fd75b5e4cea9e05e344d1e437759265db2bc663cae41dc7d1694e013"
+    },
+    "DF-Dormant LoRA": {
+      "tasks_verified": 120,
+      "successes_verified": 30,
+      "artifact_sha256": "40f231743f417c701dd9d2378f88a91723bce1f79548e767e1ba155ee60e4f81"
+    }
+  },
+  "completed_shards": 24,
+  "expected_shards": 24,
+  "dev_tasks_verified": 360,
+  "expected_dev_tasks": 360,
+  "dev_shards_waiting_for_slot": 0
+}

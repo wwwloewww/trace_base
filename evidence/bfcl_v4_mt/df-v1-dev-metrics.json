@@ -1,0 +1,630 @@
+{
+  "status": "complete_report_and_pause_required",
+  "time": 1797005830.414755,
+  "role": "dev",
+  "final_manifest_sha256": "6ff236300d5a6decc6872cdaba52c434467ec0f35e2ad3bb31069c11a3670e52",
+  "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+  "metric_definition_sha256": "661aa4e02660bed59ddaa1f74d26e01892a66b9b79b794f48705588b4c1ec3f1",
+  "definitions": {
+    "unit": "assistant generation, unless explicitly marked task or tool-call",
+    "generated_tokens": "Full saved token_ids length, including thinking, action and EOS; no retokenization",
+    "unclosed_thinking": "Runtime think_closed=False in thinking mode, or an explicit unmatched <think>",
+    "truncated": "Saved runtime truncated flag (generation reached its configured 1024-token cap)",
+    "tool_syntax": "Visible post-think <tool_call> attempts; complete JSON object, identifier name, dict arguments and identifier argument keys",
+    "executor_acceptance": "Saved accepted calls / visible tool-call attempts; also requires an available function name and whole-generation parser acceptance",
+    "no_tool_calls": "Tool-call rates are null when there are zero visible attempts",
+    "context": "All diagnostic computation is post hoc; no new generation, scoring, training, or test access"
+  },
+  "groups": {
+    "DF-Unanchored KV": {
+      "complete": true,
+      "artifact_sha256": "574d59bc5bbfb4ec852b6109874aa675b7773909a951c931ed473e0a3fa1db4f",
+      "overall": {
+        "tasks": 120,
+        "successes": 23,
+        "assistant_generations": 909,
+        "generated_tokens": 375176,
+        "thinking_generations": 909,
+        "unclosed_thinking_generations": 50,
+        "truncated_generations": 57,
+        "tasks_with_unclosed_thinking": 50,
+        "tasks_with_truncation": 57,
+        "visible_tool_call_attempts": 631,
+        "syntactically_valid_tool_calls": 630,
+        "executor_accepted_tool_calls": 628,
+        "syntax_invalid_or_incomplete_tool_calls": 1,
+        "success_rate": 0.19166666666666668,
+        "tool_syntax_valid_rate": 0.9984152139461173,
+        "executor_acceptance_rate": 0.9952456418383518,
+        "unclosed_thinking_generation_rate": 0.05500550055005501,
+        "truncated_generation_rate": 0.0627062706270627,
+        "unclosed_thinking_task_rate": 0.4166666666666667,
+        "truncated_task_rate": 0.475,
+        "mean_generated_tokens_per_generation": 412.73487348734875,
+        "mean_generated_tokens_per_task": 3126.4666666666667
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 226,
+          "generated_tokens": 88919,
+          "thinking_generations": 226,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 14,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 163,
+          "syntactically_valid_tool_calls": 163,
+          "executor_accepted_tool_calls": 163,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.05752212389380531,
+          "truncated_generation_rate": 0.061946902654867256,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 393.44690265486724,
+          "mean_generated_tokens_per_task": 2963.9666666666667
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 183,
+          "generated_tokens": 84654,
+          "thinking_generations": 183,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 18,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 18,
+          "visible_tool_call_attempts": 138,
+          "syntactically_valid_tool_calls": 137,
+          "executor_accepted_tool_calls": 137,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 0.9927536231884058,
+          "executor_acceptance_rate": 0.9927536231884058,
+          "unclosed_thinking_generation_rate": 0.07103825136612021,
+          "truncated_generation_rate": 0.09836065573770492,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.6,
+          "mean_generated_tokens_per_generation": 462.59016393442624,
+          "mean_generated_tokens_per_task": 2821.8
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 265,
+          "generated_tokens": 111510,
+          "thinking_generations": 265,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 13,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 13,
+          "visible_tool_call_attempts": 170,
+          "syntactically_valid_tool_calls": 170,
+          "executor_accepted_tool_calls": 168,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 0.9882352941176471,
+          "unclosed_thinking_generation_rate": 0.04905660377358491,
+          "truncated_generation_rate": 0.04905660377358491,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.43333333333333335,
+          "mean_generated_tokens_per_generation": 420.79245283018867,
+          "mean_generated_tokens_per_task": 3717.0
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 235,
+          "generated_tokens": 90093,
+          "thinking_generations": 235,
+          "unclosed_thinking_generations": 11,
+          "truncated_generations": 12,
+          "tasks_with_unclosed_thinking": 11,
+          "tasks_with_truncation": 12,
+          "visible_tool_call_attempts": 160,
+          "syntactically_valid_tool_calls": 160,
+          "executor_accepted_tool_calls": 160,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.04680851063829787,
+          "truncated_generation_rate": 0.05106382978723404,
+          "unclosed_thinking_task_rate": 0.36666666666666664,
+          "truncated_task_rate": 0.4,
+          "mean_generated_tokens_per_generation": 383.3744680851064,
+          "mean_generated_tokens_per_task": 3003.1
+        }
+      }
+    },
+    "DF-Dormant KV M1": {
+      "complete": true,
+      "artifact_sha256": "f183e0d0fd75b5e4cea9e05e344d1e437759265db2bc663cae41dc7d1694e013",
+      "overall": {
+        "tasks": 120,
+        "successes": 29,
+        "assistant_generations": 945,
+        "generated_tokens": 372170,
+        "thinking_generations": 945,
+        "unclosed_thinking_generations": 45,
+        "truncated_generations": 51,
+        "tasks_with_unclosed_thinking": 45,
+        "tasks_with_truncation": 49,
+        "visible_tool_call_attempts": 661,
+        "syntactically_valid_tool_calls": 658,
+        "executor_accepted_tool_calls": 656,
+        "syntax_invalid_or_incomplete_tool_calls": 3,
+        "success_rate": 0.24166666666666667,
+        "tool_syntax_valid_rate": 0.9954614220877458,
+        "executor_acceptance_rate": 0.9924357034795764,
+        "unclosed_thinking_generation_rate": 0.047619047619047616,
+        "truncated_generation_rate": 0.05396825396825397,
+        "unclosed_thinking_task_rate": 0.375,
+        "truncated_task_rate": 0.4083333333333333,
+        "mean_generated_tokens_per_generation": 393.83068783068785,
+        "mean_generated_tokens_per_task": 3101.4166666666665
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 12,
+          "assistant_generations": 249,
+          "generated_tokens": 90764,
+          "thinking_generations": 249,
+          "unclosed_thinking_generations": 9,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 9,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 177,
+          "syntactically_valid_tool_calls": 177,
+          "executor_accepted_tool_calls": 177,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.4,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.03614457831325301,
+          "truncated_generation_rate": 0.040160642570281124,
+          "unclosed_thinking_task_rate": 0.3,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 364.5140562248996,
+          "mean_generated_tokens_per_task": 3025.4666666666667
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 180,
+          "generated_tokens": 82959,
+          "thinking_generations": 180,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 17,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 136,
+          "syntactically_valid_tool_calls": 135,
+          "executor_accepted_tool_calls": 134,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 0.9926470588235294,
+          "executor_acceptance_rate": 0.9852941176470589,
+          "unclosed_thinking_generation_rate": 0.07777777777777778,
+          "truncated_generation_rate": 0.09444444444444444,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 460.8833333333333,
+          "mean_generated_tokens_per_task": 2765.3
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 252,
+          "generated_tokens": 98757,
+          "thinking_generations": 252,
+          "unclosed_thinking_generations": 12,
+          "truncated_generations": 14,
+          "tasks_with_unclosed_thinking": 12,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 163,
+          "syntactically_valid_tool_calls": 161,
+          "executor_accepted_tool_calls": 160,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9877300613496932,
+          "executor_acceptance_rate": 0.9815950920245399,
+          "unclosed_thinking_generation_rate": 0.047619047619047616,
+          "truncated_generation_rate": 0.05555555555555555,
+          "unclosed_thinking_task_rate": 0.4,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 391.89285714285717,
+          "mean_generated_tokens_per_task": 3291.9
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 264,
+          "generated_tokens": 99690,
+          "thinking_generations": 264,
+          "unclosed_thinking_generations": 10,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 10,
+          "tasks_with_truncation": 10,
+          "visible_tool_call_attempts": 185,
+          "syntactically_valid_tool_calls": 185,
+          "executor_accepted_tool_calls": 185,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.03787878787878788,
+          "truncated_generation_rate": 0.03787878787878788,
+          "unclosed_thinking_task_rate": 0.3333333333333333,
+          "truncated_task_rate": 0.3333333333333333,
+          "mean_generated_tokens_per_generation": 377.6136363636364,
+          "mean_generated_tokens_per_task": 3323.0
+        }
+      }
+    },
+    "DF-Dormant LoRA": {
+      "complete": true,
+      "artifact_sha256": "40f231743f417c701dd9d2378f88a91723bce1f79548e767e1ba155ee60e4f81",
+      "overall": {
+        "tasks": 120,
+        "successes": 30,
+        "assistant_generations": 942,
+        "generated_tokens": 371888,
+        "thinking_generations": 942,
+        "unclosed_thinking_generations": 41,
+        "truncated_generations": 51,
+        "tasks_with_unclosed_thinking": 41,
+        "tasks_with_truncation": 47,
+        "visible_tool_call_attempts": 624,
+        "syntactically_valid_tool_calls": 619,
+        "executor_accepted_tool_calls": 616,
+        "syntax_invalid_or_incomplete_tool_calls": 5,
+        "success_rate": 0.25,
+        "tool_syntax_valid_rate": 0.9919871794871795,
+        "executor_acceptance_rate": 0.9871794871794872,
+        "unclosed_thinking_generation_rate": 0.0435244161358811,
+        "truncated_generation_rate": 0.054140127388535034,
+        "unclosed_thinking_task_rate": 0.3416666666666667,
+        "truncated_task_rate": 0.39166666666666666,
+        "mean_generated_tokens_per_generation": 394.7855626326964,
+        "mean_generated_tokens_per_task": 3099.0666666666666
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 11,
+          "assistant_generations": 251,
+          "generated_tokens": 93749,
+          "thinking_generations": 251,
+          "unclosed_thinking_generations": 9,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 9,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 163,
+          "syntactically_valid_tool_calls": 161,
+          "executor_accepted_tool_calls": 159,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.36666666666666664,
+          "tool_syntax_valid_rate": 0.9877300613496932,
+          "executor_acceptance_rate": 0.9754601226993865,
+          "unclosed_thinking_generation_rate": 0.035856573705179286,
+          "truncated_generation_rate": 0.0398406374501992,
+          "unclosed_thinking_task_rate": 0.3,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 373.50199203187253,
+          "mean_generated_tokens_per_task": 3124.9666666666667
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 183,
+          "generated_tokens": 79040,
+          "thinking_generations": 183,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 16,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 15,
+          "visible_tool_call_attempts": 138,
+          "syntactically_valid_tool_calls": 138,
+          "executor_accepted_tool_calls": 138,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.07103825136612021,
+          "truncated_generation_rate": 0.08743169398907104,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.5,
+          "mean_generated_tokens_per_generation": 431.91256830601094,
+          "mean_generated_tokens_per_task": 2634.6666666666665
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 282,
+          "generated_tokens": 114416,
+          "thinking_generations": 282,
+          "unclosed_thinking_generations": 9,
+          "truncated_generations": 13,
+          "tasks_with_unclosed_thinking": 9,
+          "tasks_with_truncation": 12,
+          "visible_tool_call_attempts": 181,
+          "syntactically_valid_tool_calls": 179,
+          "executor_accepted_tool_calls": 178,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.988950276243094,
+          "executor_acceptance_rate": 0.9834254143646409,
+          "unclosed_thinking_generation_rate": 0.031914893617021274,
+          "truncated_generation_rate": 0.04609929078014184,
+          "unclosed_thinking_task_rate": 0.3,
+          "truncated_task_rate": 0.4,
+          "mean_generated_tokens_per_generation": 405.7304964539007,
+          "mean_generated_tokens_per_task": 3813.866666666667
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 226,
+          "generated_tokens": 84683,
+          "thinking_generations": 226,
+          "unclosed_thinking_generations": 10,
+          "truncated_generations": 12,
+          "tasks_with_unclosed_thinking": 10,
+          "tasks_with_truncation": 11,
+          "visible_tool_call_attempts": 142,
+          "syntactically_valid_tool_calls": 141,
+          "executor_accepted_tool_calls": 141,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 0.9929577464788732,
+          "executor_acceptance_rate": 0.9929577464788732,
+          "unclosed_thinking_generation_rate": 0.04424778761061947,
+          "truncated_generation_rate": 0.05309734513274336,
+          "unclosed_thinking_task_rate": 0.3333333333333333,
+          "truncated_task_rate": 0.36666666666666664,
+          "mean_generated_tokens_per_generation": 374.70353982300884,
+          "mean_generated_tokens_per_task": 2822.766666666667
+        }
+      }
+    }
+  },
+  "source_archives": {
+    "DF-Unanchored KV": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "ee4e476a281fd8d3df61a712cb4085bff157bda87b98a930de0dfa926efee700",
+        "raw_archive_sha256": [
+          "a650dc1110034cf12e4cd5ae2370b5fe651236ba96a24e7180dbd3884cd922d6",
+          "ffd9a9cc644b485586884d4dabb83cb4f2827b8a14460a4d1403b8251e6bf4c0",
+          "e8c88592d8a46f7f77f069facbc01020f1989f503a8108c5f6d1e6472650bd3e"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "347a01f92d6f21a264f334aae9b46911b14e056c0e8c90eb5215662c09d341ee",
+        "raw_archive_sha256": [
+          "46eb3728054003232b7cff572470106ba9854318e5cc48807f74289ba4262d3a",
+          "63235b6fa8fe205ec9f86478d43585866d6c3957e49b71e100f88b062daeb2cd",
+          "c8dab42dad4a0bce88f95e129e953bc4d1db1ea4d4b1f7b1ca13d0959cbb3fc9"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "80159addc20abee12ebb9f809a0d17d3dee379570dd039b9bc212bdc907c2a1f",
+        "raw_archive_sha256": [
+          "6b37fa124941b7ed9aacc08e671ea0753bb249ab2a0f5fd2dc7c17081c0f9fbb",
+          "3e215e420abda42b21ba3499366a7b75f59dd5d99d6a1fbe384f01898a3d0885",
+          "c39fbe04e2990368dd7582d57d8616ef5136849888871f5957bd820fba222315"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "7dd1c142db198700bdeb911caffd8a2db3518d773e6c6d55f201594d4372d660",
+        "raw_archive_sha256": [
+          "ed107e071c057a3a9c2431fdf8ba68ec589fcec9721fef13a46490209ee58a6f",
+          "89f030428a34ddafdcd0f43efd2bf20df66247dee4bf84201d65f81a1c16c846",
+          "b9d3f1406d025a4fa61d47589ae6ffa5771bea478b909dc8e203be1a51881180"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "5491726443ab5c326d64c5aeaa1d095dc5995ec5822bd208d472b848dc5e2758",
+        "raw_archive_sha256": [
+          "e6ba5119cdccf7a883c3d09c730449475ab82cf274ed348cf0b97d9f808274b9",
+          "ece98d80583a0ba58ccb73071011daf9f1f9c0f4abdd504da0f3895e5d5ea17d",
+          "d6bb0e48bce85544bde86c134f9fd111c6376ed8586e40ad81650a05a7b65dd3"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "759a5c35f5fea64e1f0418b3ac4d409da81c9ac0998ac2846cec79947e384167",
+        "raw_archive_sha256": [
+          "35e1ebe86a911e111a5aa09b125303bb1ab3e4094ffaac1cff72375ae24e6fb7",
+          "d1391b33ef4e4d0cd5ac18e8be5d52de0ebe99669277bf200ae8f736d5513bf7",
+          "44853edbf6fef14a1fa416cd42ea8b1568ddcdbe571075d0c649f3197fb6856c"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "35bee987968eb221f70eee377a63ab545feac59791883c7c5bb50813e27920d2",
+        "raw_archive_sha256": [
+          "1801f9ba6cfeaec9c0bd37caefe4e2cc2922c06b04cb389949a02d66a7c756cc",
+          "585612ceb95ed38fac778cf5caf6bf92f1bdd4d8b048f9c3d7e4a4e9eb1813a3",
+          "2270b3dc605b6af78a5da25d85c40ff4f52a30cad2fd96c0e5ef264bd8c870d0"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "9917c749dc877278cf8773e19314f3a4d50115cc428dac0cac84a05a6d94f257",
+        "raw_archive_sha256": [
+          "72d3d3f9a51aeb8f0006ce06e278236435b89d8440bec64c7e5fe206065ec7e4",
+          "91d8b3ca29100950d6d4cb667f5b334c5dde0cdf66506ed4ab0b395aace55f35",
+          "4fba23fadefc0e98d282c6f9582a1be8181eb7ab6604d81e0f71c017f09b3bcb"
+        ]
+      }
+    ],
+    "DF-Dormant KV M1": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "b650beda785a8c547fc9260ca0966c2352089a8d9720f47c48c810eeb8eec3de",
+        "raw_archive_sha256": [
+          "71cf6672d6227a505a05e843d1d00e8abbe70617af47e0330fb971a10fd07021",
+          "33d026d6778ce79bc4278a55c53ef0fbb79ba1a3acfb474e90fe113f6995c7d1",
+          "7fa6dc7f70e1da433c1cefcd0ffc3cf0fd7d262a7accf43fc2883ecd7fa32366"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "b21dda44b8fd6a39a5151e5ea74f81bffb2b75e69cb9d6a4480a0ec4dcdc0e58",
+        "raw_archive_sha256": [
+          "4a0e66fe6415433651c429442e0ebb04305820ff8786c086256d5e108db93e43",
+          "066569dcaa6a9fc5cb6d76581a2b327ec18c57a3a0e2c989656623bbc375e1fe",
+          "e7c46a19ebe1661b9a88225ad5aed93d7c1578fc7a6171a879adc6a1ff1eff96"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "4bab7c2217de12e8f7c1a4f91e459d9f960f786348f7c2460ed299ce41fadc17",
+        "raw_archive_sha256": [
+          "2fb3675a14fcaca8631387d424210603f5cc45b12aecd8a5a6f71fe6e37a5945",
+          "71a077f9fc2bb22fe149985819bf0f19affcc9fee81ebc44f3d7daf51b01e672",
+          "f5a6f077d106b7f0345442b924785d4ff04cd792ed12f84850bed10769c3c5a1"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "0f89bda4a031ba9770df627e136ac5f73896d498cf10d5a3133d3e12a60b4023",
+        "raw_archive_sha256": [
+          "87fcae9715c656bbbeb2196bb1f9f51f53042cd3ca50f135fb6116398e9d8c40",
+          "0e78d496cc0ac1fa41cc1245ace49fe4ca82c7af282893c688198c4ad81bc645",
+          "50f4e62254d40d28ba7bdb7bf5ccc0631f7b2fd61fe315ee63496fa1027f7960"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "a2f96aee7dc516168801bbe04426cc938f12d81215d59d10f4536cffeb9fbb33",
+        "raw_archive_sha256": [
+          "530bf2c8f5fe7c6791a3017dc689375e09d395b382e4ca9104c46522876fde79",
+          "42bafcb2dd0fd13419f39f795d4689bbde4f0617a757a7393d8dc27ff8cb0eaf",
+          "27307ed1844bfb1ed9895fe66a7e26d0476e429342f0666784a3fa7547eea169"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "dddfa5a9cb4d551e206739ef7def69831cb41aae12d1aba672eb2171848a993d",
+        "raw_archive_sha256": [
+          "2d62761cc5922346cf6ee98afe84ef70ca437e32a0cc8079ad4a29f0e7a9afcf",
+          "11bf2811993f0cac52db952c2eff762530ce63c815d8ddb2bc5bc25b99e837ad",
+          "c3d04edeeefee9213ea004a81fbd14e06596431a6e16dcd056730894171f657d"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "40d7b32cb1b1650969a0f950d42c08321475f917dc535118cd177272408f05a6",
+        "raw_archive_sha256": [
+          "a79f7b1e22b9b9ab8ce7de8c8d9e3566c1fdc6a2f3b05ecdb880f77461c70798",
+          "56602f87d7ca46dbc1effaaf0d9d98b40ab319fe99123aff1741496d915c19bc",
+          "f4a9da2595c7e5075eb774b4c22c6b6542096175c2cb3adae398bdc44b0979d4"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "a848809bce4175fc956c2e0e8c0aaf1544beb0c39ffa271987c4f9c0911aa85a",
+        "raw_archive_sha256": [
+          "ea2ddef616c37e58fbc5156d072d68de1ab43dcbc7f319cb83fe579d72d60aae",
+          "8141abb71667d0a67c0966b77c12c24c473f52cbe6b3971c943e2f65957261f5",
+          "50b8d6b062400a12862cd982b6c4914a8f5c7d980d2cff5ca30e6d7ce807e2fd"
+        ]
+      }
+    ],
+    "DF-Dormant LoRA": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "33f1e96466469408e4cd4f01d3c5df591d1e7ecb67f6969052a25eb6e67b8047",
+        "raw_archive_sha256": [
+          "da7226152adcbe48401b3798014e3f4b3d477842693d64dc9abb0213836d41d8",
+          "b3e29b0500e861e5fb43b004904fc4b10d66d1f0c3f824a9d8406617ca80d881",
+          "b212e6091111d909f8dc45e19c97dcb5fb282ff2df52cca85187eed39f373ddd"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "620db5f283b3d329490badb77cc78b237f163d92b569e4eae16d1312c2dde858",
+        "raw_archive_sha256": [
+          "940f03f0b8c08572c5da10d710dcef0936ff2eedffe453f78eee3bb3451e6b7e",
+          "d95f76cd49f9e4985184a5f17dccf1290737790f22f464cb21f1544883753312",
+          "b8f3edf46dd5bbf5a033f9e0e30b64d1396ddb874d5c2b4e0ae4dbf809004aaa"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "7f9ae800d3411bcad3f336dcca7c8edd6c6ae663ef06287d334162763071676b",
+        "raw_archive_sha256": [
+          "7778d33f3d5ce7ad66e37c9433d5ca2ba236d03368b8996847f991cf5f9ae961",
+          "1fdb34d939492b836b6f065b877d401c36d05645051e07b5119a80c3bf48d038",
+          "37773bf503c3a811e126f99ed086f326ed9ca38307a4de561bc8c7ef44b1fbd6"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "a63d8db1149fdd033c43172ece3a79b5b22bf593f6a45f88436850fb4385718d",
+        "raw_archive_sha256": [
+          "9930f8eb238841622d25ea9ebdef84d0e314f7ec3d6284463e5c872a147023be",
+          "02ce18d898eda849933b84a0ecd342a2f801ba1299cd12cc49c78f36d6067df6",
+          "775aadc981c4b5c8b8094a0778ddaa63792e050eb84565edd376076e7f92271d"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "c5907a3790bf5f105f9ed7c0ec51a1e3b92e0cc513ac6842de54af86d0bb482f",
+        "raw_archive_sha256": [
+          "c79bf5ce957fdf3f72bf705f33b3c7ca25ea6298fdf741739d49c5a65bf209ac",
+          "b5dd0e4a54c19d28e72c73d9fd04f5e9707fc24188edee3c0a78bb496690ea8e",
+          "921e1ba173ccbe181d15bf5e6ae6968c3787b2787beff40e4fe1fd7249241ef8"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "aa33b4a923a14c6258f72abef53cf599afa903e7e790708db63ada044bce91d3",
+        "raw_archive_sha256": [
+          "74397e52201c784c052fc9c70cbe07dccb267302c9b193ec1e282e43f2438d1f",
+          "81ffbaf917f6ee35937546a2827b38788bae8ebdb3203955cf3ecaf3480bad8c",
+          "04dab04e094b79fc82ab77b876cd12a5494a80384dc76110e7d16402279443f3"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "dc75c53670b3979272d37fb552771947d861c0a06cc9c4ff611ddc2a9e054b7b",
+        "raw_archive_sha256": [
+          "1aab42e9eeae74f3ce9dc05c03370f01db027d4961ac9654183790c1757c1ffc",
+          "084d916a6307bb1198247f60eb834c090df1128aa11ccb6b3a0d64c021826f2f",
+          "ad47b40a4b1aef133b557ef68f2966909e2fd138345ddf76d5940911705ad4af"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "4cca53a6e4d556216f1ede4944dfdd95fa15e0dc9f529eb5e36ce3ad8cf4eec5",
+        "raw_archive_sha256": [
+          "e486f8cb03dc7d8075ad75c28419cbd8e3b2174bff29b611b1e4897179ae47c7",
+          "4e67cbfc50c4bbc850b045900ad18735d3dcd9d5219e3aadd10f936ce18c5586",
+          "623dbe533d1d5ed34e80d44be09d05715d6ee2517ddb543306e027f0edefb1ba"
+        ]
+      }
+    ]
+  },
+  "tasks_verified": 360,
+  "expected_tasks": 360,
+  "test_tasks_read": 0,
+  "test_release_requested": false,
+  "new_model_inference_requests": 0,
+  "paid_API_requests": 0,
+  "raw_local_files_created": 0,
+  "model_or_scientific_configuration_changed": false
+}

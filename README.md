@@ -1,8 +1,8 @@
 # TRACE Base
 
-**当前双轨（2026-12-11）**
+**双轨结果（2026-12-12）**
 
-- **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步，冻结91 wake + 91 dorm 池。M¹在四张H20完成同步训练，四份末态权重SHA-256完全一致。三组各120题dev正在评测，测试集继续封存。配置和停点见[双轨方案](docs/bfcl_df_and_tau2_step0.md)。
+- **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](evidence/bfcl_v4_mt/final-report-archive.json)。
 - **τ²-Bench 本地用户模拟器**：Retail 10对复跑轨迹一致、reward翻转0次，用户消息格式76/76，冻结本地模型自动质量验收10/10。70条train探针已结束，严格翻盘13/59（22.03%）。Thinking为9/28（32.14%），no-think为4/31（12.90%）。全量采集与训练等待决定。[τ² Step 0报告](reports/tau2_local_sim_step0_probe.md) · [归档回执](evidence/tau2_local_sim/final-report-archive.json)。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。

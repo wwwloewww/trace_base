@@ -1,0 +1,24 @@
+{
+  "M1_successes": 29,
+  "bare_successes": 27,
+  "above_bare_point_estimate": true,
+  "clear_improvement": false,
+  "unclosed_within_4p5_percent": false,
+  "paired_vs_bare": {
+    "wins": 12,
+    "losses": 10,
+    "ties": 98,
+    "exact_mcnemar_p": 0.8318119049072266,
+    "difference_pp": 1.6666666666666667,
+    "paired_task_bootstrap_95_CI_pp": [
+      -5.833333333333333,
+      9.166666666666666
+    ],
+    "bootstrap_seed": 17,
+    "bootstrap_draws": 20000,
+    "independent_task_clusters": 120
+  },
+  "test_released": false,
+  "R2_or_M2_started": false,
+  "decision": "stop_BFCL_further_tuning"
+}
