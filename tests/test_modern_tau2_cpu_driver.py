@@ -103,3 +103,16 @@ def test_indexed_reflection_preserves_transcript_and_every_turn_prefix():
     wire[1]['content']=json.dumps(original)
     with pytest.raises(ValueError,match='not a prefix'):
         driver.index_reflection_prefixes(wire)
+
+
+def test_reflection_proposal_rejects_previously_corrected_turn():
+    import importlib.util
+    import pytest
+
+    spec=importlib.util.spec_from_file_location('tau2_cpu_driver_test',DRIVER)
+    driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+    accepted='{"turn":10,"hindsight":"Use the newer observation","evidence":"tool"}'
+    assert driver.parse_reflection_proposal(accepted,[10,11])['turn']==10
+    assert driver.parse_reflection_proposal('{"turn":null}',[10,11])['turn'] is None
+    with pytest.raises(ValueError,match='Invalid grounded relay trigger'):
+        driver.parse_reflection_proposal(accepted,[11,12])
