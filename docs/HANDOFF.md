@@ -1,4 +1,4 @@
-> 当前状态（2026-12-11）：BFCL最终九组dev及诊断已全部完成：1080/1080条、72/72分片、运行评测0。成功数均/120：Bare27、Playbook18、Unanchored KV20、M¹23、M²21、Unanchored LoRA24、Dormant LoRA30、Offline SFT KV27、Offline SFT LoRA21。按用户要求等待决策，禁止自动放行test-200；八张H20继续保留。DeepPlanning已正式关闭，不再投入算力。
+> 当前状态（2026-12-11，最新双轨）：A三组Decision-Focused训练运行，已核验步数Unanchored KV5/46、Dormant KV M¹3/46、Dormant LoRA2/46；DF专用dev尚未运行。B三域身份与角色已冻结并OSS完整回读，32B已有OSS权重正恢复至共享Jindo；本地模拟器确定性和翻盘探针尚未开始。旧九组dev已完成；新目标仅允许本轮A-dev与B-train Step 0，BFCL test-200、Retail独立测试仍禁止触碰，DeepPlanning仍关闭。
 
 **用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](bfcl_df_and_tau2_step0.md)。
 
