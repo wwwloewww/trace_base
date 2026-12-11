@@ -48,6 +48,7 @@ def tick():
     # The resident mailbox protects each in-flight τ² task. Once a card
     # returns its verified τ² receipt, use it for the unchanged dev shards.
     slots=available() if pending else []
+    dispatched=0
     for group,gid,shard,pointer in pending:
         if not slots:break
         slot=slots.pop(0);identity=f'cross-modern-bfcl-df-v1-dev-{gid[:12]}-s{shard}'
@@ -57,9 +58,11 @@ def tick():
                 'MODERN_REQUIRED_INFERENCE_FREE_GIB':'64'},spec={'phase':'A: fixed DF final dev, no R2 or test'},timeout=86400)
         except SlotBusyError:continue
         write(pointer,{'plan':str(plan)})
+        dispatched+=1
     return {**state,'status':'dev_complete_report_and_pause_required'if completed==24 else'dev_running',
         'final_manifest_sha256':final_sha,'groups':summary,'completed_shards':completed,'expected_shards':24,
-        'dev_tasks_verified':sum(v['tasks_verified']for v in summary.values()),'expected_dev_tasks':360}
+        'dev_tasks_verified':sum(v['tasks_verified']for v in summary.values()),'expected_dev_tasks':360,
+        'dev_shards_waiting_for_slot':len(pending)-dispatched}
 
 
 def main():
@@ -69,7 +72,10 @@ def main():
             r=tick();write(LOCAL/'bfcl-df-v1-status.json',r);write(ROOT/'evidence/bfcl_v4_mt/df-v1-progress.json',r)
             print(json.dumps({k:v for k,v in r.items()if k!='groups'}),flush=True)
             if r['status']=='dev_complete_report_and_pause_required':return
-            time.sleep(600)
+            if r['status']=='final_registry_preparing':
+                time.sleep(30)
+            else:
+                time.sleep(90 if r.get('dev_shards_waiting_for_slot') else 600)
 
 
 if __name__=='__main__':main()
