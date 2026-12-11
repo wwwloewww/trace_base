@@ -57,12 +57,13 @@ def recoverable_roots(plan, receipt, shard, count):
         hashes = {}
         for row in roots['cases']:
             name = row['tag'] + '-root.json'
-            if row['student_model'] != 'student' or name in hashes:
+            if name in hashes:
                 raise ValueError('Invalid completed bare-root record')
             body = archive.extractfile(name).read()
             episode = json.loads(body)
-            if (episode['role'], episode['domain'], episode['task_id'], episode['thinking'], episode['success']) != (
-                'train', row['domain'], row['task_id'], row['thinking'], row['success']
+            if (episode['role'], episode['domain'], episode['task_id'], episode['thinking'], episode['success'],
+                episode['student_model']) != (
+                'train', row['domain'], row['task_id'], row['thinking'], row['success'], 'student'
             ):
                 raise ValueError('Archived root differs from the completed bare-root record')
             hashes[name] = hashlib.sha256(body).hexdigest()
