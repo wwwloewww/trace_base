@@ -64,6 +64,15 @@ def report():
         if {row['student_model'] for row in cases}!={('simulator' if fallback else 'student')}:
             raise ValueError('Relay students differ from the frozen model selection')
         selected_model='Qwen3-32B' if fallback else 'Qwen3-14B'
+        recovery_path=EV/'probe-context-recovery.json'
+        if recovery_path.exists():
+            recovery=json.loads(recovery_path.read_text())
+            lines+=['## 复盘上下文恢复','',
+                f"四个分片因复盘输入重复附带每轮完整前缀而超出模型容量。"
+                f"从原始 OSS 归档核验并复用了 {recovery['verified_cached_roots']} 条裸根。"
+                '恢复仅在原复盘请求超限时启用，以完整对话中的结束索引表示每轮前缀，'
+                '保留原有用户场景、官方评分条件、完整对话和各轮生成。','',
+                '各分片恢复回执沿用原始模型及确定性验收配置，来源归档与失败轨迹指纹单独记录。','']
         lines+=['## 多域甜区与depth≤3接力翻盘','',
             '14B先测no-think和Thinking两档；仅两模式聚合裸过率都低于15%才补32B。Thinking温度0.6/top_p0.95/top_k20、局部seed17+turn，'
             '每步完整输出上限1024。接力每次严格重建环境及用户前缀，纠错位置严格后移，最多3处；只以最终官方reward=1计严格翻盘。','',

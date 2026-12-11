@@ -66,7 +66,11 @@ def archive_track(track):
     members = {}
     with gzip.GzipFile(fileobj=buffer, mode='wb', mtime=0) as compressed:
         with tarfile.open(fileobj=compressed, mode='w') as archive:
-            for name in config['files']:
+            names=config['files']
+            recovery='evidence/tau2_local_sim/probe-context-recovery.json'
+            if track=='tau2' and (ROOT/recovery).is_file():
+                names=(*names,recovery)
+            for name in names:
                 data = (ROOT / name).read_bytes()
                 member = tarfile.TarInfo(name)
                 member.size = len(data)

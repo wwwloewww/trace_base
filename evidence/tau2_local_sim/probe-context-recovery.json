@@ -1,0 +1,74 @@
+{
+  "verified_cached_roots": 70,
+  "shards": [
+    {
+      "shard": 0,
+      "slot": 6,
+      "cached_roots": 18,
+      "failure_control_archive_sha256": "7c05e4ad0e30454bb3512fe5696ae77662e87290733a6e11f7a4d354f9d8d046",
+      "original_scientific_archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-review-v3-eof-s0-2b4590950b/raw-train-only.tar.gz",
+        "sha256": "889add5ef8fb1f755dbaa3552afc2a85ec6dad81a2eea1625d8e5c8b028c35c2",
+        "bytes": 1175944,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 22,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "recovery_command_id": "cross-modern-tau2-local-probe-context-recovery-s0-v1"
+    },
+    {
+      "shard": 1,
+      "slot": 8,
+      "cached_roots": 18,
+      "failure_control_archive_sha256": "187a64fd5acebb79858d7dfa8d22596659b6ea09ea200d3fdbd9c956cc5702dd",
+      "original_scientific_archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-review-v3-eof-s1-2b4590950b/raw-train-only.tar.gz",
+        "sha256": "51e6c1411b8ab61722027531f08d4845badf0edf66dcd8910f3a2dac4459e827",
+        "bytes": 1300233,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 22,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "recovery_command_id": "cross-modern-tau2-local-probe-context-recovery-s1-v1"
+    },
+    {
+      "shard": 2,
+      "slot": 3,
+      "cached_roots": 17,
+      "failure_control_archive_sha256": "d08baf49f9db138a084d94010d259976e2d0bee6d7bea6a22be881e0a8a5b3d5",
+      "original_scientific_archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-review-v3-eof-s2-2b4590950b/raw-train-only.tar.gz",
+        "sha256": "1d2b314cc2cbbda39a988df62330dbce6253925d5e5b7bcb9dfab0d1fe91639f",
+        "bytes": 2032781,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 21,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "recovery_command_id": "cross-modern-tau2-local-probe-context-recovery-s2-v1"
+    },
+    {
+      "shard": 3,
+      "slot": 2,
+      "cached_roots": 17,
+      "failure_control_archive_sha256": "368c6006585aad3eebcb27431cd5ec45a87b8cd3e894842c2a5f841d5fb94942",
+      "original_scientific_archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-review-v3-eof-s3-2b4590950b/raw-train-only.tar.gz",
+        "sha256": "d7b7251eb925782c8006baaa2a0add737979d417d7b91d84602c64ab1d5fd9fb",
+        "bytes": 1793627,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 25,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "recovery_command_id": "cross-modern-tau2-local-probe-context-recovery-s3-v1"
+    }
+  ],
+  "failure_stage": "reflection prompt exceeded native context due to nested full prefixes",
+  "adaptation": "lossless index reference to the exact before prefix, only after native-context rejection",
+  "bare_roots_regenerated": 0,
+  "paid_API_requests": 0,
+  "test_tasks_read": 0
+}
