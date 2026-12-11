@@ -1,0 +1,16 @@
+{
+  "sha256": "372f4be5321a0762305fb815ecbd9d63d5ec676c1e4a3cb74af8a2b34d7a4ed0",
+  "bytes": 2455655,
+  "full_oss_readback_verified": true,
+  "project_commit": "af0568e8df48f5ff8f406d7a8e7affe894281273",
+  "upstream_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "train_tasks": {
+    "retail": 20,
+    "airline": 15
+  },
+  "protected_independent_manifest_opened": false,
+  "nontrain_task_objects_deserialized": 0,
+  "raw_local_files_created": 0,
+  "status": "staged_only_not_active",
+  "note": "First submitted shard freezes the earlier package; no running task changed."
+}

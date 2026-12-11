@@ -8,18 +8,23 @@ CPU=Path('/dev/shm/trace-tau2-local-sim-runtime')
 def main():
     p=argparse.ArgumentParser();p.add_argument('--code-root');p.add_argument('--phase',choices=['determinism','probe'],required=True)
     p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,default=4);a=p.parse_args()
-    spec=json.loads(os.environ['TAU2_LOCAL_SPEC']);package=spec['package'];root=BASE/'source'/package['sha256'];root.mkdir(parents=True,exist_ok=True)
+    spec=json.loads(os.environ['TAU2_LOCAL_SPEC']);package=spec['package']
+    durable_source=BASE/'source'/package['sha256'];durable_source.mkdir(parents=True,exist_ok=True)
+    root=CPU/'source'/package['sha256'];root.mkdir(parents=True,exist_ok=True)
     with urllib.request.urlopen(package['get'],timeout=180)as response:data=response.read()
     if len(data)!=package['bytes']or hashlib.sha256(data).hexdigest()!=package['sha256']:raise ValueError('Train source archive changed')
     with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz')as archive:
         for m in archive:
             name=Path(m.name)
             if not m.isfile()or name.is_absolute()or '..'in name.parts:raise ValueError('Unsafe source archive')
-            file=root/name;file.parent.mkdir(parents=True,exist_ok=True);payload=archive.extractfile(m).read()
+            file=(durable_source if name.parts[0]=='data'else root)/name;file.parent.mkdir(parents=True,exist_ok=True);payload=archive.extractfile(m).read()
             try:old=file.read_bytes()
             except FileNotFoundError:old=None
             if old is not None and old!=payload:raise ValueError('Immutable source file changed')
             if old is None:file.write_bytes(payload)
+    data_link=root/'data'
+    if not data_link.exists():data_link.symlink_to(durable_source/'data',target_is_directory=True)
+    print(json.dumps({'train_source_unpacked':True,'software_on_tmpfs':True,'data_on_Jindo':True}),flush=True)
     # A validated CPU runtime can be shared as software, restored to executable
     # tmpfs on each other card. CUDA venv/Torch remain untouched.
     ready=BASE/'runtime/cpu-software-ready.json';software=BASE/'runtime/cpu-software.tar.gz';python=CPU/'cpu/bin/python'

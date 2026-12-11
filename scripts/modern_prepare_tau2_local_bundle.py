@@ -7,6 +7,8 @@ from cross_model_control import bucket
 
 
 def prepare():
+    if list((ROOT/'runs/modern_benchmarks').glob('tau2-local-determinism-s*-job.json')):
+        raise RuntimeError('Local simulator source is frozen by submitted shards; never overwrite its active package')
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     upstream=ROOT/'work/upstream/tau2-bench';upstream_commit='768f3d8fe8528b4f32a5096f9ed008ae50f48ead'
     actual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=upstream,text=True).strip()
