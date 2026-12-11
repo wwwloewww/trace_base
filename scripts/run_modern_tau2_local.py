@@ -37,7 +37,17 @@ def tick():
         ready=None
     phases=['determinism','probe'];gate=None
     for phase in phases:
-        parts=[receive(LOCAL/f'tau2-local-{phase}-s{s}-job.json')for s in range(4)]
+        if phase=='determinism':slots_allowed=(8,6,3,2);shards=4
+        else:
+            layoutfile=LOCAL/'tau2-local-probe-layout.json'
+            if layoutfile.exists():layout=json.loads(layoutfile.read_text())
+            else:
+                verified=LOCAL/'tau2-pair-capable-slot2.json'
+                extra=verified.exists()and json.loads(verified.read_text()).get('verified_free_GiB',0)>=100
+                layout={'slots':[8,6,3]+([2]if extra else[]),'shards':4 if extra else 3,'seed':17,'frozen_before_first_probe':True}
+                write(layoutfile,layout)
+            slots_allowed=tuple(layout['slots']);shards=layout['shards']
+        parts=[receive(LOCAL/f'tau2-local-{phase}-s{s}-job.json')for s in range(shards)]
         if all(parts):
             rows=[]
             for report,receipt in parts:
@@ -59,8 +69,8 @@ def tick():
                 write(ROOT/'evidence/tau2_local_sim/probe-final.json',{'cases':rows,'sources':[p[0]for p in parts]})
                 return {**result,'status':'train_probe_complete_report_and_pause','cases':len(rows),'gate':gate}
             continue
-        idle=[s for s in available()if s in (8,2,3,6)]
-        for shard in range(4):
+        idle=[s for s in available()if s in slots_allowed]
+        for shard in range(shards):
             pointer=LOCAL/f'tau2-local-{phase}-s{shard}-job.json'
             if pointer.exists():continue
             if phase=='determinism'and shard==0:
@@ -75,13 +85,13 @@ def tick():
             spec={'package':{**package,**{'get':capability(package['object_key'])['get']}},'output':BASE+f'/results/{phase}/shard{shard}',
                   'archive':capability(PREFIX+identity+'/raw-train-only.tar.gz'),'software_ready':capability(readykey)}
             if gate:spec['determinism_gate']=gate
-            try:job=dispatch(slot,identity,'modern_tau2_bootstrap.py',['--phase',phase,'--shard',str(shard),'--shards','4'],
+            try:job=dispatch(slot,identity,'modern_tau2_bootstrap.py',['--phase',phase,'--shard',str(shard),'--shards',str(shards)],
                 extra_env={'TAU2_LOCAL_SPEC':json.dumps(spec)},spec={'phase':'B: '+phase+' train-only local models; zero paid APIs'},timeout=86400)
             except SlotBusyError:continue
             write(pointer,{'plan':str(job)});idle.remove(slot)
         return {**result,'status':phase+'_running','completed_shards':sum(p is not None for p in parts),
-                'submitted_shards':sum((LOCAL/f'tau2-local-{phase}-s{s}-job.json').exists()for s in range(4)),
-                'software_ready':ready is not None}
+                'submitted_shards':sum((LOCAL/f'tau2-local-{phase}-s{s}-job.json').exists()for s in range(shards)),
+                'expected_shards':shards,'software_ready':ready is not None}
 
 
 def main():

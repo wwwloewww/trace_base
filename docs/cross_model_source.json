@@ -1,5 +1,5 @@
 {
-  "gitlab_code_commit": "15bd0b403429441decc9647f842f47cede5f3277",
+  "gitlab_code_commit": "4c7b50cd4a82e23e45d8f5d096d848c8074ba139",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
   "status": "BFCL_DF_AND_TAU2_A_TRAINING_AND_DEV_QUEUE_ACTIVE_B_CPU_RUNTIME_RECOVERY",
@@ -434,7 +434,7 @@
     "scripts/run_modern_bfcl_training.py": "78508142e84910d9c0991535c35c789387f6eb78fa7f5dec9c5d9944d2ce806c",
     "scripts/run_modern_planning_4096.py": "13e0ffb9f7c7363e84e90633029baf155f66e94ec47a3d0f2bc7a7d7a1ecc65f",
     "scripts/run_modern_planning_native_diagnostic.py": "a07cb21f9548b276c117aa0e2f48ffa9978a28c1359c0aa311715d45b5ee2867",
-    "scripts/run_modern_tau2_local.py": "04e52299a1fb9bd17116c9cb7923173e03f43d1d3157f63b6c95cd79141f79ab",
+    "scripts/run_modern_tau2_local.py": "75ff977acb11e18ba7781ee645b226bb63c7403a04ae1a5b06bfb7938acf2469",
     "scripts/run_modern_tau2_serial_recovery.py": "bbc93e98a68b8e2c9c23f846f9203587b347017525415431245be4864470385b",
     "scripts/run_modern_thinking_probes.py": "83389843e4d1329947b037043417773bea041423796e33f600e594b56e26ef67",
     "scripts/summarize_cross_model.py": "3f6bb629f0bf0820ab463cca5d217eaae40b50f3a3324c59a75e7e485b28290e",
