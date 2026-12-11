@@ -1,0 +1,24 @@
+{
+  "manifests": [
+    {
+      "manifest": "manifests/tau2_local_retail_train_scope_v1.json",
+      "sha256": "af6f71841e7407984a41e3ca98ffbbe28b6cf840858700078de1422b883eca5a",
+      "bytes": 929,
+      "full_oss_readback_verified": true
+    },
+    {
+      "manifest": "manifests/tau2_local_airline_seed17_v1.json",
+      "sha256": "08c488bf145878d509a1f23d362f434ed77bf4afef0e68a88ece23c1c0c32510",
+      "bytes": 1020,
+      "full_oss_readback_verified": true
+    },
+    {
+      "manifest": "manifests/tau2_local_telecom_seed17_v1.json",
+      "sha256": "2ad689d11cec3000fad1bb78ffee11ab97ee8b64aacccced85aa2f400f25a6a9",
+      "bytes": 14808,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "task_payloads_read": 0,
+  "independent_test_manifest_opened": false
+}
