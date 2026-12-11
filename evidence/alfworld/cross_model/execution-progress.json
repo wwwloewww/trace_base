@@ -86,7 +86,7 @@
     "GPU_holders_retained": 5,
     "new_sampling_training_evaluation_dispatched": 0
   },
-  "publication_status": "BFCL_DF_AND_TAU2_PREPARING_FIRST_SUBMISSIONS",
+  "publication_status": "BFCL_DF_AND_TAU2_A_THREE_TRAINING_RUNNING_B_SPLITS_FROZEN_MODEL_RESTORE_PREPARING",
   "completed_independent_model_analyses": [
     "A"
   ],

@@ -20,6 +20,11 @@ wake中以tokenizer.encode核验单token `</think>`：该token及此前权重0.0
 
 ## 分配与停点
 
-A先用slot03/04/05独立并行三组训练；B使用slot01/02/06/08/09中的适合空闲显存的槽，32B优先选择干净卡，避免slot01旧服务共占显存。复用占卡任务，不释放任何一张卡。具体实际空闲显存、模型路径及运行回执随任务记录。
+A实际使用slot09/04/05独立并行三组训练；B使用slot01/02/03/06/08中的适合空闲显存的槽，32B优先选择干净卡，避免slot01旧服务共占显存。复用占卡任务，不释放任何一张卡。具体实际空闲显存、模型路径及运行回执随任务记录。
 
 A输出`reports/bfcl_v4_decision_focused_diagnostic.md`；B输出`reports/tau2_local_sim_step0_probe.md`与`evidence/tau2_local_sim/`。均归档OSS、完整回读SHA、同步GitLab/GitHub，各轨道达到本轮停点后暂停等待用户决定。
+
+
+实际身份盘点已完成：Retail官方base114，既有train/dev/official-test54/20/40不变；Airline官方base50，保留official-test20，seed17从原train30中取dev10，得到20/10/20；Telecom主榜base114，保留official-test40，seed17从原train74中取dev20，得到54/20/40。Telecom辅助small20/full2285单列，不混作主榜任务数。该步骤只读官方分区身份，不读任务正文或独立测试清单。
+
+旧slot03/04/05各有历史模型服务驻留；初始110GiB空闲门控在模型加载前终止，原回执保留。Unanchored转到干净slot09；M¹/LoRA在原slot04/05按同规模历史训练的100GiB资源门控重启，未改科学超参，未结束旧服务。Unanchored已出现首步正常梯度，首4条采样均闭合。32B优先从已验证OSS权重缓存恢复到共享Jindo，不下载至Mac或容器根盘。

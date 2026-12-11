@@ -1,0 +1,52 @@
+{
+  "source_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "domains": {
+    "airline": {
+      "official_base_tasks": 50,
+      "official_role_counts": {
+        "train": 30,
+        "test": 20,
+        "base": 50
+      },
+      "new_role_counts": {
+        "train": 20,
+        "dev": 10,
+        "test": 20
+      },
+      "manifest": "manifests/tau2_local_airline_seed17_v1.json",
+      "manifest_sha256": "08c488bf145878d509a1f23d362f434ed77bf4afef0e68a88ece23c1c0c32510"
+    },
+    "telecom": {
+      "official_base_tasks": 114,
+      "official_role_counts": {
+        "small": 20,
+        "train": 74,
+        "test": 40,
+        "full": 2285,
+        "base": 114
+      },
+      "new_role_counts": {
+        "train": 54,
+        "dev": 20,
+        "test": 40
+      },
+      "manifest": "manifests/tau2_local_telecom_seed17_v1.json",
+      "manifest_sha256": "2ad689d11cec3000fad1bb78ffee11ab97ee8b64aacccced85aa2f400f25a6a9"
+    },
+    "retail": {
+      "official_base_tasks": 114,
+      "existing_role_counts": {
+        "train": 54,
+        "dev": 20,
+        "official_test": 40
+      },
+      "train_source_manifest": "manifests/retail_v1.json",
+      "source_manifest_hash": "87b82eb905f2bcf68221bad381feeeea1953b569343ece416f6e9b45e796044f",
+      "independent_test_manifest_opened": false
+    }
+  },
+  "task_payloads_read": 0,
+  "independent_test_manifest_opened": false,
+  "new_model_calls": 0,
+  "paid_API_requests": 0
+}
