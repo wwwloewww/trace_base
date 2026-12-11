@@ -1,0 +1,10 @@
+{
+  "status": "closure_diagnostic_records_archived",
+  "sha256": "166c45c0a3f1f1e9ac9a4897d24fefc9b60c35ac4b3e55b811f50ed058bc3dc3",
+  "bytes": 28396,
+  "files": 23,
+  "full_oss_readback_verified": true,
+  "raw_data_or_weights_copied_to_mac": false,
+  "gpu_jobs_submitted": 0,
+  "new_model_rollouts": 0
+}

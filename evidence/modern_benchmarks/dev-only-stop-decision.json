@@ -1,0 +1,21 @@
+{
+  "authorization": "User explicitly closed DeepPlanning and limited remaining BFCL execution to nine-group dev plus diagnostics, followed by pause",
+  "time": 1796957834.130443,
+  "deepplanning_status": "formally_closed",
+  "bfcl_allowed_role": "dev",
+  "bfcl_groups": 9,
+  "dev_tasks_per_group": 120,
+  "required_diagnostics": [
+    "four official category success rates",
+    "tool syntax valid rate",
+    "executor acceptance rate",
+    "unclosed thinking rate",
+    "truncated generation rate",
+    "mean generated tokens per generation and task"
+  ],
+  "diagnostics_source": "same frozen archived dev trajectories, no new rollouts",
+  "after_complete": "report_and_pause_pending_user_decision",
+  "automatic_test200_release_authorized": false,
+  "retail_and_historical_sealed_tests_unchanged": true,
+  "retained_h20_allocations_released": false
+}

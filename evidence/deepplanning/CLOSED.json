@@ -1,0 +1,31 @@
+{
+  "status": "formally_closed_by_user",
+  "time": 1796957607.3586078,
+  "authorization": "User explicitly closed DeepPlanning after 14B Thinking4096 returned 1/24 roots and 0/10 reflection flips; no additional compute",
+  "root_tasks": 24,
+  "root_successes": 1,
+  "reflection_tasks": 10,
+  "strict_reflection_flips": 0,
+  "step1_started": false,
+  "new_sampling_authorized": false,
+  "new_training_authorized": false,
+  "new_gpu_compute_authorized": false,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "source_evidence": {
+    "evidence/deepplanning/14b-thinking4096-probe.json": {
+      "sha256": "b9ea10a086efc6ca1979b4d97226ec22d5f6ed575ba8992e516c900c11667d9f"
+    },
+    "evidence/deepplanning/14b-thinking4096-failure-types.json": {
+      "sha256": "7d584a79b7a8708ef6478dedeb9ea5deb906a403a18799f75ff7435119578f0e"
+    },
+    "evidence/deepplanning/14b-thinking4096-native-format-diagnostic.json": {
+      "sha256": "86bcc2524decd993d781fedddf30ea9ea41da97f16b51374444427b46032af58"
+    },
+    "evidence/deepplanning/approved-scene-refreeze.json": {
+      "sha256": "53cd6f7bccd45199496bc972bd26b01a3d26bac31e92b780ad37584db987fa90"
+    }
+  },
+  "split_sha256": "816328b459ef6b41448ac5cc72effc6c9e1db7b0b00b2e654eb76f2b8b9c82b0",
+  "retained_h20_allocations_released": false
+}
