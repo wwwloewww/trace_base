@@ -1,66 +1,36 @@
 {
-  "status": "A_training_and_dev_queue_active_B_CPU_runtime_recovery",
-  "time": 1796973767.2639701,
-  "track_A": {
-    "recipe": "decision_focused_wake_v1",
-    "groups": 3,
-    "frozen_pool_sha256": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
-    "local_weighting_tests_passed": 3,
-    "cuda_training_started": true,
-    "submitted_groups": 3,
-    "slots": [
-      9,
-      4,
-      5
-    ],
-    "verified_unanchored_updates": 1,
-    "first_step_wake_closed": 4,
-    "first_step_wake_samples": 4,
-    "old_services_stopped": 0,
-    "verified_updates": {
-      "unanchored-kv": 5,
-      "m1": 3,
-      "dormant-lora": 2
+  "status": "A_DF_training_B_uniform_Flash_acceptance_and_train_prefix_calibration",
+  "time": 1796979220.585491,
+  "A": {
+    "last_verified_updates": {
+      "unanchored-kv": 40,
+      "m1": 21,
+      "dormant-lora": 28
     },
-    "dev_evaluation_started": false,
-    "dev_entry_for_df_not_yet_implemented": true
+    "updates_per_group": 46,
+    "new_dev_results_available": false,
+    "train_to_dev_queue_active": true
   },
-  "track_B": {
-    "status": "32B_OSS_to_Jindo_restore_running",
-    "new_rollouts": 0,
-    "independent_test_manifest_opened": false,
-    "inventory_submitted": true,
-    "role_counts": {
-      "retail": [
-        54,
-        20,
-        40
-      ],
-      "airline": [
-        20,
-        10,
-        20
-      ],
-      "telecom": [
-        54,
-        20,
-        40
-      ]
-    },
-    "model_restore_slot": 8,
-    "metadata_inventory_slot": 6,
-    "determinism_probe_started": false,
-    "rollout_runtime_not_yet_implemented": true
+  "B": {
+    "CPU_runtime_ready": true,
+    "32B_weights_restored_and_verified": true,
+    "main_runtime_variant": "flash-v2",
+    "main_determinism_acceptance_complete": false,
+    "train_probe_started": false,
+    "task10_canonical_pair_equal": true,
+    "task10_quality_constraint_violation": true,
+    "one_existing_prefix_generic_contract_calibration": "running",
+    "new_environment_rollouts_in_calibration": 0,
+    "Math_attempts_not_mixed_into_main_acceptance": true,
+    "raw_logs_remain_in_OSS": true
   },
-  "paid_API_requests": 0,
-  "test_release_requested": false,
-  "deepplanning_status": "formally_closed",
-  "latest_verified_updates": {
-    "unanchored-kv": 18,
-    "m1": 9,
-    "dormant-lora": 11
+  "boundaries": {
+    "paid_external_API_requests": 0,
+    "BFCL_test200_released": false,
+    "Retail_independent_manifest_opened": false,
+    "DeepPlanning_closed": true,
+    "retained_H20_allocations": 8,
+    "old_GPU_services_stopped": false
   },
-  "B_model_weight_restore_complete": true,
-  "B_determinism_probe_started": false,
-  "B_cpu_cache_lock_failure_recovery": true
+  "pending_optional_permission": "Only slot02 legacy services PID342/PID861; main work continues independently"
 }

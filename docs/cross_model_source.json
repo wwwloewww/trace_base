@@ -1,8 +1,8 @@
 {
-  "gitlab_code_commit": "364a10242c31827377b9440a516acf90102b7c60",
+  "gitlab_code_commit": "eddcfef3f3af010c00d26c41f4d5ebb28c2f4f73",
   "scientific_base_commit": "6000047624e87b607bf351655671505ae180ccf6",
   "github_repository": "https://github.com/wwwloewww/trace_base",
-  "status": "BFCL_DF_AND_TAU2_A_TRAINING_AND_DEV_QUEUE_ACTIVE_B_CPU_RUNTIME_RECOVERY",
+  "status": "BFCL_DF_AND_TAU2_A_DF_TRAINING_B_UNIFORM_FLASH_ACCEPTANCE_AND_TRAIN_PREFIX_CALIBRATION",
   "files": [
     "README.md",
     "docs/HANDOFF.md",
@@ -223,6 +223,7 @@
     "scripts/modern_stage_sources.py",
     "scripts/modern_stage_tau2_32b.py",
     "scripts/modern_summarize_results.py",
+    "scripts/modern_tau2_archive_runtime.py",
     "scripts/modern_tau2_bootstrap.py",
     "scripts/modern_tau2_calibrate_contract.py",
     "scripts/modern_tau2_cpu_driver.py",
@@ -318,8 +319,8 @@
   ],
   "weights_raw_data_credentials_or_signed_links_released": false,
   "publication_fingerprints": {
-    "README.md": "93b38cd895a3de8a6dbfffd71828ecdc66a693e122d461f16834011121ca6de3",
-    "docs/HANDOFF.md": "9586c4b4f2247dca98b0ce287f0ba4d9a286ad4899a61fb181fe8d9a7daadf77",
+    "README.md": "ad84d321d53871236c2faeed20852a5ce8a470e3ee910239fd428572085fa5cb",
+    "docs/HANDOFF.md": "e3ee56edf1afeb16782cc20dcccbd65cbb355938f00a53013af265b51aafd795",
     "docs/bfcl_admission_decision.md": "88aea8e4b17b8641080f62d891feb9a747ce5c3999155074240548867cdc2395",
     "docs/bfcl_df_and_tau2_step0.md": "8b3ce5b488c3b71bbca93aefc6b7579b2f06236204c77fbd7fc9ac578ccd6963",
     "docs/bfcl_main4_admission_v2.md": "4072d5679c82fc8a4f7038904e40cb968892c206c8dde22c826af508dc26adcf",
@@ -413,6 +414,7 @@
     "scripts/modern_stage_sources.py": "b9a73ea1ba5296182403cc3844c757d163eb8432a70289b42a51a16f3e938e6d",
     "scripts/modern_stage_tau2_32b.py": "67b383a2403f5d021fc030f8271161887338852f5f07942c0701b3dbf93b3088",
     "scripts/modern_summarize_results.py": "154778e901d81dce0043de13ab094944d8f554d234f58044abe3b0f13bfe7fcc",
+    "scripts/modern_tau2_archive_runtime.py": "9d1851ec7087a727f1a1511028f166c9f04eea14217d98e0f191505838b30f13",
     "scripts/modern_tau2_bootstrap.py": "53ee04590b1dcc0d919f004b5cac49837263565db0a27df8e8f81d8d4655209d",
     "scripts/modern_tau2_calibrate_contract.py": "95f1e599d37eca8cfb2e5d065af0acba04233d89a557595cc04d8a98bcc22254",
     "scripts/modern_tau2_cpu_driver.py": "948ad462531269796b1827cb7f602072b587e24b786b7147e0cab3ba6bc664d4",
@@ -536,7 +538,7 @@
     "evidence/modern_benchmarks/14b-model-preflight.json": "cfaa71bc571778c9786febf20c055317b10b004acd25b06941d23328b59ca013",
     "evidence/modern_benchmarks/8b-model-preflight.json": "35e2a075a7551ae118fe4f167b011fa501845d2b75b95a7f65ccaa5cbcfba177",
     "evidence/modern_benchmarks/ab-tracks-goal.json": "a12d5b0cae9834a8ce4d4301ac00eb1d969ea310319d401e23939612b1b999f7",
-    "evidence/modern_benchmarks/ab-tracks-progress.json": "77fa449233a219247644c63969c59b98badcee6b66799724c594e79111156bc1",
+    "evidence/modern_benchmarks/ab-tracks-progress.json": "3f8fadb225d73bcd0c13c055d28faadd1a580649e217dcc8ac5c8df9fac56870",
     "evidence/modern_benchmarks/archive-integrity-recovery.json": "85760b07833bdc007e641961f6547fb614493f914cd023ce0030c295e9a0d4e7",
     "evidence/modern_benchmarks/bfcl-thinking-probe-final.json": "d50d1ff0a908d8de3be199b1cb55aaf5501b64f4b141f373463552b3dc9006ba",
     "evidence/modern_benchmarks/dev-completion.json": "a163edcb39591ebc258c68a3225044678281332f1bc0c6e9655e462c6958a486",
@@ -557,7 +559,7 @@
     "evidence/bfcl_v4_mt/base-selection.json": "9122be615714f4463e2b5ad6abe466fa02458fbfc7baf11f432774cc1bf3ace9",
     "evidence/bfcl_v4_mt/determinism.json": "28fdb9457bd08024e5dabc3b54860f667da1d86daca2693566926d9673675855",
     "evidence/bfcl_v4_mt/dev-bare.json": "91c4dfd70c7db59d39c0593ee63bb8de6043a9d8228be1df0e6aa7fa740949a5",
-    "evidence/bfcl_v4_mt/df-v1-progress.json": "9852f3436abcd26db6e6874da64c7b7e4f86b7c3cf6c996932fbfb4c26160457",
+    "evidence/bfcl_v4_mt/df-v1-progress.json": "78819c9928f67fff27f3924772216b6e2f691d1e821a5c9272c376bd760914e8",
     "evidence/bfcl_v4_mt/freeze-summary.json": "28808f69fc53c7a824390038e8a8627218b00b7ddbc856baadf13f5027a23908",
     "evidence/bfcl_v4_mt/main4-admission-amendment-v2.json": "d823944b1d7c26e25e001757dc6d8855d15404dcc07b3e9876a71e3163d80c7e",
     "evidence/bfcl_v4_mt/oracle-sanity-by-category.json": "e1846aa7f298ee24d084a64ffb8a0d4bd117810ee23db472a19ff88d166227ed",
@@ -628,6 +630,6 @@
     "evidence/tau2_local_sim/support-assets.json": "0f680485b98aa011615cd10e1aa6201ee3475ed64624418ada65be87138ee96f",
     "evidence/tau2_local_sim/train-only-package-staged-not-executed.json": "cd69f2e6fba982d430e713650f48c6b3b34ffe2a3ac91f7975250756141a97a7",
     "evidence/tau2_local_sim/train-only-package.json": "96d7c3157158940be72b591a80cd30acf9a34f01288f61ec188cef703e4be01d",
-    "evidence/alfworld/cross_model/execution-progress.json": "0ac9493ed03661278cd9b19ebdac75ad83f76a01ce9cc6d8c9266b65493edae2"
+    "evidence/alfworld/cross_model/execution-progress.json": "530de7637140213328fc5ad062726ce3d5698ffdcf2fd488d02845f18ee4bd69"
   }
 }

@@ -1,4 +1,4 @@
-> 当前状态（2026-12-11，最新双轨）：A三组Decision-Focused训练运行，最近核验Unanchored KV18/46、Dormant KV M¹9/46、Dormant LoRA11/46；三组final冻结、原120题dev与完整报告的接续入口已运行，尚无DF dev成绩。B三域角色及train-only执行包已冻结并OSS回读，32B全部17权重分片已在共享Jindo校验；Python3.12已安装，依赖安装因Jindo不支持uv缓存锁失败，关闭缓存后的恢复运行中，本地确定性及翻盘探针尚未开始。新目标仅允许A-dev与B-train Step 0；BFCL test-200、Retail独立测试禁止触碰，DeepPlanning仍关闭。
+> 当前状态（2026-12-11，最新双轨）：A三组DF训练继续，最近核验Unanchored KV40/46、Dormant KV M¹21/46、Dormant LoRA28/46；仅在全部最终检查点冻结后接原120题dev，目前无新dev成绩。B软件与32B权重已就绪，正式验收使用统一Flash运行时，三张H20已进入真实对话；旧Math OOM及初始化失败单独归档。task10双跑一致但用户遗漏条件性后续行为，正在一个已有前缀上校准通用约束提示，尚未放行多域探针。八张H20保留，BFCL test-200与Retail独立测试仍封存，DeepPlanning仍关闭。
 
 **用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](bfcl_df_and_tau2_step0.md)。
 

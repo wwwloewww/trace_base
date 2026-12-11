@@ -86,7 +86,7 @@
     "GPU_holders_retained": 5,
     "new_sampling_training_evaluation_dispatched": 0
   },
-  "publication_status": "BFCL_DF_AND_TAU2_A_TRAINING_AND_DEV_QUEUE_ACTIVE_B_CPU_RUNTIME_RECOVERY",
+  "publication_status": "BFCL_DF_AND_TAU2_A_DF_TRAINING_B_UNIFORM_FLASH_ACCEPTANCE_AND_TRAIN_PREFIX_CALIBRATION",
   "completed_independent_model_analyses": [
     "A"
   ],
