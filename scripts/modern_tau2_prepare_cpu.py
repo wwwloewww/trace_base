@@ -14,7 +14,8 @@ def main():
     durable=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211/runtime')/os.environ['HOSTNAME'];durable.mkdir(parents=True,exist_ok=True)
     env={k:v for k,v in os.environ.items()if k not in ('VIRTUAL_ENV','PYTHONPATH','PYTHONHOME')}
     env.update(UV_PYTHON_INSTALL_DIR=str(root/'python'),UV_CACHE_DIR=str(durable/'uv-cache'),
-               PIP_CACHE_DIR=str(durable/'pip-cache'),TMPDIR=str(root/'tmp'),LITELLM_LOCAL_MODEL_COST_MAP='True')
+               PIP_CACHE_DIR=str(durable/'pip-cache'),TMPDIR=str(root/'tmp'),LITELLM_LOCAL_MODEL_COST_MAP='True',
+               UV_NO_CACHE='1',UV_HTTP_TIMEOUT='60',UV_HTTP_RETRIES='2')
     Path(env['TMPDIR']).mkdir(exist_ok=True)
     uv=root/'uv'
     if not uv.exists():
@@ -30,7 +31,7 @@ def main():
     subprocess.run([str(uv),'pip','install','--python',str(python),'--index-url','https://mirrors.aliyun.com/pypi/simple',*DEPS],env=env,check=True)
     check=json.loads(subprocess.check_output([str(python),'-c',"import sys,json,litellm,pandas,pydantic;print(json.dumps({'version':sys.version,'prefix':sys.prefix}))"],env=env,text=True).splitlines()[-1])
     report={'passed':True,**check,'python':str(python),'gpu_python':sys.executable,'torch_modified':False,
-            'dependencies':DEPS,'runtime_on_executable_tmpfs':True,'durable_cache':str(durable),
+            'dependencies':DEPS,'runtime_on_executable_tmpfs':True,'durable_cache':str(durable),'uv_cache_disabled_for_Jindo_lock_compatibility':True,
             'paid_API_requests':0,'task_payloads_read':0}
     (durable/'cpu-runtime.json').write_text(json.dumps(report,indent=2)+'\n')
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-cpu-runtime.json').write_text(json.dumps(report,indent=2)+'\n')
