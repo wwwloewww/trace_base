@@ -47,6 +47,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
         'src/dormant_kv/benchmark_planning_data.py',
         'src/dormant_kv/benchmark_final.py',
         'src/dormant_kv/benchmark_decision_focused.py',
+        'src/dormant_kv/benchmark_file_group.py',
         'src/dormant_kv/benchmark_playbook.py',
         'src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py',
         'src/dormant_kv/planning_text_format.py']
@@ -56,7 +57,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
     if script in ('modern_tau2_calibrate_contract.py','modern_tau2_calibrate_review.py','modern_tau2_calibrate_audit.py'):support.add('modern_tau2_user_contract.py')
     if script=='modern_tau2_bootstrap.py':support.update({'modern_tau2_model_worker.py','modern_tau2_cpu_driver.py','modern_tau2_user_contract.py'})
     if script=='modern_bfcl_thinking_r1.py':support.add('modern_bfcl_thinking_probe.py')
-    if script in ('modern_recover_m1.py','modern_train_bfcl_df.py'):support.add('modern_train_benchmark.py')
+    if script in ('modern_recover_m1.py','modern_train_bfcl_df.py','modern_train_bfcl_df_world4.py'):support.add('modern_train_benchmark.py')
     for name in {script,*support}:
         contents=subprocess.check_output(['git','-C',str(ROOT),'show',commit+':scripts/'+name])
         file=source/name

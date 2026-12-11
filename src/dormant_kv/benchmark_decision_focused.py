@@ -34,7 +34,9 @@ def validate_df_registry(registry,*,base_sha,split_sha,root):
     for key,name in GROUPS.items():
         entry=registry['groups'][name]
         allowed=[Path(root)/'training'/key/'final.safetensors']
-        if key=='m1':allowed.append(Path(root)/'training/m1-clean9-recovery-v2/final.safetensors')
+        if key=='m1':
+            allowed.append(Path(root)/'training/m1-clean9-recovery-v2/final.safetensors')
+            allowed.append(Path(root)/'training/m1-world4-recovery-v3/final.safetensors')
         if (Path(entry['path'])not in allowed
                 or entry.get('kind')!=('lora'if key.endswith('lora')else'kv')
                 or entry.get('final_checkpoint_only')is not True):raise ValueError('DF carrier escaped its independent namespace')

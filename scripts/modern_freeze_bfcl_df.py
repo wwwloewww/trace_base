@@ -16,7 +16,7 @@ def main():
     gate_data=json.loads(Path(gate['path']).read_text());groups={}
     for key,name in GROUPS.items():
         source=spec['training'][key];directory=Path(source['checkpoint']).parent
-        allowed=[base/'training'/key]+([base/'training/m1-clean9-recovery-v2']if key=='m1'else[])
+        allowed=[base/'training'/key]+([base/'training/m1-clean9-recovery-v2',base/'training/m1-world4-recovery-v3']if key=='m1'else[])
         if directory not in allowed:raise ValueError('Unexpected DF training attempt')
         complete=json.loads((directory/'completed.json').read_text());config=json.loads((directory/'training.json').read_text())
         checkpoint=directory/'final.safetensors'

@@ -33,9 +33,14 @@ def main():
     from trace_base.lora import FrozenLoRA
     from modern_collect_bfcl import archive_chunk
     import torch
+    distribution=json.loads(os.environ.get('MODERN_LOGICAL_DISTRIBUTION','null'));logical_group=None
+    if distribution:
+        from dormant_kv.benchmark_file_group import LogicalFileGroup
+        logical_group=LogicalFileGroup(distribution['root'],distribution['rank'],distribution['world'])
     from safetensors.torch import load_file,save_file
     group=spec['group'];round_id=2 if group=='m2' else 1;benchmark=spec['benchmark']
     focused=spec.get('experiment_variant')=='decision_focused_wake_v1'
+    if logical_group and(not focused or group!='m1'):raise PermissionError('Four-card recovery only supports the fixed DF M1')
     if focused:
         from dormant_kv.benchmark_decision_focused import POOL_SHA,GROUPS,closing_token,decision_weights
         if (benchmark!='bfcl' or group not in GROUPS or spec['pool_manifest']['sha256']!=POOL_SHA
@@ -86,7 +91,7 @@ def main():
         receipt=archive_chunk(out,[p for p in out.iterdir() if p.name!='training.tar.gz'],out/'training.tar.gz',
                               json.loads(os.environ['MODERN_TRAIN_ARCHIVE']))
         write(Path(os.environ['TRACE_JOB_OUTPUT'])/'training-complete.json',{**summary,'archive':receipt,
-            'pool_manifest_sha256':spec['pool_manifest']['sha256'],'physical_world_size':1,
+            'pool_manifest_sha256':spec['pool_manifest']['sha256'],'physical_world_size':config.get('physical_world_size',1),
             'logical_batch':len(sequence[0]),'recovered_archive_without_retraining':True})
         return
     if any(out.iterdir()):raise FileExistsError('Refusing to overwrite an existing training attempt')
@@ -125,7 +130,7 @@ def main():
     optimizer=torch.optim.AdamW(parameters,lr=lr,weight_decay=0)
     config={**spec,'updates':updates,'learning_rate':lr,'seed':17,'teacher':'frozen_bare','ema_alpha':0,
         'skip_tokens':0,'loss':'completion_CE_including_EOS' if group.startswith('offline') else 'full_vocabulary_forward_KL',
-        'warmup_steps':4,'min_lr_ratio':.1,'gradient_clip':1.,'physical_world_size':1,
+        'warmup_steps':4,'min_lr_ratio':.1,'gradient_clip':1.,'physical_world_size':logical_group.world if logical_group else 1,
         'logical_global_batch':len(sequence[0]),'last_logical_batch':len(sequence[-1]),
         'gradient_accumulation':'sum all logical sample gradients, divide by active logical sample count, clip once, update once',
         'epochs':epochs if epochs is not None else 1.1,'exact_one_epoch_R1':round_id==1 and epochs==1,
@@ -144,6 +149,7 @@ def main():
     for step,draws in enumerate(sequence,1):
         optimizer.zero_grad(set_to_none=True);losses={};wake_diagnostics=[]
         for rank,stream,index in draws:
+            if logical_group and rank%logical_group.world!=logical_group.rank:continue
             row=pools[stream][index];s=tensor(row['student_input_ids']);t=tensor(row['teacher_input_ids'])
             cap=gate.get('step_token_cap',1536) if gate['thinking'] else (1024 if benchmark=='deepplanning' and row['action_class']=='submission' else 256)
             sample_seed=17+step*8+rank
@@ -171,9 +177,13 @@ def main():
                 file.write(json.dumps({'step':step,'logical_rank':rank,'stream':stream,'row_index':index,
                     'seed':sample_seed,'prompt_sha256':row['prompt_sha256'],'tokens':completion.tolist(),'loss':value,
                     **({'decision_weighting':weight_info}if focused else {})})+'\n')
-        for parameter in parameters:
-            if parameter.grad is None:raise RuntimeError('Missing carrier gradient')
-            parameter.grad.div_(len(draws))
+        if logical_group:
+            logical_group.average_gradients(parameters,len(draws),step)
+            losses,wake_diagnostics=logical_group.metrics(losses,wake_diagnostics,step)
+        else:
+            for parameter in parameters:
+                if parameter.grad is None:raise RuntimeError('Missing carrier gradient')
+                parameter.grad.div_(len(draws))
         norm=torch.nn.utils.clip_grad_norm_(parameters,1.,error_if_nonfinite=True)
         optimizer.param_groups[0]['lr']=lr*lr_multiplier(step,updates);optimizer.step()
         record={'step':step,'samples':len(draws),'loss_by_stream':{k:sum(v)/len(v) for k,v in losses.items()},
@@ -208,7 +218,7 @@ def main():
     capability=json.loads(os.environ['MODERN_TRAIN_ARCHIVE'])
     receipt=archive_chunk(out,list(out.iterdir()),out/'training.tar.gz',capability)
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'training-complete.json',{**summary,'archive':receipt,
-        'pool_manifest_sha256':spec['pool_manifest']['sha256'],'physical_world_size':1,'logical_batch':len(sequence[0])})
+        'pool_manifest_sha256':spec['pool_manifest']['sha256'],'physical_world_size':logical_group.world if logical_group else 1,'logical_batch':len(sequence[0])})
 
 
 if __name__=='__main__':main()
