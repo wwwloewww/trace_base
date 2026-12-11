@@ -1,0 +1,4898 @@
+{
+  "cases": [
+    {
+      "domain": "retail",
+      "task_id": "6",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-6-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 9,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "c9f21618cb19c1ce33630cc3844b81045879b8cfc79a41a583059ce84b9d2d04"
+    },
+    {
+      "domain": "retail",
+      "task_id": "8",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-8-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 12,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 13,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 14,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "ca81487910197c5733d7e9e354727616691cc5ca62c2df4f0c839e2689663016"
+    },
+    {
+      "domain": "retail",
+      "task_id": "11",
+      "thinking": false,
+      "success": true,
+      "tag": "retail-11-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "de65054e929c2b1af4e76767d781352ca66d6ec06870e01d45740566eecd4f35"
+    },
+    {
+      "domain": "retail",
+      "task_id": "14",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-14-think0-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "db446ed23e74cbe0626ad6659e645dab95504637594f043e7151905556c46e3a"
+    },
+    {
+      "domain": "retail",
+      "task_id": "20",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-20-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 15,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "a3d0cd850e1b4b6d6066a5658190d361890e3984b5f7f033c795d89c7445dd77"
+    },
+    {
+      "domain": "retail",
+      "task_id": "22",
+      "thinking": false,
+      "success": true,
+      "tag": "retail-22-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "de04ea1ef13cdc47ed2cbb646b36bb274cd44bf5f7c4f708d6f8f36519d9922e"
+    },
+    {
+      "domain": "retail",
+      "task_id": "24",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-24-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 13,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "0bdcf1c8345efeb2036ee0ccb5870dc5d9ce3351b841266d5e39ef9cad5f72d9"
+    },
+    {
+      "domain": "retail",
+      "task_id": "35",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-35-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "4fbd5bc3f06dc5d5b832206d815c0acb2298ad583f84e100340ad8b10b0c13b0"
+    },
+    {
+      "domain": "retail",
+      "task_id": "41",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-41-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "9eed00972e8450fa69e3565a041056146123c82c3d4a15dd3631efa0a54aadb8"
+    },
+    {
+      "domain": "retail",
+      "task_id": "46",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-46-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 12,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 15,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "1de86601befbad55df34cb71b5f20b0e1675980c9830e9428c06e3dbba57619c"
+    },
+    {
+      "domain": "airline",
+      "task_id": "0",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-0-think0-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 2,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "3fffd4293917304629c5367712bd0efb6a7b27c2b43bbee664aec7452bc479bd"
+    },
+    {
+      "domain": "airline",
+      "task_id": "5",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-5-think0-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 9,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "2f5243ae96abd3ca98739f9ec2e998edbcf3cebf4c5584be3997bdca7ea2608e"
+    },
+    {
+      "domain": "airline",
+      "task_id": "10",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-10-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 8,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 9,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "6d65ec71d76e549d4ffd9e33c04ed806cbfb36ae476a083e6036c2e2342df847"
+    },
+    {
+      "domain": "airline",
+      "task_id": "12",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-12-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 3,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "90b60a7d9360c6bca3a8135485957776c09535c88e2796b6cf4293755e1157fc"
+    },
+    {
+      "domain": "airline",
+      "task_id": "15",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-15-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 11,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 12,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 13,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "68ed7eaf4ddda123bd676a06fb0d3ec6d16cce6ca48629de28fcded3ef263152"
+    },
+    {
+      "domain": "airline",
+      "task_id": "20",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-20-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 16,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "698ece59c2fe948582c86395503d773ce9d62d2ad37bf14e83cb69994fc11ad8"
+    },
+    {
+      "domain": "airline",
+      "task_id": "27",
+      "thinking": false,
+      "success": true,
+      "tag": "airline-27-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "5a6f6fda33f060ce45cec00e7ab68890a7768ee1718fa0a3013b1dca2df00b80"
+    },
+    {
+      "domain": "airline",
+      "task_id": "36",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-36-think0-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "f239f534e091aba1c1325a8a1d49058960d69fb9b278ed5d2bcc40d0c06aca40"
+    },
+    {
+      "domain": "retail",
+      "task_id": "6",
+      "thinking": true,
+      "success": true,
+      "tag": "retail-6-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "01b56a2039329111c8fac2d92ba6ec9247eff4f2475b059ff44f91e1e4606d5b"
+    },
+    {
+      "domain": "retail",
+      "task_id": "8",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-8-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 11,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "96121f599a8e80e6dc5e516a35ba2e22ae908db182748242b084d3d1d1a5f063"
+    },
+    {
+      "domain": "retail",
+      "task_id": "11",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-11-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 4,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 5,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "e962f315005e314f1fa49e7638bf9b80b7e32819232a61c47d23de8f359902e9"
+    },
+    {
+      "domain": "retail",
+      "task_id": "14",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-14-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "2c745c69e727deaa0453322f3672ee408aefd1dd98fc6a7128df2b912796e890"
+    },
+    {
+      "domain": "retail",
+      "task_id": "20",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-20-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "9c3e3cf2f60848aef3d480948dac17a186d98ed67efc1baf2f0afe422e1887a7"
+    },
+    {
+      "domain": "retail",
+      "task_id": "22",
+      "thinking": true,
+      "success": true,
+      "tag": "retail-22-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "4ad40f376b2307c8b17beba774471e69921be2c52fc62a2128de8613ba3f94ff"
+    },
+    {
+      "domain": "retail",
+      "task_id": "24",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-24-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 12,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 14,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "50079db5d125bb9522fbec2535743e2aab39643a10f378ff054349d0a54066a7"
+    },
+    {
+      "domain": "retail",
+      "task_id": "35",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-35-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 5,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 11,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "7ab6f20ff859872e2c96247beb6620527eaf4a4d5f8e00c95339ffa696c64874"
+    },
+    {
+      "domain": "retail",
+      "task_id": "41",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-41-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 0,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 6,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 8,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "af06068b595ebd2ef6873095c933489b633711fafa811925fcde0149187ca0cd"
+    },
+    {
+      "domain": "retail",
+      "task_id": "46",
+      "thinking": true,
+      "success": true,
+      "tag": "retail-46-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "422d1bd2e1cb57472acabf2d5f950ce1abfc35f349a1cd62b7a7276e9c62fb69"
+    },
+    {
+      "domain": "airline",
+      "task_id": "0",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-0-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 2,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 4,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "60f7199cb712b943a015c4f083e832827686a4f8f9adfd0bd3e254e224911b30"
+    },
+    {
+      "domain": "airline",
+      "task_id": "5",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-5-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 0,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 11,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "732b9bc5a6ece9505c9b351853cf874d62556f0d0335e3828f6df0bfa7847aa1"
+    },
+    {
+      "domain": "airline",
+      "task_id": "10",
+      "thinking": true,
+      "success": true,
+      "tag": "airline-10-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "70638bd066567009645ea2580b9008eb27ee1661a48e1e3088b5750cb79cb27e"
+    },
+    {
+      "domain": "airline",
+      "task_id": "12",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-12-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 0,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 4,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "5e3ee4d43ee52a47eb505bb27ec455889ce541ae96025859fa4668faffb5eb1f"
+    },
+    {
+      "domain": "airline",
+      "task_id": "15",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-15-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 6,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 8,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 9,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "053e0ae3b70d1ff28e73ce99021cb84c81eaa7f79526839822cbb2069880ce98"
+    },
+    {
+      "domain": "airline",
+      "task_id": "20",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-20-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 9,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 11,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "0c3334a3a99aa17c69950e5307411e96235cfdbc22539aff2b80b4ffe3175566"
+    },
+    {
+      "domain": "airline",
+      "task_id": "27",
+      "thinking": true,
+      "success": true,
+      "tag": "airline-27-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "ed06c8053d9575c0f0d33ecb878665ed4e0b5aad886cf1f103f793fa4e9c88bf"
+    },
+    {
+      "domain": "airline",
+      "task_id": "36",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-36-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 0,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "d8e44b8aacc2e038e2167191c9b4d92d215f6c6166f9b8d98fa40d143910f9dd"
+    },
+    {
+      "domain": "retail",
+      "task_id": "7",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-7-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 13,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "28183f4e0d350710238b026b5933214b5442b69009b57d7ca9e048ae246838a8"
+    },
+    {
+      "domain": "retail",
+      "task_id": "10",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-10-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "9d2b93563a5f0b82856289ff865b228a5291ac37431c6ab6434ac635f4e06c5a"
+    },
+    {
+      "domain": "retail",
+      "task_id": "13",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-13-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "09f7f78911f9838ff403aad7e40f5cce8b0e48351fb04e47c83fc42211ebd8e2"
+    },
+    {
+      "domain": "retail",
+      "task_id": "19",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-19-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 0,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 14,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "d0a481256c816c9b0387e7deb77ce47e4d5a836620e186a737e2ae8473dbc870"
+    },
+    {
+      "domain": "retail",
+      "task_id": "21",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-21-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 8,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 9,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "1bbb8902db8472114d3bbf56483c3026b53dd10bcca83a7c15bfd359603388d7"
+    },
+    {
+      "domain": "retail",
+      "task_id": "23",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-23-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 6,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "4a8a6ae532785f46330445d0e344e724d806ee9726f6bc7340c70a882b607fd8"
+    },
+    {
+      "domain": "retail",
+      "task_id": "34",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-34-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 8,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "314080b3e8ce616bc56553f777aadc73781923457e95bedef41be0bcc494a8f9"
+    },
+    {
+      "domain": "retail",
+      "task_id": "37",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-37-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "31c94acb6986ce676f7d34c7368a866f81fd9e2a5b322dbe4b41183f55f4e664"
+    },
+    {
+      "domain": "retail",
+      "task_id": "43",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-43-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 20,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "dc26389c011461352551f73f987b3149699b839e8ffdbe0c09dc6be281951888"
+    },
+    {
+      "domain": "retail",
+      "task_id": "47",
+      "thinking": false,
+      "success": false,
+      "tag": "retail-47-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "43c48bf4b8ace7cc24d4a39130f4c71246836d534f2609179e536c0c2c6b9590"
+    },
+    {
+      "domain": "airline",
+      "task_id": "4",
+      "thinking": false,
+      "success": true,
+      "tag": "airline-4-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "4ab094e556482d4653a562c22a5deb5c723fe11771b4252c545933814939c8ec"
+    },
+    {
+      "domain": "airline",
+      "task_id": "7",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-7-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 13,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 14,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 17,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "3b567e3dd06cb6a5be766ee598618c8b03e491e73614e8c614f2d5ab94d9fa06"
+    },
+    {
+      "domain": "airline",
+      "task_id": "11",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-11-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 11,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "b10999b2383574e5256f70eb92747cee4bcf96c46ccbc04b28e716e3f0a89abd"
+    },
+    {
+      "domain": "airline",
+      "task_id": "14",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-14-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 11,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "db357472d8d9042689be7ec6d565ecaaec282164625e7d501bb6ad774cb857f3"
+    },
+    {
+      "domain": "airline",
+      "task_id": "17",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-17-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 12,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "d5b10e6f906afc56cc35cdd4d1a32fe7eb3e6ae449340d6f33c4d86831936b30"
+    },
+    {
+      "domain": "airline",
+      "task_id": "23",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-23-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 10,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 11,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 12,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "316d47a2e2082bf092aee08217030cc420522f8d23fcc0513ea55505477d5e97"
+    },
+    {
+      "domain": "airline",
+      "task_id": "28",
+      "thinking": false,
+      "success": false,
+      "tag": "airline-28-think0-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 5,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "18405cde3f3986a0769e1a1f849c9b3d31d5463ede2e351c9794156504dffe38"
+    },
+    {
+      "domain": "retail",
+      "task_id": "7",
+      "thinking": true,
+      "success": true,
+      "tag": "retail-7-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "07344ad6024a292fdc1e8f98d5f05aded57fe3f12ebacd06f0253daa0fc4192f"
+    },
+    {
+      "domain": "retail",
+      "task_id": "10",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-10-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 9,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "b705d7138365ecde38de5e78d2655b0430165c413e90114261d4f4bb4a2fc413"
+    },
+    {
+      "domain": "retail",
+      "task_id": "13",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-13-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 5,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "2e8a732fa8793f30ee3d495b5c63bcde8bdd1c86c28f1f00fed41225987c2f2f"
+    },
+    {
+      "domain": "retail",
+      "task_id": "19",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-19-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 6,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "8fe0a93cf2ff7fbec66062f5fb116a8424f6d4f56124c0c5de9f1b9076c78557"
+    },
+    {
+      "domain": "retail",
+      "task_id": "21",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-21-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 5,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "33ed4f227ce0325dad982bba5e77664a1d3e83a540845346798ee509e6414ae6"
+    },
+    {
+      "domain": "retail",
+      "task_id": "23",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-23-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 8,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 9,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 11,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "96b2ae9e547fcefcf7fdb79739aa1eb122672138449aa268f07a9011eb3d1d53"
+    },
+    {
+      "domain": "retail",
+      "task_id": "34",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-34-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 4,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 7,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 8,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "3e9a9b12c6ffdf9e7e94b58de4fdd4eb1f3171e239f2f105f1d68991ffd5f11a"
+    },
+    {
+      "domain": "retail",
+      "task_id": "37",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-37-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "02b4efe93e7e367045a5ec3e7f8cdf00a2763795314fa44bcdb108a27474b1e2"
+    },
+    {
+      "domain": "retail",
+      "task_id": "43",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-43-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 6,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "c2eb2211dad1229342bf97045b3932ad8a585764c9b8d9c1b75b6022c4c0f5e9"
+    },
+    {
+      "domain": "retail",
+      "task_id": "47",
+      "thinking": true,
+      "success": false,
+      "tag": "retail-47-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 9,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "796256acaf81f6b1bfe3e7fd9034c0686e2d32ad4199dfce5d741f1c53abbc9f"
+    },
+    {
+      "domain": "airline",
+      "task_id": "4",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-4-think1-student",
+      "student_model": "student",
+      "strict_flip": true,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 2,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 4,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 6,
+          "strict_final_success": true
+        }
+      ],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "9d5b3ad957c6eac7e2fef9d3f67560054a3c66f26f2fe16df08d2a0c53286a2c"
+    },
+    {
+      "domain": "airline",
+      "task_id": "7",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-7-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 2,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "56a3eb42426541393c21e8eaf977b8064cdce2c56a3f08e2d27b258afe93998a"
+    },
+    {
+      "domain": "airline",
+      "task_id": "11",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-11-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 8,
+          "strict_final_success": false
+        },
+        {
+          "depth": 3,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "add1999fb62fb854a55f49a6c1078040a3d5af3bc5d2b8a5d2f2d53966c39dce"
+    },
+    {
+      "domain": "airline",
+      "task_id": "14",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-14-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 7,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 10,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "07a84351cbef9bbf9d6c65f0c214315e7f64c406b6234ec7087d44591434b494"
+    },
+    {
+      "domain": "airline",
+      "task_id": "17",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-17-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 6,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "9c2fb74dec383028b850430cd52940140031b40098f1d135281ebec3dcc9ad0d"
+    },
+    {
+      "domain": "airline",
+      "task_id": "23",
+      "thinking": true,
+      "success": false,
+      "tag": "airline-23-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [
+        {
+          "depth": 1,
+          "turn": 3,
+          "strict_final_success": false
+        },
+        {
+          "depth": 2,
+          "turn": 4,
+          "strict_final_success": false
+        }
+      ],
+      "final_reward": 0.0,
+      "final_canonical_sha256": "780df09bae26bf26835709716141409ff64cf146573bb7a15269cb742f75cb2e"
+    },
+    {
+      "domain": "airline",
+      "task_id": "28",
+      "thinking": true,
+      "success": true,
+      "tag": "airline-28-think1-student",
+      "student_model": "student",
+      "strict_flip": false,
+      "corrections": [],
+      "final_reward": 1.0,
+      "final_canonical_sha256": "d3def0666b4859f9060de0a1ae60eba678862544b4c21ec8c749004bcebaf37e"
+    }
+  ],
+  "sources": [
+    {
+      "passed": true,
+      "phase": "probe",
+      "shard": 0,
+      "shards": 4,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "paid_API_requests": 0,
+      "independent_test_manifest_opened": false,
+      "cases": [
+        {
+          "domain": "retail",
+          "task_id": "6",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-6-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 9,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "c9f21618cb19c1ce33630cc3844b81045879b8cfc79a41a583059ce84b9d2d04"
+        },
+        {
+          "domain": "retail",
+          "task_id": "8",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-8-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 12,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 13,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 14,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "ca81487910197c5733d7e9e354727616691cc5ca62c2df4f0c839e2689663016"
+        },
+        {
+          "domain": "retail",
+          "task_id": "11",
+          "thinking": false,
+          "success": true,
+          "tag": "retail-11-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "de65054e929c2b1af4e76767d781352ca66d6ec06870e01d45740566eecd4f35"
+        },
+        {
+          "domain": "retail",
+          "task_id": "14",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-14-think0-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "db446ed23e74cbe0626ad6659e645dab95504637594f043e7151905556c46e3a"
+        },
+        {
+          "domain": "retail",
+          "task_id": "20",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-20-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 15,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "a3d0cd850e1b4b6d6066a5658190d361890e3984b5f7f033c795d89c7445dd77"
+        },
+        {
+          "domain": "retail",
+          "task_id": "22",
+          "thinking": false,
+          "success": true,
+          "tag": "retail-22-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "de04ea1ef13cdc47ed2cbb646b36bb274cd44bf5f7c4f708d6f8f36519d9922e"
+        },
+        {
+          "domain": "retail",
+          "task_id": "24",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-24-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 13,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "0bdcf1c8345efeb2036ee0ccb5870dc5d9ce3351b841266d5e39ef9cad5f72d9"
+        },
+        {
+          "domain": "retail",
+          "task_id": "35",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-35-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "4fbd5bc3f06dc5d5b832206d815c0acb2298ad583f84e100340ad8b10b0c13b0"
+        },
+        {
+          "domain": "retail",
+          "task_id": "41",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-41-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "9eed00972e8450fa69e3565a041056146123c82c3d4a15dd3631efa0a54aadb8"
+        },
+        {
+          "domain": "retail",
+          "task_id": "46",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-46-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 12,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 15,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "1de86601befbad55df34cb71b5f20b0e1675980c9830e9428c06e3dbba57619c"
+        },
+        {
+          "domain": "airline",
+          "task_id": "0",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-0-think0-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 2,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "3fffd4293917304629c5367712bd0efb6a7b27c2b43bbee664aec7452bc479bd"
+        },
+        {
+          "domain": "airline",
+          "task_id": "5",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-5-think0-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 9,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "2f5243ae96abd3ca98739f9ec2e998edbcf3cebf4c5584be3997bdca7ea2608e"
+        },
+        {
+          "domain": "airline",
+          "task_id": "10",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-10-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 8,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 9,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "6d65ec71d76e549d4ffd9e33c04ed806cbfb36ae476a083e6036c2e2342df847"
+        },
+        {
+          "domain": "airline",
+          "task_id": "12",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-12-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 3,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "90b60a7d9360c6bca3a8135485957776c09535c88e2796b6cf4293755e1157fc"
+        },
+        {
+          "domain": "airline",
+          "task_id": "15",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-15-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 11,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 12,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 13,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "68ed7eaf4ddda123bd676a06fb0d3ec6d16cce6ca48629de28fcded3ef263152"
+        },
+        {
+          "domain": "airline",
+          "task_id": "20",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-20-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 16,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "698ece59c2fe948582c86395503d773ce9d62d2ad37bf14e83cb69994fc11ad8"
+        },
+        {
+          "domain": "airline",
+          "task_id": "27",
+          "thinking": false,
+          "success": true,
+          "tag": "airline-27-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "5a6f6fda33f060ce45cec00e7ab68890a7768ee1718fa0a3013b1dca2df00b80"
+        },
+        {
+          "domain": "airline",
+          "task_id": "36",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-36-think0-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "f239f534e091aba1c1325a8a1d49058960d69fb9b278ed5d2bcc40d0c06aca40"
+        }
+      ],
+      "model_selection": {
+        "14b_mode_rates": {
+          "False": 0.11428571428571428,
+          "True": 0.2
+        },
+        "fallback_32b": false,
+        "all_selected_root_cases": [
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-6-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-8-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-11-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-14-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-20-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-22-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-24-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-35-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-41-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-46-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-0-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-5-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-10-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-12-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-15-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-20-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-27-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-36-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-6-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-8-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-11-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-14-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-20-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-22-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-24-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-35-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-41-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-46-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-0-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-5-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-10-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-12-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-15-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-20-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-27-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-36-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-7-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-10-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-13-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-19-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-21-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-23-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-34-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-37-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-43-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-47-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-4-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-7-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-11-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-14-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-17-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-23-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-28-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-7-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-10-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-13-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-19-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-21-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-23-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-34-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-37-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-43-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-47-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-4-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-7-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-11-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-14-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-17-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-23-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-28-think1-student"
+          }
+        ]
+      },
+      "archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-relay-recovery-s0-v2/raw-train-only.tar.gz",
+        "sha256": "839fc410854a3f2c3690805e2b509e28b7e2743574e71f37a8bc60fa558d16e0",
+        "bytes": 3347629,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 45,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+      "gpu_runtime_adapter": {
+        "variant": "flash-v2",
+        "worker_sha256": "2b4590950bd9302afa215e82e7ffb6c0bce003bf83c382fb315d47501d1ac253",
+        "attention_backend": "native_flash_only_sdpa",
+        "strict_determinism": true
+      },
+      "user_profile": {
+        "name": "review-audit-v3",
+        "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+      },
+      "cpu_driver_sha256": "24e0dd5b9eeab71cf5016c07479cbd1b2709b0425789eeee57529165c44202bb",
+      "user_helper_sha256": "56178616305a96267fae3b33f707e50fd249e786fadc7830a351b762eaa7dee6"
+    },
+    {
+      "passed": true,
+      "phase": "probe",
+      "shard": 1,
+      "shards": 4,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "paid_API_requests": 0,
+      "independent_test_manifest_opened": false,
+      "cases": [
+        {
+          "domain": "retail",
+          "task_id": "6",
+          "thinking": true,
+          "success": true,
+          "tag": "retail-6-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "01b56a2039329111c8fac2d92ba6ec9247eff4f2475b059ff44f91e1e4606d5b"
+        },
+        {
+          "domain": "retail",
+          "task_id": "8",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-8-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 11,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "96121f599a8e80e6dc5e516a35ba2e22ae908db182748242b084d3d1d1a5f063"
+        },
+        {
+          "domain": "retail",
+          "task_id": "11",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-11-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 4,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 5,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "e962f315005e314f1fa49e7638bf9b80b7e32819232a61c47d23de8f359902e9"
+        },
+        {
+          "domain": "retail",
+          "task_id": "14",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-14-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "2c745c69e727deaa0453322f3672ee408aefd1dd98fc6a7128df2b912796e890"
+        },
+        {
+          "domain": "retail",
+          "task_id": "20",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-20-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "9c3e3cf2f60848aef3d480948dac17a186d98ed67efc1baf2f0afe422e1887a7"
+        },
+        {
+          "domain": "retail",
+          "task_id": "22",
+          "thinking": true,
+          "success": true,
+          "tag": "retail-22-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "4ad40f376b2307c8b17beba774471e69921be2c52fc62a2128de8613ba3f94ff"
+        },
+        {
+          "domain": "retail",
+          "task_id": "24",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-24-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 12,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 14,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "50079db5d125bb9522fbec2535743e2aab39643a10f378ff054349d0a54066a7"
+        },
+        {
+          "domain": "retail",
+          "task_id": "35",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-35-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 5,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 11,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "7ab6f20ff859872e2c96247beb6620527eaf4a4d5f8e00c95339ffa696c64874"
+        },
+        {
+          "domain": "retail",
+          "task_id": "41",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-41-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 0,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 6,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 8,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "af06068b595ebd2ef6873095c933489b633711fafa811925fcde0149187ca0cd"
+        },
+        {
+          "domain": "retail",
+          "task_id": "46",
+          "thinking": true,
+          "success": true,
+          "tag": "retail-46-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "422d1bd2e1cb57472acabf2d5f950ce1abfc35f349a1cd62b7a7276e9c62fb69"
+        },
+        {
+          "domain": "airline",
+          "task_id": "0",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-0-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 2,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 4,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "60f7199cb712b943a015c4f083e832827686a4f8f9adfd0bd3e254e224911b30"
+        },
+        {
+          "domain": "airline",
+          "task_id": "5",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-5-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 0,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 11,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "732b9bc5a6ece9505c9b351853cf874d62556f0d0335e3828f6df0bfa7847aa1"
+        },
+        {
+          "domain": "airline",
+          "task_id": "10",
+          "thinking": true,
+          "success": true,
+          "tag": "airline-10-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "70638bd066567009645ea2580b9008eb27ee1661a48e1e3088b5750cb79cb27e"
+        },
+        {
+          "domain": "airline",
+          "task_id": "12",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-12-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 0,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 4,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "5e3ee4d43ee52a47eb505bb27ec455889ce541ae96025859fa4668faffb5eb1f"
+        },
+        {
+          "domain": "airline",
+          "task_id": "15",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-15-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 6,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 8,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 9,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "053e0ae3b70d1ff28e73ce99021cb84c81eaa7f79526839822cbb2069880ce98"
+        },
+        {
+          "domain": "airline",
+          "task_id": "20",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-20-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 9,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 11,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "0c3334a3a99aa17c69950e5307411e96235cfdbc22539aff2b80b4ffe3175566"
+        },
+        {
+          "domain": "airline",
+          "task_id": "27",
+          "thinking": true,
+          "success": true,
+          "tag": "airline-27-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "ed06c8053d9575c0f0d33ecb878665ed4e0b5aad886cf1f103f793fa4e9c88bf"
+        },
+        {
+          "domain": "airline",
+          "task_id": "36",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-36-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 0,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "d8e44b8aacc2e038e2167191c9b4d92d215f6c6166f9b8d98fa40d143910f9dd"
+        }
+      ],
+      "model_selection": {
+        "14b_mode_rates": {
+          "False": 0.11428571428571428,
+          "True": 0.2
+        },
+        "fallback_32b": false,
+        "all_selected_root_cases": [
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-6-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-8-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-11-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-14-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-20-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-22-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-24-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-35-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-41-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-46-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-0-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-5-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-10-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-12-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-15-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-20-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-27-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-36-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-6-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-8-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-11-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-14-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-20-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-22-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-24-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-35-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-41-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-46-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-0-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-5-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-10-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-12-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-15-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-20-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-27-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-36-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-7-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-10-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-13-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-19-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-21-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-23-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-34-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-37-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-43-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-47-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-4-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-7-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-11-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-14-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-17-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-23-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-28-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-7-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-10-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-13-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-19-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-21-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-23-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-34-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-37-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-43-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-47-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-4-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-7-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-11-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-14-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-17-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-23-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-28-think1-student"
+          }
+        ]
+      },
+      "archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-relay-recovery-s1-v2/raw-train-only.tar.gz",
+        "sha256": "eaed612b1aa26d0c46707d8e4b3ce81c553e75c5636ca099c55ac0d45ab9e476",
+        "bytes": 4037162,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 52,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+      "gpu_runtime_adapter": {
+        "variant": "flash-v2",
+        "worker_sha256": "2b4590950bd9302afa215e82e7ffb6c0bce003bf83c382fb315d47501d1ac253",
+        "attention_backend": "native_flash_only_sdpa",
+        "strict_determinism": true
+      },
+      "user_profile": {
+        "name": "review-audit-v3",
+        "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+      },
+      "cpu_driver_sha256": "24e0dd5b9eeab71cf5016c07479cbd1b2709b0425789eeee57529165c44202bb",
+      "user_helper_sha256": "56178616305a96267fae3b33f707e50fd249e786fadc7830a351b762eaa7dee6"
+    },
+    {
+      "passed": true,
+      "phase": "probe",
+      "shard": 2,
+      "shards": 4,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "paid_API_requests": 0,
+      "independent_test_manifest_opened": false,
+      "cases": [
+        {
+          "domain": "retail",
+          "task_id": "7",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-7-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 13,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "28183f4e0d350710238b026b5933214b5442b69009b57d7ca9e048ae246838a8"
+        },
+        {
+          "domain": "retail",
+          "task_id": "10",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-10-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "9d2b93563a5f0b82856289ff865b228a5291ac37431c6ab6434ac635f4e06c5a"
+        },
+        {
+          "domain": "retail",
+          "task_id": "13",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-13-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "09f7f78911f9838ff403aad7e40f5cce8b0e48351fb04e47c83fc42211ebd8e2"
+        },
+        {
+          "domain": "retail",
+          "task_id": "19",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-19-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 0,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 14,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "d0a481256c816c9b0387e7deb77ce47e4d5a836620e186a737e2ae8473dbc870"
+        },
+        {
+          "domain": "retail",
+          "task_id": "21",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-21-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 8,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 9,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "1bbb8902db8472114d3bbf56483c3026b53dd10bcca83a7c15bfd359603388d7"
+        },
+        {
+          "domain": "retail",
+          "task_id": "23",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-23-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 6,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "4a8a6ae532785f46330445d0e344e724d806ee9726f6bc7340c70a882b607fd8"
+        },
+        {
+          "domain": "retail",
+          "task_id": "34",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-34-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 8,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "314080b3e8ce616bc56553f777aadc73781923457e95bedef41be0bcc494a8f9"
+        },
+        {
+          "domain": "retail",
+          "task_id": "37",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-37-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "31c94acb6986ce676f7d34c7368a866f81fd9e2a5b322dbe4b41183f55f4e664"
+        },
+        {
+          "domain": "retail",
+          "task_id": "43",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-43-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 20,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "dc26389c011461352551f73f987b3149699b839e8ffdbe0c09dc6be281951888"
+        },
+        {
+          "domain": "retail",
+          "task_id": "47",
+          "thinking": false,
+          "success": false,
+          "tag": "retail-47-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "43c48bf4b8ace7cc24d4a39130f4c71246836d534f2609179e536c0c2c6b9590"
+        },
+        {
+          "domain": "airline",
+          "task_id": "4",
+          "thinking": false,
+          "success": true,
+          "tag": "airline-4-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "4ab094e556482d4653a562c22a5deb5c723fe11771b4252c545933814939c8ec"
+        },
+        {
+          "domain": "airline",
+          "task_id": "7",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-7-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 13,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 14,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 17,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "3b567e3dd06cb6a5be766ee598618c8b03e491e73614e8c614f2d5ab94d9fa06"
+        },
+        {
+          "domain": "airline",
+          "task_id": "11",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-11-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 11,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "b10999b2383574e5256f70eb92747cee4bcf96c46ccbc04b28e716e3f0a89abd"
+        },
+        {
+          "domain": "airline",
+          "task_id": "14",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-14-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 11,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "db357472d8d9042689be7ec6d565ecaaec282164625e7d501bb6ad774cb857f3"
+        },
+        {
+          "domain": "airline",
+          "task_id": "17",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-17-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 12,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "d5b10e6f906afc56cc35cdd4d1a32fe7eb3e6ae449340d6f33c4d86831936b30"
+        },
+        {
+          "domain": "airline",
+          "task_id": "23",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-23-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 10,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 11,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 12,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "316d47a2e2082bf092aee08217030cc420522f8d23fcc0513ea55505477d5e97"
+        },
+        {
+          "domain": "airline",
+          "task_id": "28",
+          "thinking": false,
+          "success": false,
+          "tag": "airline-28-think0-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 5,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "18405cde3f3986a0769e1a1f849c9b3d31d5463ede2e351c9794156504dffe38"
+        }
+      ],
+      "model_selection": {
+        "14b_mode_rates": {
+          "False": 0.11428571428571428,
+          "True": 0.2
+        },
+        "fallback_32b": false,
+        "all_selected_root_cases": [
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-6-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-8-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-11-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-14-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-20-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-22-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-24-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-35-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-41-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-46-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-0-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-5-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-10-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-12-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-15-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-20-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-27-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-36-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-6-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-8-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-11-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-14-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-20-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-22-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-24-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-35-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-41-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-46-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-0-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-5-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-10-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-12-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-15-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-20-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-27-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-36-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-7-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-10-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-13-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-19-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-21-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-23-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-34-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-37-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-43-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-47-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-4-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-7-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-11-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-14-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-17-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-23-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-28-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-7-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-10-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-13-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-19-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-21-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-23-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-34-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-37-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-43-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-47-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-4-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-7-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-11-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-14-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-17-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-23-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-28-think1-student"
+          }
+        ]
+      },
+      "archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-relay-recovery-s2-v2/raw-train-only.tar.gz",
+        "sha256": "7a365c4e3d758dd1cca7e298adc2b700bd3d2c29628f1ac683081c9c3138b169",
+        "bytes": 4397719,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 49,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+      "gpu_runtime_adapter": {
+        "variant": "flash-v2",
+        "worker_sha256": "2b4590950bd9302afa215e82e7ffb6c0bce003bf83c382fb315d47501d1ac253",
+        "attention_backend": "native_flash_only_sdpa",
+        "strict_determinism": true
+      },
+      "user_profile": {
+        "name": "review-audit-v3",
+        "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+      },
+      "cpu_driver_sha256": "24e0dd5b9eeab71cf5016c07479cbd1b2709b0425789eeee57529165c44202bb",
+      "user_helper_sha256": "56178616305a96267fae3b33f707e50fd249e786fadc7830a351b762eaa7dee6"
+    },
+    {
+      "passed": true,
+      "phase": "probe",
+      "shard": 3,
+      "shards": 4,
+      "test_tasks_read": 0,
+      "dev_tasks_read": 0,
+      "paid_API_requests": 0,
+      "independent_test_manifest_opened": false,
+      "cases": [
+        {
+          "domain": "retail",
+          "task_id": "7",
+          "thinking": true,
+          "success": true,
+          "tag": "retail-7-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "07344ad6024a292fdc1e8f98d5f05aded57fe3f12ebacd06f0253daa0fc4192f"
+        },
+        {
+          "domain": "retail",
+          "task_id": "10",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-10-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 9,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "b705d7138365ecde38de5e78d2655b0430165c413e90114261d4f4bb4a2fc413"
+        },
+        {
+          "domain": "retail",
+          "task_id": "13",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-13-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 5,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "2e8a732fa8793f30ee3d495b5c63bcde8bdd1c86c28f1f00fed41225987c2f2f"
+        },
+        {
+          "domain": "retail",
+          "task_id": "19",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-19-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 6,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "8fe0a93cf2ff7fbec66062f5fb116a8424f6d4f56124c0c5de9f1b9076c78557"
+        },
+        {
+          "domain": "retail",
+          "task_id": "21",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-21-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 5,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "33ed4f227ce0325dad982bba5e77664a1d3e83a540845346798ee509e6414ae6"
+        },
+        {
+          "domain": "retail",
+          "task_id": "23",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-23-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 8,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 9,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 11,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "96b2ae9e547fcefcf7fdb79739aa1eb122672138449aa268f07a9011eb3d1d53"
+        },
+        {
+          "domain": "retail",
+          "task_id": "34",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-34-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 4,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 7,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 8,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "3e9a9b12c6ffdf9e7e94b58de4fdd4eb1f3171e239f2f105f1d68991ffd5f11a"
+        },
+        {
+          "domain": "retail",
+          "task_id": "37",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-37-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "02b4efe93e7e367045a5ec3e7f8cdf00a2763795314fa44bcdb108a27474b1e2"
+        },
+        {
+          "domain": "retail",
+          "task_id": "43",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-43-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 6,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "c2eb2211dad1229342bf97045b3932ad8a585764c9b8d9c1b75b6022c4c0f5e9"
+        },
+        {
+          "domain": "retail",
+          "task_id": "47",
+          "thinking": true,
+          "success": false,
+          "tag": "retail-47-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 9,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "796256acaf81f6b1bfe3e7fd9034c0686e2d32ad4199dfce5d741f1c53abbc9f"
+        },
+        {
+          "domain": "airline",
+          "task_id": "4",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-4-think1-student",
+          "student_model": "student",
+          "strict_flip": true,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 2,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 4,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 6,
+              "strict_final_success": true
+            }
+          ],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "9d5b3ad957c6eac7e2fef9d3f67560054a3c66f26f2fe16df08d2a0c53286a2c"
+        },
+        {
+          "domain": "airline",
+          "task_id": "7",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-7-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 2,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "56a3eb42426541393c21e8eaf977b8064cdce2c56a3f08e2d27b258afe93998a"
+        },
+        {
+          "domain": "airline",
+          "task_id": "11",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-11-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 8,
+              "strict_final_success": false
+            },
+            {
+              "depth": 3,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "add1999fb62fb854a55f49a6c1078040a3d5af3bc5d2b8a5d2f2d53966c39dce"
+        },
+        {
+          "domain": "airline",
+          "task_id": "14",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-14-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 7,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 10,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "07a84351cbef9bbf9d6c65f0c214315e7f64c406b6234ec7087d44591434b494"
+        },
+        {
+          "domain": "airline",
+          "task_id": "17",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-17-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 6,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "9c2fb74dec383028b850430cd52940140031b40098f1d135281ebec3dcc9ad0d"
+        },
+        {
+          "domain": "airline",
+          "task_id": "23",
+          "thinking": true,
+          "success": false,
+          "tag": "airline-23-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [
+            {
+              "depth": 1,
+              "turn": 3,
+              "strict_final_success": false
+            },
+            {
+              "depth": 2,
+              "turn": 4,
+              "strict_final_success": false
+            }
+          ],
+          "final_reward": 0.0,
+          "final_canonical_sha256": "780df09bae26bf26835709716141409ff64cf146573bb7a15269cb742f75cb2e"
+        },
+        {
+          "domain": "airline",
+          "task_id": "28",
+          "thinking": true,
+          "success": true,
+          "tag": "airline-28-think1-student",
+          "student_model": "student",
+          "strict_flip": false,
+          "corrections": [],
+          "final_reward": 1.0,
+          "final_canonical_sha256": "d3def0666b4859f9060de0a1ae60eba678862544b4c21ec8c749004bcebaf37e"
+        }
+      ],
+      "model_selection": {
+        "14b_mode_rates": {
+          "False": 0.11428571428571428,
+          "True": 0.2
+        },
+        "fallback_32b": false,
+        "all_selected_root_cases": [
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-6-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-8-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-11-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-14-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-20-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": false,
+            "success": true,
+            "tag": "retail-22-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-24-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-35-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-41-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-46-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-0-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-5-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-10-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-12-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-15-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-20-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-27-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-36-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "6",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-6-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "8",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-8-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-11-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-14-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-20-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "22",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-22-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "24",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-24-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "35",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-35-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "41",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-41-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "46",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-46-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "0",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-0-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "5",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-5-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "10",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-10-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "12",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-12-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "15",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-15-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "20",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-20-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "27",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-27-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "36",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-36-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-7-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-10-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-13-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-19-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-21-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-23-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-34-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-37-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-43-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": false,
+            "success": false,
+            "tag": "retail-47-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": false,
+            "success": true,
+            "tag": "airline-4-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-7-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-11-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-14-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-17-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-23-think0-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": false,
+            "success": false,
+            "tag": "airline-28-think0-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "7",
+            "thinking": true,
+            "success": true,
+            "tag": "retail-7-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "10",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-10-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "13",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-13-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "19",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-19-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "21",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-21-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-23-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "34",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-34-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "37",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-37-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "43",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-43-think1-student"
+          },
+          {
+            "domain": "retail",
+            "task_id": "47",
+            "thinking": true,
+            "success": false,
+            "tag": "retail-47-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "4",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-4-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "7",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-7-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "11",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-11-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "14",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-14-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "17",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-17-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "23",
+            "thinking": true,
+            "success": false,
+            "tag": "airline-23-think1-student"
+          },
+          {
+            "domain": "airline",
+            "task_id": "28",
+            "thinking": true,
+            "success": true,
+            "tag": "airline-28-think1-student"
+          }
+        ]
+      },
+      "archive": {
+        "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-probe-relay-recovery-s3-v2/raw-train-only.tar.gz",
+        "sha256": "f90d5b803c722424730266e6162cd052fdb8cb6bec58e0b651fb26bb639c6d61",
+        "bytes": 3482810,
+        "full_oss_readback_verified": true,
+        "transfer_attempts": 1,
+        "cases": 49,
+        "archive_work_disk": "project_tmpfs"
+      },
+      "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+      "gpu_runtime_adapter": {
+        "variant": "flash-v2",
+        "worker_sha256": "2b4590950bd9302afa215e82e7ffb6c0bce003bf83c382fb315d47501d1ac253",
+        "attention_backend": "native_flash_only_sdpa",
+        "strict_determinism": true
+      },
+      "user_profile": {
+        "name": "review-audit-v3",
+        "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+      },
+      "cpu_driver_sha256": "24e0dd5b9eeab71cf5016c07479cbd1b2709b0425789eeee57529165c44202bb",
+      "user_helper_sha256": "56178616305a96267fae3b33f707e50fd249e786fadc7830a351b762eaa7dee6"
+    }
+  ]
+}

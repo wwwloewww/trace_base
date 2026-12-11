@@ -1,0 +1,27 @@
+{
+  "time": 1797001620.757716,
+  "runtime_variant": "review-v3-eof-context-recovery",
+  "status": "train_probe_complete_report_and_pause",
+  "completed_shards": 4,
+  "pending_shards": [],
+  "paid_API_requests": 0,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "independent_test_manifest_opened": false,
+  "cases": 70,
+  "gate": {
+    "pairs": 10,
+    "canonical_mismatches": 0,
+    "reward_flips": 0,
+    "quality_failed_tasks": 0,
+    "user_messages": 76,
+    "format_valid": 76,
+    "format_valid_rate": 1.0,
+    "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+    "user_profile": {
+      "name": "review-audit-v3",
+      "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+    },
+    "passed": true
+  }
+}

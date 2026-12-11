@@ -48,6 +48,7 @@ TRACKS = {
             'evidence/tau2_local_sim/train-only-package.json',
             'evidence/tau2_local_sim/probe-final.json',
             'evidence/tau2_local_sim/probe-counts.json',
+            'evidence/tau2_local_sim/probe-lineage-readback.json',
             'evidence/tau2_local_sim/progress.json',
         ),
     },

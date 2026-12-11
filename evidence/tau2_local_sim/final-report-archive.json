@@ -1,0 +1,20 @@
+{
+  "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/evidence/final-summary-60a03ff3df0640d1e7adebad5c16b1e6c0a16270438cc30f69a8398dd536ecec.tar.gz",
+  "sha256": "60a03ff3df0640d1e7adebad5c16b1e6c0a16270438cc30f69a8398dd536ecec",
+  "bytes": 18747,
+  "member_sha256": {
+    "reports/tau2_local_sim_step0_probe.md": "037ddab141cc5858a81c0aca9c60ab2e354c573e6abb270497d7655944f269b7",
+    "evidence/tau2_local_sim/determinism-gate.json": "bdca2f2d92e475582e6e98be7cfcdae379fbe2a1bb10ca4272f8894534c0c425",
+    "evidence/tau2_local_sim/determinism-raw-readback.json": "4f6a3204f89de72f34945271eea8322eadc9fe57ad27541bc447a888a82dfeef",
+    "evidence/tau2_local_sim/determinism-evidence-archive.json": "38f57f10777ebe42fbcd98159818fdc7c8261c88c410dcff02a488e8e3e0e7ed",
+    "evidence/tau2_local_sim/domain-inventory-and-splits.json": "3849051af076f50df544b4df73e1f1f5daf2f0c3b8d05a877a15a466b40524d7",
+    "evidence/tau2_local_sim/split-archive.json": "ca592f9018e01c820d60c7120fa9b7f27f32c9d1867ca020d1ab24e8c7df8fd0",
+    "evidence/tau2_local_sim/train-only-package.json": "12378bd64ce1809421ee9d1e2cd821c4a83149696764bd86cf90042b58c08e7d",
+    "evidence/tau2_local_sim/probe-final.json": "1ae8cc410d955df15c4cce176f57d4818740e117fde6f6b1480921e0f3da581b",
+    "evidence/tau2_local_sim/probe-counts.json": "f6eb5b6fc118df114b5d93a84e37c4709fa3a8e287951493b805112035a1b305",
+    "evidence/tau2_local_sim/probe-lineage-readback.json": "f35bc14e05234c1434455bd4f106f73f06c3b650885949d5a6782d72e8747a76",
+    "evidence/tau2_local_sim/progress.json": "b6b2d8e3bae4e950ba23f7abf63397c5adc132daec0f9210cd0d66442c5d3fa8",
+    "evidence/tau2_local_sim/probe-context-recovery.json": "cb4763b37aebebfb009a67af101de4e11eb06a4537399c778b9653c273d04746"
+  },
+  "full_oss_readback_verified": true
+}

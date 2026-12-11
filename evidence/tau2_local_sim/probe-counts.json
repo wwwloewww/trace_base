@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "domain": "retail",
+      "thinking": false,
+      "model": "Qwen3-14B",
+      "tasks": 20,
+      "root_successes": 2,
+      "root_failures": 18,
+      "strict_flips": 1,
+      "conditional_flip_rate": 0.05555555555555555
+    },
+    {
+      "domain": "retail",
+      "thinking": true,
+      "model": "Qwen3-14B",
+      "tasks": 20,
+      "root_successes": 4,
+      "root_failures": 16,
+      "strict_flips": 5,
+      "conditional_flip_rate": 0.3125
+    },
+    {
+      "domain": "airline",
+      "thinking": false,
+      "model": "Qwen3-14B",
+      "tasks": 15,
+      "root_successes": 2,
+      "root_failures": 13,
+      "strict_flips": 3,
+      "conditional_flip_rate": 0.23076923076923078
+    },
+    {
+      "domain": "airline",
+      "thinking": true,
+      "model": "Qwen3-14B",
+      "tasks": 15,
+      "root_successes": 3,
+      "root_failures": 12,
+      "strict_flips": 4,
+      "conditional_flip_rate": 0.3333333333333333
+    }
+  ],
+  "model_selection": {
+    "14b_mode_rates": {
+      "False": 0.11428571428571428,
+      "True": 0.2
+    },
+    "fallback_32b": false,
+    "selected_model": "Qwen3-14B"
+  },
+  "relay": {
+    "root_failures": 59,
+    "strict_flips": 13,
+    "conditional_flip_rate": 0.22033898305084745,
+    "strict_flips_by_success_depth": {
+      "1": 8,
+      "2": 3,
+      "3": 2
+    },
+    "by_mode": {
+      "no-think": {
+        "root_failures": 31,
+        "strict_flips": 4,
+        "conditional_flip_rate": 0.12903225806451613
+      },
+      "Thinking": {
+        "root_failures": 28,
+        "strict_flips": 9,
+        "conditional_flip_rate": 0.32142857142857145
+      }
+    }
+  },
+  "full_collection_or_training_started": false
+}

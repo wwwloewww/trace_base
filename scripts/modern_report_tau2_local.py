@@ -76,6 +76,14 @@ def report():
                 '格式或轮次不合格时仅重试一次。两次均未得到有效提案时结束该局接力，计为未严格翻盘。'
                 '提案校验与重试记录保存在各分片私有归档中。','',
                 '各分片恢复回执沿用原始模型及确定性验收配置，来源归档与失败轨迹指纹单独记录。','']
+        lineage_path=EV/'probe-lineage-readback.json'
+        if lineage_path.exists():
+            lineage=json.loads(lineage_path.read_text())
+            if lineage['cases_verified']!=len(cases) or lineage['lineage_mismatches']:
+                raise ValueError('Recovered relay lineage differs from the reported cases')
+            lines+=[f"从 OSS 回读核验了 {lineage['cases_verified']} 条的父轨迹、纠错轮次、终局指纹和分数。"
+                f"模型复盘提案重试 {lineage['proposal_retries']} 次，{lineage['valid_after_retry']} 次得到合规提案。"
+                ' [回读证据](../evidence/tau2_local_sim/probe-lineage-readback.json)','']
         lines+=['## 多域甜区与depth≤3接力翻盘','',
             '14B先测no-think和Thinking两档；仅两模式聚合裸过率都低于15%才补32B。Thinking温度0.6/top_p0.95/top_k20、局部seed17+turn，'
             '每步完整输出上限1024。接力每次严格重建环境及用户前缀，纠错位置严格后移，最多3处；只以最终官方reward=1计严格翻盘。','',
@@ -104,14 +112,25 @@ def report():
             if len(turns)>3 or turns!=sorted(set(turns)):
                 raise ValueError('Relay corrections must advance at most three times')
         total_rate=total_flips/total_failures if total_failures else None
+        modes={}
+        for thinking,label in ((False,'no-think'),(True,'Thinking')):
+            failures=sum(row['root_failures'] for row in counts if row['thinking']==thinking)
+            flips=sum(row['strict_flips'] for row in counts if row['thinking']==thinking)
+            modes[label]={'root_failures':failures,'strict_flips':flips,
+                          'conditional_flip_rate':flips/failures if failures else None}
         (EV/'probe-counts.json').write_text(json.dumps({'groups':counts,'model_selection':{'14b_mode_rates':rates,
             'fallback_32b':fallback,'selected_model':selected_model},
             'relay':{'root_failures':total_failures,'strict_flips':total_flips,'conditional_flip_rate':total_rate,
-                     'strict_flips_by_success_depth':depth_counts},'full_collection_or_training_started':False},indent=2)+'\n')
+                     'strict_flips_by_success_depth':depth_counts,'by_mode':modes},
+            'full_collection_or_training_started':False},indent=2)+'\n')
         if total_rate is not None:
             lines+=['',f"两域两种模式合计 **{total_flips}/{total_failures}（{total_rate:.2%}）** 失败局严格翻盘，"
                 f"{'达到' if total_rate>=.25 else '低于'} 25% 门槛。首次成功出现在第 1、2、3 次纠错的局数分别为 "
                 f"**{depth_counts['1']}、{depth_counts['2']}、{depth_counts['3']}**。"]
+        for label,row in modes.items():
+            if row['root_failures']:
+                lines+=['',f"{label} 跨域严格翻盘 **{row['strict_flips']}/{row['root_failures']}"
+                    f"（{row['conditional_flip_rate']:.2%}）**。"]
         lines+=['','本轮实测单位是翻盘局。80–120 条 wake 的产量还取决于不同局内可提取、去重并通过验收的纠错状态数。'
                 '全量采集与训练等待用户拍板。','']
     lines+=['## 证据与限制','',f"Train-only执行包SHA-256：`{package['sha256']}`。",'',

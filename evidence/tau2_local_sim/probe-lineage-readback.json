@@ -1,0 +1,15 @@
+{
+  "phase": "train_only_probe",
+  "checks": ["parent_canonical_sha256", "correction_turn", "branch_success", "final_canonical_sha256", "final_reward", "strict_flip"],
+  "cases_verified": 70,
+  "lineage_mismatches": 0,
+  "proposal_retries": 33,
+  "valid_after_retry": 18,
+  "no_valid_proposal_after_retry": 15,
+  "shards": [
+    {"shard": 0, "cases": 18, "strict_flips": 4, "proposal_retries": 8, "valid_after_retry": 3},
+    {"shard": 1, "cases": 18, "strict_flips": 5, "proposal_retries": 7, "valid_after_retry": 7},
+    {"shard": 2, "cases": 17, "strict_flips": 0, "proposal_retries": 14, "valid_after_retry": 5},
+    {"shard": 3, "cases": 17, "strict_flips": 4, "proposal_retries": 4, "valid_after_retry": 3}
+  ]
+}

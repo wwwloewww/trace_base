@@ -1,10 +1,11 @@
-> 当前状态（2026-12-11）：A的Unanchored KV与Dormant LoRA已完成46步。按用户“8卡均运行实验”的新要求，M¹改为slot01/04/05/09四卡同步、全局逻辑batch8（末batch按原计划4）、相同91W+91D顺序/种子/46更新；旧单卡恢复已被替代并保留。B的新本地冻结复核profile已通过完整10对联合验收：canonical/reward均0翻转、76/76用户消息格式合格、10/10质量通过；slot02/03/06/08已开始70条train根与depth≤3探针。slot01已按授权仅清理PID482/949，其他旧服务与8张占卡任务保留。三组DF最终检查点齐备后才进入原120题dev，测试封存不变。
+**当前双轨（2026-12-11）**
 
-**用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](bfcl_df_and_tau2_step0.md)。
+- **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步，冻结91 wake + 91 dorm 池。M¹在四张H20完成同步训练，四份末态权重SHA-256完全一致。三组各120题dev正在评测，测试集继续封存。配置和停点见[双轨方案](bfcl_df_and_tau2_step0.md)。
+- **τ²-Bench 本地用户模拟器**：Retail 10对复跑轨迹一致、reward翻转0次，用户消息格式76/76，冻结本地模型自动质量验收10/10。70条train探针已结束，严格翻盘13/59（22.03%）。Thinking为9/28（32.14%），no-think为4/31（12.90%）。全量采集与训练等待决定。[τ² Step 0报告](../reports/tau2_local_sim_step0_probe.md) · [归档回执](../evidence/tau2_local_sim/final-report-archive.json)。
 
-[BFCL dev九组完整成绩、四子类分项与诊断指标](../reports/bfcl_v4_dev_results.md)。`modern_bfcl_dev_metrics.py`从同一OSS轨迹提取全部指标，`modern_report_bfcl_dev.py`复算报告；两者不调用模型、不读取test。两个协调器均已自然退出，后续实验必须等待用户新决定。
+八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 
-**最新执行边界：DeepPlanning正式关闭；BFCL仅完成最终九组dev及诊断汇总，完成后立即暂停并等待用户决定。禁止自动放行或运行test-200；Retail及其他封存测试不动。**
+历史参照见[原九组 BFCL dev 结果](../reports/bfcl_v4_dev_results.md)，其开发统计与本轮使用相同的轨迹指标口径。
 
 开发评测首批2分片在Jindo刚写入轨迹后立即读指纹时报FileNotFoundError，原失败回执已保存；首次有限重试不足；最终改为分片独立目录、直接写入、完整字节读回和缓存先直读。两个恢复分片已复用原有1/4条轨迹并推进新题，不改变模型、题目、生成种子或判分。其他运行分片保留，八张H20不释放。
 
