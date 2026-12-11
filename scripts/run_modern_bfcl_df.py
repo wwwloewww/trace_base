@@ -13,7 +13,14 @@ PREFIX='visual-intelligence/PROJECT_OWNER/trace-base/bfcl-thinking-action-focuse
 
 def tick():
     state={'time':time.time(),'test_tasks_read':0,'test_release_requested':False,'paid_API_requests':0}
-    parts={k:receive(LOCAL/f'bfcl-df-v1-training-{k}-job.json','training-complete.json')for k in GROUPS}
+    parts={k:receive(LOCAL/f'bfcl-df-v1-training-{k}-job.json','training-complete.json')for k in GROUPS if k!='m1'}
+    merged=LOCAL/'bfcl-df-world4-merged-training-job.json'
+    m1=LOCAL/'bfcl-df-v1-training-m1-job.json'
+    full=LOCAL/'bfcl-df-world4-finalize-job.json'
+    full_is_canonical=full.exists() and json.loads(m1.read_text())['plan']==json.loads(full.read_text())['plan']
+    if merged.exists() and not full_is_canonical:
+        m1=merged
+    parts['m1']=receive(m1,'training-complete.json')
     if not all(parts.values()):return {**state,'status':'training_running','completed_groups':[k for k,v in parts.items()if v]}
     train={k:v[0]for k,v in parts.items()}
     for k,r in train.items():
@@ -25,7 +32,7 @@ def tick():
         if not pointer.exists():
             slots=[s for s in available()if s in (1,4,5,9)]
             if slots:
-                config=json.loads((LOCAL/'bfcl-df-v1-training-m1-job.json').read_text())['spec']
+                config=json.loads(m1.read_text())['spec']
                 plan=dispatch(slots[0],'cross-modern-bfcl-df-v1-freeze','modern_freeze_bfcl_df.py',[],
                     extra_env={'MODERN_DF_FINAL_SPEC':json.dumps({'base_selection':config['base_selection'],'training':train})},
                     spec={'phase':'A: freeze three DF final checkpoints; dev only'},timeout=1800);write(pointer,{'plan':str(plan)})
@@ -67,12 +74,15 @@ def tick():
 
 def main():
     with (LOCAL/'bfcl-df-v1.lock').open('a')as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);write(LOCAL/'bfcl-df-v1-process.json',{'pid':os.getpid()})
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return
+        write(LOCAL/'bfcl-df-v1-process.json',{'pid':os.getpid()})
         while True:
             r=tick();write(LOCAL/'bfcl-df-v1-status.json',r);write(ROOT/'evidence/bfcl_v4_mt/df-v1-progress.json',r)
             print(json.dumps({k:v for k,v in r.items()if k!='groups'}),flush=True)
             if r['status']=='dev_complete_report_and_pause_required':return
-            if r['status']=='final_registry_preparing':
+            if r['status']=='final_registry_preparing' or (
+                    r['status']=='training_running' and (LOCAL/'bfcl-df-world4-merged-training-job.json').exists()):
                 time.sleep(30)
             else:
                 time.sleep(90 if r.get('dev_shards_waiting_for_slot') else 600)

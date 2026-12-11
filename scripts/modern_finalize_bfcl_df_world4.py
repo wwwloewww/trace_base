@@ -4,7 +4,8 @@ from pathlib import Path
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--code-root',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--code-root',type=Path,required=True)
+    p.add_argument('--rank-archives',action='store_true');a=p.parse_args()
     sys.path[:0]=[str(a.code_root/'src'),str(Path(__file__).resolve().parent)]
     from dormant_kv.benchmark_training import logical_batches
     from modern_collect_bfcl import sha,write,archive_chunk
@@ -24,6 +25,19 @@ def main():
     draws.sort(key=lambda r:(r['step'],r['logical_rank']))
     expected=[(step,rank,stream,index,17+step*8+rank)for step,batch in enumerate(logical_batches('m1',91,epochs=2),1)for rank,stream,index in batch]
     if [(r['step'],r['logical_rank'],r['stream'],r['row_index'],r['seed'])for r in draws]!=expected:raise ValueError('Logical schedule changed')
+    if a.rank_archives:
+        summary=json.loads((root/'completed.json').read_text())
+        final=root/'final.safetensors'
+        if (summary['checkpoint']!=str(final) or summary['checkpoint_sha256']!=fingerprints[0]
+                or sha(final)!=fingerprints[0] or not summary['four_rank_final_weights_identical']
+                or [json.loads(line)for line in (root/'draws.jsonl').read_text().splitlines()]!=draws
+                or any(sha(root/name)!=sha(root/'rank0'/name) for name in ('steps.jsonl','optimizer.pt'))):
+            raise ValueError('Merged checkpoint or logical draw record differs from the four rank archives')
+        names=('final.safetensors','optimizer.pt','steps.jsonl','training.json','draws.jsonl','completed.json')
+        receipt=archive_chunk(root,[root/name for name in names],root/'merged-final-training.tar.gz',spec['archive'])
+        write(Path(os.environ['TRACE_JOB_OUTPUT'])/'training-complete.json',{**summary,'archive':receipt,
+            'rank_archives':[r['archive'] for r in reports],'physical_world_size':4,'logical_batch':8})
+        return
     for name in ['final.safetensors','optimizer.pt','steps.jsonl']:shutil.copyfile(root/'rank0'/name,root/name)
     config=json.loads((root/'rank0/training.json').read_text());config['output']=str(root)
     config['distribution']='4 physical GPUs, disjoint logical_rank modulo4; FP32 shared-storage sum / actual logical batch; one clip and optimizer update'
