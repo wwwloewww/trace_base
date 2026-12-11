@@ -1,36 +1,32 @@
 {
-  "status": "A_DF_training_B_uniform_Flash_acceptance_and_train_prefix_calibration",
-  "time": 1796979220.585491,
+  "time": 1796985340.76509,
   "A": {
-    "last_verified_updates": {
-      "unanchored-kv": 40,
-      "m1": 21,
-      "dormant-lora": 28
-    },
-    "updates_per_group": 46,
-    "new_dev_results_available": false,
-    "train_to_dev_queue_active": true
+    "completed_training_groups": [
+      "unanchored-kv",
+      "dormant-lora"
+    ],
+    "M1_original_completed_updates": 44,
+    "M1_original_failure": "CUDA OOM during update45 with two retained old GPU services",
+    "M1_recovery": "independent clean slot09, same initialization/pool/order/seeds/recipe, 46updates",
+    "new_dev_results": null
   },
   "B": {
-    "CPU_runtime_ready": true,
-    "32B_weights_restored_and_verified": true,
-    "main_runtime_variant": "flash-v2",
-    "main_determinism_acceptance_complete": false,
-    "train_probe_started": false,
-    "task10_canonical_pair_equal": true,
-    "task10_quality_constraint_violation": true,
-    "one_existing_prefix_generic_contract_calibration": "running",
-    "new_environment_rollouts_in_calibration": 0,
-    "Math_attempts_not_mixed_into_main_acceptance": true,
-    "raw_logs_remain_in_OSS": true
+    "original_flash_pairs": 10,
+    "canonical_mismatches": 0,
+    "reward_flips": 0,
+    "format_valid": 86,
+    "format_total": 86,
+    "original_automatic_quality_flags": 6,
+    "quality_flags_not_human_verified": true,
+    "prefix_auditor_calibration_passed": true,
+    "initial_review_acceptance": "failed JSON parsing; preserved",
+    "current_runtime": "review-v3-eof",
+    "fresh_acceptance_submitted_shards": 4,
+    "fresh_acceptance_expected_pairs": 10,
+    "multi_domain_probe_started": false
   },
-  "boundaries": {
-    "paid_external_API_requests": 0,
-    "BFCL_test200_released": false,
-    "Retail_independent_manifest_opened": false,
-    "DeepPlanning_closed": true,
-    "retained_H20_allocations": 8,
-    "old_GPU_services_stopped": false
-  },
-  "pending_optional_permission": "Only slot02 legacy services PID342/PID861; main work continues independently"
+  "paid_API_requests": 0,
+  "test_tasks_read": 0,
+  "independent_test_manifest_opened": false,
+  "H20_allocations_released": 0
 }
