@@ -1,5 +1,7 @@
 > 当前状态（2026-12-11）：BFCL最终九组dev及诊断已全部完成：1080/1080条、72/72分片、运行评测0。成功数均/120：Bare27、Playbook18、Unanchored KV20、M¹23、M²21、Unanchored LoRA24、Dormant LoRA30、Offline SFT KV27、Offline SFT LoRA21。按用户要求等待决策，禁止自动放行test-200；八张H20继续保留。DeepPlanning已正式关闭，不再投入算力。
 
+**用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](bfcl_df_and_tau2_step0.md)。
+
 [BFCL dev九组完整成绩、四子类分项与诊断指标](../reports/bfcl_v4_dev_results.md)。`modern_bfcl_dev_metrics.py`从同一OSS轨迹提取全部指标，`modern_report_bfcl_dev.py`复算报告；两者不调用模型、不读取test。两个协调器均已自然退出，后续实验必须等待用户新决定。
 
 **最新执行边界：DeepPlanning正式关闭；BFCL仅完成最终九组dev及诊断汇总，完成后立即暂停并等待用户决定。禁止自动放行或运行test-200；Retail及其他封存测试不动。**

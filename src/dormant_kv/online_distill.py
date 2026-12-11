@@ -15,6 +15,7 @@ def completion_forward_kl(
     *,
     temperature: float = 1.0,
     skip_tokens: int = 0,
+    token_weights: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """Evaluate one unpadded example, retaining all vocabulary probabilities."""
     if temperature <= 0 or not 0 <= skip_tokens < completion.numel():
@@ -33,7 +34,15 @@ def completion_forward_kl(
     with torch.no_grad():
         targets = log_probs(teacher, teacher_prompt)
     predictions = log_probs(student, student_prompt)
-    return F.kl_div(predictions, targets, reduction="none", log_target=True).sum(dim=-1).mean()
+    per_token = F.kl_div(predictions, targets, reduction="none", log_target=True).sum(dim=-1)
+    if token_weights is not None:
+        if (token_weights.ndim != 1 or token_weights.numel() != completion.numel() - skip_tokens
+                or not torch.isfinite(token_weights).all() or (token_weights < 0).any()):
+            raise ValueError('Token weights must match all scored completion positions')
+        # Divide by the original token count, never sum(weights): otherwise
+        # an entirely unclosed 0.05-weight completion would lose attenuation.
+        per_token = per_token * token_weights.to(per_token)
+    return per_token.mean()
 
 
 class EMALinear(nn.Module):

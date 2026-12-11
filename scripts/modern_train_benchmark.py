@@ -35,6 +35,13 @@ def main():
     import torch
     from safetensors.torch import load_file,save_file
     group=spec['group'];round_id=2 if group=='m2' else 1;benchmark=spec['benchmark']
+    focused=spec.get('experiment_variant')=='decision_focused_wake_v1'
+    if focused:
+        from dormant_kv.benchmark_decision_focused import POOL_SHA,GROUPS,closing_token,decision_weights
+        if (benchmark!='bfcl' or group not in GROUPS or spec['pool_manifest']['sha256']!=POOL_SHA
+                or not Path(spec['output']).is_relative_to(base/'bfcl-thinking-action-focused-v1')):
+            raise PermissionError('Decision-focused run escaped its fixed pool, groups or independent namespace')
+    elif spec.get('experiment_variant') is not None:raise ValueError('Unknown experiment variant')
     if group not in (*R1_GROUPS,'m2') or benchmark not in {'bfcl','deepplanning'}:raise ValueError('Unknown fixed experiment')
     def project_path(value):
         path=Path(value)
@@ -67,6 +74,7 @@ def main():
     epochs=r1_epochs if round_id==1 else r2_epochs
     sequence=list(logical_batches(group,len(pools['wake_r1']),len(pools.get('wake_r2',[])),epochs=epochs))
     updates=len(sequence);out=project_path(spec['output']);out.mkdir(parents=True,exist_ok=True)
+    if focused and (updates!=46 or epochs!=2 or not gate['thinking']):raise ValueError('Decision-focused schedule changed')
     if (out/'completed.json').exists():
         # A transfer interruption must not repeat a scientifically completed
         # training run. Re-archive the exact frozen final state instead.
@@ -87,6 +95,7 @@ def main():
         raise RuntimeError('Allocated GPU does not have the required actually free training memory')
     torch.set_num_threads(2);torch.manual_seed(17)
     policy=LocalBenchmarkPolicy(gate['model'],thinking=gate['thinking'])
+    close_id=closing_token(policy.tokenizer)if focused else None
     teacher=copy.deepcopy(policy.model).requires_grad_(False).eval()
     carrier='lora' if group.endswith('lora') else 'kv';parent=None
     if carrier=='kv':
@@ -112,6 +121,7 @@ def main():
     if carrier=='kv' and any(p.dtype!=torch.float32 or p.count_nonzero() for p in parameters):
         raise ValueError('KV residual must start at exactly zero FP32')
     lr=.00075 if round_id==2 else .0001 if carrier=='lora' else .002
+    if focused:lr=.00005 if carrier=='lora'else .0005
     optimizer=torch.optim.AdamW(parameters,lr=lr,weight_decay=0)
     config={**spec,'updates':updates,'learning_rate':lr,'seed':17,'teacher':'frozen_bare','ema_alpha':0,
         'skip_tokens':0,'loss':'completion_CE_including_EOS' if group.startswith('offline') else 'full_vocabulary_forward_KL',
@@ -126,14 +136,18 @@ def main():
     config.update(preserve_full_prompts=True,rope_configuration_changed=False,
                   nominal_model_context=policy.model.config.max_position_embeddings,
                   context_policy='same native HF positions as Bare, including prompts beyond nominal configuration; no truncation')
+    if focused:config.update(closing_think_token_id=close_id,wake_thought_weight=.05,wake_decision_weight=1.,
+        dorm_token_weight=1.,weight_normalization='original_completion_token_count',
+        loss='decision_focused_wake_full_dorm_forward_KL',comparison_caveat='Approved recipe changes both wake weighting and learning rate relative to archived controls')
     write(out/'training.json',config)
     def tensor(values):return torch.tensor(values,device='cuda',dtype=torch.long)
     for step,draws in enumerate(sequence,1):
-        optimizer.zero_grad(set_to_none=True);losses={}
+        optimizer.zero_grad(set_to_none=True);losses={};wake_diagnostics=[]
         for rank,stream,index in draws:
             row=pools[stream][index];s=tensor(row['student_input_ids']);t=tensor(row['teacher_input_ids'])
             cap=gate.get('step_token_cap',1536) if gate['thinking'] else (1024 if benchmark=='deepplanning' and row['action_class']=='submission' else 256)
             sample_seed=17+step*8+rank
+            weight_info=None
             if group.startswith('offline'):
                 completion=tensor(row['completion_ids'])
                 eos=policy.model.generation_config.eos_token_id;eos=eos if isinstance(eos,list) else [eos]
@@ -146,13 +160,17 @@ def main():
                     generated=generate_with_cache(policy.model,**prepared,do_sample=True,temperature=1.,top_p=1.,top_k=0,max_new_tokens=cap)
                 # Re-create a normal tensor outside inference mode for autograd.
                 completion=tensor(generated[0,s.numel():].tolist())
-                loss=(completion_forward_kl(student,teacher,s,t,completion,skip_tokens=0) if completion.numel()
+                weights=None
+                if focused and stream.startswith('wake')and completion.numel():
+                    weights,weight_info=decision_weights(completion,close_id);wake_diagnostics.append(weight_info)
+                loss=(completion_forward_kl(student,teacher,s,t,completion,skip_tokens=0,token_weights=weights) if completion.numel()
                       else sum(p.flatten()[0]*0 for p in parameters))
             if not torch.isfinite(loss):raise FloatingPointError('Nonfinite training loss')
             loss.backward();value=float(loss.detach());losses.setdefault(stream,[]).append(value)
             with (out/'draws.jsonl').open('a') as file:
                 file.write(json.dumps({'step':step,'logical_rank':rank,'stream':stream,'row_index':index,
-                    'seed':sample_seed,'prompt_sha256':row['prompt_sha256'],'tokens':completion.tolist(),'loss':value})+'\n')
+                    'seed':sample_seed,'prompt_sha256':row['prompt_sha256'],'tokens':completion.tolist(),'loss':value,
+                    **({'decision_weighting':weight_info}if focused else {})})+'\n')
         for parameter in parameters:
             if parameter.grad is None:raise RuntimeError('Missing carrier gradient')
             parameter.grad.div_(len(draws))
@@ -160,6 +178,8 @@ def main():
         optimizer.param_groups[0]['lr']=lr*lr_multiplier(step,updates);optimizer.step()
         record={'step':step,'samples':len(draws),'loss_by_stream':{k:sum(v)/len(v) for k,v in losses.items()},
                 'gradient_norm':float(norm),'lr':optimizer.param_groups[0]['lr']}
+        if focused:record.update(wake_completions=len(wake_diagnostics),wake_think_closed=sum(r['think_closed']for r in wake_diagnostics),
+            wake_decision_tokens=sum(r['decision_tokens']for r in wake_diagnostics))
         with (out/'steps.jsonl').open('a') as file:file.write(json.dumps(record)+'\n')
         print(json.dumps(record),flush=True)
     state=adapter.materialize() if carrier=='kv' else adapter.adapter_state()
@@ -181,6 +201,7 @@ def main():
         'checkpoint':str(checkpoint),'final_checkpoint_only':True,'test_tasks_read':0,'dev_tasks_read':0,
         'paid_API_requests':0,
         'base_selection_sha256':spec['base_selection']['sha256'],'pool_manifest_sha256':spec['pool_manifest']['sha256']}
+    if focused:summary.update(experiment_variant=spec['experiment_variant'],display_group=GROUPS[group],closing_think_token_id=close_id)
     if round_id==2:summary.update(bitwise_rollback_verified=True,rollback_exception_elements=exceptions,
         parent_checkpoint_sha256=spec['parent']['sha256'])
     write(out/'completed.json',summary)

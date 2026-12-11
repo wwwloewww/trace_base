@@ -1,0 +1,25 @@
+"""The one approved BFCL action-focused recipe; no task data collection."""
+import torch
+
+POOL_SHA='ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c'
+VARIANT='decision_focused_wake_v1'
+GROUPS={'unanchored-kv':'DF-Unanchored KV','m1':'DF-Dormant KV M1','dormant-lora':'DF-Dormant LoRA'}
+
+
+def closing_token(tokenizer):
+    ids=tokenizer.encode('</think>',add_special_tokens=False)
+    if len(ids)!=1 or tokenizer.decode(ids,skip_special_tokens=False)!='</think>':
+        raise ValueError('Closing thought marker is not the verified single Qwen3 token')
+    return ids[0]
+
+
+def decision_weights(completion,token_id):
+    if completion.ndim!=1 or not completion.numel():raise ValueError('Nonempty completion required')
+    weights=torch.full_like(completion,.05,dtype=torch.float32)
+    positions=(completion==token_id).nonzero(as_tuple=True)[0]
+    closed=bool(positions.numel())
+    end=int(positions[0])if closed else completion.numel()-1
+    if closed:weights[end+1:]=1.
+    return weights,{'think_closed':closed,'closing_marker_count':int(positions.numel()),
+        'thought_and_boundary_tokens':end+1,'decision_tokens':completion.numel()-end-1,
+        'weight_sum':float(weights.sum()),'weight_normalization':'original_completion_token_count'}
