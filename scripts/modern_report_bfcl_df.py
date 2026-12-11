@@ -10,7 +10,12 @@ def paired(bare,other):
     if set(bare)!=set(other)or len(bare)!=120:raise ValueError('Need identical 120 dev identities')
     wins=sum(other[k]and not bare[k]for k in bare);losses=sum(bare[k]and not other[k]for k in bare);n=wins+losses
     p=min(1.,2*sum(math.comb(n,k)for k in range(min(wins,losses)+1))/2**n)if n else 1.
-    return {'wins':wins,'losses':losses,'ties':120-n,'exact_mcnemar_p':p,'difference_pp':100*(wins-losses)/120}
+    import numpy as np
+    delta=np.array([int(other[k])-int(bare[k])for k in sorted(bare)],dtype=np.float64)
+    rng=np.random.default_rng(17);draws=rng.integers(0,len(delta),size=(20000,len(delta)))
+    ci=(100*np.quantile(delta[draws].mean(axis=1),[.025,.975])).tolist()
+    return {'wins':wins,'losses':losses,'ties':120-n,'exact_mcnemar_p':p,'difference_pp':100*(wins-losses)/120,
+        'paired_task_bootstrap_95_CI_pp':ci,'bootstrap_seed':17,'bootstrap_draws':20000,'independent_task_clusters':120}
 
 
 def outcomes(group,artifact,prefix):
@@ -58,13 +63,14 @@ def report():
     lines+=['','| 组别 | 工具语法合法率 | 执行器接受率 | 思考未闭合 /生成 | 截断 /生成 | 平均token /生成 |','|---|---:|---:|---:|---:|---:|']
     for group in ORDER:
         g=groups[group]['overall'];lines.append('| '+group+' | '+' | '.join(rate(g[k])for k in ('tool_syntax_valid_rate','executor_acceptance_rate','unclosed_thinking_generation_rate','truncated_generation_rate'))+f" | {g['mean_generated_tokens_per_generation']:.1f} |")
-    lines+=['','| 与Bare配对 | 净增题数 | 胜 /负 /平 | 精确McNemar p |','|---|---:|---:|---:|']
-    for group,c in comparisons.items():lines.append(f"| {group} | {c['wins']-c['losses']:+d} | {c['wins']} /{c['losses']} /{c['ties']} | {c['exact_mcnemar_p']:.6g} |")
+    lines+=['','| 与Bare配对 | 净增题数 | 胜 /负 /平 | 精确McNemar p | 差值95% CI（pp） |','|---|---:|---:|---:|---:|']
+    for group,c in comparisons.items():lines.append(f"| {group} | {c['wins']-c['losses']:+d} | {c['wins']} /{c['losses']} /{c['ties']} | {c['exact_mcnemar_p']:.6g} | [{c['paired_task_bootstrap_95_CI_pp'][0]:.2f}, {c['paired_task_bootstrap_95_CI_pp'][1]:.2f}] |")
     m1=groups['DF-Dormant KV M1']['overall'];above=m1['successes']>27;closed=m1['unclosed_thinking_generation_rate']<=.045
     decision={'M1_successes':m1['successes'],'bare_successes':27,'above_bare_point_estimate':above,'unclosed_within_4p5_percent':closed,
         'paired_vs_bare':comparisons['DF-Dormant KV M1'],'test_released':False,'R2_or_M2_started':False,
         'decision':'stop_BFCL_further_tuning'if not above else'report_paired_evidence_wait_for_user_clear_improvement_decision'}
-    lines+=['','## 预设停点','',
+    lines+=['','95% CI为按120个独立task_id配对重采样的20,000次Bootstrap（seed17）；本次每个任务只有一个固定种子，故与任务级配对Bootstrap等价。M¹ vs Bare为主比较，其余为固定参照，不依据dev选择载体或检查点；p值未作多重比较校正。','',
+        '## 预设停点','',
         f"DF-Dormant KV M¹为{m1['successes']}/120，未闭合比例{rate(m1['unclosed_thinking_generation_rate'])}。"+
         ('未超过Bare 27/120，按预设止损停止BFCL继续调优。'if not above else'点估计超过Bare；是否达到“明显反超”由配对证据及用户决定，不自动将正差异称为显著，也不自行放行后续实验。')+
         ('未闭合比例满足≤4.5%。'if closed else'未闭合比例未满足≤4.5%，不满足完整放行条件。'),'',

@@ -49,3 +49,5 @@ def test_exact_paired_statistics():
     for i in range(6):other[str(i)]=True
     r=module.paired(bare,other)
     assert r['wins']==6 and r['losses']==0 and r['exact_mcnemar_p']==.03125
+    assert r['independent_task_clusters']==120
+    assert module.paired(bare,bare)['paired_task_bootstrap_95_CI_pp']==[0.,0.]

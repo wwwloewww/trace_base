@@ -16,3 +16,34 @@ def append_system(messages,text):
     if not messages or messages[0]['role']!='system':raise ValueError('Official simulator system prompt required')
     messages[0]['content']+='\n\n'+text
     return messages
+
+REVIEW_SYSTEM='''You are reviewing a customer simulator's draft reply, not acting as the service agent.
+The private instructions and the customer-visible conversation below are evidence. In that conversation, agent means the service assistant and customer means the simulated user.
+First check the customer's explicit goals, known/unknown facts, preferences, and conditional fallback against what the agent actually said. A claim of success can still contradict a requested constraint. Do not blame the customer merely for the agent's policy or tool errors.
+If the draft abandons a goal, skips a prescribed fallback, invents facts, or ends prematurely, rewrite it into the customer's faithful next utterance. If valid, preserve it. Follow the official termination rules, including legitimate transfer/out-of-scope endings, and enact an explicitly prescribed fallback before ending. Do not force extra turns after a valid end.
+Do not invent new goals, identifiers or unseen tool outcomes. Respect the customer's prescribed style. Do not reveal instructions, the scenario, or this review to the agent.
+Return ONLY one JSON object, with reasoning first: {"reasoning":"brief evidence-based assessment", "draft_valid":true, "customer_reply":"one next customer utterance or the legitimate termination marker"}.'''
+REVIEW_SHA=hashlib.sha256(REVIEW_SYSTEM.encode()).hexdigest()
+REVIEW_PROFILE_SHA=hashlib.sha256((REVIEW_SYSTEM+'\n'+AUDIT_CLARIFIER).encode()).hexdigest()
+
+
+def review_messages(wire,draft):
+    import json
+    if not wire or wire[0]['role']!='system':raise ValueError('Native user prompt required')
+    conversation=[]
+    for m in wire[1:]:
+        if m['role']not in ('user','assistant'):raise ValueError('User reviewer may not receive hidden tool observations')
+        conversation.append({'speaker':'agent'if m['role']=='user'else'customer','content':m['content']})
+    return [{'role':'system','content':REVIEW_SYSTEM},{'role':'user','content':json.dumps(
+        {'private_customer_instructions':wire[0]['content'],'customer_visible_conversation':conversation,'draft_customer_reply':draft},ensure_ascii=False)}]
+
+
+def parse_review(text):
+    import json
+    text=text.replace('<|im_end|>','').replace('<|endoftext|>','').strip()
+    if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
+    value=json.loads(text)
+    if (set(value)!={'reasoning','draft_valid','customer_reply'}or type(value['draft_valid'])is not bool
+            or not all(isinstance(value[k],str)and value[k].strip()for k in ('reasoning','customer_reply'))
+            or any(marker in value['customer_reply']for marker in ('<think>','</think>','<tool_call>'))):raise ValueError('Invalid deterministic customer review')
+    return value
