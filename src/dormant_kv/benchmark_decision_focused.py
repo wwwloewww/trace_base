@@ -33,7 +33,9 @@ def validate_df_registry(registry,*,base_sha,split_sha,root):
             or set(registry.get('groups',{}))!=set(GROUPS.values())):raise ValueError('Not the frozen three-group DF registry')
     for key,name in GROUPS.items():
         entry=registry['groups'][name]
-        if (Path(entry['path'])!=Path(root)/'training'/key/'final.safetensors'
+        allowed=[Path(root)/'training'/key/'final.safetensors']
+        if key=='m1':allowed.append(Path(root)/'training/m1-clean9-recovery-v2/final.safetensors')
+        if (Path(entry['path'])not in allowed
                 or entry.get('kind')!=('lora'if key.endswith('lora')else'kv')
                 or entry.get('final_checkpoint_only')is not True):raise ValueError('DF carrier escaped its independent namespace')
     return registry['groups']

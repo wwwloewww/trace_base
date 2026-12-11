@@ -27,3 +27,10 @@ def test_auditor_cannot_confuse_openai_roles_with_customer_roles():
     p=audit_payload('scenario',[{'role':'assistant','content':'agent'},
                                {'role':'user','content':'customer'},{'role':'tool','content':'hidden'}])
     assert [r['speaker']for r in p['transcript']]==['service_agent','customer','hidden_tool']
+
+
+def test_eof_repair_only_adds_outer_object_delimiter():
+    text='{"reasoning":"ok","draft_valid":true,"customer_reply":"hello"'
+    assert parse_review(text)['customer_reply']=='hello'
+    for malformed in [text[:-1],'{"reasoning": broken}',text+' garbage']:
+        with pytest.raises(ValueError):parse_review(malformed)

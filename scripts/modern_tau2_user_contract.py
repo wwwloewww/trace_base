@@ -56,7 +56,13 @@ def parse_review(text):
     import json
     text=text.replace('<|im_end|>','').replace('<|endoftext|>','').strip()
     if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
-    value=json.loads(text)
+    try:value=json.loads(text)
+    except json.JSONDecodeError as error:
+        # Some greedy outputs emit EOS after the final string's closing quote.
+        # Repair only an EOF missing the outer object delimiter. Do not invent
+        # missing strings/values, drop content, or accept other malformed JSON.
+        if error.pos!=len(text)or not text.startswith('{')or text.endswith('}'):raise
+        value=json.loads(text+'}')
     if (set(value)!={'reasoning','draft_valid','customer_reply'}or type(value['draft_valid'])is not bool
             or not all(isinstance(value[k],str)and value[k].strip()for k in ('reasoning','customer_reply'))
             or any(marker in value['customer_reply']for marker in ('<think>','</think>','<tool_call>'))):raise ValueError('Invalid deterministic customer review')

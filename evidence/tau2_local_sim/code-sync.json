@@ -1,5 +1,5 @@
 {
-  "source_commit": "acd78f0ee80d3d61a64ec0493f9523fee37f44b7",
+  "source_commit": "87558a504928db100c05badd1f65f6f12f880f70",
   "scope": "Local simulator and BFCL bounded diagnostic; no test release",
   "raw_logs_or_weights_published": false,
   "test_release": false

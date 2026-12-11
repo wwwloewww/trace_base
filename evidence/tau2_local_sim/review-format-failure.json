@@ -1,0 +1,32 @@
+{
+  "structure": {
+    "review_rows": 6,
+    "tokens": 171,
+    "truncated": false,
+    "starts_json": true,
+    "starts_fence": false,
+    "has_think_tag": false,
+    "has_close_think": false,
+    "brace_count": [
+      1,
+      0
+    ],
+    "char_count": 819,
+    "ends_json": false,
+    "json_valid": false,
+    "error_kind": "Expecting ',' delimiter",
+    "error_line": 4,
+    "error_column": 351,
+    "error_position": 819,
+    "valid_with_control_chars": false
+  },
+  "archive": {
+    "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/cross-modern-tau2-local-determinism-review-v3-s1-2b4590950b/raw-train-only.tar.gz",
+    "sha256": "c14a206a0b75b8498d9573d90c060e033dcb4965c01e5e31873f1878e461016c",
+    "bytes": 64691,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 2,
+    "archive_work_disk": "project_tmpfs"
+  }
+}

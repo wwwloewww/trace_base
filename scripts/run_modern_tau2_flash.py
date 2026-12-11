@@ -62,6 +62,10 @@ def tick(user_profile=None):
                 write(layoutfile,layout)
             slots_allowed=tuple(layout['slots']);shards=layout['shards']
         parts=[receive(LOCAL/f'tau2-local-{tag}-{phase}-s{s}-job.json')for s in range(shards)]
+        failed_shards=[s for s in range(shards)if(LOCAL/f'tau2-local-{tag}-{phase}-s{s}-job-failed.json').exists()]
+        if failed_shards:
+            return {**result,'status':'local_simulator_execution_failed_report_and_pause',
+                    'phase':phase,'failed_shards':failed_shards,'automatic_resampling':False}
         if all(parts):
             rows=[]
             for report,receipt in parts:

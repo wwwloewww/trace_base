@@ -15,8 +15,11 @@ def main():
     if sha(Path(gate['path']))!=gate['sha256']:raise ValueError('DF base gate changed')
     gate_data=json.loads(Path(gate['path']).read_text());groups={}
     for key,name in GROUPS.items():
-        directory=base/'training'/key;complete=json.loads((directory/'completed.json').read_text());config=json.loads((directory/'training.json').read_text())
-        checkpoint=directory/'final.safetensors';source=spec['training'][key]
+        source=spec['training'][key];directory=Path(source['checkpoint']).parent
+        allowed=[base/'training'/key]+([base/'training/m1-clean9-recovery-v2']if key=='m1'else[])
+        if directory not in allowed:raise ValueError('Unexpected DF training attempt')
+        complete=json.loads((directory/'completed.json').read_text());config=json.loads((directory/'training.json').read_text())
+        checkpoint=directory/'final.safetensors'
         if (not complete.get('passed')or complete['updates']!=46 or complete.get('experiment_variant')!=VARIANT
                 or complete['pool_manifest_sha256']!=POOL_SHA or complete['base_selection_sha256']!=gate['sha256']
                 or complete['checkpoint_sha256']!=sha(checkpoint)or complete['checkpoint_sha256']!=source['checkpoint_sha256']
