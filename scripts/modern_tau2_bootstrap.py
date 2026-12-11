@@ -73,10 +73,21 @@ def main():
     out=Path(spec['output']);out.mkdir(parents=True,exist_ok=True)
     env=dict(os.environ,TAU2_GPU_PYTHON=sys.executable,PYTHONPATH=str(root/'project/src')+':'+str(root/'upstream/src'),
              LITELLM_LOCAL_MODEL_COST_MAP='True',TAU2_DATA_DIR=str(root/'data'),PYTHONDONTWRITEBYTECODE='1')
+    adapter=spec.get('gpu_runtime_adapter')
+    if adapter:
+        if adapter!='flash-v2':raise ValueError('Unknown local GPU runtime adapter')
+        import shlex
+        worker=Path(__file__).resolve().with_name('modern_tau2_model_worker.py')
+        launcher=CPU/'flash-v2-gpu-python'
+        launcher.write_text('#!/bin/sh\nexec '+shlex.quote(sys.executable)+' -u '+shlex.quote(str(worker))+'\n');launcher.chmod(0o700)
+        env['TAU2_GPU_PYTHON']=str(launcher);env['PYTORCH_CUDA_ALLOC_CONF']='expandable_segments:True'
     env['TAU2_LOCAL_MODEL_PATHS']=json.dumps({'student':'/jindofs_temp/users/PROJECT_USER_ID/trace-cross-model-20261207/B',
         'simulator':str(BASE/'models/Qwen3-32B')})
-    process=subprocess.run([str(python),'-u',str(root/'project/scripts/modern_tau2_run_local.py'),'--root',str(root),'--phase',a.phase,
-        '--shard',str(a.shard),'--shards',str(a.shards)],env=env,check=False)
+    command=[str(python),'-u']
+    if adapter:command += [str(Path(__file__).resolve().with_name('modern_tau2_cpu_driver.py')),'--source',str(root/'project/scripts/modern_tau2_run_local.py')]
+    else:command += [str(root/'project/scripts/modern_tau2_run_local.py')]
+    command += ['--root',str(root),'--phase',a.phase,'--shard',str(a.shard),'--shards',str(a.shards)]
+    process=subprocess.run(command,env=env,check=False)
     # Raw outputs stay on shared storage and private OSS, never control/Git.
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from modern_collect_bfcl import archive_chunk
@@ -97,6 +108,7 @@ def main():
     else:
         report['cases']=complete['records'];report['model_selection']=json.loads((out/'model-selection.json').read_text())
     report['archive']=receipt;report['source_package_sha256']=package['sha256']
+    if adapter:report['gpu_runtime_adapter']={'variant':adapter,'worker_sha256':hashlib.sha256(worker.read_bytes()).hexdigest(),'attention_backend':'native_flash_only_sdpa','strict_determinism':True}
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-local-complete.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 

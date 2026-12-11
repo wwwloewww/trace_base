@@ -6,18 +6,21 @@ from pathlib import Path
 def main():
     import torch
     from transformers import AutoModelForCausalLM,AutoTokenizer
-    torch.use_deterministic_algorithms(True);torch.backends.cuda.matmul.allow_tf32=False
+    torch.use_deterministic_algorithms(True,warn_only=False);torch.backends.cuda.matmul.allow_tf32=False
     torch.backends.cudnn.allow_tf32=False;torch.backends.cudnn.benchmark=False
-    # Fused kernels are disabled for repeatable SDPA at the cost of some throughput.
-    torch.backends.cuda.enable_flash_sdp(False);torch.backends.cuda.enable_mem_efficient_sdp(False)
+    # Frozen inference only: Flash forward is deterministic. Math's float32
+    # attention matrix exhausted the pair-capable GPU's remaining memory.
+    torch.backends.cudnn.deterministic=True
+    torch.backends.cuda.enable_flash_sdp(True);torch.backends.cuda.enable_math_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(False);torch.backends.cuda.enable_cudnn_sdp(False)
     paths=json.loads(os.environ['TAU2_LOCAL_MODEL_PATHS']);models={};tokenizers={}
     if torch.cuda.mem_get_info()[0]<100*1024**3:raise RuntimeError('Need 100 GiB free for resident 14B+32B pair')
     for name,path in paths.items():
         if not Path(path).is_dir():raise FileNotFoundError(path)
         tokenizers[name]=AutoTokenizer.from_pretrained(path,local_files_only=True)
-        models[name]=AutoModelForCausalLM.from_pretrained(path,dtype=torch.bfloat16,attn_implementation='sdpa',local_files_only=True).to('cuda').eval().requires_grad_(False)
+        models[name]=AutoModelForCausalLM.from_pretrained(path,dtype=torch.bfloat16,attn_implementation='sdpa',device_map={'':'cuda'},local_files_only=True).to('cuda').eval().requires_grad_(False)
         print(json.dumps({'model_loaded':name,'free_bytes':torch.cuda.mem_get_info()[0]}),file=sys.stderr,flush=True)
-    print(json.dumps({'ready':True,'models':list(models),'torch':torch.__version__,'device':torch.cuda.get_device_name(0)}),flush=True)
+    print(json.dumps({'ready':True,'models':list(models),'torch':torch.__version__,'device':torch.cuda.get_device_name(0),'attention_backend':'native_flash_only_sdpa','strict_determinism':True}),flush=True)
     for line in sys.stdin:
         try:
             r=json.loads(line);name=r['model'];model=models[name];tokenizer=tokenizers[name]

@@ -1,0 +1,65 @@
+{
+  "time": 1796977076.570286,
+  "main_acceptance": false,
+  "reason": "Math SDPA OOM on shared GPU; uniform Flash-v2 acceptance must run all ten pairs independently",
+  "attempts": [
+    {
+      "logical_pointer": "tau2-local-determinism-s0-job.json",
+      "command_id": "cross-modern-tau2-local-determinism-s0-static-support-v2",
+      "slot": 8,
+      "retrieval": null
+    },
+    {
+      "logical_pointer": "tau2-local-determinism-s1-job.json",
+      "command_id": "cross-modern-tau2-local-determinism-s1-v1",
+      "slot": 6,
+      "retrieval": {
+        "id": "cross-modern-tau2-local-determinism-s1-v1",
+        "slot": 6,
+        "exit_code": 1,
+        "error_type": null,
+        "time": 1796976445.4267788,
+        "archive_sha256": "bb1203ecbfdb4a96cb8aa1d3da581fa8ac85ff59a33d56ebd3b960f3b1743d24",
+        "archive_size": 6566,
+        "full_oss_readback_verified": true,
+        "control_archive_verified_in_RAM": true,
+        "raw_worker_logs_written_locally": false
+      }
+    },
+    {
+      "logical_pointer": "tau2-local-determinism-s2-job.json",
+      "command_id": "cross-modern-tau2-local-determinism-s2-v1",
+      "slot": 3,
+      "retrieval": {
+        "id": "cross-modern-tau2-local-determinism-s2-v1",
+        "slot": 3,
+        "exit_code": 1,
+        "error_type": null,
+        "time": 1796976237.6480448,
+        "archive_sha256": "928180c1ca1215622d0495d6b7f1f2379db733f1e58fa323cbde5ed2d70a45bd",
+        "archive_size": 4242,
+        "full_oss_readback_verified": true,
+        "control_archive_verified_in_RAM": true,
+        "raw_worker_logs_written_locally": false
+      }
+    },
+    {
+      "logical_pointer": "tau2-local-determinism-s3-job.json",
+      "command_id": "cross-modern-tau2-local-determinism-s3-v1",
+      "slot": 2,
+      "retrieval": {
+        "id": "cross-modern-tau2-local-determinism-s3-v1",
+        "slot": 2,
+        "exit_code": 1,
+        "error_type": null,
+        "time": 1796974673.565023,
+        "archive_sha256": "c6d75594352c2a708e52bb6ea6f462183def85e27cc5df3f0f795dfda38faf49",
+        "archive_size": 1434,
+        "full_oss_readback_verified": true,
+        "control_archive_verified_in_RAM": true,
+        "raw_worker_logs_written_locally": false
+      }
+    }
+  ],
+  "running_remote_attempts_not_stopped": true
+}

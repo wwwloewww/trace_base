@@ -40,3 +40,11 @@ A输出`reports/bfcl_v4_decision_focused_diagnostic.md`；B输出`reports/tau2_l
 通过10对验收后，70个14B根运行（35题×两模式）先全部完成再决定是否32B补测；两模式聚合通过率均低于15%才补32B两模式。Thinking固定温度0.6/top_p0.95/top_k20及局部seed17+turn，单步1024，不使用贪婪Thinking。模型原生上下文不足直接记录，不静默裁剪。环境步上限沿用固定官方Orchestrator默认100，非旧40次调用限制。
 
 接力修正由本地32B读取train特权场景、官方判分条件和失败证据定位最早问题动作。每次严格回放成功前缀环境状态并恢复相同用户状态，仅在本次修正动作提供hindsight；后续纠错点必须晚于此前纠错点，总计最多3处。局部修正不算wake，只有原根失败且最终官方reward=1才计严格翻盘。本轮不进行完整建池或训练。
+
+## τ²统一Flash运行时验收（2026-12-11）
+
+Math SDPA在slot03真实前向时OOM，因此旧Math尝试均作为基础设施历史保留，不与新主验收混合。官方原生SDPA Flash前向用于冻结推理，关闭Math/efficient/cuDNN后端，`torch.use_deterministic_algorithms(True, warn_only=False)`，仍为BF16与原有贪婪/固定种子采样。模型直接装载GPU减少CPU中转；不安装第三方flash-attn扩展、不改变Torch CUDA轮子。
+
+CPU核心源码/任务投影保持原冻结包；实际GPU适配器另记代码SHA与`flash-v2`标识，正式10题双次验收的所有分片必须匹配同一适配器SHA。权重、任务、提示及解码不改。不同SDPA后端不保证逐位相同，因此旧Math结果仅归档，不填入新Flash主表。[PyTorch确定性说明](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/randomness.md)。
+
+正式接续入口为`run_modern_tau2_flash.py`，确定性验收3个逻辑分片、同一任务两次同卡运行。通过后按当时实际空闲且能容纳双模型的卡预先冻结probe分片数，避免barrier等待未部署的分片。Una训练完成而A最终组清单尚未冻结时，可临时借用空出的slot09；不抢占运行中的A任务。所有20条新验收完成前不启动probe，更不开始全量采集或训练。
