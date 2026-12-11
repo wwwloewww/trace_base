@@ -1,0 +1,81 @@
+"""Launch the isolated CPU tau2 driver with the pre-existing CUDA child."""
+import argparse,hashlib,io,json,os,subprocess,sys,tarfile,time,urllib.request
+from pathlib import Path
+BASE=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211')
+CPU=Path('/dev/shm/trace-tau2-local-sim-runtime')
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--code-root');p.add_argument('--phase',choices=['determinism','probe'],required=True)
+    p.add_argument('--shard',type=int,required=True);p.add_argument('--shards',type=int,default=4);a=p.parse_args()
+    spec=json.loads(os.environ['TAU2_LOCAL_SPEC']);package=spec['package'];root=BASE/'source'/package['sha256'];root.mkdir(parents=True,exist_ok=True)
+    with urllib.request.urlopen(package['get'],timeout=180)as response:data=response.read()
+    if len(data)!=package['bytes']or hashlib.sha256(data).hexdigest()!=package['sha256']:raise ValueError('Train source archive changed')
+    with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz')as archive:
+        for m in archive:
+            name=Path(m.name)
+            if not m.isfile()or name.is_absolute()or '..'in name.parts:raise ValueError('Unsafe source archive')
+            file=root/name;file.parent.mkdir(parents=True,exist_ok=True);payload=archive.extractfile(m).read()
+            try:old=file.read_bytes()
+            except FileNotFoundError:old=None
+            if old is not None and old!=payload:raise ValueError('Immutable source file changed')
+            if old is None:file.write_bytes(payload)
+    # A validated CPU runtime can be shared as software, restored to executable
+    # tmpfs on each other card. CUDA venv/Torch remain untouched.
+    ready=BASE/'runtime/cpu-software-ready.json';software=BASE/'runtime/cpu-software.tar.gz';python=CPU/'cpu/bin/python'
+    if not python.exists():
+        record=json.loads(ready.read_text())
+        if not record['passed']:raise ValueError('CPU runtime has no verified producer')
+        h=hashlib.sha256()
+        with software.open('rb')as stream:
+            while block:=stream.read(8*1024*1024):h.update(block)
+        if h.hexdigest()!=record['sha256']:raise ValueError('CPU software archive changed')
+        CPU.mkdir(parents=True,exist_ok=True)
+        with tarfile.open(software)as archive:
+            for m in archive:
+                name=Path(m.name)
+                if name.is_absolute()or '..'in name.parts:raise ValueError('Unsafe runtime member')
+                # CPython/uv venv contain trusted internal links from our own archive.
+                if m.issym()and Path(m.linkname).is_absolute()and not m.linkname.startswith(str(CPU)+'/'):raise ValueError('External runtime symlink')
+            archive.extractall(CPU)
+    elif not ready.exists():
+        temp=CPU/'cpu-software.tar.gz'
+        with tarfile.open(temp,'w:gz')as archive:
+            for name in ('python','cpu'):archive.add(CPU/name,arcname=name)
+        h=hashlib.sha256(temp.read_bytes()).hexdigest();software.parent.mkdir(parents=True,exist_ok=True)
+        with temp.open('rb')as src,software.open('wb')as dst:
+            import shutil
+            shutil.copyfileobj(src,dst,8*1024*1024)
+        for attempt in range(31):
+            try:
+                if hashlib.sha256(software.read_bytes()).hexdigest()==h:break
+            except FileNotFoundError:pass
+            if attempt==30:raise ValueError('CPU software readback failed')
+            time.sleep(1)
+        ready.write_text(json.dumps({'passed':True,'sha256':h,'bytes':software.stat().st_size,'python':'3.12','CUDA_modified':False})+'\n');temp.unlink()
+    out=Path(spec['output']);out.mkdir(parents=True,exist_ok=True)
+    env=dict(os.environ,TAU2_GPU_PYTHON=sys.executable,PYTHONPATH=str(root/'project/src')+':'+str(root/'upstream/src'),
+             LITELLM_LOCAL_MODEL_COST_MAP='True',TAU2_DATA_DIR=str(root/'data'),PYTHONDONTWRITEBYTECODE='1')
+    env['TAU2_LOCAL_MODEL_PATHS']=json.dumps({'student':'/jindofs_temp/users/PROJECT_USER_ID/trace-cross-model-20261207/B',
+        'simulator':str(BASE/'models/Qwen3-32B')})
+    subprocess.run([str(python),'-u',str(root/'project/scripts/modern_tau2_run_local.py'),'--root',str(root),'--phase',a.phase,
+        '--shard',str(a.shard),'--shards',str(a.shards)],env=env,check=True)
+    # Raw outputs stay on shared storage and private OSS, never control/Git.
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    from modern_collect_bfcl import archive_chunk
+    files=sorted(f for f in out.glob('*.json')if f.is_file())
+    receipt=archive_chunk(out,files,out/'archive.tar.gz',spec['archive'])
+    complete=json.loads((out/'completed.json').read_text())
+    report={k:v for k,v in complete.items()if k not in ('records','models')}
+    if a.phase=='determinism':
+        report['pairs']=[{'task_id':r['task_id'],'canonical_equal':r['canonical_equal'],'reward_equal':r['reward_equal'],
+            'rewards':r['rewards'],'quality_passed':r['quality']['quality_passed'],
+            'user_messages':r['quality']['user_messages'],'format_valid':r['quality']['format_valid'],
+            'trajectory_sha256':r['trajectory_sha256']}for r in complete['records']]
+    else:
+        report['cases']=complete['records'];report['model_selection']=json.loads((out/'model-selection.json').read_text())
+    report['archive']=receipt;report['source_package_sha256']=package['sha256']
+    (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-local-complete.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report),flush=True)
+
+if __name__=='__main__':main()

@@ -72,7 +72,7 @@ def validate_judge_reply(content, kind, expected_assertions):
     return data
 
 
-def evaluate_native(task, simulation, provider, evaluation_id):
+def evaluate_native(task, simulation, provider, evaluation_id, *, domain="retail"):
     from tau2.data_model.message import AssistantMessage
     from tau2.data_model.semantic_communication import CommunicateScoring, SemanticCommunicateSettings
     from tau2.evaluator.evaluator import evaluate_simulation, EvaluationType
@@ -97,7 +97,7 @@ def evaluate_native(task, simulation, provider, evaluation_id):
         stack.enter_context(patch('tau2.evaluator.evaluator_nl_assertions.generate', generate))
         stack.enter_context(patch('tau2.evaluator.evaluator_communicate.generate', generate))
         reward = evaluate_simulation(simulation, task, EvaluationType.ALL, solo_mode=False,
-                                     domain='retail', strict_replay=True, communicate_scoring=scoring)
+                                     domain=domain, strict_replay=True, communicate_scoring=scoring)
     return {'reward_info': reward.model_dump(mode='json'), 'judge_calls': calls,
             'judge_model': provider.model, 'evaluator': 'native_all_with_strict_judge_schema',
             'scoring': scoring.model_dump(mode='json')}
