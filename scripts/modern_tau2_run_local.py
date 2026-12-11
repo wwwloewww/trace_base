@@ -76,7 +76,10 @@ def episode(models,domain,task,thinking,identity,*,replay=None,trigger=None,hind
         from trace_base.native_bridge import openai_message
         messages=[openai_message(m)for m in initial_history]
         if not messages:raise ValueError('Empty initial history')
-    user=NativeUser(str(task.user_scenario),LocalProvider(models,'user'),identity,initial_history)
+    from tau2.user.user_simulator_base import is_valid_user_history_message
+    user_history=initial_history[:-1]if initial_history and initial_history[-1].role=='assistant'else initial_history
+    user_history=[m for m in user_history if is_valid_user_history_message(m)]
+    user=NativeUser(str(task.user_scenario),LocalProvider(models,'user'),identity,user_history)
     tools=[t.openai_schema for t in env.get_tools()];system=student_system_prompt(env.get_policy())
     turns=[];termination='max_steps';start=now();clock=time.monotonic();offset=len(models.generations)
     total_steps=0
@@ -85,11 +88,14 @@ def episode(models,domain,task,thinking,identity,*,replay=None,trigger=None,hind
         # Official strict state replay restores mutations without any generation.
         env.set_state(initial.initialization_data if initial else None,initial.initialization_actions if initial else None,native_messages(messages),strict=True)
         user.state=type(user.state).model_validate(cut['user_state']);user.turn=cut['user_turn'];total_steps=cut['total_steps']
-    while total_steps<100:  # pinned official Orchestrator default; not an API quota
+    while total_steps<100:  # official default: user, agent and environment transitions each count
         if messages[-1]['role']=='assistant'and not messages[-1].get('tool_calls'):
             response,stopped=user.respond(messages[-1]);messages.append(response);total_steps+=1
-            if stopped:termination='user_stop';break
+            if stopped:
+                termination='max_steps'if total_steps>=100 else'user_stop';break
         if total_steps>=100:break
+        if sum(bool(m.get('benchmark_tool_error'))for m in messages)>=10:
+            termination='too_many_errors';break
         turn=len(turns);snapshot={'messages':copy.deepcopy(messages),'user_state':user.state.model_dump(mode='json'),
              'user_turn':user.turn,'total_steps':total_steps,'turn':turn}
         wire=[{'role':'system','content':system}]+[{k:v for k,v in m.items()if k!='benchmark_tool_error'}for m in messages]
@@ -103,9 +109,15 @@ def episode(models,domain,task,thinking,identity,*,replay=None,trigger=None,hind
         calls=action.get('tool_calls',[])
         for j,c in enumerate(calls):c['id']=f'call_{turn}_{j}'
         messages.append(action)
+        # Official orchestrator completes a pending environment batch even when
+        # the preceding assistant transition reaches the 100-step boundary.
         for c in calls:
             response=env.get_response(ToolCall(id=c['id'],name=c['function']['name'],arguments=json.loads(c['function']['arguments']),requestor='assistant'))
             messages.append({'role':'tool','tool_call_id':c['id'],'content':response.content,'benchmark_tool_error':response.error})
+        if calls:total_steps+=1
+        env.sync_tools()
+        if sum(bool(m.get('benchmark_tool_error'))for m in messages)>=10:
+            termination='too_many_errors';break
     end=now();simulation=SimulationRun(id=identity,task_id=task.id,seed=17,start_time=start,end_time=end,duration=time.monotonic()-clock,
         termination_reason=TerminationReason(termination),messages=native_messages(messages))
     evaluated=evaluate_native(task,simulation,LocalProvider(models,'judge'),identity,domain=domain)
