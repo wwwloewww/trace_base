@@ -1,0 +1,8 @@
+{
+  "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/evidence/determinism-8088db0894c730bb80582fd5f50be7892d98a85c8fe2cc4dbf5b0e4265933594.tar.gz",
+  "sha256": "8088db0894c730bb80582fd5f50be7892d98a85c8fe2cc4dbf5b0e4265933594",
+  "bytes": 4929,
+  "full_oss_readback_verified": true,
+  "files": 14,
+  "scope": "Tau2 completed simulator determinism gate and frozen inputs, counts-only"
+}

@@ -8,7 +8,7 @@ from run_modern_bfcl_thinking_r1 import write
 from run_modern_bfcl_thinking_r2 import receive,available
 
 GROUPS={'unanchored-kv':'DF-Unanchored KV','m1':'DF-Dormant KV M1','dormant-lora':'DF-Dormant LoRA'}
-PREFIX='visual-intelligence/PROJECT_USER/trace-base/bfcl-thinking-action-focused-v1/'
+PREFIX='visual-intelligence/PROJECT_OWNER/trace-base/bfcl-thinking-action-focused-v1/'
 
 
 def tick():
@@ -45,7 +45,9 @@ def tick():
                 rows+=report['rows'];completed+=1
             elif not pointer.exists():pending.append((group,gid,shard,pointer))
         summary[group]={'tasks_verified':len(rows),'successes_verified':sum(r['success']for r in rows),'artifact_sha256':artifact['sha256']}
-    slots=[s for s in available()if s in (1,4,5,9)]if pending else []
+    # The resident mailbox protects each in-flight τ² task. Once a card
+    # returns its verified τ² receipt, use it for the unchanged dev shards.
+    slots=available() if pending else []
     for group,gid,shard,pointer in pending:
         if not slots:break
         slot=slots.pop(0);identity=f'cross-modern-bfcl-df-v1-dev-{gid[:12]}-s{shard}'

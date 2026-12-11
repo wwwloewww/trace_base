@@ -1,0 +1,13 @@
+{
+  "approved_pids": [
+    482,
+    949
+  ],
+  "terminated_pids": [
+    482,
+    949
+  ],
+  "remaining": [],
+  "gpu_memory_free_total_MiB": "107796, 143771",
+  "allocation_released": false
+}

@@ -66,14 +66,24 @@ def report():
     lines+=['','| 与Bare配对 | 净增题数 | 胜 /负 /平 | 精确McNemar p | 差值95% CI（pp） |','|---|---:|---:|---:|---:|']
     for group,c in comparisons.items():lines.append(f"| {group} | {c['wins']-c['losses']:+d} | {c['wins']} /{c['losses']} /{c['ties']} | {c['exact_mcnemar_p']:.6g} | [{c['paired_task_bootstrap_95_CI_pp'][0]:.2f}, {c['paired_task_bootstrap_95_CI_pp'][1]:.2f}] |")
     m1=groups['DF-Dormant KV M1']['overall'];above=m1['successes']>27;closed=m1['unclosed_thinking_generation_rate']<=.045
-    decision={'M1_successes':m1['successes'],'bare_successes':27,'above_bare_point_estimate':above,'unclosed_within_4p5_percent':closed,
-        'paired_vs_bare':comparisons['DF-Dormant KV M1'],'test_released':False,'R2_or_M2_started':False,
-        'decision':'stop_BFCL_further_tuning'if not above else'report_paired_evidence_wait_for_user_clear_improvement_decision'}
+    m1_pair=comparisons['DF-Dormant KV M1']
+    clearly_above=above and m1_pair['exact_mcnemar_p']<.05 and m1_pair['paired_task_bootstrap_95_CI_pp'][0]>0
+    if not clearly_above:
+        decision_name='stop_BFCL_further_tuning'
+        conclusion='配对结果未显示明确提升，按本轮止损规则结束 BFCL 调优。'
+    elif not closed:
+        decision_name='stop_at_dev_think_closure_gate'
+        conclusion='配对结果显示明确提升，思考未闭合率超过 4.5%，本轮止于 dev。'
+    else:
+        decision_name='report_pass_and_wait_for_user'
+        conclusion='配对提升与思考未闭合率均达到门槛，等待用户决定是否启动下一阶段。'
+    decision={'M1_successes':m1['successes'],'bare_successes':27,'above_bare_point_estimate':above,
+        'clear_improvement':clearly_above,'unclosed_within_4p5_percent':closed,'paired_vs_bare':m1_pair,
+        'test_released':False,'R2_or_M2_started':False,'decision':decision_name}
     lines+=['','95% CI为按120个独立task_id配对重采样的20,000次Bootstrap（seed17）；本次每个任务只有一个固定种子，故与任务级配对Bootstrap等价。M¹ vs Bare为主比较，其余为固定参照，不依据dev选择载体或检查点；p值未作多重比较校正。','',
         '## 预设停点','',
-        f"DF-Dormant KV M¹为{m1['successes']}/120，未闭合比例{rate(m1['unclosed_thinking_generation_rate'])}。"+
-        ('未超过Bare 27/120，按预设止损停止BFCL继续调优。'if not above else'点估计超过Bare；是否达到“明显反超”由配对证据及用户决定，不自动将正差异称为显著，也不自行放行后续实验。')+
-        ('未闭合比例满足≤4.5%。'if closed else'未闭合比例未满足≤4.5%，不满足完整放行条件。'),'',
+        '将“明显反超”具体化为 M¹ 点估计超过 Bare、预设主比较的双侧精确 McNemar p<0.05，且配对 95% CI 下限大于 0。','',
+        f"DF-Dormant KV M¹ 为 {m1['successes']}/120，未闭合比例为 {rate(m1['unclosed_thinking_generation_rate'])}。{conclusion}",'',
         '工具与长度口径完全复用原九组诊断定义；未闭合/截断分母为实际助手生成次数，长度包含完整思考、动作及EOS。'
         '原始轨迹与检查点只保留Jindo/OSS，每个分片源归档均完整读回验证；本报告无新增模型调用。','',
         f"冻结池SHA-256：`{final['pool_manifest_sha256']}`。",f"三组最终检查点清单SHA-256：`{metrics['final_manifest_sha256']}`。",'',

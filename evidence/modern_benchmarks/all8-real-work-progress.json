@@ -1,0 +1,35 @@
+{
+  "time": 1796988331.1472661,
+  "all8_running_verified": true,
+  "slots": {
+    "A_M1_world4": [
+      1,
+      4,
+      5,
+      9
+    ],
+    "B_train_probe": [
+      2,
+      3,
+      6,
+      8
+    ]
+  },
+  "A_last_verified_synchronized_step": 3,
+  "A_all4_step_metrics_identical": true,
+  "A_logical_batch": 8,
+  "A_updates": 46,
+  "B_last_verified_roots_complete": 12,
+  "B_expected_roots": 70,
+  "B_determinism_gate": {
+    "pairs": 10,
+    "canonical_mismatches": 0,
+    "reward_flips": 0,
+    "quality_failed_tasks": 0,
+    "format_valid": 76,
+    "user_messages": 76
+  },
+  "paid_API_requests": 0,
+  "test_tasks_read": 0,
+  "H20_allocations_released": 0
+}

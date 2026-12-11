@@ -1,0 +1,110 @@
+{
+  "ranks": [
+    {
+      "passed": true,
+      "world_size": 4,
+      "rank": 0,
+      "backend": "shared_storage_fp32_gradient_sum",
+      "GPU": "NVIDIA H20-3e",
+      "logical_batches_checked": [
+        8,
+        4
+      ],
+      "gradient_max_abs_errors": [
+        2.384185791015625e-07,
+        2.384185791015625e-07
+      ],
+      "seconds": 102.57141065970063
+    },
+    {
+      "passed": true,
+      "world_size": 4,
+      "rank": 1,
+      "backend": "shared_storage_fp32_gradient_sum",
+      "GPU": "NVIDIA H20-3e",
+      "logical_batches_checked": [
+        8,
+        4
+      ],
+      "gradient_max_abs_errors": [
+        2.384185791015625e-07,
+        2.384185791015625e-07
+      ],
+      "seconds": 106.71809599921107
+    },
+    {
+      "passed": true,
+      "world_size": 4,
+      "rank": 2,
+      "backend": "shared_storage_fp32_gradient_sum",
+      "GPU": "NVIDIA H20-3e",
+      "logical_batches_checked": [
+        8,
+        4
+      ],
+      "gradient_max_abs_errors": [
+        2.384185791015625e-07,
+        2.384185791015625e-07
+      ],
+      "seconds": 106.09226280078292
+    },
+    {
+      "passed": true,
+      "world_size": 4,
+      "rank": 3,
+      "backend": "shared_storage_fp32_gradient_sum",
+      "GPU": "NVIDIA H20-3e",
+      "logical_batches_checked": [
+        8,
+        4
+      ],
+      "gradient_max_abs_errors": [
+        2.384185791015625e-07,
+        2.384185791015625e-07
+      ],
+      "seconds": 9.937008641660213
+    }
+  ],
+  "control_receipts": [
+    {
+      "id": "cross-modern-df-world4-smoke-r0-fs1",
+      "slot": 1,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796987694.6997888,
+      "archive_sha256": "03031d127557a97aec35a9ac2756112361f4c7a3b0c2a8f39349300e7e311336",
+      "archive_size": 698,
+      "full_oss_readback_verified": true
+    },
+    {
+      "id": "cross-modern-df-world4-smoke-r1-fs1",
+      "slot": 4,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796987694.801556,
+      "archive_sha256": "8b89f866b383b04541ca3591446b46143d22082a6a9212658d455dcc754edc74",
+      "archive_size": 700,
+      "full_oss_readback_verified": true
+    },
+    {
+      "id": "cross-modern-df-world4-smoke-r2-fs1",
+      "slot": 5,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796987694.1969395,
+      "archive_sha256": "1b08b1a678136ad70de91ab5e1d4607933ee14b19c87f8264e9d6f2040522360",
+      "archive_size": 724,
+      "full_oss_readback_verified": true
+    },
+    {
+      "id": "cross-modern-df-world4-smoke-r3-fs1",
+      "slot": 9,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796987695.4624076,
+      "archive_sha256": "b6b3af1e8ec50e4247acb68dfe4a33cabbc835575425a7d676fc58d2925976f9",
+      "archive_size": 696,
+      "full_oss_readback_verified": true
+    }
+  ]
+}

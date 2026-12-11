@@ -50,9 +50,25 @@ def report():
     else:
         final=json.loads((EV/'probe-final.json').read_text());cases=final['cases']
         if len(cases)!=70 or len({(r['domain'],r['task_id'],r['thinking'])for r in cases})!=70:raise ValueError('Need 70 unique selected-model roots')
+        sources=final['sources']
+        if not sources or {part['shard'] for part in sources}!=set(range(len(sources))):
+            raise ValueError('Missing or repeated probe shard')
+        selection=sources[0]['model_selection']
+        if any(part['model_selection']!=selection or not part['archive']['full_oss_readback_verified']
+               for part in sources):
+            raise ValueError('Probe model selection or archive receipt differs')
+        rates=selection['14b_mode_rates']
+        fallback=selection['fallback_32b']
+        if set(rates)!={'False','True'} or fallback!=all(rate<.15 for rate in rates.values()):
+            raise ValueError('Invalid Qwen3-14B model selection')
+        if {row['student_model'] for row in cases}!={('simulator' if fallback else 'student')}:
+            raise ValueError('Relay students differ from the frozen model selection')
+        selected_model='Qwen3-32B' if fallback else 'Qwen3-14B'
         lines+=['## 多域甜区与depth≤3接力翻盘','',
             '14B先测no-think和Thinking两档；仅两模式聚合裸过率都低于15%才补32B。Thinking温度0.6/top_p0.95/top_k20、局部seed17+turn，'
             '每步完整输出上限1024。接力每次严格重建环境及用户前缀，纠错位置严格后移，最多3处；只以最终官方reward=1计严格翻盘。','',
+            f"14B 跨域裸根通过率为 no-think **{rates['False']:.2%}**、Thinking **{rates['True']:.2%}**。"
+            f"接力所用学生为 **{selected_model}**。",'',
             '| 域 | 思考模式 | 最终探针学生 | 裸根成功 | 失败分母 | 严格翻盘 | 条件翻盘率 | ≥25% |',
             '|---|---|---|---:|---:|---:|---:|---|']
         counts=[]
@@ -67,9 +83,25 @@ def report():
                 model_name='Qwen3-14B'if next(iter(models))=='student'else'Qwen3-32B'
                 lines.append(f"| {domain.title()} | {'Thinking'if mode else'no-think'} | {model_name} | {success}/{n} | {fail} | {flip} | {100*rate:.2f}% | {'是'if rate>=.25 else'否'} |"if rate is not None else f'| {domain.title()} | {mode} | {model_name} | {success}/{n} | 0 | 0 | — | 无失败样本 |')
                 counts.append({'domain':domain,'thinking':mode,'model':model_name,'tasks':n,'root_successes':success,'root_failures':fail,'strict_flips':flip,'conditional_flip_rate':rate})
-        (EV/'probe-counts.json').write_text(json.dumps({'groups':counts,'full_collection_or_training_started':False},indent=2)+'\n')
-        lines+=['','这是小规模train可行性探针；单轮条件翻盘率不直接等于对全train稳产80–120条wake的保证。'
-                '不新增全量采集、训练或dev/test评测，等待用户拍板。','']
+        total_failures=sum(r['root_failures'] for r in counts)
+        total_flips=sum(r['strict_flips'] for r in counts)
+        depth_counts={str(depth):sum(row['strict_flip'] and len(row['corrections'])==depth for row in cases)
+                      for depth in range(1,4)}
+        for row in cases:
+            turns=[correction['turn'] for correction in row['corrections']]
+            if len(turns)>3 or turns!=sorted(set(turns)):
+                raise ValueError('Relay corrections must advance at most three times')
+        total_rate=total_flips/total_failures if total_failures else None
+        (EV/'probe-counts.json').write_text(json.dumps({'groups':counts,'model_selection':{'14b_mode_rates':rates,
+            'fallback_32b':fallback,'selected_model':selected_model},
+            'relay':{'root_failures':total_failures,'strict_flips':total_flips,'conditional_flip_rate':total_rate,
+                     'strict_flips_by_success_depth':depth_counts},'full_collection_or_training_started':False},indent=2)+'\n')
+        if total_rate is not None:
+            lines+=['',f"两域两种模式合计 **{total_flips}/{total_failures}（{total_rate:.2%}）** 失败局严格翻盘，"
+                f"{'达到' if total_rate>=.25 else '低于'} 25% 门槛。首次成功出现在第 1、2、3 次纠错的局数分别为 "
+                f"**{depth_counts['1']}、{depth_counts['2']}、{depth_counts['3']}**。"]
+        lines+=['','本轮实测单位是翻盘局。80–120 条 wake 的产量还取决于不同局内可提取、去重并通过验收的纠错状态数。'
+                '全量采集与训练等待用户拍板。','']
     lines+=['## 证据与限制','',f"Train-only执行包SHA-256：`{package['sha256']}`。",'',
         '每个完成分片的原始train归档均已上传私有OSS并完整回读校验；Mac仅保存统计、角色清单与SHA指纹。'
         '原始轨迹、场景、hindsight及权重不发布到GitHub。独立测试不可用于后续诊断或当前模型选择。','',

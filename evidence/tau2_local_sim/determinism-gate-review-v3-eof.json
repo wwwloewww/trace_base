@@ -1,0 +1,229 @@
+{
+  "gate": {
+    "pairs": 10,
+    "canonical_mismatches": 0,
+    "reward_flips": 0,
+    "quality_failed_tasks": 0,
+    "user_messages": 76,
+    "format_valid": 76,
+    "format_valid_rate": 1.0,
+    "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+    "user_profile": {
+      "name": "review-audit-v3",
+      "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+    },
+    "passed": true
+  },
+  "pairs": [
+    {
+      "task_id": "6",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 8,
+      "format_valid": 8,
+      "trajectory_sha256": [
+        "f8106f7d805e09ad0af44938eeb029be192b589fc6707550e0585ff1eb39f242",
+        "d67dfbdb42c77cf238b35c2183c4ec93b9b90046f2c3568d221ab3b427a2174b"
+      ]
+    },
+    {
+      "task_id": "11",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        1.0,
+        1.0
+      ],
+      "quality_passed": true,
+      "user_messages": 8,
+      "format_valid": 8,
+      "trajectory_sha256": [
+        "ab9b9d890063a12c2247d64371d2b034fa67e2b76b3f6b4b516e8f1797ae705b",
+        "eb658c3d9d5ebd0868c8859b9c67cf92e8e0033864ec9135c93573d86e4e1fb4"
+      ]
+    },
+    {
+      "task_id": "20",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 13,
+      "format_valid": 13,
+      "trajectory_sha256": [
+        "dd7abb2c3a2240d222916fe9ccc91a5d4e0adf61505a899ea3417f33429c0834",
+        "855845624b26131af6e3d6962c92695aaf82c4b6c4c5f74cc16b2b8542682578"
+      ]
+    },
+    {
+      "task_id": "7",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 11,
+      "format_valid": 11,
+      "trajectory_sha256": [
+        "8dcd9441b3d2831688c58438189d72c3cc7626c16b0eeeef0ab7e55ce6d6c2ee",
+        "4c9ab848041b1bfac537e885542126346ae66b7c8b9be84c921281ddc3ba6ee1"
+      ]
+    },
+    {
+      "task_id": "13",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 6,
+      "format_valid": 6,
+      "trajectory_sha256": [
+        "32ed3d353be37d31e76e9a89c4d3f9d472cbad6b20099fb083ca23b7ab93f11a",
+        "e1783dbe5ac0d9adc5125729fb77b40bd086654a539a696a2dfc50ceebd2767d"
+      ]
+    },
+    {
+      "task_id": "21",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 7,
+      "format_valid": 7,
+      "trajectory_sha256": [
+        "d788f1873ab84d7a014f3190c3783c1843e3914a421a0e6cd0d473265c9b4b2c",
+        "bbbc6acc1c0c19e16e06712c4cd18acfe972f9206e36aa29447fc61b8b0ec858"
+      ]
+    },
+    {
+      "task_id": "8",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 8,
+      "format_valid": 8,
+      "trajectory_sha256": [
+        "78fe05092207af2415aa55ea8193fd8f315741f62d13188932454658c3222804",
+        "d16dd7e19008e713110bfab88ac5d41c9fa4df392d2d65d7a4b18c5983fa1dcb"
+      ]
+    },
+    {
+      "task_id": "14",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 5,
+      "format_valid": 5,
+      "trajectory_sha256": [
+        "5d51c8efc8b96c5b4f888af2e30619079b983d5fd33bbbf0eba6e429077792d3",
+        "6d14aa712c35248f603132f6a26487c602a60f3b7483bb4d6d1c249317d09932"
+      ]
+    },
+    {
+      "task_id": "10",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 5,
+      "format_valid": 5,
+      "trajectory_sha256": [
+        "738ded645b7356511ccaa0bb00949b5f155de624bfb550fc861e86bf598038cd",
+        "aa9b8da1089a2c0b1a5caaca7c0ed06eb128449d3cbd326c08f9bc34fc0ca20c"
+      ]
+    },
+    {
+      "task_id": "19",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 5,
+      "format_valid": 5,
+      "trajectory_sha256": [
+        "e0a6868eab9a6c15767323a8d9aaeb077f55085a4328090cf97c6d1794d391b3",
+        "abeab38c4edf176cd5262b3d918b15dcc2a9311bf295fba1cfea738267594427"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cross-modern-tau2-local-determinism-review-v3-eof-s0-2b4590950b",
+      "slot": 6,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796987005.5516648,
+      "archive_sha256": "defeb5e42fa9faaf31268e5e63582c2d839ce81d892c834b837477ea579eabc5",
+      "archive_size": 5403,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    },
+    {
+      "id": "cross-modern-tau2-local-determinism-review-v3-eof-s1-2b4590950b",
+      "slot": 8,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796986879.2727692,
+      "archive_sha256": "7d8c3cf19a7f4183cb4c7603d59c46f8c0950f158ff4577a974322f26a30048c",
+      "archive_size": 4220,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    },
+    {
+      "id": "cross-modern-tau2-local-determinism-review-v3-eof-s2-2b4590950b",
+      "slot": 3,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796986100.5116704,
+      "archive_sha256": "c76faff6832d562e239b636df0ac71a68ccd8a44500e17b56d877c2dbc13f15b",
+      "archive_size": 3164,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    },
+    {
+      "id": "cross-modern-tau2-local-determinism-review-v3-eof-s3-2b4590950b",
+      "slot": 2,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796986516.1127458,
+      "archive_sha256": "ad7bdb700e99bff8b7ef90bd71094909353b9fc84f75f04de537e3758ffaa362",
+      "archive_size": 2982,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    }
+  ]
+}
