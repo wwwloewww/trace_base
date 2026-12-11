@@ -22,6 +22,9 @@ def main():
             except FileNotFoundError:old=None
             if old is not None and old!=payload:raise ValueError('Immutable source file changed')
             if old is None:file.write_bytes(payload)
+    for support in spec.get('support_assets',[]):
+        file=durable_source/support['path']
+        if hashlib.sha256(file.read_bytes()).hexdigest()!=support['sha256']:raise ValueError('Official static support asset changed')
     data_link=root/'data'
     if not data_link.exists():data_link.symlink_to(durable_source/'data',target_is_directory=True)
     print(json.dumps({'train_source_unpacked':True,'software_on_tmpfs':True,'data_on_Jindo':True}),flush=True)

@@ -14,7 +14,10 @@ def receive(pointer):
     if not pointer.exists():return None
     plan=Path(json.loads(pointer.read_text())['plan']);receipt=collect(plan)
     if receipt is None:return None
-    if receipt['exit_code']!=0 or receipt.get('full_oss_readback_verified')is not True:raise RuntimeError('Preserve B failure for diagnosis: '+plan.parent.name)
+    if receipt.get('full_oss_readback_verified')is not True:raise RuntimeError('Unverified B receipt: '+plan.parent.name)
+    if receipt['exit_code']!=0:
+        write(LOCAL/(pointer.stem+'-failed.json'),{'plan':str(plan),'receipt':receipt,'automatic_retry':False})
+        return None
     return payload(plan,'tau2-local-complete.json'),receipt
 
 

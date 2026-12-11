@@ -1,0 +1,14 @@
+{
+  "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+  "upstream_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "files": {
+    "data/tau2/multilingual/en/pack.yaml": {
+      "sha256": "6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435",
+      "size": 10125,
+      "full_readback_verified": true
+    }
+  },
+  "task_bodies_added": 0,
+  "status": "completed_full_readback_verified",
+  "control_archive_sha256": "236659ce9cb7353d8d64e3dac6d3a83cdbbe1705984ce656059797aa5ee38735"
+}
