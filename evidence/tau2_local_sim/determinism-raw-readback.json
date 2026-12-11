@@ -1,0 +1,45 @@
+{
+  "method": "OSS CLI independently re-read all four frozen acceptance archives in memory, then recomputed all trajectory and canonical hashes, reward equality, and quality counts",
+  "verified_pairs": 10,
+  "verified_trajectories": 20,
+  "verified_quality_receipts": 10,
+  "shards": [
+    {
+      "shard": 0,
+      "pairs": 3,
+      "user_messages": 29,
+      "format_valid": 29,
+      "archive_sha256": "169cc306092f038920b9b2c3a546aa79ffee60615415bca150a68b5028542c52",
+      "archive_bytes": 649257,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 1,
+      "pairs": 3,
+      "user_messages": 24,
+      "format_valid": 24,
+      "archive_sha256": "4bbbfcab3dd18d3acc9aaa052f4d1fef1230989c10330404cd4a07520a305a10",
+      "archive_bytes": 609305,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 2,
+      "pairs": 2,
+      "user_messages": 13,
+      "format_valid": 13,
+      "archive_sha256": "93622e21ff5a553d73d8cdddd54f93aec0953fe7019b59291c50ee4891638c66",
+      "archive_bytes": 230300,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 3,
+      "pairs": 2,
+      "user_messages": 10,
+      "format_valid": 10,
+      "archive_sha256": "9974d8d0dd8f05aaa496ca31cb78e500e1f579eba104cabccb9daa846c95abe8",
+      "archive_bytes": 146327,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "raw_trajectory_files_written_locally": false
+}
