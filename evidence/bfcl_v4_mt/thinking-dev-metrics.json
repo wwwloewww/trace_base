@@ -1,0 +1,1830 @@
+{
+  "status": "complete_report_and_pause_required",
+  "time": 1796968171.0369291,
+  "role": "dev",
+  "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
+  "split_sha256": "76db9458f85227e8fcbac68822f052d8e3227ca8f4737c360d404818b5494177",
+  "metric_definition_sha256": "661aa4e02660bed59ddaa1f74d26e01892a66b9b79b794f48705588b4c1ec3f1",
+  "definitions": {
+    "unit": "assistant generation, unless explicitly marked task or tool-call",
+    "generated_tokens": "Full saved token_ids length, including thinking, action and EOS; no retokenization",
+    "unclosed_thinking": "Runtime think_closed=False in thinking mode, or an explicit unmatched <think>",
+    "truncated": "Saved runtime truncated flag (generation reached its configured 1024-token cap)",
+    "tool_syntax": "Visible post-think <tool_call> attempts; complete JSON object, identifier name, dict arguments and identifier argument keys",
+    "executor_acceptance": "Saved accepted calls / visible tool-call attempts; also requires an available function name and whole-generation parser acceptance",
+    "no_tool_calls": "Tool-call rates are null when there are zero visible attempts",
+    "context": "All diagnostic computation is post hoc; no new generation, scoring, training, or test access"
+  },
+  "groups": {
+    "Bare": {
+      "complete": true,
+      "artifact_sha256": "265a621ae153ebb0a708e8252beff9bd5c7fcdd4b12da4667441f7d3cb66ed06",
+      "overall": {
+        "tasks": 120,
+        "successes": 27,
+        "assistant_generations": 943,
+        "generated_tokens": 375008,
+        "thinking_generations": 943,
+        "unclosed_thinking_generations": 40,
+        "truncated_generations": 49,
+        "tasks_with_unclosed_thinking": 40,
+        "tasks_with_truncation": 47,
+        "visible_tool_call_attempts": 668,
+        "syntactically_valid_tool_calls": 666,
+        "executor_accepted_tool_calls": 665,
+        "syntax_invalid_or_incomplete_tool_calls": 2,
+        "success_rate": 0.225,
+        "tool_syntax_valid_rate": 0.9970059880239521,
+        "executor_acceptance_rate": 0.9955089820359282,
+        "unclosed_thinking_generation_rate": 0.042417815482502653,
+        "truncated_generation_rate": 0.051961823966065745,
+        "unclosed_thinking_task_rate": 0.3333333333333333,
+        "truncated_task_rate": 0.39166666666666666,
+        "mean_generated_tokens_per_generation": 397.67550371155886,
+        "mean_generated_tokens_per_task": 3125.0666666666666
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 9,
+          "assistant_generations": 244,
+          "generated_tokens": 90924,
+          "thinking_generations": 244,
+          "unclosed_thinking_generations": 10,
+          "truncated_generations": 13,
+          "tasks_with_unclosed_thinking": 10,
+          "tasks_with_truncation": 13,
+          "visible_tool_call_attempts": 173,
+          "syntactically_valid_tool_calls": 172,
+          "executor_accepted_tool_calls": 171,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.3,
+          "tool_syntax_valid_rate": 0.9942196531791907,
+          "executor_acceptance_rate": 0.9884393063583815,
+          "unclosed_thinking_generation_rate": 0.040983606557377046,
+          "truncated_generation_rate": 0.05327868852459016,
+          "unclosed_thinking_task_rate": 0.3333333333333333,
+          "truncated_task_rate": 0.43333333333333335,
+          "mean_generated_tokens_per_generation": 372.6393442622951,
+          "mean_generated_tokens_per_task": 3030.8
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 186,
+          "generated_tokens": 84378,
+          "thinking_generations": 186,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 18,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 145,
+          "syntactically_valid_tool_calls": 145,
+          "executor_accepted_tool_calls": 145,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.07526881720430108,
+          "truncated_generation_rate": 0.0967741935483871,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 453.64516129032256,
+          "mean_generated_tokens_per_task": 2812.6
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 268,
+          "generated_tokens": 105174,
+          "thinking_generations": 268,
+          "unclosed_thinking_generations": 7,
+          "truncated_generations": 9,
+          "tasks_with_unclosed_thinking": 7,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 183,
+          "syntactically_valid_tool_calls": 182,
+          "executor_accepted_tool_calls": 182,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 0.994535519125683,
+          "executor_acceptance_rate": 0.994535519125683,
+          "unclosed_thinking_generation_rate": 0.026119402985074626,
+          "truncated_generation_rate": 0.033582089552238806,
+          "unclosed_thinking_task_rate": 0.23333333333333334,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 392.44029850746267,
+          "mean_generated_tokens_per_task": 3505.8
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 245,
+          "generated_tokens": 94532,
+          "thinking_generations": 245,
+          "unclosed_thinking_generations": 9,
+          "truncated_generations": 9,
+          "tasks_with_unclosed_thinking": 9,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 167,
+          "syntactically_valid_tool_calls": 167,
+          "executor_accepted_tool_calls": 167,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.036734693877551024,
+          "truncated_generation_rate": 0.036734693877551024,
+          "unclosed_thinking_task_rate": 0.3,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 385.8448979591837,
+          "mean_generated_tokens_per_task": 3151.0666666666666
+        }
+      }
+    },
+    "Unanchored KV": {
+      "complete": true,
+      "artifact_sha256": "430627e8440c4d0ee7c75e7b0bc803c0eef58b0d1119fb9a732057c0fbc63bb5",
+      "overall": {
+        "tasks": 120,
+        "successes": 20,
+        "assistant_generations": 802,
+        "generated_tokens": 355602,
+        "thinking_generations": 802,
+        "unclosed_thinking_generations": 66,
+        "truncated_generations": 74,
+        "tasks_with_unclosed_thinking": 66,
+        "tasks_with_truncation": 72,
+        "visible_tool_call_attempts": 537,
+        "syntactically_valid_tool_calls": 531,
+        "executor_accepted_tool_calls": 530,
+        "syntax_invalid_or_incomplete_tool_calls": 6,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.9888268156424581,
+        "executor_acceptance_rate": 0.9869646182495344,
+        "unclosed_thinking_generation_rate": 0.08229426433915212,
+        "truncated_generation_rate": 0.09226932668329177,
+        "unclosed_thinking_task_rate": 0.55,
+        "truncated_task_rate": 0.6,
+        "mean_generated_tokens_per_generation": 443.39401496259353,
+        "mean_generated_tokens_per_task": 2963.35
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 191,
+          "generated_tokens": 84306,
+          "thinking_generations": 191,
+          "unclosed_thinking_generations": 18,
+          "truncated_generations": 21,
+          "tasks_with_unclosed_thinking": 18,
+          "tasks_with_truncation": 20,
+          "visible_tool_call_attempts": 123,
+          "syntactically_valid_tool_calls": 120,
+          "executor_accepted_tool_calls": 120,
+          "syntax_invalid_or_incomplete_tool_calls": 3,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 0.975609756097561,
+          "executor_acceptance_rate": 0.975609756097561,
+          "unclosed_thinking_generation_rate": 0.09424083769633508,
+          "truncated_generation_rate": 0.1099476439790576,
+          "unclosed_thinking_task_rate": 0.6,
+          "truncated_task_rate": 0.6666666666666666,
+          "mean_generated_tokens_per_generation": 441.39267015706804,
+          "mean_generated_tokens_per_task": 2810.2
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 168,
+          "generated_tokens": 78177,
+          "thinking_generations": 168,
+          "unclosed_thinking_generations": 16,
+          "truncated_generations": 20,
+          "tasks_with_unclosed_thinking": 16,
+          "tasks_with_truncation": 20,
+          "visible_tool_call_attempts": 122,
+          "syntactically_valid_tool_calls": 121,
+          "executor_accepted_tool_calls": 120,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9918032786885246,
+          "executor_acceptance_rate": 0.9836065573770492,
+          "unclosed_thinking_generation_rate": 0.09523809523809523,
+          "truncated_generation_rate": 0.11904761904761904,
+          "unclosed_thinking_task_rate": 0.5333333333333333,
+          "truncated_task_rate": 0.6666666666666666,
+          "mean_generated_tokens_per_generation": 465.3392857142857,
+          "mean_generated_tokens_per_task": 2605.9
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 241,
+          "generated_tokens": 107136,
+          "thinking_generations": 241,
+          "unclosed_thinking_generations": 16,
+          "truncated_generations": 16,
+          "tasks_with_unclosed_thinking": 16,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 160,
+          "syntactically_valid_tool_calls": 160,
+          "executor_accepted_tool_calls": 160,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.06639004149377593,
+          "truncated_generation_rate": 0.06639004149377593,
+          "unclosed_thinking_task_rate": 0.5333333333333333,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 444.54771784232366,
+          "mean_generated_tokens_per_task": 3571.2
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 202,
+          "generated_tokens": 85983,
+          "thinking_generations": 202,
+          "unclosed_thinking_generations": 16,
+          "truncated_generations": 17,
+          "tasks_with_unclosed_thinking": 16,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 132,
+          "syntactically_valid_tool_calls": 130,
+          "executor_accepted_tool_calls": 130,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 0.9848484848484849,
+          "executor_acceptance_rate": 0.9848484848484849,
+          "unclosed_thinking_generation_rate": 0.07920792079207921,
+          "truncated_generation_rate": 0.08415841584158416,
+          "unclosed_thinking_task_rate": 0.5333333333333333,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 425.65841584158414,
+          "mean_generated_tokens_per_task": 2866.1
+        }
+      }
+    },
+    "Dormant KV M1": {
+      "complete": true,
+      "artifact_sha256": "18587bb1e740da7572f05fbb7d17ce6639d5090ae183b113a22ae6524e86f3ea",
+      "overall": {
+        "tasks": 120,
+        "successes": 23,
+        "assistant_generations": 893,
+        "generated_tokens": 366023,
+        "thinking_generations": 893,
+        "unclosed_thinking_generations": 50,
+        "truncated_generations": 61,
+        "tasks_with_unclosed_thinking": 50,
+        "tasks_with_truncation": 60,
+        "visible_tool_call_attempts": 626,
+        "syntactically_valid_tool_calls": 619,
+        "executor_accepted_tool_calls": 614,
+        "syntax_invalid_or_incomplete_tool_calls": 7,
+        "success_rate": 0.19166666666666668,
+        "tool_syntax_valid_rate": 0.9888178913738019,
+        "executor_acceptance_rate": 0.9808306709265175,
+        "unclosed_thinking_generation_rate": 0.055991041433370664,
+        "truncated_generation_rate": 0.0683090705487122,
+        "unclosed_thinking_task_rate": 0.4166666666666667,
+        "truncated_task_rate": 0.5,
+        "mean_generated_tokens_per_generation": 409.8801791713326,
+        "mean_generated_tokens_per_task": 3050.1916666666666
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 220,
+          "generated_tokens": 87232,
+          "thinking_generations": 220,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 17,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 17,
+          "visible_tool_call_attempts": 155,
+          "syntactically_valid_tool_calls": 153,
+          "executor_accepted_tool_calls": 153,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 0.9870967741935484,
+          "executor_acceptance_rate": 0.9870967741935484,
+          "unclosed_thinking_generation_rate": 0.06363636363636363,
+          "truncated_generation_rate": 0.07727272727272727,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.5666666666666667,
+          "mean_generated_tokens_per_generation": 396.5090909090909,
+          "mean_generated_tokens_per_task": 2907.733333333333
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 206,
+          "generated_tokens": 90967,
+          "thinking_generations": 206,
+          "unclosed_thinking_generations": 10,
+          "truncated_generations": 16,
+          "tasks_with_unclosed_thinking": 10,
+          "tasks_with_truncation": 15,
+          "visible_tool_call_attempts": 159,
+          "syntactically_valid_tool_calls": 155,
+          "executor_accepted_tool_calls": 153,
+          "syntax_invalid_or_incomplete_tool_calls": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9748427672955975,
+          "executor_acceptance_rate": 0.9622641509433962,
+          "unclosed_thinking_generation_rate": 0.04854368932038835,
+          "truncated_generation_rate": 0.07766990291262135,
+          "unclosed_thinking_task_rate": 0.3333333333333333,
+          "truncated_task_rate": 0.5,
+          "mean_generated_tokens_per_generation": 441.5873786407767,
+          "mean_generated_tokens_per_task": 3032.233333333333
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 230,
+          "generated_tokens": 94134,
+          "thinking_generations": 230,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 15,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 15,
+          "visible_tool_call_attempts": 147,
+          "syntactically_valid_tool_calls": 146,
+          "executor_accepted_tool_calls": 143,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 0.9931972789115646,
+          "executor_acceptance_rate": 0.9727891156462585,
+          "unclosed_thinking_generation_rate": 0.05652173913043478,
+          "truncated_generation_rate": 0.06521739130434782,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.5,
+          "mean_generated_tokens_per_generation": 409.2782608695652,
+          "mean_generated_tokens_per_task": 3137.8
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 237,
+          "generated_tokens": 93690,
+          "thinking_generations": 237,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 13,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 13,
+          "visible_tool_call_attempts": 165,
+          "syntactically_valid_tool_calls": 165,
+          "executor_accepted_tool_calls": 165,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.05485232067510549,
+          "truncated_generation_rate": 0.05485232067510549,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.43333333333333335,
+          "mean_generated_tokens_per_generation": 395.3164556962025,
+          "mean_generated_tokens_per_task": 3123.0
+        }
+      }
+    },
+    "Unanchored LoRA": {
+      "complete": true,
+      "artifact_sha256": "2132a440ba89af4b86fb32d62510f7a42ebc7549c2c809de741c6fab9b6a07b9",
+      "overall": {
+        "tasks": 120,
+        "successes": 24,
+        "assistant_generations": 829,
+        "generated_tokens": 353175,
+        "thinking_generations": 829,
+        "unclosed_thinking_generations": 55,
+        "truncated_generations": 59,
+        "tasks_with_unclosed_thinking": 55,
+        "tasks_with_truncation": 56,
+        "visible_tool_call_attempts": 562,
+        "syntactically_valid_tool_calls": 558,
+        "executor_accepted_tool_calls": 554,
+        "syntax_invalid_or_incomplete_tool_calls": 4,
+        "success_rate": 0.2,
+        "tool_syntax_valid_rate": 0.9928825622775801,
+        "executor_acceptance_rate": 0.9857651245551602,
+        "unclosed_thinking_generation_rate": 0.06634499396863691,
+        "truncated_generation_rate": 0.07117008443908324,
+        "unclosed_thinking_task_rate": 0.4583333333333333,
+        "truncated_task_rate": 0.4666666666666667,
+        "mean_generated_tokens_per_generation": 426.0253317249698,
+        "mean_generated_tokens_per_task": 2943.125
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 215,
+          "generated_tokens": 87971,
+          "thinking_generations": 215,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 15,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 147,
+          "syntactically_valid_tool_calls": 146,
+          "executor_accepted_tool_calls": 145,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 0.9931972789115646,
+          "executor_acceptance_rate": 0.9863945578231292,
+          "unclosed_thinking_generation_rate": 0.06511627906976744,
+          "truncated_generation_rate": 0.06976744186046512,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 409.1674418604651,
+          "mean_generated_tokens_per_task": 2932.366666666667
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 162,
+          "generated_tokens": 78908,
+          "thinking_generations": 162,
+          "unclosed_thinking_generations": 16,
+          "truncated_generations": 17,
+          "tasks_with_unclosed_thinking": 16,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 117,
+          "syntactically_valid_tool_calls": 117,
+          "executor_accepted_tool_calls": 117,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.09876543209876543,
+          "truncated_generation_rate": 0.10493827160493827,
+          "unclosed_thinking_task_rate": 0.5333333333333333,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 487.08641975308643,
+          "mean_generated_tokens_per_task": 2630.266666666667
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 2,
+          "assistant_generations": 259,
+          "generated_tokens": 107516,
+          "thinking_generations": 259,
+          "unclosed_thinking_generations": 9,
+          "truncated_generations": 11,
+          "tasks_with_unclosed_thinking": 9,
+          "tasks_with_truncation": 10,
+          "visible_tool_call_attempts": 171,
+          "syntactically_valid_tool_calls": 168,
+          "executor_accepted_tool_calls": 165,
+          "syntax_invalid_or_incomplete_tool_calls": 3,
+          "success_rate": 0.06666666666666667,
+          "tool_syntax_valid_rate": 0.9824561403508771,
+          "executor_acceptance_rate": 0.9649122807017544,
+          "unclosed_thinking_generation_rate": 0.03474903474903475,
+          "truncated_generation_rate": 0.04247104247104247,
+          "unclosed_thinking_task_rate": 0.3,
+          "truncated_task_rate": 0.3333333333333333,
+          "mean_generated_tokens_per_generation": 415.11969111969114,
+          "mean_generated_tokens_per_task": 3583.866666666667
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 193,
+          "generated_tokens": 78780,
+          "thinking_generations": 193,
+          "unclosed_thinking_generations": 16,
+          "truncated_generations": 16,
+          "tasks_with_unclosed_thinking": 16,
+          "tasks_with_truncation": 16,
+          "visible_tool_call_attempts": 127,
+          "syntactically_valid_tool_calls": 127,
+          "executor_accepted_tool_calls": 127,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.08290155440414508,
+          "truncated_generation_rate": 0.08290155440414508,
+          "unclosed_thinking_task_rate": 0.5333333333333333,
+          "truncated_task_rate": 0.5333333333333333,
+          "mean_generated_tokens_per_generation": 408.1865284974093,
+          "mean_generated_tokens_per_task": 2626.0
+        }
+      }
+    },
+    "Dormant LoRA": {
+      "complete": true,
+      "artifact_sha256": "d90aeedd777c76f5b4e4caf99fd39a30afdf2abb4ffa95d8107b29ce63f35aa9",
+      "overall": {
+        "tasks": 120,
+        "successes": 30,
+        "assistant_generations": 904,
+        "generated_tokens": 364010,
+        "thinking_generations": 904,
+        "unclosed_thinking_generations": 48,
+        "truncated_generations": 51,
+        "tasks_with_unclosed_thinking": 48,
+        "tasks_with_truncation": 50,
+        "visible_tool_call_attempts": 629,
+        "syntactically_valid_tool_calls": 628,
+        "executor_accepted_tool_calls": 623,
+        "syntax_invalid_or_incomplete_tool_calls": 1,
+        "success_rate": 0.25,
+        "tool_syntax_valid_rate": 0.9984101748807631,
+        "executor_acceptance_rate": 0.9904610492845787,
+        "unclosed_thinking_generation_rate": 0.05309734513274336,
+        "truncated_generation_rate": 0.05641592920353982,
+        "unclosed_thinking_task_rate": 0.4,
+        "truncated_task_rate": 0.4166666666666667,
+        "mean_generated_tokens_per_generation": 402.6659292035398,
+        "mean_generated_tokens_per_task": 3033.4166666666665
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 200,
+          "generated_tokens": 82796,
+          "thinking_generations": 200,
+          "unclosed_thinking_generations": 17,
+          "truncated_generations": 18,
+          "tasks_with_unclosed_thinking": 17,
+          "tasks_with_truncation": 17,
+          "visible_tool_call_attempts": 148,
+          "syntactically_valid_tool_calls": 147,
+          "executor_accepted_tool_calls": 146,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 0.9932432432432432,
+          "executor_acceptance_rate": 0.9864864864864865,
+          "unclosed_thinking_generation_rate": 0.085,
+          "truncated_generation_rate": 0.09,
+          "unclosed_thinking_task_rate": 0.5666666666666667,
+          "truncated_task_rate": 0.5666666666666667,
+          "mean_generated_tokens_per_generation": 413.98,
+          "mean_generated_tokens_per_task": 2759.866666666667
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 9,
+          "assistant_generations": 205,
+          "generated_tokens": 88289,
+          "thinking_generations": 205,
+          "unclosed_thinking_generations": 8,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 8,
+          "tasks_with_truncation": 10,
+          "visible_tool_call_attempts": 152,
+          "syntactically_valid_tool_calls": 152,
+          "executor_accepted_tool_calls": 152,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.3,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.03902439024390244,
+          "truncated_generation_rate": 0.04878048780487805,
+          "unclosed_thinking_task_rate": 0.26666666666666666,
+          "truncated_task_rate": 0.3333333333333333,
+          "mean_generated_tokens_per_generation": 430.6780487804878,
+          "mean_generated_tokens_per_task": 2942.9666666666667
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 257,
+          "generated_tokens": 102167,
+          "thinking_generations": 257,
+          "unclosed_thinking_generations": 12,
+          "truncated_generations": 12,
+          "tasks_with_unclosed_thinking": 12,
+          "tasks_with_truncation": 12,
+          "visible_tool_call_attempts": 170,
+          "syntactically_valid_tool_calls": 170,
+          "executor_accepted_tool_calls": 166,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 0.9764705882352941,
+          "unclosed_thinking_generation_rate": 0.04669260700389105,
+          "truncated_generation_rate": 0.04669260700389105,
+          "unclosed_thinking_task_rate": 0.4,
+          "truncated_task_rate": 0.4,
+          "mean_generated_tokens_per_generation": 397.5369649805447,
+          "mean_generated_tokens_per_task": 3405.5666666666666
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 242,
+          "generated_tokens": 90758,
+          "thinking_generations": 242,
+          "unclosed_thinking_generations": 11,
+          "truncated_generations": 11,
+          "tasks_with_unclosed_thinking": 11,
+          "tasks_with_truncation": 11,
+          "visible_tool_call_attempts": 159,
+          "syntactically_valid_tool_calls": 159,
+          "executor_accepted_tool_calls": 159,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.045454545454545456,
+          "truncated_generation_rate": 0.045454545454545456,
+          "unclosed_thinking_task_rate": 0.36666666666666664,
+          "truncated_task_rate": 0.36666666666666664,
+          "mean_generated_tokens_per_generation": 375.0330578512397,
+          "mean_generated_tokens_per_task": 3025.266666666667
+        }
+      }
+    },
+    "Offline SFT KV": {
+      "complete": true,
+      "artifact_sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
+      "overall": {
+        "tasks": 120,
+        "successes": 27,
+        "assistant_generations": 1021,
+        "generated_tokens": 392239,
+        "thinking_generations": 1021,
+        "unclosed_thinking_generations": 34,
+        "truncated_generations": 42,
+        "tasks_with_unclosed_thinking": 34,
+        "tasks_with_truncation": 40,
+        "visible_tool_call_attempts": 751,
+        "syntactically_valid_tool_calls": 746,
+        "executor_accepted_tool_calls": 743,
+        "syntax_invalid_or_incomplete_tool_calls": 5,
+        "success_rate": 0.225,
+        "tool_syntax_valid_rate": 0.9933422103861518,
+        "executor_acceptance_rate": 0.9893475366178429,
+        "unclosed_thinking_generation_rate": 0.03330068560235064,
+        "truncated_generation_rate": 0.04113614103819784,
+        "unclosed_thinking_task_rate": 0.2833333333333333,
+        "truncated_task_rate": 0.3333333333333333,
+        "mean_generated_tokens_per_generation": 384.17140058765915,
+        "mean_generated_tokens_per_task": 3268.6583333333333
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 9,
+          "assistant_generations": 265,
+          "generated_tokens": 96634,
+          "thinking_generations": 265,
+          "unclosed_thinking_generations": 8,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 8,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 189,
+          "syntactically_valid_tool_calls": 187,
+          "executor_accepted_tool_calls": 184,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.3,
+          "tool_syntax_valid_rate": 0.9894179894179894,
+          "executor_acceptance_rate": 0.9735449735449735,
+          "unclosed_thinking_generation_rate": 0.03018867924528302,
+          "truncated_generation_rate": 0.03773584905660377,
+          "unclosed_thinking_task_rate": 0.26666666666666666,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 364.6566037735849,
+          "mean_generated_tokens_per_task": 3221.133333333333
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 212,
+          "generated_tokens": 88895,
+          "thinking_generations": 212,
+          "unclosed_thinking_generations": 11,
+          "truncated_generations": 15,
+          "tasks_with_unclosed_thinking": 11,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 180,
+          "syntactically_valid_tool_calls": 178,
+          "executor_accepted_tool_calls": 178,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 0.9888888888888889,
+          "executor_acceptance_rate": 0.9888888888888889,
+          "unclosed_thinking_generation_rate": 0.05188679245283019,
+          "truncated_generation_rate": 0.07075471698113207,
+          "unclosed_thinking_task_rate": 0.36666666666666664,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 419.3160377358491,
+          "mean_generated_tokens_per_task": 2963.1666666666665
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 302,
+          "generated_tokens": 118719,
+          "thinking_generations": 302,
+          "unclosed_thinking_generations": 7,
+          "truncated_generations": 8,
+          "tasks_with_unclosed_thinking": 7,
+          "tasks_with_truncation": 8,
+          "visible_tool_call_attempts": 220,
+          "syntactically_valid_tool_calls": 219,
+          "executor_accepted_tool_calls": 219,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9954545454545455,
+          "executor_acceptance_rate": 0.9954545454545455,
+          "unclosed_thinking_generation_rate": 0.023178807947019868,
+          "truncated_generation_rate": 0.026490066225165563,
+          "unclosed_thinking_task_rate": 0.23333333333333334,
+          "truncated_task_rate": 0.26666666666666666,
+          "mean_generated_tokens_per_generation": 393.1092715231788,
+          "mean_generated_tokens_per_task": 3957.3
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 242,
+          "generated_tokens": 87991,
+          "thinking_generations": 242,
+          "unclosed_thinking_generations": 8,
+          "truncated_generations": 9,
+          "tasks_with_unclosed_thinking": 8,
+          "tasks_with_truncation": 9,
+          "visible_tool_call_attempts": 162,
+          "syntactically_valid_tool_calls": 162,
+          "executor_accepted_tool_calls": 162,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.03305785123966942,
+          "truncated_generation_rate": 0.0371900826446281,
+          "unclosed_thinking_task_rate": 0.26666666666666666,
+          "truncated_task_rate": 0.3,
+          "mean_generated_tokens_per_generation": 363.599173553719,
+          "mean_generated_tokens_per_task": 2933.0333333333333
+        }
+      }
+    },
+    "Offline SFT LoRA": {
+      "complete": true,
+      "artifact_sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
+      "overall": {
+        "tasks": 120,
+        "successes": 21,
+        "assistant_generations": 1003,
+        "generated_tokens": 372130,
+        "thinking_generations": 1003,
+        "unclosed_thinking_generations": 30,
+        "truncated_generations": 33,
+        "tasks_with_unclosed_thinking": 30,
+        "tasks_with_truncation": 31,
+        "visible_tool_call_attempts": 668,
+        "syntactically_valid_tool_calls": 667,
+        "executor_accepted_tool_calls": 664,
+        "syntax_invalid_or_incomplete_tool_calls": 1,
+        "success_rate": 0.175,
+        "tool_syntax_valid_rate": 0.9985029940119761,
+        "executor_acceptance_rate": 0.9940119760479041,
+        "unclosed_thinking_generation_rate": 0.02991026919242273,
+        "truncated_generation_rate": 0.03290129611166501,
+        "unclosed_thinking_task_rate": 0.25,
+        "truncated_task_rate": 0.25833333333333336,
+        "mean_generated_tokens_per_generation": 371.0169491525424,
+        "mean_generated_tokens_per_task": 3101.0833333333335
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 7,
+          "assistant_generations": 261,
+          "generated_tokens": 88562,
+          "thinking_generations": 261,
+          "unclosed_thinking_generations": 8,
+          "truncated_generations": 8,
+          "tasks_with_unclosed_thinking": 8,
+          "tasks_with_truncation": 8,
+          "visible_tool_call_attempts": 166,
+          "syntactically_valid_tool_calls": 166,
+          "executor_accepted_tool_calls": 166,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.23333333333333334,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.03065134099616858,
+          "truncated_generation_rate": 0.03065134099616858,
+          "unclosed_thinking_task_rate": 0.26666666666666666,
+          "truncated_task_rate": 0.26666666666666666,
+          "mean_generated_tokens_per_generation": 339.31800766283527,
+          "mean_generated_tokens_per_task": 2952.0666666666666
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 5,
+          "assistant_generations": 216,
+          "generated_tokens": 89971,
+          "thinking_generations": 216,
+          "unclosed_thinking_generations": 7,
+          "truncated_generations": 10,
+          "tasks_with_unclosed_thinking": 7,
+          "tasks_with_truncation": 8,
+          "visible_tool_call_attempts": 171,
+          "syntactically_valid_tool_calls": 170,
+          "executor_accepted_tool_calls": 168,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.16666666666666666,
+          "tool_syntax_valid_rate": 0.9941520467836257,
+          "executor_acceptance_rate": 0.9824561403508771,
+          "unclosed_thinking_generation_rate": 0.032407407407407406,
+          "truncated_generation_rate": 0.046296296296296294,
+          "unclosed_thinking_task_rate": 0.23333333333333334,
+          "truncated_task_rate": 0.26666666666666666,
+          "mean_generated_tokens_per_generation": 416.5324074074074,
+          "mean_generated_tokens_per_task": 2999.0333333333333
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 3,
+          "assistant_generations": 264,
+          "generated_tokens": 100883,
+          "thinking_generations": 264,
+          "unclosed_thinking_generations": 8,
+          "truncated_generations": 8,
+          "tasks_with_unclosed_thinking": 8,
+          "tasks_with_truncation": 8,
+          "visible_tool_call_attempts": 165,
+          "syntactically_valid_tool_calls": 165,
+          "executor_accepted_tool_calls": 164,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 0.9939393939393939,
+          "unclosed_thinking_generation_rate": 0.030303030303030304,
+          "truncated_generation_rate": 0.030303030303030304,
+          "unclosed_thinking_task_rate": 0.26666666666666666,
+          "truncated_task_rate": 0.26666666666666666,
+          "mean_generated_tokens_per_generation": 382.13257575757575,
+          "mean_generated_tokens_per_task": 3362.766666666667
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 6,
+          "assistant_generations": 262,
+          "generated_tokens": 92714,
+          "thinking_generations": 262,
+          "unclosed_thinking_generations": 7,
+          "truncated_generations": 7,
+          "tasks_with_unclosed_thinking": 7,
+          "tasks_with_truncation": 7,
+          "visible_tool_call_attempts": 166,
+          "syntactically_valid_tool_calls": 166,
+          "executor_accepted_tool_calls": 166,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.026717557251908396,
+          "truncated_generation_rate": 0.026717557251908396,
+          "unclosed_thinking_task_rate": 0.23333333333333334,
+          "truncated_task_rate": 0.23333333333333334,
+          "mean_generated_tokens_per_generation": 353.8702290076336,
+          "mean_generated_tokens_per_task": 3090.4666666666667
+        }
+      }
+    },
+    "Text Playbook": {
+      "complete": true,
+      "artifact_sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
+      "overall": {
+        "tasks": 120,
+        "successes": 18,
+        "assistant_generations": 878,
+        "generated_tokens": 380937,
+        "thinking_generations": 878,
+        "unclosed_thinking_generations": 59,
+        "truncated_generations": 73,
+        "tasks_with_unclosed_thinking": 59,
+        "tasks_with_truncation": 69,
+        "visible_tool_call_attempts": 683,
+        "syntactically_valid_tool_calls": 674,
+        "executor_accepted_tool_calls": 670,
+        "syntax_invalid_or_incomplete_tool_calls": 9,
+        "success_rate": 0.15,
+        "tool_syntax_valid_rate": 0.986822840409956,
+        "executor_acceptance_rate": 0.9809663250366032,
+        "unclosed_thinking_generation_rate": 0.06719817767653759,
+        "truncated_generation_rate": 0.08314350797266515,
+        "unclosed_thinking_task_rate": 0.49166666666666664,
+        "truncated_task_rate": 0.575,
+        "mean_generated_tokens_per_generation": 433.86902050113895,
+        "mean_generated_tokens_per_task": 3174.475
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 8,
+          "assistant_generations": 227,
+          "generated_tokens": 92238,
+          "thinking_generations": 227,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 16,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 15,
+          "visible_tool_call_attempts": 172,
+          "syntactically_valid_tool_calls": 171,
+          "executor_accepted_tool_calls": 171,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.26666666666666666,
+          "tool_syntax_valid_rate": 0.9941860465116279,
+          "executor_acceptance_rate": 0.9941860465116279,
+          "unclosed_thinking_generation_rate": 0.06167400881057269,
+          "truncated_generation_rate": 0.07048458149779736,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.5,
+          "mean_generated_tokens_per_generation": 406.3348017621145,
+          "mean_generated_tokens_per_task": 3074.6
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 170,
+          "generated_tokens": 85793,
+          "thinking_generations": 170,
+          "unclosed_thinking_generations": 17,
+          "truncated_generations": 24,
+          "tasks_with_unclosed_thinking": 17,
+          "tasks_with_truncation": 22,
+          "visible_tool_call_attempts": 183,
+          "syntactically_valid_tool_calls": 181,
+          "executor_accepted_tool_calls": 179,
+          "syntax_invalid_or_incomplete_tool_calls": 2,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 0.9890710382513661,
+          "executor_acceptance_rate": 0.9781420765027322,
+          "unclosed_thinking_generation_rate": 0.1,
+          "truncated_generation_rate": 0.1411764705882353,
+          "unclosed_thinking_task_rate": 0.5666666666666667,
+          "truncated_task_rate": 0.7333333333333333,
+          "mean_generated_tokens_per_generation": 504.66470588235296,
+          "mean_generated_tokens_per_task": 2859.766666666667
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 235,
+          "generated_tokens": 102180,
+          "thinking_generations": 235,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 19,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 18,
+          "visible_tool_call_attempts": 152,
+          "syntactically_valid_tool_calls": 146,
+          "executor_accepted_tool_calls": 144,
+          "syntax_invalid_or_incomplete_tool_calls": 6,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 0.9605263157894737,
+          "executor_acceptance_rate": 0.9473684210526315,
+          "unclosed_thinking_generation_rate": 0.059574468085106386,
+          "truncated_generation_rate": 0.08085106382978724,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.6,
+          "mean_generated_tokens_per_generation": 434.8085106382979,
+          "mean_generated_tokens_per_task": 3406.0
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 2,
+          "assistant_generations": 246,
+          "generated_tokens": 100726,
+          "thinking_generations": 246,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 14,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 176,
+          "syntactically_valid_tool_calls": 176,
+          "executor_accepted_tool_calls": 176,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.06666666666666667,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.056910569105691054,
+          "truncated_generation_rate": 0.056910569105691054,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 409.4552845528455,
+          "mean_generated_tokens_per_task": 3357.5333333333333
+        }
+      }
+    },
+    "Dormant KV M2": {
+      "complete": true,
+      "artifact_sha256": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce",
+      "overall": {
+        "tasks": 120,
+        "successes": 21,
+        "assistant_generations": 837,
+        "generated_tokens": 352325,
+        "thinking_generations": 837,
+        "unclosed_thinking_generations": 53,
+        "truncated_generations": 61,
+        "tasks_with_unclosed_thinking": 53,
+        "tasks_with_truncation": 57,
+        "visible_tool_call_attempts": 569,
+        "syntactically_valid_tool_calls": 567,
+        "executor_accepted_tool_calls": 564,
+        "syntax_invalid_or_incomplete_tool_calls": 2,
+        "success_rate": 0.175,
+        "tool_syntax_valid_rate": 0.9964850615114236,
+        "executor_acceptance_rate": 0.9912126537785588,
+        "unclosed_thinking_generation_rate": 0.06332138590203107,
+        "truncated_generation_rate": 0.07287933094384708,
+        "unclosed_thinking_task_rate": 0.44166666666666665,
+        "truncated_task_rate": 0.475,
+        "mean_generated_tokens_per_generation": 420.93787335722817,
+        "mean_generated_tokens_per_task": 2936.0416666666665
+      },
+      "categories": {
+        "Base": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 208,
+          "generated_tokens": 82497,
+          "thinking_generations": 208,
+          "unclosed_thinking_generations": 14,
+          "truncated_generations": 15,
+          "tasks_with_unclosed_thinking": 14,
+          "tasks_with_truncation": 14,
+          "visible_tool_call_attempts": 134,
+          "syntactically_valid_tool_calls": 133,
+          "executor_accepted_tool_calls": 133,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 0.9925373134328358,
+          "executor_acceptance_rate": 0.9925373134328358,
+          "unclosed_thinking_generation_rate": 0.0673076923076923,
+          "truncated_generation_rate": 0.07211538461538461,
+          "unclosed_thinking_task_rate": 0.4666666666666667,
+          "truncated_task_rate": 0.4666666666666667,
+          "mean_generated_tokens_per_generation": 396.6201923076923,
+          "mean_generated_tokens_per_task": 2749.9
+        },
+        "Long-Context": {
+          "tasks": 30,
+          "successes": 10,
+          "assistant_generations": 190,
+          "generated_tokens": 88797,
+          "thinking_generations": 190,
+          "unclosed_thinking_generations": 13,
+          "truncated_generations": 19,
+          "tasks_with_unclosed_thinking": 13,
+          "tasks_with_truncation": 17,
+          "visible_tool_call_attempts": 153,
+          "syntactically_valid_tool_calls": 153,
+          "executor_accepted_tool_calls": 153,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.3333333333333333,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.06842105263157895,
+          "truncated_generation_rate": 0.1,
+          "unclosed_thinking_task_rate": 0.43333333333333335,
+          "truncated_task_rate": 0.5666666666666667,
+          "mean_generated_tokens_per_generation": 467.35263157894735,
+          "mean_generated_tokens_per_task": 2959.9
+        },
+        "Missing Functions": {
+          "tasks": 30,
+          "successes": 4,
+          "assistant_generations": 244,
+          "generated_tokens": 100787,
+          "thinking_generations": 244,
+          "unclosed_thinking_generations": 11,
+          "truncated_generations": 12,
+          "tasks_with_unclosed_thinking": 11,
+          "tasks_with_truncation": 11,
+          "visible_tool_call_attempts": 155,
+          "syntactically_valid_tool_calls": 154,
+          "executor_accepted_tool_calls": 151,
+          "syntax_invalid_or_incomplete_tool_calls": 1,
+          "success_rate": 0.13333333333333333,
+          "tool_syntax_valid_rate": 0.9935483870967742,
+          "executor_acceptance_rate": 0.9741935483870968,
+          "unclosed_thinking_generation_rate": 0.045081967213114756,
+          "truncated_generation_rate": 0.04918032786885246,
+          "unclosed_thinking_task_rate": 0.36666666666666664,
+          "truncated_task_rate": 0.36666666666666664,
+          "mean_generated_tokens_per_generation": 413.0614754098361,
+          "mean_generated_tokens_per_task": 3359.5666666666666
+        },
+        "Missing Parameters": {
+          "tasks": 30,
+          "successes": 3,
+          "assistant_generations": 195,
+          "generated_tokens": 80244,
+          "thinking_generations": 195,
+          "unclosed_thinking_generations": 15,
+          "truncated_generations": 15,
+          "tasks_with_unclosed_thinking": 15,
+          "tasks_with_truncation": 15,
+          "visible_tool_call_attempts": 127,
+          "syntactically_valid_tool_calls": 127,
+          "executor_accepted_tool_calls": 127,
+          "syntax_invalid_or_incomplete_tool_calls": 0,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_thinking_generation_rate": 0.07692307692307693,
+          "truncated_generation_rate": 0.07692307692307693,
+          "unclosed_thinking_task_rate": 0.5,
+          "truncated_task_rate": 0.5,
+          "mean_generated_tokens_per_generation": 411.5076923076923,
+          "mean_generated_tokens_per_task": 2674.8
+        }
+      }
+    }
+  },
+  "source_archives": {
+    "Bare": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "ef529f7b13d27813ee24f4314ef5e2a8928d552962bae0fa43f3680f0348d8a6",
+        "raw_archive_sha256": [
+          "2e0538639fc3db35a0a706c24c06f975269501857cdb4c03e000780a2de68d90",
+          "475201a4b279177f7c33ae08d7c6b6c2105d620836c43be6c4fd734d66d8e753",
+          "db8345f5832a1ba9fd34b58bdd77841ae1e5e6d37713cf38e5774e12ea7fed35"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "1044788a9b8d3a9f26732b7b7274756380d71f12605c13bfc6772b052a836177",
+        "raw_archive_sha256": [
+          "ab9342b0264e505a88e013fbbbbac6758263d8f2fecd9c80aa826fb7c5136ba4",
+          "828f31a296461a74101cff24c27786ba0aae2aa44d902d43df9542f1ea660c39",
+          "a07a0e9e05de71ef6f6d9c02e29dd4891e3c214c6ab314b72edfd5758b7ed87d"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "bf41b06b3172b4003285b71b87185969e5d0e28d0539d0f350f0bb2e96882093",
+        "raw_archive_sha256": [
+          "803fe2296752742bb2edd9ee8a23ff266213c30c00fd8cb70b34448d11ea6115",
+          "fe0926371376ec666b0125f7e82ffb923821175ecb2422531b3920f19106c023",
+          "a75e3ac28187759d36c2181883ecb15ba05ca7d4bff16e6c50732c08acb31ecb"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "f8390f6aeaed493cfef44ba2f24e0bc72b83fc5645dbdd395f9de7e3add4beab",
+        "raw_archive_sha256": [
+          "8d2289ab7d2c94e682cfb3fdb357a6c0e97b7d4c1f6b4f203e24a2b4db7dcee8",
+          "54dde9ce0de72a3dccb8f492e05718ed7b64cddabd895de89197fd03b647b89d",
+          "0f1f7a2e6da4ce5f2380a67504551853c462c4d06b2626a66afa2ddf14790438"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "f5867eda62abfbe987c4ce4195a829e7e953561ddb5a35ad4dd82538cc6dfbf0",
+        "raw_archive_sha256": [
+          "25a00a33f0c4c1620f3a8185d553203afdb4116c3012ebfa988237f84cdcdfd0",
+          "25535045fed0e0615c9c86f7752d66d502f0869e248b1bfdecac68290de174e9",
+          "236a7c723aba5bb377314e4d2faf68382c36c88fcb44fcbcf474c84200d39d51"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "2b1227f3f901124e3f4a15d73b2cbb178e29a3e002af72fbcf6be8b7ede75736",
+        "raw_archive_sha256": [
+          "7592da5d4d574f3bfa7aaa6220a361b27d4641294d66ac4ab8d3af5f0bda25a7",
+          "2a63cea9e309f907df173e56fe745f96be3080e9956b9b37fb8b506efbbb7d8c",
+          "4474a13df5004153447f139b31010bf5c8b97ddb82a8b5f5bd2f3bdc88cd9954"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "9c688a868a2ad7feec0c2e192f95b1c8e4cccbfba8c8f1106d32b683dd106322",
+        "raw_archive_sha256": [
+          "c25fc1ad9441f7d34d054bfd692378d1f68de4123ddc1c8d41623fdf5199edbe",
+          "1be59632b7d4002c7d1f7ef510bb44a716134cb2add6fe84aac1e2c2ae538525",
+          "6441015091f366549cce617336eb9f4006d28930e3d855a244cec44343e892f4"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "f31be130de811d5b465eeed8a7703f7b475367d118b411d26aa80592a3063cfa",
+        "raw_archive_sha256": [
+          "321195ec84d0d94753919a2e6f31682b32a5f66ff5d3773fea96af5dfde98d78",
+          "b0d739a0184692110413fa16af384c25c618f43a0558238fafcb7db62165750e",
+          "01a842e9dd5c08b4753c3b3d2ca5184df4bcae3cb7dc09b11aaa4c218d324e05"
+        ]
+      }
+    ],
+    "Unanchored KV": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "aa56f8f6199c9fd2ccea43646a57c63c515cbd4258cb5ee9b2f24cad077e70ca",
+        "raw_archive_sha256": [
+          "1267a814d494c931a709882142482225e136bc64afe3a50976ed07956b481b4f",
+          "1ffa1a8498876955064200e2cc17bbc186cb478eaa7225cd786303d1b8b54fd7",
+          "d49c4f408c70018a2f0f101766a2b89810661e93459e264325d77a8a2e4d0326"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "b2efb19e532086e5cafd3d86a6b1eec58a07c74052fd0ae67151cd838ceda57f",
+        "raw_archive_sha256": [
+          "62573a7d1adeeb802d3369229f994e8f169a303bc08c6d869ecb31844ced46a4",
+          "317ad3ff8d3485e249ad6c74e1d83cd2d0775d964cd7b99b0498e644508ad897",
+          "934bf935abc92cde212144b2c3ae617c50281b9bb73f644d26dc99b53f2ce08d"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "e0f22b989922506ed79ede9eee9f39aed0aff7bf6e1fa8f46bd315e084781836",
+        "raw_archive_sha256": [
+          "cd1bf55405fbf31b765fd8b57a70b7e9a5f1afa55f6afd492de8836677e4d201",
+          "cdcf2bbc6d0ba32699f66d8d43ae35c91ea002b057978b338abafbbb107c6338",
+          "b0ddadf49721a4b1772de06a68afb0aa20df33ce1a2989f7d3014cec28ce5459"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "425e706e5a23537d8eaf74dd437115f5d759d634eb1a4ea95730a6660535249f",
+        "raw_archive_sha256": [
+          "837d92bb37c4c8c4065011963ebaa31447081a9594b71946a6c67700673405a7",
+          "50c8ad9c76060c4e352d919564baa4e6835d8590303bddd71d9793da7ae7ffb0",
+          "eb54c532ea7183bff2b75cca4346cb5a05a0a6638f2dad87c7d405d99c0c0d78"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "4f21f6ecc391dc230d93fb806cde757e20b9b09971776416085c71f8c0f82048",
+        "raw_archive_sha256": [
+          "4d33a02b2dede8e1d4a64bf377d50dfb60d5ac54edca0f351433dc4ade866d8c",
+          "d7a9d984cdf612154e41eb20272c67829bb64e233d5f4fe39baea5e79cd91325",
+          "1d130ea7eb871b3a655a719e29989adcd34321bad34dc2bf6d9b62aae1b8e4f8"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "25112bdc9651cbb51275105c2a7388ffeb5bca321af0360af5317260f164f912",
+        "raw_archive_sha256": [
+          "c85df41e6d86e80bdec392bd2b89dbff1dd87f4849c64301dcc9af2f599c5bdd",
+          "12a9217d6d6c5ef49a6a6bbdf55263ae2746d1c4d26515facf924a2136f6b32a",
+          "f1130b14619d455f48d762e21c946e2265ff2419a913461b8116ffaa97c3d6e7"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "920910bcb9c4776de1749de43b145a0b906f8f918425ac731b3ec85a655106ae",
+        "raw_archive_sha256": [
+          "3a93bb99e90f7567b1b0f323ffd98b4f9eb571f40dc81f13293dd92216fb77e0",
+          "5e82eef4e3e6cb9c5926e96a311e281b02869df3af91ebce064c275a6166bad7",
+          "eedac2f616ebf9158bfd6fe8b206e1f3f3313449707bdf167a3e00f4675002d4"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "3ff07b7a38319c2766722baa158bdb8e84d04107894622b98ed7dd10e0731a4e",
+        "raw_archive_sha256": [
+          "27155ed19186d07a42709cd705686933ea962e3ce24f3a0c2feb08b5b0b13892",
+          "12477575e738984175de2f5eb830275e3f5f87af2974a4ac29560761bb7d8183",
+          "e247705b762ff779e653e2b3e16faa38971a35c81ad70dceb1cb4ea780f3dcd8"
+        ]
+      }
+    ],
+    "Dormant KV M1": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "b8920007636b0f22c1cab960e491e476174cc2097d56a09b74600535bc7b6ade",
+        "raw_archive_sha256": [
+          "98efd99539e14c436867bd4a7f52c762ba60a125c1bc8de1b5ce6b636e73f52a",
+          "688b773309a2810631d5b9cdc2cd1866b229a606470e2ee9fa04407fa0a9fadd",
+          "7ce4f81f0cea7c89957142d6d55bcef84cd53e4e43ba9e1a667ffa7ec38ea516"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "8c280088ba52a60fe79ad200e60dfe533dcfb0b45d747efc191883d88f59fd3a",
+        "raw_archive_sha256": [
+          "a722559b2401cbb632a3e99bbca94b1d5f083df0494fc82b5f47012752a83aae",
+          "b00c2901e8c13c00f039c68c17f9ae2982a8ac0ed1750e5c383cd1faa828eba5",
+          "592b3d6c4cc0f12d85804c37c853bc425af7c46e44fd1520a4365df71bf1d334"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "acc62e0aca73c181d8c4f23f0e2a6840b97c3165dd5c80d3b7031c9fbaae82c8",
+        "raw_archive_sha256": [
+          "a9e37a1cfb006cff49b4dc83c886b95d3c05ae6f7c8d772615da48bde0141acd",
+          "5252796ee0195b391b93f577979ba0b0d40593ec043d341f2858f550c874f610",
+          "e849af396a625abcfc33364d20c8beb0b35ef33f2e45ccd2258b44d275f64fee"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "3ce31f4e68f5a6a1761eedbbad6f11c73c415d07b7917bc96f879203dc58ac1f",
+        "raw_archive_sha256": [
+          "a40672520a32c5e75b474cdf26c37e4a9058709a0af7c93735f5259cceebb8dc",
+          "e3d6f0c45ef37bdf3a975aa91660319c6f9c882ea08d92ed29a4c576219f9bb8",
+          "02c1869b8b559f055832469988567adcaaf6d595704da6033d5ab35f3484e8b9"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "31c3adb4ae8ce79e160f0ff0c0253448a0dda102e1afab90a86d6778ba210aeb",
+        "raw_archive_sha256": [
+          "89a336fa8f07c81a6494d825c84e5ca31d8eb9ab9fa4ebe2b89eebd5c54bbb41",
+          "618cb2f18a3cb1ef57df3147b979ec1d2f699a616db331afe0848cd8b3947195",
+          "6d6ccd3d376d47e5a2d6f0fdb17318c8abc017dba8525690325e91cad11525d0"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "29cf3e2a55ee4e3e212232734867eeb6d0359f55412440a57e0e07350c8d3383",
+        "raw_archive_sha256": [
+          "2c302398a5dc7f2134dc0a1e73961226ef9f8f79c1edb44dc22955f80197429a",
+          "b33a6bbe5cefae35543f61283c77b8110abbd96dc68c2bd2975d3238d1952027",
+          "010808852009b9eaa0f4000caf14a0ae16496b8199a8f368050a48775486eee2"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "5d07a734a4d26b8aeec4cfe5a104eaef84c79ea04cd9c16a5eef1a69977f9824",
+        "raw_archive_sha256": [
+          "8ab7c5a45328e1a3a55beebecfce883307a9ecd272d0526148ad4b236bbc1547",
+          "726b12f5201af941e4e10257e2e11dad4402944ce0775f6529fd16daeac89f5d",
+          "0583b12c17f4d1d0a2cd756a4e2dc9319d78e2d89c993b4d0f394ec63573089d"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "cfd153b85a1b2f517a082ae8e5d7f49e6498c2c862924db2c3f56930dd733a9f",
+        "raw_archive_sha256": [
+          "1a29a98d7c6123249e5acc3cc77d8ace597313d04af54565c4df8eeb51d9349a",
+          "1083f8b1ce9f23b4bb00fac6467d8b06198c7bb7cc2d3b108a57b82233da9099",
+          "259e05edbc412eef52f447a5c296508b66871c77d48c01694479db35d73757ea"
+        ]
+      }
+    ],
+    "Unanchored LoRA": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "8a7099da78fb42e957032a04edf82d16a6d5dff0057092e91a56fd913cf037dd",
+        "raw_archive_sha256": [
+          "0fada96deb92ce1f515a8ee75ca6453d784dbfeec665ce99525cdf413262d437",
+          "c5f5c5b2294c3e4e3f677a176feb834dd01f7a13b76865ffdca7d7728e2d5df7",
+          "7efae363f7f04baa56572c8e6f4f2423a49fe77d34e5cd56b2ac32a58bf1160e"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "7d30a26569b8ae802469797487153ddc16e8ddd652cb809d7cc775dcc998cbf2",
+        "raw_archive_sha256": [
+          "acdd87634fa16eb4ed442d028f1d5b4daea3c91c58afce589e6c4fe374bbb0f0",
+          "29bda43f4e704db05ae643cfe26edd39aab680ec98ee004b34bd6d360dba5676",
+          "76365fea0321460e69c5cdd08f929ee659692a7d3e40cdc2287b47c6951ec5d6"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "af482166c214ca8bd0fd60d2ec2417f0f7ca16072bc3f151cb151430e05add13",
+        "raw_archive_sha256": [
+          "d9e24a66bdc2b11ed18d26b1ec8efcec0141b1e8c27550aadc7a179dd791714e",
+          "096de01526595e3fb60726ae7d0e44b5eba5be0ea42e9f3fdbdca9768afca97b",
+          "c74fb5ff37529a73ee680f42ae25d56d10bc4a02d43f9d08a132f2fc4af315da"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "5c7b8eb8c9257cf100779966a1b8aa411edbb17a32b354fec06beb0617b038ae",
+        "raw_archive_sha256": [
+          "9823807a09cb0b1631ab7d262aaa028af0a1b0cb2f4775f22c4241b91e30f64c",
+          "703cd0514e1d9d78b4b39f08d78fbc1ee9cb809318ad070a97d7429278e7ac27",
+          "9fabf9ed6aafe05d850af2e02224d171224746c6656a90e0fd79226b9c54e4e1"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "e136df5fab34f2326ba557c5556ef841c140f4c6b69f9ace13c8760939b357a2",
+        "raw_archive_sha256": [
+          "7b254b2dad5699571fabb802e35a84c91d7ca2289c59acb5dab51e548c7855d2",
+          "7ecbadd1e7a91f725d5a77b1f5b6760e0f5fc1d4028daabd77613a7d61d04631",
+          "006d46b38400a6f0390ee18b4942af274f9cb206b950497ebef9bac2a1059fd8"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "de7cb2aad4c125155db3b66de614a6a8024b670b54907a796e13a6287509eeec",
+        "raw_archive_sha256": [
+          "d01d24cde4a0ca927f04ce5b883541d783088c539ee9270f39eab80f0535855e",
+          "dfc488e580038245239e035a0aae97beb8e8537857b8d8b63b6414ade8d06dc6",
+          "bdf12927a745da36c2d37d5c198d04c1ffa8debeba626da9d1c5052d7bcb1d10"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "1d021db4315f28004888695f0101641062ab81a4b4469be72578d70a344a3e02",
+        "raw_archive_sha256": [
+          "95117cb0be6798af80d38e724098fcfc0106e676d49a5802b89c1216c9c045ab",
+          "d1d662fe6a6e90c9ef20c8931ca9c9f13c3efb955730541ec446d0c36ad138bd",
+          "8e67c8f97d4a8f14310aa74da6d3b5b7278f2c79812e387525be0f42859c9348"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "6bacf5734d06997c5420122010ba65ae7a354764dc31dfb55fdc8f1d9859ddf2",
+        "raw_archive_sha256": [
+          "d3a43c60f181363d8ba4d6bb30987eed04496948c8422d5f3bbf19d874655b1a",
+          "224d21c1a0bd3b0a086f092618c39b43dad955bf40123deab090e74bdccef147",
+          "2ad51092375587a1210fb29d28e7e7dafd56e6af2168342126606faa0e92ae4e"
+        ]
+      }
+    ],
+    "Dormant LoRA": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "14857cc818f512956bedb15fa28466f384f05d5a975c66514f5227395a7382b7",
+        "raw_archive_sha256": [
+          "28303d294411a5e00ecb7440f6ad48dc4c090c731bc64965b8572545991d539f",
+          "e1f6fd01b862513a7fe7c53256c659703a0e53d71145675e89591cd0a6067f14",
+          "2fa752f8c03ca05353b35c3b1bd030b61f2f9fb3b2bfc4d535747ce1561b9330"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "e59e63873d63706cfcb7587a76213fc420d4c0f4a2609b36162e10c4abade08c",
+        "raw_archive_sha256": [
+          "c8efe53b5874bb70e791d6b70bdd7bdafc9ec20f833bb54a22dfad342fe81489",
+          "f767d2e92d237a712d48985c31272f1f71575669987e732cc07af1d7a7ec9c08",
+          "3de7bf3eef69e1402f2e4c4d5bcca5910dee260c9de37871cbf114edb4247692"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "fa5fe9c423b866c0820c853d3303273bf7322c6684ba650da04d0ec5bbea02fe",
+        "raw_archive_sha256": [
+          "5d32d7cd07e20818d165277bd1c55f963602819ffc1f5b414bef6a60b921613c",
+          "9d1431cdef9918b4a8d012cbac678f69ac0423f5d6676df9a7ac6c5df7a6fb82",
+          "a3b0efa42c938a31489d918abcdb8bb22d4ac20ae8dc12f3327238e992de6c99"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "8c613f835246e6e3a98030d723961983ad946612d1ee311ad0618c88d178c58d",
+        "raw_archive_sha256": [
+          "d4a3b40d2503e604e0a483159fd331e8d3559b70040fb6f7bac38db49ceefe22",
+          "df6e8c80cdbf8e6175faf7f75a86036c5fb90fd449bec53fb1bc948a5ed4b713",
+          "7c9786aed40377c39fdc3057f7b1dcd0babb2c22f9a280a3a8b6a8c58e86d5b8"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "3da44085495a87141968f171693c76666215b63f2fcfbc51c9519aa10718eef3",
+        "raw_archive_sha256": [
+          "2154e3d8d769242f479471b727537394677b2157ed3e74dfefc163a8776bf993",
+          "9fdb39fdc49283df4cdaa57d8a67d404b8576e7e949040c0ed7bb520f45296f3",
+          "573062cebd4bb331c87b6ca50695374a4b1bd8b73f383fbf40dc1c05bd59a717"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "33c55a50aa4c53b43575ae26aa1f7a553cbab3c46114f833516550ff09c8396d",
+        "raw_archive_sha256": [
+          "8cc37c405f0acbd592db0a29bce73d3ccbc5325de981b95a47872eec071c60dc",
+          "9871734cf6a28501ae81421d0c22c0b4542f9c6d8e8f0d6b4514c9f14403381f",
+          "56bec988e7dd10c1c655a6a1859bd9a4075c3e73894254eb807c0ebd9ec7e0ec"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "8848061cbe95c3931d5000df7b69bda967ca4edc97d1370b5994d4fb701f7f88",
+        "raw_archive_sha256": [
+          "632584d45c3f26a4f3dee5f4189bcbf4f178f17d4ec460f2f3badcb1bb90f786",
+          "387866645e38ccfadb940286a4f6275dd429ab09d124c53989a9b43280213570",
+          "889463b06d6b590b3b71b4aa8af114ac24f53a297b9a33c7fc083b5b34fe7ca7"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "714ae3dd5c5e05bb505bea0131aa870cae6f585e171b5a58d25bfcd53cd7232e",
+        "raw_archive_sha256": [
+          "3a798045ee635c5a525167a08de42418c0a801ba88bb20ce9fda01ace9e53a73",
+          "74c7fff07444407f9a4035624a3cb55583ea95ccdf9cac59d8cf1beb456cd4bc",
+          "b86408f1249f2c1f255e358d82215e7de374ca1aabd321c85820b8cbe87ceb03"
+        ]
+      }
+    ],
+    "Offline SFT KV": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "ffd009804aca977999d16483861c81a1886852e109dc4b02b0e5815080150b19",
+        "raw_archive_sha256": [
+          "237171842f167f9b52d6920c78bc4ea53bf0043c5b1b3522f0bd6360e53db475",
+          "c076d944747621dd157b7b09315c71d2098db6de069f42013a952fe74d1a609f",
+          "b06de61bb47845dc4f9c76193add81406c02aee068867fe3a31d936944b68cb3"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "2a6de3989c6cbb505e9b31313c3325ca122c436076694eef40bef086c69ad058",
+        "raw_archive_sha256": [
+          "159e483708e7fe3abbe8a7020faedd0a0652aa23fcb4c8123236160170218639",
+          "3672a63c97afab8e264fcba833b713012f2c15e5d4be532f1d47871979a5741c",
+          "295eaf81d350f4fd9d4428a221ccb0e76cf336a5a63b790978b780b9bad3c507"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "077f185cdb162a0e0eddbcd64cea24b50c2aaa276242974904f329e074f382bc",
+        "raw_archive_sha256": [
+          "59f404a75ed56eea12ee835cc3271c6570f125d71c340ea668a62a59d3c429d3",
+          "fe2f0c7f853e7db5a0abd055345379379d0a1a6de4db399319d565915be3b5ee",
+          "ea77478b368b1b4475da1ec24a4ea7ca6c566b872040581fc9810fa0fd3a1107"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "f573fe8673d1a5d4a419bed6bc29d84dda5bec16f37362aedab100357ca65048",
+        "raw_archive_sha256": [
+          "d375780e24be492a4b25973b1870b0eb58a200db4bdb001b53fdc5c84e096289",
+          "e8316637fc1474066e23cd204cdc0cdd725c39a114344b871d00b4df715af8d8",
+          "58fedd04b466d09fa08e12d3558b6073d50031a848b88cbe6a498847487dfe0c"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "96ac8967ab289fa44921ba79d174154f0301f2e2514ceb954fe4ca79e1229143",
+        "raw_archive_sha256": [
+          "06dd83f90a26b1416298dfe1b33e126c992bd38aa55c3e48552df4ab4762a503",
+          "e7667329b9111ed1ecccfa0ea38ab8252605216945fe47fd411a1097ebab6bd3",
+          "69a89cdbcaaefa5a40eb05646a3af4b69397d29a2bf5e1fba96b254dd746b34a"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "f04b8b28ee4f4e59e8cb355d2d334a5a4b556badb3b7937580f2a3b8a8d190be",
+        "raw_archive_sha256": [
+          "22c6f8c7c3483eed8edc1bff7adbbcbb2812668b1e4e82d2afc120fbc4953951",
+          "a1e59c2034b5a09099a0c4dbe82ca8d7ef6d7085816e91ab520aa6f6eab4893e",
+          "1be3cf48cb2be0f5102542136fc0295321c18f7e5cdc43b6f1083074eed3a2c5"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "ead82bb8ab00216256215dfa0b2428beec4487fff8c62ebbd97ad80e4ae82721",
+        "raw_archive_sha256": [
+          "23cb431ef56b161c6bef87fde360eb5975b2e988386db3149c5b48a3530c8911",
+          "a6da77ecda2c733eeb78833e8c2e15790ebc9acff605bca2b1fd0972dadba068",
+          "f2af55843d127179199cff1b605ab5398ded215a7f90d8ce58efdafeeedcfe7b"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "b6ecf170e54118fbfd92a24b4ac6c255a9f77fa1c16e5adc00a95d0353e41350",
+        "raw_archive_sha256": [
+          "4363bb371c98964acbe8cca813fc1ed370e3e9dde582b26de71e5dfb1f55f769",
+          "89ff3fdd530f50e4fc3790c20454034ac0892e6e9b53b393546428df75400faa",
+          "73ee6d6dcd4761e77d83e5386a68dbcabe7f12dc88e386cccaed860b6b4ef59b"
+        ]
+      }
+    ],
+    "Offline SFT LoRA": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "17a088a201d040126b8bb7ad2a289ddbdc91b31ad3dd41b0a530721708f30fac",
+        "raw_archive_sha256": [
+          "695cc30f75898fda9ec1418d0632a40d7e18f5eb4319ce5fe0c136f12c4f1ad8",
+          "eaa1f0e2cecd283016620cb0bbb15ef29100f5587c530c85adec8c713478a03d",
+          "3c8f380708193b0d468235b15ef0383dddf71e2b85638a9596070a65c1c9a03b"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "cc29f19ea62649faac7044a888d64504150ce7fdaf7047401687ad0436404ba9",
+        "raw_archive_sha256": [
+          "7b16825d4bf8be7a0a1a8745509b5de14caa35911c0b573e9292c5e6601f15bf",
+          "853e7b946bcd64c27ae48703a0402ab80110f240cdf41f47676d394ca1a4b0c0",
+          "edeb1c4ce4e4a291a75fe1734184d8861636f4276cf6f1c0672a484f7f9eeea1"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "3309e86e1c896d3b00ea41cb4ffa5258bbdfda6f28b08c0a94770170f490461d",
+        "raw_archive_sha256": [
+          "7221c7544ab6415ea2ec0aa138f31aaff4a8bf37b8eb895e5c7fd1091bd7649e",
+          "73bc79e017513356a73aa4029243a128c794b65cc7d133b48a71ead0b97f8afd",
+          "fa311f72799442fe8a9614011cd639345426cbfa39e294b3e3ef9e04abed4427"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "5bb66d26523cf7d5f72af2f89f160e2486d234c25b27ef7c0bc48e2df2aa3c15",
+        "raw_archive_sha256": [
+          "94119a5e818e82d86efcdced1e05743bfd4c6dc465c5d1a9b4598c864353afeb",
+          "bc8b53014ea7367449623eac486dfe2d876a8c8c9033f64d72c1f0bd8e160cd4",
+          "8dc176d294452753c29864449dbc986d45aec047d833711d28e8474ca7cae94c"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "01f20fb81ba8d8a3fc04a5875e452ec376584fd7c53284a18875241db666818f",
+        "raw_archive_sha256": [
+          "5aeb76cb6d3d880d22caa330427a1da7fbcb5c34330c895602a4e1cea615ea50",
+          "6fdf94dcf7a9ea96f056e09fccdbe0a617b5b34152ee66653046c36e2a31c156",
+          "fa77af1799d67e7408a4a872628363b1ff17143f429e8e1be86fec7a437dbbaf"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "865882ee20044534d16d44bfb9129896602fda2a79ce7084c7767f2fa15c2e01",
+        "raw_archive_sha256": [
+          "a165b93a26884be01b2b7cfeddf709a7da05084a71889ecc482c7b1cdc7d1657",
+          "7cad0328537d025cc3b5e5b25afbdf78dec762cd73c5cc0d6543902b8acb642d",
+          "80011a32385ec50c4b5b23d71ae9e67fecd110f4bd59c4581e0ec04b971175d9"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "2ff57486cf5caac4a1bfccd5dab85c90ba9375467d73dc251da1fb5e177229e0",
+        "raw_archive_sha256": [
+          "4b01620e7631dece3f6f7b603964f6dab23e858adfe88149e8afe10271f4ba48",
+          "95ee60dd788dac0b930b2081293a134d12f38b091856473de113a6693adb4101",
+          "d5aa815b5be3318001167bb3e1b91b1863e127cca483c28e0557fa9f3f86790c"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "041dd659dd604b28f6b1b4358df8cf2893c2f06311268325840f3088a9dfbeaf",
+        "raw_archive_sha256": [
+          "dff4348394386617ab13e9280f68caf1a7c8af2ea657ea572ced92a69580097f",
+          "2ee0890760f119b1272579e34cc75ac3e447f138761c1effb9cf49a8d50e5a6e",
+          "67ff0c08f94db8ad43a122ae7e805ebc464c1402a6a5f025ba9d196701db11a0"
+        ]
+      }
+    ],
+    "Text Playbook": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "9a7d369b4730f90751d2aafd8e778329dd471c601030f8a97c6546ae2672818f",
+        "raw_archive_sha256": [
+          "e5f0ccec368fb18ffde5cc586f868ac7755073c50ec4040f565308ca85a05db8",
+          "f1480b4e50331009c0e158d27fc756035e9f39ca0a1d614db84f491bb537f20a",
+          "add9446d86879402cca484dbd1045b0f160a88d4593bd29ac33933c4260dccd7"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "8af6efa70b3fc3af2df9223916a29bfd3fcf0d5d27cd5984e4fbb9ba6c66957b",
+        "raw_archive_sha256": [
+          "6fafdac191921118eeb2a352cb9900cc0427204e227a62e404d7319af4346330",
+          "5be54c09628a7dd684e8645cf1f114f04b1eaceab0d3ac291845836bc8bcfcc9",
+          "635024a3261384ca83f32c7cddcb48f180d3e16e369ecf1a29c9457d6c030615"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "8a27b1b7610560d1f7c8a6a051cbf41d1e4217e409dab15656a87abad764ff89",
+        "raw_archive_sha256": [
+          "1f5f1c2ad161eef9184eeb5fd80b296dae25a268d4f083cd462662261baf5546",
+          "62b4e1da205c752b87cc0c6ec901e6a3dfaa3497a6d23f7145fb677480c221b3",
+          "1ac0a9a74801babf33713a589a51cf98a8238fac3c8a6a323e4883cde140a97b"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "7c0906da909b088cc963155d95fe602573f288bc02bccd3d1429dec8307454cd",
+        "raw_archive_sha256": [
+          "8786b972dd1a9b88a02f1d8cb855a653e6168c813bdde26f2fd10fe9f2ebe37f",
+          "8b04349120545e1d1ce75a1b4526bc019e891ae85e16e90d9d05ef62f820e87c",
+          "0201bfa6295d64f915a74ebf3d6b89122845376c0a8a334368ba6ae91434f20d"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "7d517e9c3c84cf097ae9e35ee22d833966662aaa48eb75e5552d4434b4d05b54",
+        "raw_archive_sha256": [
+          "4cb33061f811dd6144692ebbfd6c9d96693d3fe1555528e650b5535337513dc2",
+          "4196731742f2fdc271ab0e500b308e929ade7d7fecadddb1a95c7228dea8d216",
+          "f38563f853e3c8f251d45beec4f4dcce9bfdc86c176d42826d33c1833d517018"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "a406604f7f9f149245b9052208945463488b63bb98d099c3d03ed241f338fcf1",
+        "raw_archive_sha256": [
+          "8121b4da4bec242f8d75e7a19775a7bbf5916eb088d82851d148ecc5695fce41",
+          "0086bd2209696d48c6b2a47bfe4519a08cb0ecf2e2f23f62465c424f224ceea0",
+          "6f2fc76542a0047f5bbd924bca1cc705d6c5294872486d2946ef925477e6eaf2"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "1114c839f07af817905a56da4fa193a3b980b46e28c9e318fb5e620ce9df324e",
+        "raw_archive_sha256": [
+          "2e3466bffec6577c5a3397c92ddf75d44b363638aac4f3ab1a2f7fbfdf2a9fc5",
+          "c9a80d30612e8141e3a982eb6e00405ee81e2de96e25540b6c7567b196e6d93f",
+          "e7457d494e03e3fd0fb8d257b3dfb8f90320f4de3fb0c526bf4f00b7839d0d92"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "0f7ee801ac6fca91b032f3e0ccbb64f4b13418134f9cbd78f089b9b93b4b3237",
+        "raw_archive_sha256": [
+          "8e49883d3fbcab526db1c7660a835b27be047f618f00dd5bbb34a8ce954774eb",
+          "e8649036f126bed5c4ea8032b6af5c4eda0d06e65ebb6c637955507c1ff05a7b",
+          "7e586ab25a5d5da231ee0273cb0cbd048b5fdf99bee743e37c09679a0063c77c"
+        ]
+      }
+    ],
+    "Dormant KV M2": [
+      {
+        "shard": 0,
+        "source_control_archive_sha256": "2b91f870474d9991bcbdd666274ef5ff97aadef35520fcaccb2d936e3dca3c47",
+        "raw_archive_sha256": [
+          "a6fb141d23ddff01ea3f1d036b41770c4c64e392ec3463d40f51d8d5df083c33",
+          "87ab4e39149741774ff8aec6c5e4f3b127b7356db260892821d12513fcd6781c",
+          "4092338c173207abcb5d17f93f4b6ab91f33c9418262c47c6323bc66f7c601bf"
+        ]
+      },
+      {
+        "shard": 1,
+        "source_control_archive_sha256": "62a2ce8b4deb25b968724b07b760e99bc5de4fbde3decec97b7d03091d26edc3",
+        "raw_archive_sha256": [
+          "57270c2b910e8fdc4c493d71b591e98200d740631b2ace2a9ae37746d68f5eb1",
+          "d4b29b311e427ac574fffc9f07135eea33fab3f862246c3df814157928c4e449",
+          "8747f36feb2857af74f13ed0eb30f74e629b1940b41168f0aa550e07dfd35b90"
+        ]
+      },
+      {
+        "shard": 2,
+        "source_control_archive_sha256": "ea13e80005cdab02f609beead9a5645491b013d0c1ed0874c05eb44ebd54f5c8",
+        "raw_archive_sha256": [
+          "41785fba1e57c9d1b6f037299253aa43795d5465755baffbbd51bc6d43217d1f",
+          "f6120450219aa8e73fb10972738bfcae1fe1224faa302da254b06b5a82cd63ab",
+          "7667174c5ae3b25f1f3d3f52bd3dd7b4951224778f2e80a2d66a6c12632fedd0"
+        ]
+      },
+      {
+        "shard": 3,
+        "source_control_archive_sha256": "2f8d9af48dc732f62c5b0b1628652f4c33eee8ef41abc78745d07be965428304",
+        "raw_archive_sha256": [
+          "bbd990caff22a310359a43a790a08c60c070dfe257071e704cd5157e0d875f5a",
+          "d06e3f4122c12a2265dd76458522bc5bdaedd76287512a5e883bcd8d333fb01e",
+          "5184873b5573f333c66cb7ceaf5fb43ac2101e284a93a39e161595c603ff2eed"
+        ]
+      },
+      {
+        "shard": 4,
+        "source_control_archive_sha256": "bf6fa1ca9858473a0eca017a3856c67b75985e74c4b2aa18c0b39e44d432f386",
+        "raw_archive_sha256": [
+          "44bda7b16520aa141d2ac04790cdfb9d661556bae4292e60ba5f5bce7aba31a5",
+          "3ba85738508e1fe7996087539581d9ab39af726a6efc6f08556d7e273fb1346c",
+          "6dded06cefd5b3bc2235e60162765fd8c891c65f6bfb97188a10b4b74214c0c7"
+        ]
+      },
+      {
+        "shard": 5,
+        "source_control_archive_sha256": "b7f1dd4c1b96f463c735966b8128cf770bade2d0cd4d9ab4c22977b30b76b100",
+        "raw_archive_sha256": [
+          "2b8068d93f66a8eced9be9b1d7db0523dd36e99a24b7b4a592950d0b25b8b1fd",
+          "51689ee33ee81e09a70d63f396d95ea68acb23deb19d929c726b7f462a452081",
+          "0772bfd2c82e4ff4cb6c4a9548c240855e6a2532bde1198afb239d2f17c6869e"
+        ]
+      },
+      {
+        "shard": 6,
+        "source_control_archive_sha256": "dbfea02b74aaef368985ecd2889503acf337cdecc87d21932798a2e421af9aca",
+        "raw_archive_sha256": [
+          "511703caafbec37470f684a2968244c9a37924a4895b028e0321d3672ddce3e3",
+          "7a0d6d3aa9e0f60797a3d13bf3c1804ec2b0eae4a4d0ded99dd2883bf8078d1d",
+          "2fe67c438fba08f6e4ec096358c8030f610c6ff851dace5504d22d0ac10a5d75"
+        ]
+      },
+      {
+        "shard": 7,
+        "source_control_archive_sha256": "6838f1c501d2bb8985bc033d22d4126dfaa6382f47ca5c92e6a694e19486cb56",
+        "raw_archive_sha256": [
+          "e0bdf110817a0334f086c94cb415cdba4293ffd4f4af9b3f06f84116afca8531",
+          "973f7fa1837279f5ab76ecc58e522f7d091274287a11e2e78db78d132cb093e3",
+          "82af4f80352b9ab5ccc58f6235427d8398bc1a5a8b8b30eae1f5c90d5cfd3464"
+        ]
+      }
+    ]
+  },
+  "tasks_verified": 1080,
+  "expected_tasks": 1080,
+  "test_tasks_read": 0,
+  "test_release_requested": false,
+  "new_model_inference_requests": 0,
+  "paid_API_requests": 0,
+  "raw_local_files_created": 0,
+  "model_or_scientific_configuration_changed": false
+}

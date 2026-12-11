@@ -28,7 +28,7 @@ def anonymize(value):
 
 def names():
     code=sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/*cross_model*.py','scripts/dispatch_cross_preflight.py','tests/test_cross_model*.py') for p in ROOT.glob(pattern)})
-    modern=['docs/bfcl_main4_admission_v2.md']+sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/modern_*.py','scripts/run_modern_*.py','tests/test_modern_*.py','tests/test_bfcl_v4_env.py','tests/test_deepplanning_env.py','tests/test_benchmark*.py','src/dormant_kv/benchmark_*.py','src/dormant_kv/bfcl_admission.py') for p in ROOT.glob(pattern)})
+    modern=['docs/bfcl_main4_admission_v2.md','reports/bfcl_v4_dev_results.md']+sorted({str(p.relative_to(ROOT)) for pattern in ('scripts/modern_*.py','scripts/run_modern_*.py','tests/test_modern_*.py','tests/test_bfcl_v4_env.py','tests/test_deepplanning_env.py','tests/test_benchmark*.py','src/dormant_kv/benchmark_*.py','src/dormant_kv/bfcl_admission.py') for p in ROOT.glob(pattern)})
     return ['README.md','docs/HANDOFF.md','docs/bfcl_admission_decision.md','docs/cross_model_reproduction.md','docs/storage_policy.md','reports/oss_storage_check_2026-12-10.md','reports/alfworld_cross_model_llama31_qwen14b_results.md','reports/h20_multimodal_benchmark_probe.md','scripts/h20_multimodal_probe.py','scripts/prepare_modern_extra_h20.py','scripts/summarize_modern_thinking_probes.py','manifests/bfcl_v4_main4_split.json','manifests/deepplanning_scene_split_v1.json','scripts/finalize_h20_multimodal_probe.py','scripts/cuda_closure_control.py','reports/bfcl_v4_multiturn_results.md','reports/deepplanning_results.md','src/dormant_kv/benchmark_data.py','src/dormant_kv/bfcl_env.py','src/dormant_kv/deepplanning_env.py','src/dormant_kv/planning_text_format.py','tests/test_planning_text_format.py','src/dormant_kv/residual_kv.py','src/trace_base/kv_prefix.py']+code+modern
 
 def write(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n')
@@ -101,6 +101,8 @@ def main():
     dev_progress=ROOT/'evidence/bfcl_v4_mt/thinking-dev-progress.json'
     if dev_progress.exists():
         progress['publication_status']='BFCL_MAIN4_'+json.loads(dev_progress.read_text())['status'].upper()
+    if (ROOT/'evidence/modern_benchmarks/dev-completion.json').exists():
+        progress['publication_status']='BFCL_MAIN4_DEV_COMPLETE_AWAITING_USER_DECISION_DP_CLOSED'
     progress['completed_independent_model_analyses']=[model for model in 'AB' if (EV/(model+'-results.json')).exists()]
     progress['raw_trajectories_or_training_pools_released']=False;progress['signed_capabilities_released']=False
     target=dst/'evidence/alfworld/cross_model/execution-progress.json';write(target,redact_values(progress));copied.append(str(target.relative_to(dst)))

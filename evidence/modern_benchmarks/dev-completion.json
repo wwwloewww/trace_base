@@ -1,0 +1,31 @@
+{
+  "status": "dev_complete_waiting_user_decision",
+  "time": 1796968298.112014,
+  "groups": 9,
+  "tasks_per_group": 120,
+  "tasks_completed": 1080,
+  "completed_shards": 72,
+  "running_evaluation_jobs": 0,
+  "unresolved_failed_shards": 0,
+  "gpu_coordinator_exited": true,
+  "metrics_coordinator_exited": true,
+  "test_release_requested": false,
+  "test_tasks_read": 0,
+  "new_experiments_authorized": false,
+  "deepplanning_status": "formally_closed",
+  "retained_h20_allocations_released": false,
+  "registered_retained_slots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
+  "metrics_sha256": "9bba7d7434ee622ad5491d0afbe39026b03621b1dc7daee7fd0ac78b6815c507",
+  "next_action": "Pause per explicit user instruction; await decision on test-200 or root-cause correction",
+  "local_main4_control_plans_checked": 108
+}

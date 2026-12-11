@@ -1,6 +1,6 @@
 {
-  "status": "dev_running",
-  "time": 1796957526.816843,
+  "status": "dev_complete_report_required",
+  "time": 1796967851.567221,
   "final_manifest_sha256": "391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e",
   "groups": {
     "Bare": {
@@ -84,9 +84,9 @@
       ]
     },
     "Offline SFT KV": {
-      "tasks_verified": 15,
-      "successes_verified": 7,
-      "completed_shards": 1,
+      "tasks_verified": 120,
+      "successes_verified": 27,
+      "completed_shards": 8,
       "artifact_sha256": "668bd3b7d0b092e97f339a69ddd4c754275d41881d808b89571822eeea074e93",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/170fdb8c5756f3d0f4c8731a1eb5a0e0a0940390dced3f90874c0b6e3c26efcf/summaries/shard00-of-08.json",
@@ -100,9 +100,9 @@
       ]
     },
     "Offline SFT LoRA": {
-      "tasks_verified": 0,
-      "successes_verified": 0,
-      "completed_shards": 0,
+      "tasks_verified": 120,
+      "successes_verified": 21,
+      "completed_shards": 8,
       "artifact_sha256": "500580b5aff999fd4a513739070db5811a32a1548d6115e5a38491358718ef7b",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/f0df56b6668c1b217b36fbf7e2722a982b7eff2ca098fd6165b389c9a90b31ae/summaries/shard00-of-08.json",
@@ -116,9 +116,9 @@
       ]
     },
     "Text Playbook": {
-      "tasks_verified": 0,
-      "successes_verified": 0,
-      "completed_shards": 0,
+      "tasks_verified": 120,
+      "successes_verified": 18,
+      "completed_shards": 8,
       "artifact_sha256": "53c42de66e1b8b6f14261bb2886ea5cad1eba224330acbf38608500108865ae9",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/45ecfe961894f38eb35b3ea60afef8ca3114063b794ca4434259f96d362bbb0c/summaries/shard00-of-08.json",
@@ -132,9 +132,9 @@
       ]
     },
     "Dormant KV M2": {
-      "tasks_verified": 0,
-      "successes_verified": 0,
-      "completed_shards": 0,
+      "tasks_verified": 120,
+      "successes_verified": 21,
+      "completed_shards": 8,
       "artifact_sha256": "ecdfcdc7e6b146372a2c76f6df6c3ee997ad54c6823d8d572514f4fbf758c8ce",
       "summaries": [
         "/jindofs_temp/users/PROJECT_USER_ID/trace-modern-benchmarks-20261210/results/bfcl_final/391232cc9b91444f2e288522f7e56b3a2a3b7fc687037ed0baf863cf05b2e60e/dev/57dc8af9be4646f333cb50b3a9ab8d86314a069f5bc372dc289c7fb004832498/summaries/shard00-of-08.json",
@@ -148,11 +148,11 @@
       ]
     }
   },
-  "completed_shards": 41,
-  "running_shards": 8,
+  "completed_shards": 72,
+  "running_shards": 0,
   "failed_shards": {},
   "expected_shards": 72,
-  "dev_tasks_verified": 615,
+  "dev_tasks_verified": 1080,
   "expected_dev_tasks": 1080,
   "checkpoint_or_hyperparameter_selection": false,
   "test_tasks_read": 0,

@@ -1,0 +1,29 @@
+{
+  "status": "complete_dev_report_and_metadata_archived",
+  "sha256": "502423948fecd89942019b482038a77b90cc6bd41c347f0890c3fdcb47fb5636",
+  "bytes": 44876,
+  "member_sha256": {
+    "reports/bfcl_v4_dev_results.md": "4d65bd494e24752fa476ea322e4aacddf1842ee3605e3f0d919ac129f76154db",
+    "reports/deepplanning_results.md": "451d878befbc3afb8b4e09eb1cc3c0a3a4f5574dde78685e1d2e9f15afe779d0",
+    "evidence/bfcl_v4_mt/thinking-dev-metrics.json": "9bba7d7434ee622ad5491d0afbe39026b03621b1dc7daee7fd0ac78b6815c507",
+    "evidence/bfcl_v4_mt/thinking-dev-progress.json": "dda9dfce25a307822d97ace5cb93ef24ce471c2b91e38a1c7458ed116328dcb6",
+    "evidence/bfcl_v4_mt/thinking-final-groups.json": "3706e4189ebb49f25a0ac3e2914475a674f874a54757fd8ce382d5d6dd619286",
+    "evidence/bfcl_v4_mt/thinking-m2-final.json": "515c77b345a2d33dd9568e0c8444fea9aed4ecaf4dfb05563dc00273248aa66e",
+    "evidence/bfcl_v4_mt/thinking-r1-training-final.json": "274f6fa10092648a8dae8883954eabcd257ddefcb482fef4a122ef15c0623fd6",
+    "evidence/bfcl_v4_mt/thinking-r2-pool-status.json": "8a2ff640a6e0c49ff4a50a67ec6dc32b0fbe1c837cc8b9054f03d773810d9456",
+    "evidence/deepplanning/CLOSED.json": "cf5d6a23f4477aa1b6007087b152f1aec766a7fe401854c35b58d2bbe49eed0c",
+    "evidence/deepplanning/closure-archive.json": "169aa811d74c401b258ab3bcc1f687646a077b17287da551e450adfab068a669",
+    "evidence/modern_benchmarks/dev-only-stop-decision.json": "914474452a7b08455f377c4d3a7159cabf06166fe5527e9aa277d9c0c80ed684",
+    "evidence/modern_benchmarks/dev-completion.json": "a163edcb39591ebc258c68a3225044678281332f1bc0c6e9655e462c6958a486",
+    "src/dormant_kv/benchmark_dev_metrics.py": "661aa4e02660bed59ddaa1f74d26e01892a66b9b79b794f48705588b4c1ec3f1",
+    "scripts/modern_bfcl_dev_metrics.py": "564554d4edce198256bb1e56c4dd8213f7e5ceda1d236d54f1bb2245a6b91b8f",
+    "scripts/modern_report_bfcl_dev.py": "4b609a471efb4464c3a466689f5ad231402bc584d5acfa0724575923874ad025",
+    "runs/modern_benchmarks/bfcl-main4-dev-coordinator.log": "5bf8b92c8b5189f5435985e51519283ab27303c6dfd4a3ef0ecb4575e6baa66e",
+    "runs/modern_benchmarks/bfcl-main4-dev-metrics.log": "ca26021f95862ae8ee2e27534e319afeac7758749df4d09cfe4afbaa210c1539"
+  },
+  "full_oss_readback_verified": true,
+  "raw_archives_referenced": 216,
+  "raw_local_files_created": 0,
+  "gpu_jobs_submitted": 0,
+  "test_release_requested": false
+}
