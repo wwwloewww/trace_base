@@ -53,6 +53,15 @@ def main():
             if attempt==30:raise ValueError('CPU software readback failed')
             time.sleep(1)
         ready.write_text(json.dumps({'passed':True,'sha256':h,'bytes':software.stat().st_size,'python':'3.12','CUDA_modified':False})+'\n');temp.unlink()
+    record=json.loads(ready.read_text())
+    if spec.get('software_ready'):
+        cap=spec['software_ready'];payload=(json.dumps(record)+'\n').encode()
+        request=urllib.request.Request(cap['put'],data=payload,method='PUT',headers={'Content-Type':'application/octet-stream'})
+        with urllib.request.urlopen(request,timeout=120)as response:
+            if response.status!=200:raise OSError('CPU software readiness PUT failed')
+        with urllib.request.urlopen(cap['get'],timeout=120)as response:
+            if response.read()!=payload:raise OSError('CPU software readiness readback failed')
+    print(json.dumps({'cpu_software_ready':True,'sha256':record['sha256']}),flush=True)
     out=Path(spec['output']);out.mkdir(parents=True,exist_ok=True)
     env=dict(os.environ,TAU2_GPU_PYTHON=sys.executable,PYTHONPATH=str(root/'project/src')+':'+str(root/'upstream/src'),
              LITELLM_LOCAL_MODEL_COST_MAP='True',TAU2_DATA_DIR=str(root/'data'),PYTHONDONTWRITEBYTECODE='1')

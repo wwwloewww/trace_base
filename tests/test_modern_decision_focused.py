@@ -38,3 +38,14 @@ def test_df_registry_cannot_select_other_carriers_or_old_output_paths(tmp_path):
     assert len(validate_df_registry(registry,base_sha='a',split_sha='b',root=tmp_path))==3
     registry['groups']['DF-Dormant KV M1']['path']=str(tmp_path/'old-M1/final.safetensors')
     with pytest.raises(ValueError):validate_df_registry(registry,base_sha='a',split_sha='b',root=tmp_path)
+
+
+def test_exact_paired_statistics():
+    import importlib.util
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[1]/'scripts/modern_report_bfcl_df.py'
+    spec=importlib.util.spec_from_file_location('df_report',path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+    bare={str(i):False for i in range(120)};other=dict(bare)
+    for i in range(6):other[str(i)]=True
+    r=module.paired(bare,other)
+    assert r['wins']==6 and r['losses']==0 and r['exact_mcnemar_p']==.03125

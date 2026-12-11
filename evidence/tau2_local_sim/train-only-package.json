@@ -1,0 +1,14 @@
+{
+  "sha256": "c661bd15e0cadaab1e4bcb6c2fa8a043a6dddb6d3b6de08e5122a46ca4a85a60",
+  "bytes": 2455455,
+  "full_oss_readback_verified": true,
+  "project_commit": "02302b42bd6172473d9452d465d1d07fabcb62a1",
+  "upstream_commit": "768f3d8fe8528b4f32a5096f9ed008ae50f48ead",
+  "train_tasks": {
+    "retail": 20,
+    "airline": 15
+  },
+  "protected_independent_manifest_opened": false,
+  "nontrain_task_objects_deserialized": 0,
+  "raw_local_files_created": 0
+}

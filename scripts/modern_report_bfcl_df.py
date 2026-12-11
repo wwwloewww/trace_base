@@ -1,0 +1,88 @@
+"""Report complete DF dev only. Never release R2/M2 or test automatically."""
+import argparse,hashlib,json,math,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];LOCAL=ROOT/'runs/modern_benchmarks'
+ORDER=('Bare','DF-Unanchored KV','DF-Dormant KV M1','DF-Dormant LoRA')
+CATS=('Base','Long-Context','Missing Functions','Missing Parameters')
+
+
+def paired(bare,other):
+    if set(bare)!=set(other)or len(bare)!=120:raise ValueError('Need identical 120 dev identities')
+    wins=sum(other[k]and not bare[k]for k in bare);losses=sum(bare[k]and not other[k]for k in bare);n=wins+losses
+    p=min(1.,2*sum(math.comb(n,k)for k in range(min(wins,losses)+1))/2**n)if n else 1.
+    return {'wins':wins,'losses':losses,'ties':120-n,'exact_mcnemar_p':p,'difference_pp':100*(wins-losses)/120}
+
+
+def outcomes(group,artifact,prefix):
+    group_id=hashlib.sha256((group+':'+artifact['sha256']).encode()).hexdigest();rows={}
+    for shard in range(8):
+        pointer=json.loads((LOCAL/f'{prefix}-dev-{group_id[:16]}-s{shard}-job.json').read_text())
+        plan=Path(pointer['plan']);receipt=json.loads((plan.parent/'retrieval.json').read_text())
+        if receipt['exit_code']!=0 or receipt.get('full_oss_readback_verified')is not True:raise ValueError('Unverified dev receipt')
+        part=json.loads((plan.parent/'retrieved/output/eval-complete.json').read_text())
+        if part['group']!=group or part['artifact_sha256']!=artifact['sha256']or part['role']!='dev':raise ValueError('Mismatching final group')
+        for r in part['rows']:
+            if r['task_id']in rows:raise ValueError('Duplicate dev id')
+            rows[r['task_id']]=r['success']
+    if len(rows)!=120:raise ValueError('Incomplete dev set')
+    return rows
+
+
+def report():
+    metrics=json.loads((ROOT/'evidence/bfcl_v4_mt/df-v1-dev-metrics.json').read_text())
+    execution=json.loads((ROOT/'evidence/bfcl_v4_mt/df-v1-progress.json').read_text())
+    if (metrics['status']!='complete_report_and_pause_required'or metrics['tasks_verified']!=360
+        or execution['status']!='dev_complete_report_and_pause_required'or execution['dev_tasks_verified']!=360
+        or execution['final_manifest_sha256']!=metrics['final_manifest_sha256']or metrics['test_tasks_read']!=0):
+        raise PermissionError('Need three fully verified dev groups and complete diagnostics')
+    original=json.loads((ROOT/'evidence/bfcl_v4_mt/thinking-dev-metrics.json').read_text())
+    old_final=json.loads((ROOT/'evidence/bfcl_v4_mt/thinking-final-groups.json').read_text())['final']['registry']
+    final=json.loads((ROOT/'evidence/bfcl_v4_mt/df-v1-final-groups.json').read_text())['final']['registry']
+    if metrics['split_sha256']!=original['split_sha256']:raise ValueError('DF/Bare dev cohort differs')
+    bare=outcomes('Bare',old_final['groups']['Bare'],'bfcl-main4');comparisons={}
+    for group in ORDER[1:]:comparisons[group]=paired(bare,outcomes(group,final['groups'][group],'bfcl-df-v1'))
+    groups={'Bare':original['groups']['Bare'],**metrics['groups']}
+    for group in ORDER:
+        if not groups[group]['complete']or groups[group]['overall']['tasks']!=120:raise ValueError('Incomplete group')
+    rate=lambda x:'—'if x is None else f'{100*x:.2f}%'
+    lines=['# BFCL-V4 Decision-Focused Wake KL 单次诊断','',
+        '**三组各120题dev已完成；本轮到此停止，不自动启动R2、M²或test-200。八张H20保留待命。**','',
+        '固定Qwen3-14B Thinking、冻结91W+91D池、2 epochs/46 updates、原120题dev及H20同型评测。'
+        'Wake中闭合边界及之前权重0.05、边界之后动作和EOS权重1，未闭合全部0.05，按原token数平均；dorm全token权重1。'
+        'KV学习率5e-4、LoRA5e-5，warmup4、cosine floor0.1、clip1、seed17。'
+        '与旧配方相比同时调整了学习率，不能把旧/新差异单独归因于KL分权。Bare复用冻结H20成绩，不新增采样。','',
+        '| 组别 | 总体 /120 | Base /30 | Long-Context /30 | Missing Functions /30 | Missing Parameters /30 |',
+        '|---|---:|---:|---:|---:|---:|']
+    for group in ORDER:
+        g=groups[group];lines.append('| '+group+' | '+str(g['overall']['successes'])+'/120 | '+' | '.join(str(g['categories'][c]['successes'])+'/30'for c in CATS)+' |')
+    lines+=['','| 组别 | 工具语法合法率 | 执行器接受率 | 思考未闭合 /生成 | 截断 /生成 | 平均token /生成 |','|---|---:|---:|---:|---:|---:|']
+    for group in ORDER:
+        g=groups[group]['overall'];lines.append('| '+group+' | '+' | '.join(rate(g[k])for k in ('tool_syntax_valid_rate','executor_acceptance_rate','unclosed_thinking_generation_rate','truncated_generation_rate'))+f" | {g['mean_generated_tokens_per_generation']:.1f} |")
+    lines+=['','| 与Bare配对 | 净增题数 | 胜 /负 /平 | 精确McNemar p |','|---|---:|---:|---:|']
+    for group,c in comparisons.items():lines.append(f"| {group} | {c['wins']-c['losses']:+d} | {c['wins']} /{c['losses']} /{c['ties']} | {c['exact_mcnemar_p']:.6g} |")
+    m1=groups['DF-Dormant KV M1']['overall'];above=m1['successes']>27;closed=m1['unclosed_thinking_generation_rate']<=.045
+    decision={'M1_successes':m1['successes'],'bare_successes':27,'above_bare_point_estimate':above,'unclosed_within_4p5_percent':closed,
+        'paired_vs_bare':comparisons['DF-Dormant KV M1'],'test_released':False,'R2_or_M2_started':False,
+        'decision':'stop_BFCL_further_tuning'if not above else'report_paired_evidence_wait_for_user_clear_improvement_decision'}
+    lines+=['','## 预设停点','',
+        f"DF-Dormant KV M¹为{m1['successes']}/120，未闭合比例{rate(m1['unclosed_thinking_generation_rate'])}。"+
+        ('未超过Bare 27/120，按预设止损停止BFCL继续调优。'if not above else'点估计超过Bare；是否达到“明显反超”由配对证据及用户决定，不自动将正差异称为显著，也不自行放行后续实验。')+
+        ('未闭合比例满足≤4.5%。'if closed else'未闭合比例未满足≤4.5%，不满足完整放行条件。'),'',
+        '工具与长度口径完全复用原九组诊断定义；未闭合/截断分母为实际助手生成次数，长度包含完整思考、动作及EOS。'
+        '原始轨迹与检查点只保留Jindo/OSS，每个分片源归档均完整读回验证；本报告无新增模型调用。','',
+        f"冻结池SHA-256：`{final['pool_manifest_sha256']}`。",f"三组最终检查点清单SHA-256：`{metrics['final_manifest_sha256']}`。",'',
+        '[指标](../evidence/bfcl_v4_mt/df-v1-dev-metrics.json) · [执行](../evidence/bfcl_v4_mt/df-v1-progress.json) · [配对与停点](../evidence/bfcl_v4_mt/df-v1-decision.json)','']
+    (ROOT/'evidence/bfcl_v4_mt/df-v1-decision.json').write_text(json.dumps(decision,indent=2)+'\n')
+    path=ROOT/'reports/bfcl_v4_decision_focused_diagnostic.md';path.write_text('\n'.join(lines));return decision
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true');a=p.parse_args()
+    while True:
+        try:result=report()
+        except (FileNotFoundError,PermissionError):
+            if not a.wait:raise
+            time.sleep(600);continue
+        print(json.dumps(result));return
+
+if __name__=='__main__':main()
