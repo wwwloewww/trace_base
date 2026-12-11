@@ -83,8 +83,8 @@ def tick():
             if pointer.exists():continue
             if ready is None or not idle:continue
             slot=idle[0]
-            identity=f'cross-modern-tau2-local-{phase}-flash-v2-s{shard}'
-            spec={'package':{**package,**{'get':capability(package['object_key'])['get']}},'output':BASE+f'/results/{phase}-flash-v2/shard{shard}',
+            identity=f'cross-modern-tau2-local-{phase}-flash-v2-s{shard}-{expected_worker[:10]}'
+            spec={'package':{**package,**{'get':capability(package['object_key'])['get']}},'output':BASE+f'/results/{phase}-flash-v2-{expected_worker[:10]}/shard{shard}',
                   'archive':capability(PREFIX+identity+'/raw-train-only.tar.gz'),'software_ready':capability(readykey),
                   'gpu_runtime_adapter':'flash-v2','support_assets':[{'path':'data/tau2/multilingual/en/pack.yaml','sha256':'6453ef2c2f06ca34fb0a4f90841780913a2f7af28b680a08be402190876e6435'}]}
             if gate:spec['determinism_gate']=gate

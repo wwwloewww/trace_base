@@ -43,7 +43,7 @@ A输出`reports/bfcl_v4_decision_focused_diagnostic.md`；B输出`reports/tau2_l
 
 ## τ²统一Flash运行时验收（2026-12-11）
 
-Math SDPA在slot03真实前向时OOM，因此旧Math尝试均作为基础设施历史保留，不与新主验收混合。官方原生SDPA Flash前向用于冻结推理，关闭Math/efficient/cuDNN后端，`torch.use_deterministic_algorithms(True, warn_only=False)`，仍为BF16与原有贪婪/固定种子采样。模型直接装载GPU减少CPU中转；不安装第三方flash-attn扩展、不改变Torch CUDA轮子。
+Math SDPA在slot03真实前向时OOM，因此旧Math尝试均作为基础设施历史保留，不与新主验收混合。官方原生SDPA Flash前向用于冻结推理，关闭Math/efficient/cuDNN后端，`torch.use_deterministic_algorithms(True, warn_only=False)`，仍为BF16与原有贪婪/固定种子采样。模型沿用已跑通的原加载路径；直载尝试因Accelerate依赖兼容问题在生成前退出，回执单独保留。不安装第三方flash-attn扩展、不改变Torch CUDA轮子。
 
 CPU核心源码/任务投影保持原冻结包；实际GPU适配器另记代码SHA与`flash-v2`标识，正式10题双次验收的所有分片必须匹配同一适配器SHA。权重、任务、提示及解码不改。不同SDPA后端不保证逐位相同，因此旧Math结果仅归档，不填入新Flash主表。[PyTorch确定性说明](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/randomness.md)。
 
