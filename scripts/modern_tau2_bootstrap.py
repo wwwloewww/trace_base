@@ -71,6 +71,17 @@ def main():
             if response.read()!=payload:raise OSError('CPU software readiness readback failed')
     print(json.dumps({'cpu_software_ready':True,'sha256':record['sha256']}),flush=True)
     out=Path(spec['output']);out.mkdir(parents=True,exist_ok=True)
+    if spec.get('existing_root_hashes'):
+        import re
+        hashes=spec['existing_root_hashes']
+        if a.phase!='probe' or len(hashes) not in (17,18):
+            raise ValueError('Probe recovery requires the complete cached root set')
+        for name,expected in hashes.items():
+            if not re.fullmatch(r'(retail|airline)-[a-zA-Z0-9_.-]+-think[01]-student-root\.json',name):
+                raise ValueError('Unexpected cached root path')
+            if hashlib.sha256((out/name).read_bytes()).hexdigest()!=expected:
+                raise ValueError('Cached probe root differs from the failed attempt archive')
+        print(json.dumps({'verified_cached_roots':len(hashes)}),flush=True)
     env=dict(os.environ,TAU2_GPU_PYTHON=sys.executable,PYTHONPATH=str(root/'project/src')+':'+str(root/'upstream/src'),
              LITELLM_LOCAL_MODEL_COST_MAP='True',TAU2_DATA_DIR=str(root/'data'),PYTHONDONTWRITEBYTECODE='1')
     adapter=spec.get('gpu_runtime_adapter')

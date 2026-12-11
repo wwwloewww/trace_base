@@ -81,3 +81,25 @@ def main():Models().generate('user',[{'role':'system','content':'scenario'}])
     assert result.returncode!=0 and 'invalid private review'not in result.stdout
     rows=[json.loads(l)for l in(tmp_path/'model-generations.jsonl').read_text().splitlines()]
     assert [r['result']['role']for r in rows]==['user','user_review']
+
+
+def test_indexed_reflection_preserves_transcript_and_every_turn_prefix():
+    import importlib.util
+    import pytest
+
+    spec=importlib.util.spec_from_file_location('tau2_cpu_driver_test',DRIVER)
+    driver=importlib.util.module_from_spec(spec);spec.loader.exec_module(driver)
+    transcript=[{'role':'user','content':'request'},{'role':'assistant','content':'action'},
+                {'role':'tool','content':'observation'}]
+    turns=[{'turn':0,'before':transcript[:1],'generation':'first'},
+           {'turn':1,'before':transcript,'generation':'second'}]
+    original={'messages':transcript,'student_turns':turns,'official_train_criteria':{'reward':1}}
+    wire=[{'role':'system','content':'Original prompt'},{'role':'user','content':json.dumps(original)}]
+    compact=json.loads(driver.index_reflection_prefixes(wire)[1]['content'])
+    for turn in compact['student_turns']:
+        turn['before']=compact['messages'][:turn.pop('before_message_count')]
+    assert compact==original
+    original['student_turns'][1]['before']=[{'role':'tool','content':'different'}]
+    wire[1]['content']=json.dumps(original)
+    with pytest.raises(ValueError,match='not a prefix'):
+        driver.index_reflection_prefixes(wire)
