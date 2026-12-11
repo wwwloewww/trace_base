@@ -65,3 +65,19 @@ def main():
     env=dict(os.environ,TAU2_LOCAL_SPEC=json.dumps({'output':str(tmp_path),'user_profile':{'name':'review-audit-v3','sha256':REVIEW_AUDIT_PROFILE_SHA}}))
     result=subprocess.run([sys.executable,str(DRIVER),'--source',str(source)],env=env,text=True,capture_output=True,check=True)
     assert 'PROFILE_OK'in result.stdout and 'Please transfer me.'not in result.stdout
+
+
+def test_malformed_review_is_journaled_before_parse_failure(tmp_path):
+    sys.path.insert(0,str(DRIVER.parent))
+    from modern_tau2_user_contract import REVIEW_AUDIT_PROFILE_SHA
+    source=tmp_path/'core.py';source.write_text('''
+class Models:
+ def __init__(self):self.ready={}
+ def generate(self,role,messages,**kwargs):return {'role':role,'model':'simulator','token_ids':[1],'text':'invalid private review','think_closed':True,'truncated':False}
+def main():Models().generate('user',[{'role':'system','content':'scenario'}])
+''')
+    env=dict(os.environ,TAU2_LOCAL_SPEC=json.dumps({'output':str(tmp_path),'user_profile':{'name':'review-audit-v3','sha256':REVIEW_AUDIT_PROFILE_SHA}}))
+    result=subprocess.run([sys.executable,str(DRIVER),'--source',str(source)],env=env,text=True,capture_output=True)
+    assert result.returncode!=0 and 'invalid private review'not in result.stdout
+    rows=[json.loads(l)for l in(tmp_path/'model-generations.jsonl').read_text().splitlines()]
+    assert [r['result']['role']for r in rows]==['user','user_review']

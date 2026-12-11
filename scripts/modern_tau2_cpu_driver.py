@@ -24,27 +24,31 @@ def main():
                 except Exception:process.kill();process.wait(timeout=30)
             raise
         print(json.dumps({'local_model_pair_ready':True,'models':self.ready}),flush=True)
+    def raw_call(self,*args,**kwargs):
+        started=time.monotonic();result=generate(self,*args,**kwargs)
+        path=Path(json.loads(os.environ['TAU2_LOCAL_SPEC'])['output'])/'model-generations.jsonl'
+        # Persist the actual draft/review before parsing: malformed review JSON
+        # must remain diagnosable without resampling a different output.
+        with path.open('a')as stream:stream.write(json.dumps({'arguments':args,'keywords':kwargs,'result':result},ensure_ascii=False)+'\n')
+        print(json.dumps({'generation_role':result['role'],'model':result['model'],'tokens':len(result['token_ids']),
+            'seconds':round(time.monotonic()-started,3),'think_closed':result['think_closed'],'truncated':result['truncated']}),flush=True)
+        return result
     def observed(self,*args,**kwargs):
         role=args[0]if args else kwargs['role']
         if profile and role=='simulator_audit':
             args=list(args);wire=copy.deepcopy(args[1]);payload=json.loads(wire[1]['content'])
             wire=[{'role':'system','content':AUDIT_SYSTEM},{'role':'user','content':json.dumps(audit_payload(payload['scenario'],payload['messages']),ensure_ascii=False)}]
             args[1]=wire
-        started=time.monotonic();result=generate(self,*args,**kwargs)
+        result=raw_call(self,*args,**kwargs)
         if profile and role=='user':
             wire=args[1]if len(args)>1 else kwargs['messages']
-            reviewed=generate(self,'user_review',review_messages(wire,result['text']),thinking=False,maximum=1024,seed=17)
+            reviewed=raw_call(self,'user_review',review_messages(wire,result['text']),thinking=False,maximum=1024,seed=17)
             value=parse_review(reviewed['text'])
             # Keep original raw draft/review in self.generations; only this
             # separate returned surface reply enters the customer transcript.
             result={**reviewed,'role':'user','text':value['customer_reply'],
                     'draft_token_ids':result['token_ids'],'review_raw_text':reviewed['text'],
                     'user_profile_sha256':REVIEW_AUDIT_PROFILE_SHA}
-        path=Path(json.loads(os.environ['TAU2_LOCAL_SPEC'])['output'])/'model-generations.jsonl'
-        # Each append is closed so an interrupted episode remains recoverable.
-        with path.open('a')as stream:stream.write(json.dumps({'arguments':args,'keywords':kwargs,'result':result},ensure_ascii=False)+'\n')
-        print(json.dumps({'generation_role':result['role'],'model':result['model'],'tokens':len(result['token_ids']),
-            'seconds':round(time.monotonic()-started,3),'think_closed':result['think_closed'],'truncated':result['truncated']}),flush=True)
         return result
     cls.__init__=init;cls.generate=observed;sys.argv=[str(a.source),*rest];namespace['main']()
 

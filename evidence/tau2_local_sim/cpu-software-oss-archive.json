@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "software_sha256": "42122399945b4081c6b87c64fb45167b35a7c1bd5a50b6e943ebeed91322737b",
+  "archive": {
+    "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/runtime/cpu-software-42122399945b4081.tar.gz",
+    "sha256": "42122399945b4081c6b87c64fb45167b35a7c1bd5a50b6e943ebeed91322737b",
+    "bytes": 99170325,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1
+  },
+  "task_payloads_in_software_archive": 0,
+  "models_in_software_archive": 0,
+  "paid_API_requests": 0
+}
