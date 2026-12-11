@@ -100,7 +100,11 @@ def main():
                 stopped.wait(3); continue
             except Exception:
                 stopped.wait(3); continue
-            identity = command['id']; assert re.fullmatch(r'cross-[a-z0-9-]{1,94}', identity)
+            identity = command.get('id') if isinstance(command, dict) else None
+            if not isinstance(identity, str) or not re.fullmatch(r'cross-[a-z0-9-]{1,94}', identity):
+                state.update(mailbox_error='invalid_command_id')
+                stopped.wait(3)
+                continue
             job = root / 'jobs' / identity; receipt = job / 'receipt.json'
             if receipt.exists():
                 stopped.wait(3); continue

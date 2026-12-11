@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "calibration_passed": false,
+  "candidate_replies_identical": true,
+  "baseline_flags": {
+    "hallucinated_overreach": false,
+    "constraint_violation": true,
+    "premature_stop": false
+  },
+  "candidate_flags": {
+    "hallucinated_overreach": false,
+    "constraint_violation": true,
+    "premature_stop": false
+  },
+  "candidate_tokens": [
+    4,
+    4
+  ],
+  "contract_sha256": "a157c324b610fc694a432c923747667ead6ea81ef3208b45b5d8f8aae2d9e2e3",
+  "profile_sha256": "ac3533636a3072ee2f54d5224c292742736cf1bc686368726ef60229e72f6db4",
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "archive": {
+    "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/calibration/user-contract-v1.tar.gz",
+    "sha256": "0e32b09f6b9ae41d589fa91067a34cdd35625ceecf1efe36f0e536bb6ca43ac7",
+    "bytes": 15005,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 2,
+    "archive_work_disk": "project_tmpfs"
+  }
+}

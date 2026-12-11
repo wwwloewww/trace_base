@@ -1,0 +1,6 @@
+{
+  "source_commit": "205947de0c22b17e4ae74c96731b59955f6ddce5",
+  "scope": "Control recovery and bounded customer/auditor attribution diagnostics",
+  "raw_logs_or_weights_published": false,
+  "test_release": false
+}

@@ -25,3 +25,10 @@ def test_private_logs_verified_but_not_written_locally(tmp_path):
 def test_control_archive_bad_sha_rejected(tmp_path):
     with patch.object(control,'oss_json',return_value={'archive_size':3,'archive_sha256':'bad'}),patch.object(control.subprocess,'run',return_value=SimpleNamespace(stdout=b'xxx')):
         with pytest.raises(ValueError):control._collect_tau2_counts(tmp_path/'plan.json',{'archive_object':'oss://project/control','result_object':'oss://project/result'})
+
+
+def test_invalid_id_rejected_before_any_publication(tmp_path):
+    with patch.object(control,'RUN',tmp_path),patch.object(control,'bucket')as bucket:
+        with pytest.raises(ValueError,match='command id'):control.publish(2,'cross-modern-UPPER',{},['python'])
+    bucket.assert_not_called()
+    assert not list(tmp_path.iterdir())

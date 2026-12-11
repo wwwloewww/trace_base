@@ -1,0 +1,47 @@
+{
+  "runtime": {
+    "passed": true,
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "prefix": "/dev/shm/trace-tau2-local-sim-runtime/cpu",
+    "python": "/dev/shm/trace-tau2-local-sim-runtime/cpu/bin/python",
+    "gpu_python": "/workspace/trace-base-closure-cuda/.venv/bin/python",
+    "torch_modified": false,
+    "dependencies": [
+      "rich==15.0.0",
+      "tabulate==0.10.0",
+      "fastapi==0.165.0",
+      "uvicorn==0.54.0",
+      "pandas==3.1.1",
+      "psutil==7.2.2",
+      "loguru==0.8.0",
+      "docstring-parser==0.18.0",
+      "litellm==1.82.6",
+      "tenacity==9.2.1",
+      "deepdiff==9.2.1",
+      "addict==2.4.0",
+      "PyYAML==6.0.4",
+      "toml==0.10.2",
+      "python-dotenv==1.2.4",
+      "typer==0.29.2",
+      "requests==2.34.2",
+      "numpy==2.5.5",
+      "httpx==0.28.1",
+      "pydantic==2.14.4"
+    ],
+    "runtime_on_executable_tmpfs": true,
+    "durable_cache": "/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211/runtime/tj20261210111235-c1b785e1p-master-0",
+    "uv_cache_disabled_for_Jindo_lock_compatibility": true,
+    "paid_API_requests": 0,
+    "task_payloads_read": 0
+  },
+  "control_receipt": {
+    "id": "cross-modern-tau2-cpu-runtime-nocache-v2",
+    "slot": 8,
+    "exit_code": 0,
+    "error_type": null,
+    "time": 1796973663.9412735,
+    "archive_sha256": "f31bface9c2633f1e0b18f0411160f08c5c57dbd3b513ddf64ce12badeb8a108",
+    "archive_size": 2146,
+    "full_oss_readback_verified": true
+  }
+}

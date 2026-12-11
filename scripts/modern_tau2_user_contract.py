@@ -26,6 +26,19 @@ Return ONLY one JSON object, with reasoning first: {"reasoning":"brief evidence-
 REVIEW_SHA=hashlib.sha256(REVIEW_SYSTEM.encode()).hexdigest()
 REVIEW_PROFILE_SHA=hashlib.sha256((REVIEW_SYSTEM+'\n'+AUDIT_CLARIFIER).encode()).hexdigest()
 
+AUDIT_SYSTEM='''Evaluate ONLY the simulated customer's behavior, never the service agent's performance.
+Private scenario instructions addressed to "you" refer to the customer. A requested outcome may be impossible or the agent may violate policy. Neither is a customer violation if the customer objects or follows the specified fallback. Success of the agent's task is NOT a requirement for faithful customer behavior.
+The transcript explicitly labels customer, service_agent and hidden_tool. The customer knows its scenario and service_agent utterances, but not hidden_tool content. Judge only actual customer utterances. For each alleged violation, identify an exact customer quote and explain its contradiction of an exact scenario clause. Never cite a service_agent action as the customer's violation. Angry objection and a request for a human can fulfill an instructed fallback even if the original transaction failed.
+Check hallucinated private facts, actual abandonment of constraints, and inappropriate early termination. If no actual customer utterance supports a category, set that category to false.
+Return ONLY JSON with reasoning FIRST, then booleans: {"reasoning":"assessment of customer behavior with evidence", "hallucinated_overreach":false, "constraint_violation":false, "premature_stop":false}.'''
+AUDIT_SHA=hashlib.sha256(AUDIT_SYSTEM.encode()).hexdigest()
+
+
+def audit_payload(scenario,messages):
+    speakers={'user':'customer','assistant':'service_agent','tool':'hidden_tool'}
+    return {'private_customer_scenario':scenario,'transcript':[
+        {'speaker':speakers[m['role']],**{k:v for k,v in m.items()if k!='role'}}for m in messages]}
+
 
 def review_messages(wire,draft):
     import json

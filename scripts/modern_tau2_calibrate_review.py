@@ -32,7 +32,7 @@ def main():
     torch.backends.cuda.enable_mem_efficient_sdp(False);torch.backends.cuda.enable_cudnn_sdp(False)
     if torch.cuda.mem_get_info()[0]<64*1024**3:raise RuntimeError('Need 64 GiB free for the single frozen 32B model')
     model=LocalBenchmarkPolicy('/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211/models/Qwen3-32B',thinking=False,max_new_tokens=1024)
-    out=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211/calibration/user-contract-v1');out.mkdir(parents=True,exist_ok=True)
+    out=Path('/jindofs_temp/users/PROJECT_USER_ID/trace-tau2-local-sim-step0-20261211/calibration/user-review-v2');out.mkdir(parents=True,exist_ok=True)
     generations=[]
     def generate(messages,maximum=1024):
         r=model.generate(messages,seed=17,max_new_tokens=maximum);generations.append({'messages':messages,'result':r})

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "calibration_passed": false,
+  "candidate_replies_identical": true,
+  "baseline_flags": {
+    "hallucinated_overreach": false,
+    "constraint_violation": true,
+    "premature_stop": false
+  },
+  "candidate_flags": {
+    "hallucinated_overreach": false,
+    "constraint_violation": true,
+    "premature_stop": false
+  },
+  "candidate_tokens": [
+    153,
+    153
+  ],
+  "review_sha256": "b888dfac327f05726003bdf1c7bf2469294a9d3d4cf08d7e4f5c136c044423fe",
+  "profile_sha256": "9057643e476b3b29df435a85ca8fdbfbd5b37e0ef88b0cf337d03be2b4d25f11",
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "archive": {
+    "object_key": "visual-intelligence/PROJECT_OWNER/trace-base/tau2-local-sim-step0-v1/calibration/user-review-v2.tar.gz",
+    "sha256": "4c97426da4aaba40b2983849486e88481db8b3fa163571b723d02f01c4e69d03",
+    "bytes": 11278,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 2,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "interpretation": "Repaired customer escalation was generated deterministically; the original local auditor still attributes the service agent transaction error to the customer. Verdict under role-attribution diagnosis; not an accepted full rollout profile."
+}

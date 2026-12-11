@@ -1,0 +1,19 @@
+{
+  "time": 1796982335.296555,
+  "slot": 2,
+  "verified_free_GiB": 106.03125,
+  "approved_cleanup": {
+    "approved_pids": [
+      342,
+      861
+    ],
+    "terminated_pids": [
+      342,
+      861
+    ],
+    "remaining": [],
+    "gpu_memory_free_total_MiB": "108576, 143771",
+    "allocation_released": false
+  },
+  "receipt_sha256": "44704890eb52c0b4146398c084b60b103cb9066c2c535291c75662f31b1eab0a"
+}

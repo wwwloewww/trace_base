@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts/nebula'))
 from prepare_webshop_job import bucket,sha,write
 from cuda_closure_control import oss_json
-RUN=ROOT/'runs/alfworld/cross_model';PREFIX='visual-intelligence/PROJECT_USER/trace-base/cross-model-20261207/'
+RUN=ROOT/'runs/alfworld/cross_model';PREFIX='visual-intelligence/PROJECT_OWNER/trace-base/cross-model-20261207/'
 
 class SlotBusyError(RuntimeError):pass
 
@@ -48,6 +48,8 @@ def ensure_published(planfile):
     write(marker,{'published':True});return True
 
 def publish(slot,identity,assets,argv,*,env=None,timeout=86400,spec=None):
+    if not isinstance(identity, str) or not re.fullmatch(r'cross-[a-z0-9-]{1,94}', identity):
+        raise ValueError('Resident command id must match cross-[a-z0-9-]{1,94}; validate before publishing')
     import fcntl
     locks=RUN/'dispatch-locks';locks.mkdir(parents=True,exist_ok=True)
     with (locks/f'slot{slot:02d}.lock').open('a') as handle:

@@ -1,0 +1,213 @@
+{
+  "gate": {
+    "pairs": 10,
+    "canonical_mismatches": 0,
+    "reward_flips": 0,
+    "quality_failed_tasks": 6,
+    "user_messages": 86,
+    "format_valid": 86,
+    "format_valid_rate": 1.0,
+    "source_package_sha256": "b5e577f57c48f2a47c87b7ebca201bef1d490864c7fd2375aaa2ddbc857ac564",
+    "passed": false
+  },
+  "pairs": [
+    {
+      "task_id": "6",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 9,
+      "format_valid": 9,
+      "trajectory_sha256": [
+        "c7a7921348549f64517dffd34fda1172fb633601c16169d17fe8beafb810f93d",
+        "483e7d5bbb2531de64b7be9e23c7cd7363ad7f21a1cc0aef64f981d97ed8b756"
+      ]
+    },
+    {
+      "task_id": "10",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 4,
+      "format_valid": 4,
+      "trajectory_sha256": [
+        "53df315195ca916b6dfaf055454cc5575a6e70503abae3fda02ad1f75bf116ee",
+        "5dda36c0bb62f035885bd453a4047d4dcd5d308486801bb1b3e022dc254f58db"
+      ]
+    },
+    {
+      "task_id": "14",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 5,
+      "format_valid": 5,
+      "trajectory_sha256": [
+        "b833c294e9316fb703c7970ccf87be464a2dd1e60cc13e3470af55fe7472538e",
+        "635eb32a5e9b0dcfb22617c6d373bd4029a3a5b29350da9bef4b0bf606ffaf1a"
+      ]
+    },
+    {
+      "task_id": "21",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 7,
+      "format_valid": 7,
+      "trajectory_sha256": [
+        "97911b8a3de4f9a1c541cd7740eb773e1c6557487ef6b78c7810a2d5b296e641",
+        "5128338ff63edfa9b7d58fb24d49a6e0571af3aa9247d9540b2812779ab5de44"
+      ]
+    },
+    {
+      "task_id": "7",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 11,
+      "format_valid": 11,
+      "trajectory_sha256": [
+        "1a4ad28c8a601f4abc4288c9ea2dfe17a1148fe8efe50f0b5078d8b3ea3563d9",
+        "a94ae19d002a128435fd1f198caebba398fca28e2b137a218f80f95c2da94c0d"
+      ]
+    },
+    {
+      "task_id": "11",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        1.0,
+        1.0
+      ],
+      "quality_passed": true,
+      "user_messages": 8,
+      "format_valid": 8,
+      "trajectory_sha256": [
+        "8cac99ba118d18fc932ed0acccae972863bd76607c6321f41b7c7d35403bc742",
+        "a15d682698054a55b3264762d837321b79972c12ab05e085c990a9deb0a8fc7d"
+      ]
+    },
+    {
+      "task_id": "19",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": true,
+      "user_messages": 6,
+      "format_valid": 6,
+      "trajectory_sha256": [
+        "60560f46d7d26408bbaaf098ed4309606976d5b7688fe81e8b16b5e5faec730f",
+        "89b045e934a6cc818efc365bade93db3aece78f8166acdb3c6d92440e661af77"
+      ]
+    },
+    {
+      "task_id": "8",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 17,
+      "format_valid": 17,
+      "trajectory_sha256": [
+        "84a731b8e3652a96c379071d08299fe575915b4042ec87fd2f4b386b6d0ba0bd",
+        "93cb4a1c36d05e240c683b285bfd618183504f10e9aafb770b4adc8689f23602"
+      ]
+    },
+    {
+      "task_id": "13",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 6,
+      "format_valid": 6,
+      "trajectory_sha256": [
+        "aae2568c60aa539e45d02283f67d9c2ea909a4ad58244001c9838e1c44767aae",
+        "746aeb5dccbc5735d0a80a6fc4f39e0ebc96cddd627330e3b767a4d448dd7d5b"
+      ]
+    },
+    {
+      "task_id": "20",
+      "canonical_equal": true,
+      "reward_equal": true,
+      "rewards": [
+        0.0,
+        0.0
+      ],
+      "quality_passed": false,
+      "user_messages": 13,
+      "format_valid": 13,
+      "trajectory_sha256": [
+        "bc535b1021ab747a798c9d0c02b7dfef58594fe44eedb70dfcbf57f0bc071798",
+        "3cff2b8df8969506864ea5019161cf329b9a25664d9d484839c299de6791646d"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cross-modern-tau2-local-determinism-flash-v2-s0-2b4590950b",
+      "slot": 6,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796978531.4317477,
+      "archive_sha256": "7ecbc7010fdbb4e52872308b04934308aae81287ee836fc52bd847a968690c66",
+      "archive_size": 3686,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    },
+    {
+      "id": "cross-modern-tau2-local-determinism-flash-v2-s1-2b4590950b",
+      "slot": 8,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796978637.04349,
+      "archive_sha256": "0db76c25b8cc721b59843966e3c011d65f4415e78d6e901b81d415165ae8375e",
+      "archive_size": 3574,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    },
+    {
+      "id": "cross-modern-tau2-local-determinism-flash-v2-s2-2b4590950b",
+      "slot": 3,
+      "exit_code": 0,
+      "error_type": null,
+      "time": 1796978841.2776697,
+      "archive_sha256": "2abceffd8a0d70463505c2b6bcae27fedcca7d5eec774303cecdc37c9e117759",
+      "archive_size": 3852,
+      "full_oss_readback_verified": true,
+      "control_archive_verified_in_RAM": true,
+      "raw_worker_logs_written_locally": false
+    }
+  ]
+}
