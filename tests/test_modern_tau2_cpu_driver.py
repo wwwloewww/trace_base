@@ -38,3 +38,30 @@ def main():Models()
 '''.replace('MARKER',repr(str(marker))))
     result=subprocess.run([sys.executable,str(DRIVER),'--source',str(source)],text=True,capture_output=True)
     assert result.returncode!=0 and marker.read_text()=='own child'
+
+
+def test_review_profile_serves_only_customer_reply_and_preserves_raw_generations(tmp_path):
+    sys.path.insert(0,str(DRIVER.parent))
+    from modern_tau2_user_contract import REVIEW_AUDIT_PROFILE_SHA
+    source=tmp_path/'core.py';source.write_text('''
+import json
+class Models:
+ def __init__(self):self.ready={};self.generations=[]
+ def generate(self,role,messages,**kwargs):
+  if role=='user_review':text=json.dumps({'reasoning':'needs escalation','draft_valid':False,'customer_reply':'Please transfer me.'})
+  elif role=='simulator_audit':
+   assert json.loads(messages[1]['content'])['transcript'][0]['speaker']=='customer'
+   text='{}'
+  else:text='###STOP###'
+  r={'role':role,'model':'simulator','token_ids':[1,2],'text':text,'think_closed':True,'truncated':False};self.generations.append(r);return r
+def main():
+ model=Models();wire=[{'role':'system','content':'scenario'},{'role':'user','content':'agent'}]
+ r=model.generate('user',wire)
+ assert r['text']=='Please transfer me.' and model.generations[0]['text']=='###STOP###'
+ assert 'customer_reply'in model.generations[1]['text'] and model.generations[1]['role']=='user_review'
+ model.generate('simulator_audit',[{'role':'system','content':'old audit'},{'role':'user','content':json.dumps({'scenario':'scenario','messages':[{'role':'user','content':'reply'}]})}])
+ print('PROFILE_OK')
+''')
+    env=dict(os.environ,TAU2_LOCAL_SPEC=json.dumps({'output':str(tmp_path),'user_profile':{'name':'review-audit-v3','sha256':REVIEW_AUDIT_PROFILE_SHA}}))
+    result=subprocess.run([sys.executable,str(DRIVER),'--source',str(source)],env=env,text=True,capture_output=True,check=True)
+    assert 'PROFILE_OK'in result.stdout and 'Please transfer me.'not in result.stdout

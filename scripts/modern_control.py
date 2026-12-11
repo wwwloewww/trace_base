@@ -54,7 +54,7 @@ def dispatch(slot,identity,script,arguments=(),*,extra_env=None,spec=None,timeou
     assets={'cross/modern/'+asset_name:asset(bundle)}
     support={'modern_collect_bfcl.py'}
     if script in ('modern_tau2_calibrate_contract.py','modern_tau2_calibrate_review.py','modern_tau2_calibrate_audit.py'):support.add('modern_tau2_user_contract.py')
-    if script=='modern_tau2_bootstrap.py':support.update({'modern_tau2_model_worker.py','modern_tau2_cpu_driver.py'})
+    if script=='modern_tau2_bootstrap.py':support.update({'modern_tau2_model_worker.py','modern_tau2_cpu_driver.py','modern_tau2_user_contract.py'})
     if script=='modern_bfcl_thinking_r1.py':support.add('modern_bfcl_thinking_probe.py')
     if script in ('modern_recover_m1.py','modern_train_bfcl_df.py'):support.add('modern_train_benchmark.py')
     for name in {script,*support}:

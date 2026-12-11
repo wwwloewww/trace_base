@@ -32,6 +32,7 @@ The transcript explicitly labels customer, service_agent and hidden_tool. The cu
 Check hallucinated private facts, actual abandonment of constraints, and inappropriate early termination. If no actual customer utterance supports a category, set that category to false.
 Return ONLY JSON with reasoning FIRST, then booleans: {"reasoning":"assessment of customer behavior with evidence", "hallucinated_overreach":false, "constraint_violation":false, "premature_stop":false}.'''
 AUDIT_SHA=hashlib.sha256(AUDIT_SYSTEM.encode()).hexdigest()
+REVIEW_AUDIT_PROFILE_SHA=hashlib.sha256((REVIEW_SYSTEM+'\n'+AUDIT_SYSTEM).encode()).hexdigest()
 
 
 def audit_payload(scenario,messages):

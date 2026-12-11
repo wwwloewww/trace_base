@@ -109,6 +109,9 @@ def main():
         report['cases']=complete['records'];report['model_selection']=json.loads((out/'model-selection.json').read_text())
     report['archive']=receipt;report['source_package_sha256']=package['sha256']
     if adapter:report['gpu_runtime_adapter']={'variant':adapter,'worker_sha256':hashlib.sha256(worker.read_bytes()).hexdigest(),'attention_backend':'native_flash_only_sdpa','strict_determinism':True}
+    if spec.get('user_profile'):
+        report['user_profile']=spec['user_profile']
+        report['cpu_driver_sha256']=hashlib.sha256(Path(__file__).resolve().with_name('modern_tau2_cpu_driver.py').read_bytes()).hexdigest()
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-local-complete.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 

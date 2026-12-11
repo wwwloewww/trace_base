@@ -1,6 +1,6 @@
 {
-  "source_commit": "205947de0c22b17e4ae74c96731b59955f6ddce5",
-  "scope": "Control recovery and bounded customer/auditor attribution diagnostics",
+  "source_commit": "ea2dafc1d6b867e099fbee07a094d2a561489148",
+  "scope": "Frozen local review profile; original/repaired prefix auditor calibration passed; full acceptance pending",
   "raw_logs_or_weights_published": false,
   "test_release": false
 }

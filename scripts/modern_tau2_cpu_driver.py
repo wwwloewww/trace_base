@@ -1,5 +1,5 @@
 """Observability/own-child cleanup adapter; no model, task or scoring changes."""
-import argparse,json,os,runpy,sys,time
+import argparse,copy,json,os,runpy,sys,time
 from pathlib import Path
 
 
@@ -9,6 +9,10 @@ def main():
     logger.disable('tau2')  # Raw events go to the private journal, never control stdout.
     namespace=runpy.run_path(str(a.source),run_name='tau2_frozen_core')
     cls=namespace['Models'];initialize=cls.__init__;generate=cls.generate
+    profile=json.loads(os.environ.get('TAU2_LOCAL_SPEC','{}')).get('user_profile')
+    if profile:
+        from modern_tau2_user_contract import REVIEW_AUDIT_PROFILE_SHA,AUDIT_SYSTEM,audit_payload,review_messages,parse_review
+        if profile!={'name':'review-audit-v3','sha256':REVIEW_AUDIT_PROFILE_SHA}:raise ValueError('Unrecognized user profile')
     def init(self,*args,**kwargs):
         print(json.dumps({'local_model_pair_loading':True}),flush=True)
         try:initialize(self,*args,**kwargs)
@@ -21,7 +25,21 @@ def main():
             raise
         print(json.dumps({'local_model_pair_ready':True,'models':self.ready}),flush=True)
     def observed(self,*args,**kwargs):
+        role=args[0]if args else kwargs['role']
+        if profile and role=='simulator_audit':
+            args=list(args);wire=copy.deepcopy(args[1]);payload=json.loads(wire[1]['content'])
+            wire=[{'role':'system','content':AUDIT_SYSTEM},{'role':'user','content':json.dumps(audit_payload(payload['scenario'],payload['messages']),ensure_ascii=False)}]
+            args[1]=wire
         started=time.monotonic();result=generate(self,*args,**kwargs)
+        if profile and role=='user':
+            wire=args[1]if len(args)>1 else kwargs['messages']
+            reviewed=generate(self,'user_review',review_messages(wire,result['text']),thinking=False,maximum=1024,seed=17)
+            value=parse_review(reviewed['text'])
+            # Keep original raw draft/review in self.generations; only this
+            # separate returned surface reply enters the customer transcript.
+            result={**reviewed,'role':'user','text':value['customer_reply'],
+                    'draft_token_ids':result['token_ids'],'review_raw_text':reviewed['text'],
+                    'user_profile_sha256':REVIEW_AUDIT_PROFILE_SHA}
         path=Path(json.loads(os.environ['TAU2_LOCAL_SPEC'])['output'])/'model-generations.jsonl'
         # Each append is closed so an interrupted episode remains recoverable.
         with path.open('a')as stream:stream.write(json.dumps({'arguments':args,'keywords':kwargs,'result':result},ensure_ascii=False)+'\n')
