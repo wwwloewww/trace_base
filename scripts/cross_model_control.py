@@ -1,5 +1,5 @@
 """New cross-model records, using only the retained H20s' operational mailboxes."""
-import hashlib,json,os,subprocess,sys,tarfile,time
+import hashlib,io,json,os,re,subprocess,sys,tarfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts/nebula'))
 from prepare_webshop_job import bucket,sha,write
@@ -79,8 +79,32 @@ def collect(file):
         except BlockingIOError:return None
         return _collect_locked(file)
 
+def _collect_tau2_counts(file,plan):
+    """Verify the control archive in RAM; private user/judge logs never land on Mac."""
+    folder=file.parent;receipt=folder/'retrieval.json'
+    if receipt.exists():return json.loads(receipt.read_text())
+    result=oss_json(plan['result_object'])
+    if result is None:return None
+    env={k:v for k,v in os.environ.items()if k.lower()not in ('http_proxy','https_proxy','all_proxy')}
+    data=subprocess.run(['/usr/local/bin/ossutil','cat',plan['archive_object']],check=True,capture_output=True,timeout=600,env=env).stdout
+    raw,footer=data[:result['archive_size']],data[result['archive_size']:]
+    if footer and not re.fullmatch(rb'\s*[0-9]+(?:\.[0-9]+)?\(s\) elapsed\s*',footer):raise ValueError('Unexpected OSS CLI control framing')
+    if len(raw)!=result['archive_size']or hashlib.sha256(raw).hexdigest()!=result['archive_sha256']:raise ValueError('Control archive full SHA/size mismatch')
+    allowed={'output/tau2-local-complete.json','output/tau2-local-failed.json'};seen=set()
+    with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz')as archive:
+        for member in archive:
+            if member.name not in allowed:continue
+            if not member.isfile()or member.name in seen:raise ValueError('Invalid or repeated counts receipt')
+            payload=json.loads(archive.extractfile(member).read());target=folder/'retrieved'/member.name
+            target.parent.mkdir(parents=True,exist_ok=True);write(target,payload);seen.add(member.name)
+    result.update(full_oss_readback_verified=True,control_archive_verified_in_RAM=True,raw_worker_logs_written_locally=False)
+    write(folder/'result.json',result);write(receipt,result);return result
+
+
 def _collect_locked(file):
     plan=json.loads(file.read_text());folder=file.parent
+    if plan['id'].startswith(('cross-modern-tau2-local-determinism-','cross-modern-tau2-local-probe-')):
+        return _collect_tau2_counts(file,plan)
     evicted=folder/'local-cache-evicted.json'
     if (folder/'retrieval.json').exists() and not evicted.exists():return json.loads((folder/'retrieval.json').read_text())
     # A durable OSS receipt remains valid after deliberate cache eviction.
