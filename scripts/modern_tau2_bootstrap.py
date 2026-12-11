@@ -112,6 +112,7 @@ def main():
     if spec.get('user_profile'):
         report['user_profile']=spec['user_profile']
         report['cpu_driver_sha256']=hashlib.sha256(Path(__file__).resolve().with_name('modern_tau2_cpu_driver.py').read_bytes()).hexdigest()
+        report['user_helper_sha256']=hashlib.sha256(Path(__file__).resolve().with_name('modern_tau2_user_contract.py').read_bytes()).hexdigest()
     (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-local-complete.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 

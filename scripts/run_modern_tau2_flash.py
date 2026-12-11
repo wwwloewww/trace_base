@@ -22,8 +22,9 @@ def receive(pointer):
 
 
 def tick(user_profile=None):
-    tag="review-v3" if user_profile else "flash-v2"
+    tag="review-v3-eof" if user_profile else "flash-v2"
     expected_driver=hashlib.sha256((ROOT/"scripts/modern_tau2_cpu_driver.py").read_bytes()).hexdigest()
+    expected_helper=hashlib.sha256((ROOT/"scripts/modern_tau2_user_contract.py").read_bytes()).hexdigest()
     if user_profile:
         from modern_tau2_user_contract import AUDIT_SHA
         calibrated=json.loads((ROOT/"evidence/tau2_local_sim/auditor-calibration-v3.json").read_text())
@@ -46,12 +47,12 @@ def tick(user_profile=None):
     pair2=LOCAL/"tau2-pair-capable-slot2.json"
     if pair2.exists()and json.loads(pair2.read_text()).get("verified_free_GiB",0)>=100:eligible.append(2)
     una=LOCAL/'bfcl-df-v1-training-unanchored-kv-job.json'
-    if una.exists():
+    if una.exists()and not user_profile:
         producer=Path(json.loads(una.read_text())['plan']);r=collect(producer)
         if r and r['exit_code']==0 and not (ROOT/'evidence/bfcl_v4_mt/df-v1-final-groups.json').exists():eligible.append(9)
     expected_worker=hashlib.sha256((ROOT/'scripts/modern_tau2_model_worker.py').read_bytes()).hexdigest()
     for phase in phases:
-        if phase=='determinism':slots_allowed=tuple(eligible);shards=3
+        if phase=='determinism':slots_allowed=tuple(eligible);shards=4 if user_profile else 3
         else:
             layoutfile=LOCAL/f'tau2-local-{tag}-probe-layout.json'
             if layoutfile.exists():layout=json.loads(layoutfile.read_text())
@@ -74,7 +75,8 @@ def tick(user_profile=None):
                     or report['archive']['full_oss_readback_verified']is not True
                     or report.get('gpu_runtime_adapter',{}).get('worker_sha256')!=expected_worker
                     or report['gpu_runtime_adapter'].get('variant')!='flash-v2'):raise ValueError('B phase scope/archive differs')
-                if user_profile and(report.get('user_profile')!=user_profile or report.get('cpu_driver_sha256')!=expected_driver):raise ValueError('User profile/CPU driver differs')
+                if user_profile and(report.get('user_profile')!=user_profile or report.get('cpu_driver_sha256')!=expected_driver
+                                    or report.get('user_helper_sha256')!=expected_helper):raise ValueError('User profile/CPU driver/helper differs')
                 rows+=report['pairs'if phase=='determinism'else'cases']
             if phase=='determinism':
                 expected=json.loads((ROOT/'manifests/tau2_local_retail_train_scope_v1.json').read_text())['task_ids'][:10]
@@ -119,7 +121,7 @@ def main():
     if a.review_profile:
         from modern_tau2_user_contract import REVIEW_AUDIT_PROFILE_SHA
         profile={'name':'review-audit-v3','sha256':REVIEW_AUDIT_PROFILE_SHA}
-    tag='review-v3'if profile else'flash-v2'
+    tag='review-v3-eof'if profile else'flash-v2'
     with (LOCAL/f'tau2-local-{tag}.lock').open('a')as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);write(LOCAL/f'tau2-local-{tag}-process.json',{'pid':os.getpid()})
         while True:
