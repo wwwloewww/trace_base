@@ -67,13 +67,18 @@ def main():
              LITELLM_LOCAL_MODEL_COST_MAP='True',TAU2_DATA_DIR=str(root/'data'),PYTHONDONTWRITEBYTECODE='1')
     env['TAU2_LOCAL_MODEL_PATHS']=json.dumps({'student':'/jindofs_temp/users/PROJECT_USER_ID/trace-cross-model-20261207/B',
         'simulator':str(BASE/'models/Qwen3-32B')})
-    subprocess.run([str(python),'-u',str(root/'project/scripts/modern_tau2_run_local.py'),'--root',str(root),'--phase',a.phase,
-        '--shard',str(a.shard),'--shards',str(a.shards)],env=env,check=True)
+    process=subprocess.run([str(python),'-u',str(root/'project/scripts/modern_tau2_run_local.py'),'--root',str(root),'--phase',a.phase,
+        '--shard',str(a.shard),'--shards',str(a.shards)],env=env,check=False)
     # Raw outputs stay on shared storage and private OSS, never control/Git.
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     from modern_collect_bfcl import archive_chunk
-    files=sorted(f for f in out.glob('*.json')if f.is_file())
+    files=sorted(f for f in out.iterdir()if f.is_file()and f.suffix in ('.json','.jsonl','.log'))
     receipt=archive_chunk(out,files,out/'archive.tar.gz',spec['archive'])
+    if process.returncode:
+        failed={'passed':False,'phase':a.phase,'shard':a.shard,'exit_code':process.returncode,'archive':receipt,
+                'source_package_sha256':package['sha256'],'paid_API_requests':0,'test_tasks_read':0,'dev_tasks_read':0}
+        (Path(os.environ['TRACE_JOB_OUTPUT'])/'tau2-local-failed.json').write_text(json.dumps(failed,indent=2)+'\n')
+        raise SystemExit(process.returncode)
     complete=json.loads((out/'completed.json').read_text())
     report={k:v for k,v in complete.items()if k not in ('records','models')}
     if a.phase=='determinism':

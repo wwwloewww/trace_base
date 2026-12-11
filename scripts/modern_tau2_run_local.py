@@ -22,7 +22,7 @@ class Models:
         env=dict(os.environ,CUBLAS_WORKSPACE_CONFIG=':4096:8')
         self.process=subprocess.Popen([os.environ['TAU2_GPU_PYTHON'],'-u',str(worker)],stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,stderr=log.open('ab'),text=True,bufsize=1,env=env)
-        self.generations=[]
+        self.generations=[];self.journal=log.with_name('model-generations.jsonl')
         ready=self.read(1800)
         if not ready.get('ready'):raise RuntimeError('CUDA model pair did not become ready: '+str(ready))
         self.ready=ready
@@ -36,7 +36,9 @@ class Models:
                  'thinking':thinking,'max_new_tokens':maximum,'seed':seed}
         self.process.stdin.write(json.dumps(request)+'\n');self.process.stdin.flush();reply=self.read()
         if 'error'in reply:raise RuntimeError('Local model: '+reply['error']+': '+reply['detail'])
-        result={**reply['result'],'role':role};self.generations.append(result);return result
+        result={**reply['result'],'role':role};self.generations.append(result)
+        with self.journal.open('a')as stream:stream.write(json.dumps({'request':request,'result':result},ensure_ascii=False)+'\n')
+        return result
     def close(self):
         self.process.stdin.close()
         try:self.process.wait(timeout=60)

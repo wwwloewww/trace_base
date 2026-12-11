@@ -1,6 +1,6 @@
 {
-  "status": "A_training_progress_B_model_restore_active",
-  "time": 1796971252.275687,
+  "status": "A_training_and_dev_queue_active_B_CPU_runtime_recovery",
+  "time": 1796973767.2639701,
   "track_A": {
     "recipe": "decision_focused_wake_v1",
     "groups": 3,
@@ -54,5 +54,13 @@
   },
   "paid_API_requests": 0,
   "test_release_requested": false,
-  "deepplanning_status": "formally_closed"
+  "deepplanning_status": "formally_closed",
+  "latest_verified_updates": {
+    "unanchored-kv": 18,
+    "m1": 9,
+    "dormant-lora": 11
+  },
+  "B_model_weight_restore_complete": true,
+  "B_determinism_probe_started": false,
+  "B_cpu_cache_lock_failure_recovery": true
 }

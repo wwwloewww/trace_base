@@ -1,0 +1,79 @@
+"""Local counts-only Step 0 report; never starts collection or training."""
+import argparse,json,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];EV=ROOT/'evidence/tau2_local_sim'
+
+
+def report():
+    current=json.loads((EV/'progress.json').read_text())
+    if current['status']not in ('local_simulator_gate_failed_report_and_pause','train_probe_complete_report_and_pause'):
+        raise PermissionError('Step 0 has not reached an authorized report stop')
+    gate_record=json.loads((EV/'determinism-gate.json').read_text());gate=gate_record['gate']
+    model=json.loads((EV/'model-staged.json').read_text())
+    package=json.loads((EV/'train-only-package.json').read_text())
+    inventory=json.loads((EV/'domain-inventory-and-splits.json').read_text())
+    lines=['# τ²-Bench 本地冻结用户模拟器 Step 0','',
+        '**本轮仅本地模型、仅train，付费外部API为0；全量采集与训练未启动。BFCL test-200及Retail独立测试清单继续封存，八张H20保留。**','',
+        '冻结官方源码768f3d8fe8528b4f32a5096f9ed008ae50f48ead。优先32B no-think贪婪用户模拟器，14B学生；'
+        '官方τ² Python3.12 CPU父进程通过同机管道调用既有Python3.10/CUDA子进程，BF16、原生SDPA、无Docker、无外部模型调用。'
+        '权重及原始轨迹保留Jindo/OSS，软件执行使用tmpfs并归档，避免容器根盘。','',
+        '## 冻结角色与物理隔离','',
+        '| 官方域 | 主集任务数 | train | dev | 官方test | 本轮train探针 |',
+        '|---|---:|---:|---:|---:|---:|',
+        '| Retail | 114 | 54 | 20 | 40 | 20 |',
+        '| Airline | 50 | 20 | 10 | 20 | 15 |',
+        '| Telecom | 114 | 54 | 20 | 40 | 0 |','',
+        'Airline/Telecom以seed17从官方train预先隔离dev，官方test不变；Retail保留既有分区。Telecom辅助small/full清单不混入主集。'
+        '运行数据目录仅包含选中的Retail20与Airline15个train任务，业务DB及策略单独提供；'
+        '官方全量tasks.json仅词法扫描顶层ID，未选中任务不反序列化、不打包、不输入模型，不能将此称为零字节读取原始文件。'
+        '受保护Retail独立测试清单未打开。','',
+        '## Retail前10题双次重跑','',
+        f"完成{gate['pairs']}对，canonical不一致{gate['canonical_mismatches']}对，reward翻转{gate['reward_flips']}对。"
+        f"用户格式合格{gate['format_valid']}/{gate['user_messages']}（{100*gate['format_valid_rate']:.2f}%）；质量未通过{gate['quality_failed_tasks']}/10题。",'',
+        'canonical包含可见对话、工具参数/观测、生成token IDs、终止原因及官方reward；去除时钟、请求ID并规范化工具ID。'
+        '确定性验收学生和用户均no-think贪婪，同一任务同卡双次运行。质量采用程序格式检查加冻结32B贪婪审查，'
+        '检查幻觉越权、违背场景约束及提前妥协/STOP；这是模型审查证据，不替代人工质量保证。','']
+    if not gate['passed']:
+        lines+=['**联合验收未通过，未放行多域甜区/翻盘探针。不能报告本地模拟器已验收或估算全量wake产量。**','']
+    else:
+        final=json.loads((EV/'probe-final.json').read_text());cases=final['cases']
+        if len(cases)!=70 or len({(r['domain'],r['task_id'],r['thinking'])for r in cases})!=70:raise ValueError('Need 70 unique selected-model roots')
+        lines+=['## 多域甜区与depth≤3接力翻盘','',
+            '14B先测no-think和Thinking两档；仅两模式聚合裸过率都低于15%才补32B。Thinking温度0.6/top_p0.95/top_k20、局部seed17+turn，'
+            '每步完整输出上限1024。接力每次严格重建环境及用户前缀，纠错位置严格后移，最多3处；只以最终官方reward=1计严格翻盘。','',
+            '| 域 | 思考模式 | 最终探针学生 | 裸根成功 | 失败分母 | 严格翻盘 | 条件翻盘率 | ≥25% |',
+            '|---|---|---|---:|---:|---:|---:|---|']
+        counts=[]
+        for domain,expected in [('retail',20),('airline',15)]:
+            for mode in (False,True):
+                rows=[r for r in cases if r['domain']==domain and r['thinking']==mode]
+                if len(rows)!=expected:raise ValueError('Train domain/mode coverage differs')
+                n=len(rows);success=sum(r['success']for r in rows);fail=n-success;flip=sum(r['strict_flip']for r in rows)
+                if flip>fail or any(r['strict_flip']and(r['final_reward']!=1 or not r['corrections']or len(r['corrections'])>3)for r in rows):raise ValueError('Invalid strict flip')
+                rate=flip/fail if fail else None;models={r['student_model']for r in rows}
+                if len(models)!=1:raise ValueError('Within-mode student changed')
+                model_name='Qwen3-14B'if next(iter(models))=='student'else'Qwen3-32B'
+                lines.append(f"| {domain.title()} | {'Thinking'if mode else'no-think'} | {model_name} | {success}/{n} | {fail} | {flip} | {100*rate:.2f}% | {'是'if rate>=.25 else'否'} |"if rate is not None else f'| {domain.title()} | {mode} | {model_name} | {success}/{n} | 0 | 0 | — | 无失败样本 |')
+                counts.append({'domain':domain,'thinking':mode,'model':model_name,'tasks':n,'root_successes':success,'root_failures':fail,'strict_flips':flip,'conditional_flip_rate':rate})
+        (EV/'probe-counts.json').write_text(json.dumps({'groups':counts,'full_collection_or_training_started':False},indent=2)+'\n')
+        lines+=['','这是小规模train可行性探针；单轮条件翻盘率不直接等于对全train稳产80–120条wake的保证。'
+                '不新增全量采集、训练或dev/test评测，等待用户拍板。','']
+    lines+=['## 证据与限制','',f"Train-only执行包SHA-256：`{package['sha256']}`。",'',
+        '每个完成分片的原始train归档均已上传私有OSS并完整回读校验；Mac仅保存统计、角色清单与SHA指纹。'
+        '原始轨迹、场景、hindsight及权重不发布到GitHub。独立测试不可用于后续诊断或当前模型选择。','',
+        '[确定性门控](../evidence/tau2_local_sim/determinism-gate.json) · [进度](../evidence/tau2_local_sim/progress.json) · '
+        '[域与划分证据](../evidence/tau2_local_sim/domain-inventory-and-splits.json) · [模型恢复](../evidence/tau2_local_sim/model-staged.json)','']
+    target=ROOT/'reports/tau2_local_sim_step0_probe.md';target.write_text('\n'.join(lines))
+    return {'report':str(target),'gate_passed':gate['passed'],'stop':current['status']}
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--wait',action='store_true');a=p.parse_args()
+    while True:
+        try:r=report()
+        except (FileNotFoundError,PermissionError):
+            if not a.wait:raise
+            time.sleep(600);continue
+        print(json.dumps(r));return
+
+if __name__=='__main__':main()
