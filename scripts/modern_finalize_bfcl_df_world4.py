@@ -30,6 +30,10 @@ def main():
     write(root/'training.json',config);(root/'draws.jsonl').write_text(''.join(json.dumps(r)+'\n'for r in draws))
     summary=json.loads((root/'rank0/completed.json').read_text());summary.update(checkpoint=str(root/'final.safetensors'),four_rank_final_weights_identical=True)
     write(root/'completed.json',summary)
+    superseded=root.parent/'m1-clean9-recovery-v2'
+    old_files=[p for p in superseded.rglob('*')if p.is_file()]
+    archived=archive_chunk(superseded,old_files,root/'superseded-partial.tar.gz',spec['superseded_archive'])
+    write(root/'superseded-single-card-archive.json',{'archive':archived,'reason':'User requested all available cards; superseded by matched four-card training','model_failure':False})
     files=[p for p in root.rglob('*')if p.is_file()];receipt=archive_chunk(root,files,root/'all-ranks-training.tar.gz',spec['archive'])
     write(Path(os.environ['TRACE_JOB_OUTPUT'])/'training-complete.json',{**summary,'archive':receipt,'physical_world_size':4,'logical_batch':8})
 

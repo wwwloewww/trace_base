@@ -1,6 +1,6 @@
 # TRACE Base
 
-> 当前状态（2026-12-11，双轨执行中）：A的Unanchored KV与Dormant LoRA已各完成46步；M¹原slot04完成44步后在第45步反向OOM，无中间可续训检查点，原记录已保留，现转干净slot09在独立目录同配方重跑46步。三组最终检查点冻结前不开始新dev。B原Flash双跑10对canonical/reward均0翻转、格式86/86，但存在真实提前STOP与裁判角色误归因。固定客户草稿→可见证据复核、独立角色裁判的同前缀校准通过；初次新验收因JSON缺末尾对象闭合符中止，原输出保留，严格EOF解析修复后的新10对四卡验收已派发。尚无多域甜区或depth≤3探针结果。slot02仅清理用户批准的两个旧服务，空闲约106GiB；8张H20保留，测试继续封存，DeepPlanning关闭。
+> 当前状态（2026-12-11）：A的Unanchored KV与Dormant LoRA已完成46步。按用户“8卡均运行实验”的新要求，M¹改为slot01/04/05/09四卡同步、全局逻辑batch8（末batch按原计划4）、相同91W+91D顺序/种子/46更新；旧单卡恢复已被替代并保留。B的新本地冻结复核profile已通过完整10对联合验收：canonical/reward均0翻转、76/76用户消息格式合格、10/10质量通过；slot02/03/06/08已开始70条train根与depth≤3探针。slot01已按授权仅清理PID482/949，其他旧服务与8张占卡任务保留。三组DF最终检查点齐备后才进入原120题dev，测试封存不变。
 
 **用户已授权新的双轨目标：A为三组BFCL Decision-Focused Wake KL（复用91对池、46步、仅dev），B为τ²本地冻结用户模拟器与train-only Step 0。旧dev后的暂停已由本次明确指令恢复；BFCL test-200仍禁止解封，Retail独立测试清单仍禁止读取，DeepPlanning仍关闭。** 详见[双轨配置与停点](docs/bfcl_df_and_tau2_step0.md)。
 
