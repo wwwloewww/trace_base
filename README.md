@@ -1,5 +1,7 @@
 # TRACE Base
 
+[τ²-Bench 本地模拟器主实验计划与进度](docs/tau2_local_main_v1.md)
+
 **双轨结果（2026-12-12）**
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](evidence/bfcl_v4_mt/final-report-archive.json)。
