@@ -3,7 +3,7 @@
 [τ²-Bench 本地模拟器主实验计划与进度](tau2_local_main_v1.md)
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](../reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](../evidence/bfcl_v4_mt/final-report-archive.json)。
-- **τ²-Bench 本地用户模拟器**：Retail 10对复跑轨迹一致、reward翻转0次，用户消息格式76/76，冻结本地模型自动质量验收10/10。70条train探针已结束，严格翻盘13/59（22.03%）。Thinking为9/28（32.14%），no-think为4/31（12.90%）。全量采集与训练等待决定。[τ² Step 0报告](../reports/tau2_local_sim_step0_probe.md) · [归档回执](../evidence/tau2_local_sim/final-report-archive.json)。
+- **τ²-Bench 本地用户模拟器**：Retail 和 Airline 三个反思种子均完成，逐轮严格翻盘 13/56、10/56、6/56。最终池 24 对，低于修订后的 32 对准入门槛，当前等待后续协议决定。Bare 开发基线为 5/30（16.67%）。[准入报告](../reports/tau2_local_sim_r1_admission.md) · [主实验设计](tau2_local_main_v1.md)。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 

@@ -1,0 +1,17 @@
+{
+  "verified_slot": 1,
+  "during_project_task": {
+    "experiment_running": true,
+    "idle_worker_running": false,
+    "gpu_utilization_percent": 0,
+    "memory_used_mib": 4
+  },
+  "after_project_task": {
+    "experiment_running": false,
+    "idle_worker_running": true,
+    "gpu_utilization_percent": 100,
+    "memory_used_mib": 523
+  },
+  "yield_control_archive_sha256": "e6e88deb199ce6d89c08a952cf7e844736f4e53c9acb4a0d43752c50d16a9335",
+  "full_oss_readback_verified": true
+}

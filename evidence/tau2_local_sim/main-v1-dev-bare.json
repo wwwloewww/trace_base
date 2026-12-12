@@ -1,0 +1,126 @@
+{
+  "group": "Bare",
+  "student": "Qwen3-14B Thinking",
+  "user_model": "Qwen3-32B",
+  "user_profile": {
+    "name": "review-audit-v3",
+    "sha256": "47a8e871322beaeab7ae0f4aeaefb612e0549438d3e40bfd00fd074d113a6376"
+  },
+  "partition": "dev",
+  "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939",
+  "overall": {
+    "tasks": 30,
+    "successes": 5,
+    "success_rate": 0.16666666666666666,
+    "tool_syntax_valid_rate": 1.0,
+    "tool_executor_acceptance_rate": 0.9479166666666666,
+    "unclosed_thinking_rate": 0.08648648648648649,
+    "truncated_rate": 0.10270270270270271,
+    "mean_generation_tokens": 513.3351351351351,
+    "counts": {
+      "assistant_generations": 185,
+      "generated_tokens": 94967,
+      "unclosed_thinking": 16,
+      "truncated": 19,
+      "tools_attempted": 96,
+      "tools_syntax_valid": 96,
+      "tools_executed": 96,
+      "tools_executor_accepted": 91
+    }
+  },
+  "domains": {
+    "airline": {
+      "tasks": 10,
+      "successes": 2,
+      "success_rate": 0.2,
+      "tool_syntax_valid_rate": 1.0,
+      "tool_executor_acceptance_rate": 1.0,
+      "unclosed_thinking_rate": 0.14634146341463414,
+      "truncated_rate": 0.17073170731707318,
+      "mean_generation_tokens": 576.8048780487804,
+      "counts": {
+        "assistant_generations": 41,
+        "generated_tokens": 23649,
+        "unclosed_thinking": 6,
+        "truncated": 7,
+        "tools_attempted": 18,
+        "tools_syntax_valid": 18,
+        "tools_executed": 18,
+        "tools_executor_accepted": 18
+      }
+    },
+    "retail": {
+      "tasks": 20,
+      "successes": 3,
+      "success_rate": 0.15,
+      "tool_syntax_valid_rate": 1.0,
+      "tool_executor_acceptance_rate": 0.9358974358974359,
+      "unclosed_thinking_rate": 0.06944444444444445,
+      "truncated_rate": 0.08333333333333333,
+      "mean_generation_tokens": 495.2638888888889,
+      "counts": {
+        "assistant_generations": 144,
+        "generated_tokens": 71318,
+        "unclosed_thinking": 10,
+        "truncated": 12,
+        "tools_attempted": 78,
+        "tools_syntax_valid": 78,
+        "tools_executed": 78,
+        "tools_executor_accepted": 73
+      }
+    }
+  },
+  "shard_archives": [
+    {
+      "shard": 0,
+      "sha256": "7f2cebc6d2bc483cb47b45c62f236cc6c16f65d40f50722f87ca54a7d7a6275a",
+      "bytes": 217888,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 1,
+      "sha256": "72712e59d2887cafccde91ce0d734adadcf8d76873aedbcb19af935ff5fa505f",
+      "bytes": 172782,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 2,
+      "sha256": "fa142d85df6963cf2f227f0cb9f90b0b552f21475c559367a643737920210d3b",
+      "bytes": 332288,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 3,
+      "sha256": "92c5e4797321750a4e1045455d6c45ee8e8a5753babf2b0774179b139b76339c",
+      "bytes": 255696,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 4,
+      "sha256": "a5179c10cbee502c66457e20ce66875aad73e04e40ee200f59f883d5f7340363",
+      "bytes": 195677,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 5,
+      "sha256": "4db6df7c40b27c8c9dbc81bd2a5040bd0a8e6f04f8a80fe2dd0113c0087b4ac4",
+      "bytes": 377810,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 6,
+      "sha256": "8f8c37a379e740d0af3e5322a2d3d37bfa8f7e6d3b25f49746a5563c464d4544",
+      "bytes": 345702,
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 7,
+      "sha256": "d0048d0624ee8a15c0e8484db2c0728f9c02cbbd50f426f15eb5eedbb7d95659",
+      "bytes": 278581,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "independent_test_manifest_opened": false
+}
