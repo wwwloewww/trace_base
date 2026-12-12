@@ -83,6 +83,6 @@
     }
   ],
   "running": [],
-  "r2_status": "first_seed_recovered_collection_running",
+  "r2_status": "admitted_12_pairs_M2_training_running",
   "independent_test_status": "sealed"
 }

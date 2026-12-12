@@ -1,0 +1,78 @@
+{
+  "observed_at_utc": "2026-12-12T14:57:02.035701+00:00",
+  "status": "admitted_M2_training_running",
+  "official_train_tasks": 49,
+  "completed_shards": 8,
+  "reflection_seeds": [
+    17
+  ],
+  "M1_root_success": 6,
+  "strict_flip_trajectories": 8,
+  "wake_r2": 12,
+  "dorm_r2": 12,
+  "dorm_action_classes": {
+    "tool": 6,
+    "user_reply": 6
+  },
+  "dorm_teacher_equals_student": true,
+  "admission_minimum": 8,
+  "epochs": 3,
+  "updates": 18,
+  "learning_rate": 0.00025,
+  "logical_batch": {
+    "wake_r2": 2,
+    "r1_replay": 2,
+    "dorm": 4
+  },
+  "parent_M1_sha256": "e11834778c16b30dd32d2c08d6a7a7e65c7201f08e7a3cae1997521fe9b17e3a",
+  "pool_manifest_sha256": "f12e4c24bf01ea0f5f05e65a3b76d8e02da60c0cc1a3432e7989fcee1d68e04f",
+  "pool_archive_sha256": "0312dd3871b8eb23e8db5fabbe0ec3ed8adeb846e930566f208b575f24f57dfc",
+  "pool_archive_full_oss_readback_verified": true,
+  "source_archives": [
+    {
+      "shard": 0,
+      "sha256": "b5b1a58372b12a639f624af0d30e877f71676b2f52804b569971fc5e69232d98",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 1,
+      "sha256": "427c8412ea5c24f86da6515107e8461c32120c89f1661af3d61c4fa7121c2f6c",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 2,
+      "sha256": "3e976c0cc569f0cc7e5a0bf3c11e30770d27c9da415e11ec70555bef99eae3c8",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 3,
+      "sha256": "6952a3a87d585a3ba27ab911c7377c34fcb90584851f54c84d925bf4ea81af34",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 4,
+      "sha256": "2e4f382e8b00daed31d4ed8f8910c66c18971d191863ce08da90a87632f63e9a",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 5,
+      "sha256": "b213a5a0ce05dc255c36cf047e859672eaf64964d6da18417863211a7835af87",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 6,
+      "sha256": "13ed0fcbff6bf904ae6e3081d91e9e583ecf02c696656264f2eaaa1db7d0976b",
+      "full_oss_readback_verified": true
+    },
+    {
+      "shard": 7,
+      "sha256": "a277a794be4017ba21a3b61dda559b8e1f348818a12eb14baab0987325e6ce4c",
+      "full_oss_readback_verified": true
+    }
+  ],
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "test_status": "sealed",
+  "rollback_status": "required_at_M2_final_checkpoint_not_yet_proven"
+}
