@@ -1,0 +1,71 @@
+{
+  "observed_at_utc": "2026-12-12T11:49:19.088593+00:00",
+  "code_sha": "da5db3e94e393abf69301d7afe5fef8e14eeb8d4",
+  "policy": "tau2_self_paced_24_v3",
+  "wake_count": 24,
+  "dorm_tool_count": 12,
+  "dorm_user_reply_count": 12,
+  "epochs": 3,
+  "updates": 18,
+  "warmup_steps": 3,
+  "completed": [
+    {
+      "group": "offline-sft-kv",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "d95fd620c97431535f73ecba77a57b01c5dfb1934196b279b4c58157a1693b14",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "scientific_archive_sha256": "fac0a175b6d33a9b6ad1018a082f2dd87428405a13055dafd47244a929736a32",
+      "full_oss_readback_verified": true
+    },
+    {
+      "group": "offline-sft-lora",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "2b795fb00c945ce516e32eaacc00a68ec9084870c3cae32178c59d3f7f8b5442",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "scientific_archive_sha256": "126e6f94eb8ffe3184d7820dff6d63bde964942321f71f7f7ade7b0a2a115cfe",
+      "full_oss_readback_verified": true
+    },
+    {
+      "group": "unanchored-kv",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "7cf323e5a1f49be4dd6ea1a968121c898d56520513f53386de61518fb19212b6",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "scientific_archive_sha256": "e83cc23a48e247e0bbc6c01065b0ddc335fef1303ee44fb97163664daace2b8c",
+      "full_oss_readback_verified": true
+    }
+  ],
+  "running": [
+    {
+      "slot": "slot03",
+      "stage": "running",
+      "command": "cross-modern-tau2-main-training-dormant-lora",
+      "observed_update": 9,
+      "heartbeat_unix": 1797076151.1828895
+    },
+    {
+      "slot": "slot08",
+      "stage": "running",
+      "command": "cross-modern-tau2-main-training-m1",
+      "observed_update": 9,
+      "heartbeat_unix": 1797076149.9409199
+    },
+    {
+      "slot": "slot09",
+      "stage": "running",
+      "command": "cross-modern-tau2-main-training-unanchored-lora",
+      "observed_update": 16,
+      "heartbeat_unix": 1797076134.990876
+    }
+  ],
+  "r2_status": "waiting_for_final_M1",
+  "independent_test_status": "sealed"
+}

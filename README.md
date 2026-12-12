@@ -5,7 +5,7 @@
 **双轨结果（2026-12-12）**
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](evidence/bfcl_v4_mt/final-report-archive.json)。
-- **τ²-Bench 本地用户模拟器**：用户已接受当前 24 对 wake/dorm。R1 六组训练已启动，单次 Text Playbook 已生成并等待格式特例决定，六组各 3 epochs、18 步、warmup=3。R2 自步课程已冻结 49 道官方 train 题，满足至少 8 对后训练 M² 3 epochs。Bare 开发基线为 5/30（16.67%）。[当前协议](docs/tau2_local_main_v1.md) · [此前准入报告](reports/tau2_local_sim_r1_admission.md)。
+- **τ²-Bench 本地用户模拟器**：已接受并冻结 24 对 wake/dorm，六组统一 3 epochs、18 步、warmup=3。Offline SFT KV、Offline SFT LoRA 与 Unanchored KV 三组已完成并通过 OSS 归档回读，其余三组在线训练继续。[训练进度证据](evidence/tau2_local_sim/main-v1-r1-training-progress.json)。单次 Text Playbook 已生成，等待格式特例决定。R2 自步课程冻结 49 道官方 train 题，等待最终 M¹；至少 8 对后训练 M² 3 epochs。Bare 开发基线为 5/30（16.67%），独立 test 保持封存。[当前协议](docs/tau2_local_main_v1.md) · [此前准入报告](reports/tau2_local_sim_r1_admission.md)。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 

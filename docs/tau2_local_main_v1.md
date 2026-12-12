@@ -69,3 +69,9 @@ R2 使用固定最终 M¹，在原 train_r2 18 题之外加入根轨迹失败且
 六组训练与单次 Playbook 已在原 H20 容器接续启动。R2 冻结 49 道官方 train 题，含原 R2 18 题和零贡献硬题 31 题（Retail 23、Airline 8）。课程另存 `evidence/tau2_local_sim/main-v1-r2-curriculum.json`，其 SHA 与 R1 池关联，原始 train/dev/test 划分保留。
 
 Text Playbook 单次输出已生成并归档，输出未截断，22 条完整规则规范拼接为 412 token；前 15 条为 284 token。当前等待格式或长度特例决定，六组训练及 M¹→R2 继续执行。原始单次输出 SHA-256 为 `a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c`。
+
+## R1 训练阶段进度
+
+2026-12-12 19:49（北京时间），Offline SFT KV、Offline SFT LoRA、Unanchored KV 均已完成预设的 18 次更新和 3 epochs，最终权重及科学归档通过 OSS 完整回读。三组使用同一冻结池 SHA-256 `6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124`。最终检查点标识见[轻量训练证据](../evidence/tau2_local_sim/main-v1-r1-training-progress.json)。
+
+同一时点，Unanchored LoRA 为 16/18，Dormant KV M¹ 和 Dormant LoRA 均为 9/18，三组心跳仍在更新。该进度快照不代表开发评测结果；后续 R2 等待固定最终 M¹，完整配对 dev 等待所有准入组和 Text Playbook 就绪。
