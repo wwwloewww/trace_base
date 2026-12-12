@@ -67,3 +67,5 @@ R2 使用固定最终 M¹，在原 train_r2 18 题之外加入根轨迹失败且
 正式停点为所有准入组的 30 题 dev 配对评测，60 题独立 test 继续封存。
 
 六组训练与单次 Playbook 已在原 H20 容器接续启动。R2 冻结 49 道官方 train 题，含原 R2 18 题和零贡献硬题 31 题（Retail 23、Airline 8）。课程另存 `evidence/tau2_local_sim/main-v1-r2-curriculum.json`，其 SHA 与 R1 池关联，原始 train/dev/test 划分保留。
+
+Text Playbook 单次输出已生成并归档，输出未截断，22 条完整规则规范拼接为 412 token；前 15 条为 284 token。当前等待格式或长度特例决定，六组训练及 M¹→R2 继续执行。原始单次输出 SHA-256 为 `a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c`。

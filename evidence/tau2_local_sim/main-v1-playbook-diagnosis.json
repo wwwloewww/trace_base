@@ -1,0 +1,41 @@
+{
+  "generation_calls": 1,
+  "new_generation_calls": 0,
+  "rules": 22,
+  "raw_tokens": 432,
+  "normalized_leading_rule_tokens": {
+    "1": 12,
+    "2": 26,
+    "3": 54,
+    "4": 70,
+    "5": 99,
+    "6": 118,
+    "7": 133,
+    "8": 153,
+    "9": 173,
+    "10": 190,
+    "11": 211,
+    "12": 228,
+    "13": 249,
+    "14": 270,
+    "15": 284,
+    "16": 298,
+    "17": 320,
+    "18": 336,
+    "19": 351,
+    "20": 377,
+    "21": 394,
+    "22": 412
+  },
+  "cached_generation_metadata": {
+    "think_closed": true,
+    "truncated": false
+  },
+  "cache_sha256": "a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c",
+  "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+  "archive": {
+    "sha256": "14893b1e2c4ff30ce26fecbb1b0c6741d8a59b689636a4a07617300f9f33473a",
+    "bytes": 7659,
+    "full_oss_readback_verified": true
+  }
+}
