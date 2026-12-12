@@ -1,6 +1,6 @@
 {
-  "observed_at_utc": "2026-12-12T11:49:19.088593+00:00",
-  "code_sha": "da5db3e94e393abf69301d7afe5fef8e14eeb8d4",
+  "observed_at_utc": "2026-12-12T12:40:06.997975+00:00",
+  "code_sha": "9dcebd45627b106cb3da98e4d8e750d46272b8c4",
   "policy": "tau2_self_paced_24_v3",
   "wake_count": 24,
   "dorm_tool_count": 12,
@@ -17,6 +17,7 @@
       "checkpoint_sha256": "d95fd620c97431535f73ecba77a57b01c5dfb1934196b279b4c58157a1693b14",
       "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
       "final_checkpoint_only": true,
+      "training_code_sha": "449301138350734acf66da3148456c90a6357911",
       "scientific_archive_sha256": "fac0a175b6d33a9b6ad1018a082f2dd87428405a13055dafd47244a929736a32",
       "full_oss_readback_verified": true
     },
@@ -28,6 +29,7 @@
       "checkpoint_sha256": "2b795fb00c945ce516e32eaacc00a68ec9084870c3cae32178c59d3f7f8b5442",
       "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
       "final_checkpoint_only": true,
+      "training_code_sha": "449301138350734acf66da3148456c90a6357911",
       "scientific_archive_sha256": "126e6f94eb8ffe3184d7820dff6d63bde964942321f71f7f7ade7b0a2a115cfe",
       "full_oss_readback_verified": true
     },
@@ -39,33 +41,48 @@
       "checkpoint_sha256": "7cf323e5a1f49be4dd6ea1a968121c898d56520513f53386de61518fb19212b6",
       "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
       "final_checkpoint_only": true,
+      "training_code_sha": "b1c569aa41946f6dbab025f0635a2232dfb12a61",
       "scientific_archive_sha256": "e83cc23a48e247e0bbc6c01065b0ddc335fef1303ee44fb97163664daace2b8c",
+      "full_oss_readback_verified": true
+    },
+    {
+      "group": "unanchored-lora",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "d242960fbe1edc60a0a2e1c6a80f79601c954586bc019aad9dd84c4c34613eb9",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "training_code_sha": "b1c569aa41946f6dbab025f0635a2232dfb12a61",
+      "scientific_archive_sha256": "f67ac6eb264ae493764278326070a099f93fb8b5ff1964a70db01fd3d8bcefcc",
+      "full_oss_readback_verified": true
+    },
+    {
+      "group": "m1",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "e11834778c16b30dd32d2c08d6a7a7e65c7201f08e7a3cae1997521fe9b17e3a",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "training_code_sha": "b1c569aa41946f6dbab025f0635a2232dfb12a61",
+      "scientific_archive_sha256": "09ef72a8561f31ac6e9da613418300320af11f273e5c133652e03d7ac5574e42",
+      "full_oss_readback_verified": true
+    },
+    {
+      "group": "dormant-lora",
+      "updates": 18,
+      "epochs": 3,
+      "admission_policy": "tau2_self_paced_24_v3",
+      "checkpoint_sha256": "4b42fd684ae7f86eb6061722845116e888c2a0be4f1a0a49d697cf1ba2e795bd",
+      "pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+      "final_checkpoint_only": true,
+      "training_code_sha": "b1c569aa41946f6dbab025f0635a2232dfb12a61",
+      "scientific_archive_sha256": "b2034d6a8a4fd0d28bb9658f7159c782d6e45ccf24fca1c9a9f35158dd4ea672",
       "full_oss_readback_verified": true
     }
   ],
-  "running": [
-    {
-      "slot": "slot03",
-      "stage": "running",
-      "command": "cross-modern-tau2-main-training-dormant-lora",
-      "observed_update": 9,
-      "heartbeat_unix": 1797076151.1828895
-    },
-    {
-      "slot": "slot08",
-      "stage": "running",
-      "command": "cross-modern-tau2-main-training-m1",
-      "observed_update": 9,
-      "heartbeat_unix": 1797076149.9409199
-    },
-    {
-      "slot": "slot09",
-      "stage": "running",
-      "command": "cross-modern-tau2-main-training-unanchored-lora",
-      "observed_update": 16,
-      "heartbeat_unix": 1797076134.990876
-    }
-  ],
-  "r2_status": "waiting_for_final_M1",
+  "running": [],
+  "r2_status": "first_seed_masked_kernel_recovery_in_progress",
   "independent_test_status": "sealed"
 }

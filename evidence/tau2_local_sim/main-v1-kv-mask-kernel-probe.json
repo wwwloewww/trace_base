@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "torch": "2.6.0+cu124",
+  "device": "NVIDIA H20-3e",
+  "records": [
+    {
+      "queries": 37,
+      "keys": 69,
+      "aligned": false,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.0078125
+    },
+    {
+      "queries": 37,
+      "keys": 69,
+      "aligned": true,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.0078125
+    },
+    {
+      "queries": 1,
+      "keys": 70,
+      "aligned": false,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.00390625
+    },
+    {
+      "queries": 1,
+      "keys": 70,
+      "aligned": true,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.00390625
+    },
+    {
+      "queries": 64,
+      "keys": 96,
+      "aligned": false,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.0078125
+    },
+    {
+      "queries": 64,
+      "keys": 96,
+      "aligned": true,
+      "passed": true,
+      "bitwise_repeat_equal": true,
+      "max_error_vs_math": 0.0078125
+    }
+  ],
+  "task_data_read": 0,
+  "paid_API_requests": 0,
+  "models_loaded": 0,
+  "control_archive_sha256": "05f2493886574645447571c3dbfdf31325674de7e00107706b3485cc7192cfa2",
+  "full_oss_readback_verified": true,
+  "code_sha": "9dcebd45627b106cb3da98e4d8e750d46272b8c4"
+}

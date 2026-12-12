@@ -75,3 +75,7 @@ Text Playbook 单次输出已生成并归档，输出未截断，22 条完整规
 2026-12-12 19:49（北京时间），Offline SFT KV、Offline SFT LoRA、Unanchored KV 均已完成预设的 18 次更新和 3 epochs，最终权重及科学归档通过 OSS 完整回读。三组使用同一冻结池 SHA-256 `6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124`。最终检查点标识见[轻量训练证据](../evidence/tau2_local_sim/main-v1-r1-training-progress.json)。
 
 同一时点，Unanchored LoRA 为 16/18，Dormant KV M¹ 和 Dormant LoRA 均为 9/18，三组心跳仍在更新。该进度快照不代表开发评测结果；后续 R2 等待固定最终 M¹，完整配对 dev 等待所有准入组和 Text Playbook 就绪。
+
+随后六组 R1 均完成 18 步最终检查点并通过科学归档 OSS 完整回读。固定最终 M¹ SHA-256 为 `e11834778c16b30dd32d2c08d6a7a7e65c7201f08e7a3cae1997521fe9b17e3a`。R2 首轮已启动，但原先仅允许 Flash 的推理运行时无法处理 KV 前缀的显式因果掩码，失败为 `No available kernel`；这些基础设施失败不计为任务失败，也不追加反思种子。
+
+修复仅在 KV 学生生成时显式选择 PyTorch 原生 memory-efficient SDPA；用户模拟器以及无 KV 前缀的组继续原 Flash 路径，严格确定性设置保留。H20 实测三种预填充/解码形状的输出重跑逐比特一致，与数学参考最大差值为 0.0078125；详见[内核验证](../evidence/tau2_local_sim/main-v1-kv-mask-kernel-probe.json)。两种 SDPA 内核存在数值舍入差异，该验证不等同于完整模型的轨迹一致性证明。现先恢复首个失败分片；恢复仍绑定同一 M¹、任务、分片、输出目录及反思种子，并保留原失败归档，每个失败分片最多重试一次。其余协议相关 CPU 检查 16 项通过。
