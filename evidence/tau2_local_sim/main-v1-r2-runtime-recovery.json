@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-12-12T13:04:27.765074+00:00",
+  "proof_kind": "live_heartbeat_of_real_M1_student_generation",
+  "task_or_shard_completion_proven": false,
+  "runtime_revision": "masked-sdpa3",
+  "runtime_code_sha": "9da10daa123421679ee2fb23658e83f33bc179e5",
+  "fixed_M1_sha256": "e11834778c16b30dd32d2c08d6a7a7e65c7201f08e7a3cae1997521fe9b17e3a",
+  "student_generations": [
+    {
+      "generation_role": "student",
+      "model": "student",
+      "tokens": 728,
+      "seconds": 43.094,
+      "think_closed": true,
+      "truncated": false
+    },
+    {
+      "generation_role": "student",
+      "model": "student",
+      "tokens": 378,
+      "seconds": 22.326,
+      "think_closed": true,
+      "truncated": false
+    }
+  ],
+  "test_status": "sealed"
+}

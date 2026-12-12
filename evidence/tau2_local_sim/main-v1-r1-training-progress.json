@@ -83,6 +83,6 @@
     }
   ],
   "running": [],
-  "r2_status": "first_seed_masked_kernel_recovery_in_progress",
+  "r2_status": "first_seed_recovered_collection_running",
   "independent_test_status": "sealed"
 }

@@ -1,5 +1,6 @@
 {
   "passed": true,
+  "gqa_reference_retention_safe": true,
   "torch": "2.6.0+cu124",
   "device": "NVIDIA H20-3e",
   "records": [
@@ -7,6 +8,9 @@
       "queries": 37,
       "keys": 69,
       "aligned": false,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.0078125
@@ -15,6 +19,9 @@
       "queries": 37,
       "keys": 69,
       "aligned": true,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.0078125
@@ -23,6 +30,9 @@
       "queries": 1,
       "keys": 70,
       "aligned": false,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.00390625
@@ -31,6 +41,9 @@
       "queries": 1,
       "keys": 70,
       "aligned": true,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.00390625
@@ -39,6 +52,9 @@
       "queries": 64,
       "keys": 96,
       "aligned": false,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.0078125
@@ -47,6 +63,9 @@
       "queries": 64,
       "keys": 96,
       "aligned": true,
+      "query_heads": 40,
+      "kv_heads": 8,
+      "native_gqa_disabled": true,
       "passed": true,
       "bitwise_repeat_equal": true,
       "max_error_vs_math": 0.0078125
@@ -55,7 +74,7 @@
   "task_data_read": 0,
   "paid_API_requests": 0,
   "models_loaded": 0,
-  "control_archive_sha256": "05f2493886574645447571c3dbfdf31325674de7e00107706b3485cc7192cfa2",
+  "control_archive_sha256": "bdb04f3c12e2765d92b5b1ae4c490ddf330b0d8875cec988a36e65131838926e",
   "full_oss_readback_verified": true,
-  "code_sha": "9dcebd45627b106cb3da98e4d8e750d46272b8c4"
+  "code_sha": "9da10daa123421679ee2fb23658e83f33bc179e5"
 }

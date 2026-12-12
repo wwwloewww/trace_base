@@ -5,7 +5,7 @@
 **双轨结果（2026-12-12）**
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](evidence/bfcl_v4_mt/final-report-archive.json)。
-- **τ²-Bench 本地用户模拟器**：24 对 wake/dorm 的六组 R1 均已完成 3 epochs、18 步、warmup=3，最终权重与 OSS 归档回读通过。[训练进度证据](evidence/tau2_local_sim/main-v1-r1-training-progress.json)。R2 的 49 道官方 train 自步课程已接续固定最终 M¹，首轮因 KV 显式掩码不兼容 Flash 内核而进入运行时恢复；原生 SDPA 确定性验证已通过。单次 Text Playbook 已生成，等待格式特例决定。Bare 开发基线为 5/30（16.67%），独立 test 保持封存。[当前协议](docs/tau2_local_main_v1.md)。
+- **τ²-Bench 本地用户模拟器**：24 对 wake/dorm 的六组 R1 均已完成 3 epochs、18 步、warmup=3，最终权重与 OSS 归档回读通过。[训练进度证据](evidence/tau2_local_sim/main-v1-r1-training-progress.json)。R2 的 49 道官方 train 自步课程已接续固定最终 M¹：修复 KV 掩码/GQA 及缓存引用问题后，真实学生连续生成恢复，首轮已在八张保留 H20 派发。[恢复证据](evidence/tau2_local_sim/main-v1-r2-runtime-recovery.json)。单次 Text Playbook 已生成，等待格式特例决定；该等待不阻塞 R2 或已准入 M²。Bare 开发基线为 5/30（16.67%），独立 test 保持封存。[当前协议](docs/tau2_local_main_v1.md)。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 
