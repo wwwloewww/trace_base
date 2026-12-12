@@ -1,0 +1,39 @@
+{
+  "observed_at_utc": "2026-12-12T16:21:18.665934+00:00",
+  "passed": true,
+  "rule_count": 22,
+  "token_count": 410,
+  "prior_diagnostic_tokens_including_terminal_control_marker": 412,
+  "generation_calls": 1,
+  "new_generation_calls": 0,
+  "models_loaded": 0,
+  "source_cache_sha256": "a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c",
+  "source_pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+  "playbook_sha256": "a53a904e230c81cb30c2219d96acff034b59ef13f2ceab26e1cf02d78856a136",
+  "budget_exception": {
+    "name": "tau2-main-v1-text-playbook22-v1-20261213",
+    "authorization": "User explicitly accepted all 22 complete cached rules on 2026-12-13",
+    "source_pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+    "base_selection_sha256": "ec65c4e4df89e212e94ce08f110c1a24e31b1ef18724ab0ddab14b94e0ae6846",
+    "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939",
+    "source_cache_sha256": "a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c",
+    "rule_count": 22,
+    "original_observed_token_count": 412,
+    "generation_calls": 1,
+    "new_generation_allowed": false,
+    "original_token_budget": [
+      300,
+      600
+    ],
+    "original_rule_budget": [
+      10,
+      15
+    ],
+    "canonicalization": "Remove terminal generation control tokens; retain all complete rule bodies"
+  },
+  "archive_sha256": "cd784ee3563b46f6d6c35432609acbef78c48fc73c874b262c583c0133f32851",
+  "full_oss_readback_verified": true,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

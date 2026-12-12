@@ -1,0 +1,21 @@
+{
+  "name": "tau2-main-v1-text-playbook22-v1-20261213",
+  "authorization": "User explicitly accepted all 22 complete cached rules on 2026-12-13",
+  "source_pool_manifest_sha256": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+  "base_selection_sha256": "ec65c4e4df89e212e94ce08f110c1a24e31b1ef18724ab0ddab14b94e0ae6846",
+  "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939",
+  "source_cache_sha256": "a562269427c56362f5dfd456e66c2354db84c1e6359463bb296362126e38b06c",
+  "rule_count": 22,
+  "original_observed_token_count": 412,
+  "generation_calls": 1,
+  "new_generation_allowed": false,
+  "original_token_budget": [
+    300,
+    600
+  ],
+  "original_rule_budget": [
+    10,
+    15
+  ],
+  "canonicalization": "Remove terminal generation control tokens; retain all complete rule bodies"
+}

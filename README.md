@@ -5,7 +5,7 @@
 **双轨结果（2026-12-12）**
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](evidence/bfcl_v4_mt/final-report-archive.json)。
-- **τ²-Bench 本地用户模拟器**：24 对 wake/dorm 的六组 R1 均完成 3 epochs、18 步并通过 OSS 归档回读。R2 首轮 49 题已全部完成，冻结 **12 对** wake/dorm（dorm 为工具调用 6 条、用户回复 6 条），仅使用反思种子 17；M² 已接续，计划 3 epochs、18 步。[R2 准入报告](reports/tau2_local_sim_r2_admission.md)。单次 Text Playbook 等待格式特例决定，不阻塞 M²；最终回滚验证与完整九组 dev 待完成，独立 test 保持封存。
+- **τ²-Bench 本地用户模拟器**：六组 R1 与 M² 均完成最终 18 步；M² 的差量物化及有效差量逐比特回滚独立重算，keys、values 不一致元素均为 0。单次 Text Playbook 经用户批准保留 22 条规则，移除生成结束标记后为 410 内容 tokens，未重新生成。**完整九组 dev 已在八张保留 H20 上派发**，逐任务与既有 Bare 基线同卡配对。[开发评测启动记录](evidence/tau2_local_sim/main-v1-dev-launch.json) · [M² 完成报告](reports/tau2_local_sim_m2_training.md)。60 题独立 test 保持封存，dev 全表完成后汇报停止。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 

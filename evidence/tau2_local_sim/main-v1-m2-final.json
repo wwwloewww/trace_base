@@ -1,0 +1,48 @@
+{
+  "observed_at_utc": "2026-12-12T16:11:11.864803+00:00",
+  "status": "M2_complete_playbook_exception_pending",
+  "group": "m2",
+  "updates": 18,
+  "epochs": 3,
+  "admission_policy": "tau2_self_paced_24_v3",
+  "checkpoint_sha256": "14f11904e005739fab3925df5aa08a853f52d238b26a463d3e6083b85972e3c1",
+  "parent_M1_sha256": "e11834778c16b30dd32d2c08d6a7a7e65c7201f08e7a3cae1997521fe9b17e3a",
+  "pool_manifest_sha256": "f12e4c24bf01ea0f5f05e65a3b76d8e02da60c0cc1a3432e7989fcee1d68e04f",
+  "scientific_archive_sha256": "b4ce4d60ca4a0cecc054b91f2ff7b55b6c7658c1cec213a352663d0fcf4d3b7d",
+  "full_oss_readback_verified": true,
+  "independent_in_memory_recomputation": {
+    "keys": {
+      "shape": [
+        40,
+        8,
+        32,
+        128
+      ],
+      "learned_delta_nonzero": 1310720,
+      "child_materialization_exception_elements": 0,
+      "rollback_exception_elements": 0
+    },
+    "values": {
+      "shape": [
+        40,
+        8,
+        32,
+        128
+      ],
+      "learned_delta_nonzero": 1310720,
+      "child_materialization_exception_elements": 0,
+      "rollback_exception_elements": 0
+    }
+  },
+  "arithmetic": "BF16 final child minus FP64 effective delta, then BF16 cast; learned FP32 delta separately verified to materialize final child",
+  "raw_weights_written_to_local_disk": false,
+  "component_sha256": {
+    "final.safetensors": "14f11904e005739fab3925df5aa08a853f52d238b26a463d3e6083b85972e3c1",
+    "learned-delta-fp32.safetensors": "d6573ca1860ef7ad6668a2956319099f5a010c100814b2f49c287ed29fba6d8d",
+    "effective-delta-rollback.safetensors": "2c47db43ec276001d4e4313295164a46697d524c13a70035c685622311019277",
+    "rollback.json": "a1ddc8850f849116331c754c36f800263667914cf78a88e3562ef3b5956cea13"
+  },
+  "test_status": "sealed",
+  "paid_API_requests": 0,
+  "test_tasks_read": 0
+}
