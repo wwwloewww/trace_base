@@ -1,0 +1,9 @@
+{
+  "sha256": "92ccc26fb572668a1f1ceb42f7370d0df1d32c1f34ca4c1f2222c8a98dbb0cf6",
+  "bytes": 10217,
+  "member_sha256": {
+    "reports/tau2_local_sim_dev_results.md": "640d93b3e97a44f33513a48d88a35f1b12ab7fff53a5ae6e6e552f7a565e0081",
+    "evidence/tau2_local_sim/main-v1-dev-results.json": "8fbd8516f7cf5e7fe701426bed763738f9a78646fb794e7c0c1dbf32716a9439"
+  },
+  "full_oss_readback_verified": true
+}

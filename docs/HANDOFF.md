@@ -1,11 +1,11 @@
-**双轨结果（2026-12-12）**
+**双轨结果（2026-12-13）**
 
 [τ²-Bench 本地模拟器主实验计划与进度](tau2_local_main_v1.md)
 
 - **BFCL-V4 Decision-Focused Wake KL**：三组各完成46步与120题 dev。裸基线 27/120，DF-Unanchored KV 23/120，DF-Dormant KV M¹ 29/120，DF-Dormant LoRA 30/120。M¹ 相对裸基线配对12胜10负，McNemar p=0.832，思考未闭合率4.76%。按预设规则停止 BFCL 调优。[BFCL 诊断报告](../reports/bfcl_v4_decision_focused_diagnostic.md) · [归档回执](../evidence/bfcl_v4_mt/final-report-archive.json)。
-- **τ²-Bench 本地用户模拟器**：六组 R1 与 M² 均完成最终 18 步；M² 的差量物化及有效差量逐比特回滚独立重算，keys、values 不一致元素均为 0。单次 Text Playbook 经用户批准保留 22 条规则，移除生成结束标记后为 410 内容 tokens，未重新生成。**完整九组 dev 已在八张保留 H20 上派发**，逐任务与既有 Bare 基线同卡配对。[开发评测启动记录](../evidence/tau2_local_sim/main-v1-dev-launch.json) · [M² 完成报告](../reports/tau2_local_sim_m2_training.md)。60 题独立 test 保持封存，dev 全表完成后汇报停止。
+- **τ²-Bench 本地用户模拟器（2026-12-13 完成并停止）**：九组各 30 题、共 **270 条 dev 轨迹**全部完成并归档。Bare 为 5/30；点估计最高的 Offline SFT LoRA 为 7/30，KV M¹ 为 3/30、M² 为 5/30。36 项配对检验经 Holm 校正均未显著，本轮未证明在线 KV 或二阶优化的性能优势。[完整九组报告](../reports/tau2_local_sim_dev_results.md) · [完成核验](../evidence/tau2_local_sim/main-v1-completion.json)。已在 dev 停止，60 题独立 test 保持封存，八张 H20 继续保留。
 
-τ² 协调恢复（2026-12-13）：本地 OSS DNS 瞬断已修复，当前协调日志为 `runs/modern_benchmarks/tau2-local-main-v1/coordinator-network-recovery.log`；旧 `coordinator-masked-sdpa3.log` 保留故障记录。八个远端 dev 命令保持原实例继续运行。
+τ² 协调状态（2026-12-13）：已达到 `dev_complete_report_and_pause`，本地协调器正常退出。最终日志为 `runs/modern_benchmarks/tau2-local-main-v1/coordinator-network-recovery.log`；旧日志中的 DNS 瞬断已恢复。八张 H20 的保留进程继续运行，后续实验等待用户新的明确指令。
 
 八张灵境H20-141GB保留。本轮零付费外部API且无Docker。BFCL `test-200` 与 Retail 独立测试清单保持封存，DeepPlanning已关闭。
 

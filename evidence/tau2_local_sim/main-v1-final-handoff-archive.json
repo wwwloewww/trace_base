@@ -1,0 +1,22 @@
+{
+  "sha256": "d538c75d961e6a1f52dff3ca79756ab6e9fc8e8ad9e86565918a45e5a7718e33",
+  "bytes": 63945,
+  "member_sha256": {
+    "README.md": "52df07af40a108d0aec263ebceeced8bb280faeb55c3c077d8ab6c635fd2b10d",
+    "docs/HANDOFF.md": "b19adbc4b8fed010bea551449038f9c75770120e2ad4a1ec0b412bbd62c85719",
+    "docs/tau2_local_main_v1.md": "e1817cb06ffa5c9941f4cec055445b50b1c6ab9ebd0fc639bb5ac29d6eea0c80",
+    "reports/tau2_local_sim_dev_results.md": "640d93b3e97a44f33513a48d88a35f1b12ab7fff53a5ae6e6e552f7a565e0081",
+    "reports/tau2_local_sim_m2_training.md": "5c59de6e378c1dd88c9cb3fdcd13fcf2912e24eba9e0544e9bf582d3ed80fd05",
+    "reports/tau2_local_sim_r2_admission.md": "50e23da9a55732a1ef0fc2c79bf15e32796908a1a885dfd7b902d299596bf9ca",
+    "reports/tau2_local_sim_r1_admission.md": "d4e3cbe4917793fe461571a07bd9cf194552aace8040c236f1186f269bb08521",
+    "evidence/tau2_local_sim/main-v1-dev-results.json": "8fbd8516f7cf5e7fe701426bed763738f9a78646fb794e7c0c1dbf32716a9439",
+    "evidence/tau2_local_sim/main-v1-dev-archive.json": "5b2c45a82d7eab1c9465141f977288a10f8d31b3a1272f463a7e80e9c8fc35ce",
+    "evidence/tau2_local_sim/main-v1-completion.json": "fdeaba45c530666503ae9fa2e71373a5ad786c4e7bce4c8bcc12b2295aa4d951",
+    "evidence/tau2_local_sim/main-v1-m2-final.json": "c48cfa3510cdeea188c29b1bdbf27fab40873bb887ffd1c1e54bad88b0c2578b",
+    "evidence/tau2_local_sim/main-v1-playbook-final.json": "ad97dca3f83654d25b77319774580f946021d66dbb45599b19c535091d050c26",
+    "evidence/tau2_local_sim/main-v1-playbook-format-approval.json": "d0ea302076910a3e028c5b4ec6ea74331cb047aaff20343e11f561e5bbee4b53"
+  },
+  "full_oss_readback_verified": true,
+  "test_status": "sealed",
+  "no_new_experiment_started": true
+}

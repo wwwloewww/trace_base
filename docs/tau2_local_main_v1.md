@@ -111,3 +111,13 @@ R2 首轮 49 题、八个分片已全部完成并通过 OSS 归档回读。M¹ �
 ## 本地协调网络恢复
 
 2026-12-13，Mac 本地协调器因一次 OSS DNS 解析瞬断退出，八个远端 dev 分片持续运行。确认旧进程退出后恢复本地协调，并增加仅针对 OSS 传输层 RequestError 的最多 3 次重试；科学校验错误仍立即报错。未重启远端任务、重抽种子或重跑轨迹。14 项相关检查通过。[恢复记录](../evidence/tau2_local_sim/main-v1-dev-control-recovery.json)
+
+## 完整 dev 完成与停止
+
+2026-12-13，九组各 30 题（Retail 20、Airline 10）全部完成，合计 270 条开发轨迹，逐任务同一物理 H20 配对。八个新增完整分片及既有 Bare 归档均通过校验。总体成功数依次为 Bare 5、Unanchored KV 5、KV M¹ 3、Unanchored LoRA 4、Dormant LoRA 6、Offline SFT KV 6、Offline SFT LoRA 7、Text Playbook 5、KV M² 5，分母均为 30。
+
+Offline SFT LoRA 点估计最高，相对 Bare 为 +6.67 pp，精确 McNemar p=0.7265625、配对 Bootstrap 95% CI 为 [-10.00, 26.67] pp；全部 36 项 Holm 校正检验均未显著。KV M² 相对 M¹ 增加 2 道成功，但仅恢复到 Bare 的成功数，本轮未证实在线 KV 或二阶优化优势。[完整九组指标及36项配对表](../reports/tau2_local_sim_dev_results.md) · [完成核验](../evidence/tau2_local_sim/main-v1-completion.json)
+
+总体和两域工具语法/执行器合法率、思考未闭合率、截断率及平均生成长度已完整报告；置信区间按任务配对 Bootstrap 20,000 次、种子 17。最终权重、两轮冻结池、单次 Playbook 与原始日志留存 OSS，完整回读通过；M² 逐比特回滚已独立重算。所有实验使用本地冻结模型，付费 API 调用数为 0。
+
+本地协调器已到达 `dev_complete_report_and_pause` 并正常退出，未启动后续实验。60 题独立 test 和 BFCL test-200 继续封存；八张 H20 保留进程已核验继续运行。后续是否解封独立 test 由用户另行决定。
