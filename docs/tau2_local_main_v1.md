@@ -57,3 +57,13 @@ Retail 和 Airline 的 `train_r1` 56 题、`train_r2` 18 题适用修订后的�
 ## 三轮最终准入结果
 
 三个反思种子全部完成。累计去重且可均衡配对的样本数依次为 20、23、24 对，最终低于修订后的 32 对门槛。最终 dorm 候选为 64 条工具调用和 85 条用户回复。训练、Text Playbook、R2 与后续配对评测均未启动，等待后续协议决定。[正式准入报告](../reports/tau2_local_sim_r1_admission.md)
+
+## 24 对 R1 特例与二阶自步课程
+
+用户已正式接受当前 24 条去重 wake，按固定种子从已有 dorm 候选选取 12 条工具调用及 12 条用户回复。六个 R1 组统一训练 3 epochs、18 次更新，warmup 为 3 步，保留各组学习率及 Decision-Focused Wake KL 和全序列 Dormancy。Text Playbook 按原预算单次生成。此前 32 对门槛下的停止结果保留为历史记录。
+
+R2 使用固定最终 M¹，在原 train_r2 18 题之外加入根轨迹失败且三个 R1 种子均未严格翻盘的 train_r1 题。该清单绑定完整三轮回执和 R1 冻结池 SHA，构池再次核实这些题对 R1 wake/dorm 池贡献为零。原训练划分不改写，二阶课程另存清单。最多三个反思种子，至少 8 对去重且均衡配对样本时训练 M² 3 epochs，采用 2 r2-wake、2 r1-replay、4 dorm，学习率 2.5e-4。最终差量必须通过零例外逐比特回滚验证。
+
+正式停点为所有准入组的 30 题 dev 配对评测，60 题独立 test 继续封存。
+
+六组训练与单次 Playbook 已在原 H20 容器接续启动。R2 冻结 49 道官方 train 题，含原 R2 18 题和零贡献硬题 31 题（Retail 23、Airline 8）。课程另存 `evidence/tau2_local_sim/main-v1-r2-curriculum.json`，其 SHA 与 R1 池关联，原始 train/dev/test 划分保留。
