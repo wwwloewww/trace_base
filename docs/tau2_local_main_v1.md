@@ -107,3 +107,7 @@ R2 首轮 49 题、八个分片已全部完成并通过 OSS 归档回读。M¹ �
 用户批准的完整 22 条规则已从原单次缓存冻结，未加载生成模型、未追加生成。此前 412 tokens 的诊断计入末尾生成结束标记；按实际系统提示中的可见规则规范化计数为 410 tokens，仍在原 300–600 预算内，所有规则正文保持。冻结 Playbook SHA-256 为 `a53a904e230c81cb30c2219d96acff034b59ef13f2ceab26e1cf02d78856a136`。[冻结证据](../evidence/tau2_local_sim/main-v1-playbook-final.json)
 
 最终八个待评测产物和既有 Bare 构成完整九组，所有训练载体只用预设最终步。八个 dev 分片已在原八张 H20 派发，每张卡常驻加载一次 14B 学生与 32B 用户模型，依次切换组产物；同一任务沿用 Bare 基线的物理槽位。共补充 240 条开发轨迹，每组 30 题（Retail 20、Airline 10）。[启动清单](../evidence/tau2_local_sim/main-v1-dev-launch.json)记录所有最终产物哈希。完成后统一汇总九组指标、36 项配对检验及诊断并汇报停止，60 题独立 test 继续封存。
+
+## 本地协调网络恢复
+
+2026-12-13，Mac 本地协调器因一次 OSS DNS 解析瞬断退出，八个远端 dev 分片持续运行。确认旧进程退出后恢复本地协调，并增加仅针对 OSS 传输层 RequestError 的最多 3 次重试；科学校验错误仍立即报错。未重启远端任务、重抽种子或重跑轨迹。14 项相关检查通过。[恢复记录](../evidence/tau2_local_sim/main-v1-dev-control-recovery.json)

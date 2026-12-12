@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-12-12T17:46:25.901424+00:00",
+  "reason": "terminal local OSS DNS resolution failure",
+  "recovery": "restart exited local coordinator and resume existing immutable dev commands",
+  "coordinator_code_sha": "5e8d8c8c283d3b6b8b3f81f7637f331e1fbb3ad9",
+  "maximum_OSS_transport_retries": 3,
+  "scientific_validation_errors_retried": false,
+  "remote_dev_commands_restarted": 0,
+  "remote_dev_shards_preserved": 8,
+  "final_registry_sha256": "21bb339cf27c34913ce191f7bd01a381d79836d65f2d1eadbe6f8496a7e356d7",
+  "test_status": "sealed",
+  "validation_tests_passed": 14
+}
