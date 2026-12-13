@@ -1,0 +1,84 @@
+{
+  "benchmark": "bfcl",
+  "pools": {
+    "wake_r1": {
+      "path": "/project-storage/bfcl-locality-v2/pools/wake_r1.jsonl",
+      "sha256": "324fab9cc65e98e265cd80215a41fa62c0302087e9f6e91a1c75130f7f645a05",
+      "rows": 91
+    },
+    "dorm_r1": {
+      "path": "/project-storage/bfcl-locality-v2/pools/dorm_r1.jsonl",
+      "sha256": "b196fb4cb0be9b24558dae0916d08ed968f236cb984dd6632ec8e7fbba88fe60",
+      "rows": 91
+    },
+    "wake_r2": {
+      "path": "/project-storage/bfcl-locality-v2/pools/wake_r2.jsonl",
+      "sha256": "4c71e2858af5313df78589d8c1732e06933c533049d3d069d1eaf0e7ad9a77ee",
+      "rows": 25
+    },
+    "dorm_r2": {
+      "path": "/project-storage/bfcl-locality-v2/pools/dorm_r2.jsonl",
+      "sha256": "bab918aee16936b665f7d4efc2d916885c1f6736c1b405c58d65779d429e6d5a",
+      "rows": 25
+    }
+  },
+  "statistics": {
+    "wake_r1": {
+      "sanitized_headers": 91,
+      "unmatched_original_prompt": 0,
+      "valid_contrasts": 45,
+      "tool": 73,
+      "clarification_or_final": 18,
+      "rows": 91,
+      "valid_contrast_fraction": 0.4945054945054945
+    },
+    "dorm_r1": {
+      "sanitized_headers": 0,
+      "clarification_or_final": 46,
+      "tool": 45,
+      "rows": 91,
+      "valid_contrast_fraction": null
+    },
+    "wake_r2": {
+      "sanitized_headers": 25,
+      "unmatched_original_prompt": 0,
+      "valid_contrasts": 14,
+      "tool": 24,
+      "clarification_or_final": 1,
+      "rows": 25,
+      "valid_contrast_fraction": 0.56
+    },
+    "dorm_r2": {
+      "sanitized_headers": 0,
+      "clarification_or_final": 13,
+      "tool": 12,
+      "rows": 25,
+      "valid_contrast_fraction": null
+    }
+  },
+  "v1_manifest_sha256": {
+    "1": "ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c",
+    "2": "42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38"
+  },
+  "close_id": 151668,
+  "model": "/project-storage/frozen-student-model",
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "independent_test_manifest_opened": false,
+  "TITO_preserved": true,
+  "passed": true,
+  "manifest": {
+    "path": "/project-storage/bfcl-locality-v2/pools/pool-manifest.json",
+    "sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09"
+  },
+  "archive": {
+    "sha256": "d9c6ed9eeaea3d8ba2367264c20e5d98c9677056e9f624388dc9a56f14ca4884",
+    "bytes": 4088084,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 5,
+    "archive_work_disk": "project_tmpfs"
+  }
+}

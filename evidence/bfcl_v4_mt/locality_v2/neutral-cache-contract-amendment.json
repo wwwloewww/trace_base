@@ -1,0 +1,14 @@
+{
+  "authorization": "User explicit clarification 2026-12-13",
+  "zero_init_reference": "frozen backbone with identical 32-slot neutral cache",
+  "zero_init_max_logit_diff_required": 0.0,
+  "dev_reference": "reuse original unprefixed Bare without resampling",
+  "initial_chosen_reward_dec_may_be_nonzero": true,
+  "required_health": [
+    "step0 chosen reward relative to unprefixed Bare",
+    "final chosen reward relative to unprefixed Bare",
+    "net gain from step0"
+  ],
+  "hyperparameters_changed": false,
+  "tests": "tests/test_locality_v2.py: 11 passed; real tiny Qwen3 layers and DynamicCache/ReadOnlyPrefixCache"
+}

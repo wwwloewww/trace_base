@@ -1,0 +1,8 @@
+{
+  "code_repository": "TRACE Base project-owned private GitLab",
+  "code_commit": "cab37a8",
+  "scope": "Locality v2 Phase 1: numeric contracts and frozen fork extraction complete; training in progress; no v2 dev conclusion",
+  "public_records_sanitized": true,
+  "raw_trajectories_and_weights_excluded": true,
+  "test_release_requested": false
+}

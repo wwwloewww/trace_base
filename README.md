@@ -1,5 +1,9 @@
 # TRACE Base
 
+**当前激活：Locality v2 Phase 1（2026-12-13）**
+
+仅从冻结 BFCL/τ² train 资产提取分叉对；CPU 数值契约与真实 H20 门控等价探针已通过，τ² 五组 R1 已派发训练，BFCL 四池提取完成并接入训练。尚无 v2 dev 收益结论。零新增训练轨迹、零付费 API，独立 test 继续封存。[技术规格](docs/locality_v2_redesign_bfcl_tau2.md) · [执行与结果记录](reports/locality_v2_phase1_dev_results.md)。
+
 [τ²-Bench 本地模拟器主实验计划与进度](docs/tau2_local_main_v1.md)
 
 **双轨结果（2026-12-13）**

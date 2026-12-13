@@ -1,0 +1,84 @@
+{
+  "benchmark": "tau2",
+  "pools": {
+    "wake_r1": {
+      "path": "/project-storage/tau2-locality-v2/pools/wake_r1.jsonl",
+      "sha256": "c6f3fff8b6b21142fbadf1d306c2c7368d66f58bdd58109b3a1288b58d77450e",
+      "rows": 24
+    },
+    "dorm_r1": {
+      "path": "/project-storage/tau2-locality-v2/pools/dorm_r1.jsonl",
+      "sha256": "b5d064a40ed6e933b780819628bba768afec59585e05bd808e3b156fbaf38fbc",
+      "rows": 24
+    },
+    "wake_r2": {
+      "path": "/project-storage/tau2-locality-v2/pools/wake_r2.jsonl",
+      "sha256": "95beb08320a7f265818df048734e30b6bc3d176d389a056b380d79c5ed2f5b7c",
+      "rows": 12
+    },
+    "dorm_r2": {
+      "path": "/project-storage/tau2-locality-v2/pools/dorm_r2.jsonl",
+      "sha256": "dc42b55e5f21aeeb5cf6130d746aabf4e20a08edcc34ffa772c037b90cbcd31f",
+      "rows": 12
+    }
+  },
+  "statistics": {
+    "wake_r1": {
+      "sanitized_headers": 24,
+      "unmatched_original_prompt": 0,
+      "valid_contrasts": 11,
+      "user_reply": 15,
+      "tool": 9,
+      "rows": 24,
+      "valid_contrast_fraction": 0.4583333333333333
+    },
+    "dorm_r1": {
+      "sanitized_headers": 0,
+      "tool": 12,
+      "user_reply": 12,
+      "rows": 24,
+      "valid_contrast_fraction": null
+    },
+    "wake_r2": {
+      "sanitized_headers": 12,
+      "unmatched_original_prompt": 0,
+      "valid_contrasts": 6,
+      "user_reply": 7,
+      "tool": 5,
+      "rows": 12,
+      "valid_contrast_fraction": 0.5
+    },
+    "dorm_r2": {
+      "sanitized_headers": 0,
+      "tool": 6,
+      "user_reply": 6,
+      "rows": 12,
+      "valid_contrast_fraction": null
+    }
+  },
+  "v1_manifest_sha256": {
+    "1": "6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124",
+    "2": "f12e4c24bf01ea0f5f05e65a3b76d8e02da60c0cc1a3432e7989fcee1d68e04f"
+  },
+  "close_id": 151668,
+  "model": "/project-storage/frozen-student-model",
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "dev_tasks_read": 0,
+  "test_tasks_read": 0,
+  "independent_test_manifest_opened": false,
+  "TITO_preserved": true,
+  "passed": true,
+  "manifest": {
+    "path": "/project-storage/tau2-locality-v2/pools/pool-manifest.json",
+    "sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9"
+  },
+  "archive": {
+    "sha256": "c40d22f0cd7dae9d5308062c90931fcd2c473a8bd25ce828f28b96c710d6ce4b",
+    "bytes": 1230704,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 5,
+    "archive_work_disk": "project_tmpfs"
+  }
+}

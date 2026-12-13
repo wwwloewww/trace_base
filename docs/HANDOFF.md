@@ -1,3 +1,21 @@
+## 当前激活阶段：行为局部性 2.0（Locality v2）Phase 1 零采集验证（2026-12-13）
+
+- **已核验进度**：CPU 契约 16 项通过；实际 H20/14B 的零初始化缓存/非缓存 logit 差均为 0，训练/Prefill 门控不一致元素 0，Decode 门控调用 0。τ² 冻结分叉池 R1 有效对比 11/24、R2 6/12；五组 R1 已派发至 slot02–06。BFCL 四池提取已完成并接入训练，八个保留槽位全部已纳入调度，v2 dev 尚未启动。当前流程见 `scripts/run_locality_v2_phase1.py` 与 [执行记录](../reports/locality_v2_phase1_dev_results.md)。
+- **用户确认的零初始化口径**：与同样挂载 32 槽中性缓存的冻结骨干逐比特等价；dev 仍复用原无前缀 Bare。训练记录 Step 0、最终步相对无前缀 Bare 的 chosen reward 及净增幅，不改超参。
+- **唯一技术与代码规格**：见 [行为局部性 2.0 重构设计文档](locality_v2_redesign_bfcl_tau2.md)。严禁修改既有 v1 科学脚本、v1 冻结池或覆盖 Jindo v1 结果目录。
+- **只读复用资产与 SHA-256 绑定（新增环境采集 = 0，付费 API = 0）**：
+  - **BFCL-V4 (`Qwen3-14B Thinking`)**：R1 `91W+91D` 池 manifest SHA `ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c`；R2 `25W+25D` 池 manifest SHA `42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38`；复用的 v1 `dev (120)` 参照包括 [DF 诊断报告](../reports/bfcl_v4_decision_focused_diagnostic.md) 与 [原九组 dev 报告](../reports/bfcl_v4_dev_results.md)。
+  - **τ²-Bench (`Retail + Airline`, `Qwen3-14B Thinking` + `Qwen3-32B review-audit-v3`)**：R1 `24W+24D` 池 manifest SHA `6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124`；R2 `12W+12D` 池 manifest SHA `f12e4c24bf01ea0f5f05e65a3b76d8e02da60c0cc1a3432e7989fcee1d68e04f`；复用的 v1 `dev (30)` 参照见 [τ² dev 报告](../reports/tau2_local_sim_dev_results.md)。
+- **独立 2.0 命名空间与交付目标**：
+  - 新增模块：`src/dormant_kv/{divergence_pairs,verified_locality_loss,gated_residual_kv}.py`、`scripts/modern_extract_divergence_pairs.py`、`scripts/modern_train_v2.py`、`tests/test_locality_v2.py`；
+  - Jindo 输出目录：BFCL 写入 `/project-storage/bfcl-locality-v2/`，τ² 写入 `/project-storage/tau2-locality-v2/`（容器根盘 `/root` + `/tmp` 剩余仅约 `18.45 GiB`，严禁写入大文件）；
+  - 本地轻量证据与报告：`evidence/bfcl_v4_mt/locality_v2/`、`evidence/tau2_local_sim/locality_v2/` 与汇总报告 `reports/locality_v2_phase1_dev_results.md`；
+  - 评测矩阵：`G0 (v2-Unanchored-KV)`、`G1 (v2-Loss+LoRA)`、`G2 (v2-Loss+FullLayer-KV)`、`G3 (v2-Loss+TopLayer-KV)`、`G4 (v2-Loss+StateGated-KV M¹ & M²)`，统一按预注册 `Holm-4` 检验族汇报。
+- **硬性停点与平台要求**：继续占用 8 张保留 H20（KV 生成强制沿用 `main-v1-kv-mask-kernel-probe.json` 验证的 memory-efficient SDPA + 无引用泄漏 `repeat_kv` 路径，评测按任务 ID 绑定各自 Bare 物理槽位）；**`BFCL test-200`、`τ²-Bench` 60 题独立测试集与 `manifests/retail_independent_test_v1.json` 绝对封存，Phase 1 在 dev 汇总完成后立刻暂停汇报**。
+
+
+---
+
 **双轨结果（2026-12-13）**
 
 [τ²-Bench 本地模拟器主实验计划与进度](tau2_local_main_v1.md)

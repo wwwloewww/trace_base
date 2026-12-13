@@ -1,0 +1,11 @@
+{
+  "test_file": "tests/test_locality_v2.py",
+  "passed": 11,
+  "failed": 0,
+  "gpu_submission_after_cpu_pass": true,
+  "torch": "2.6.0",
+  "transformers": "4.57.6",
+  "current_passed_tests": 16,
+  "current_failed_tests": 0,
+  "test_file_sha256": "568767026b3c7e932487a062cbabf7154aa491a1be37354f511cc2641af7e183"
+}

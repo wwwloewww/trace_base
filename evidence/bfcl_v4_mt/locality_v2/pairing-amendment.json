@@ -1,0 +1,10 @@
+{
+  "authorization": "User explicit choice 2026-12-13",
+  "choice": "reuse_original_bare_slot_ids",
+  "bfcl_reference": "Reuse the original frozen Bare without resampling; use its task-to-slot mapping",
+  "limitation": "Historical BFCL GPU UUID was not archived; UUID-level identity with currently retained H20s is not asserted",
+  "tau2_pairing": "Reuse original retained eight-slot Bare pairing",
+  "extra_bare_rollouts": 0,
+  "hyperparameters_changed": false,
+  "test_release_requested": false
+}
