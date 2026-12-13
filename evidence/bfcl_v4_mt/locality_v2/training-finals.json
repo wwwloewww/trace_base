@@ -1,0 +1,212 @@
+{
+  "bfcl-G4-r1": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G4",
+    "round": 1,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G4-r1/final.safetensors",
+    "checkpoint_sha256": "a144b6e3f7d84c41e5927572a920da036b105fcc69cb341aee232c77773b49a2",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 46,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.0002262003267607338,
+    "chosen_reward_dec": 0.022000060267525347,
+    "chosen_reward_net_gain": 0.02222626059428608,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "56f78b4f782c2c78c71fad2d745b374fb551561bec1fc16835b133713648beb0",
+      "bytes": 22788365,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "1bcf9b2d9d943a3db308b984e2391ae79086347b",
+    "source_asset_sha256": [
+      "eba34012f896feb671ef2488e8ed8c4c3c10efa0191f8e3320a81ee77bd68634"
+    ]
+  },
+  "bfcl-G1-r1": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G1",
+    "round": 1,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G1-r1/final.safetensors",
+    "checkpoint_sha256": "00a6c2554a6c0f6b0eac0920e231a127e83254000e73566a35d12a092638930f",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 46,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": 0.0,
+    "chosen_reward_dec": 0.07166440242300445,
+    "chosen_reward_net_gain": 0.07166440242300445,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "95a69b04bf2cb1d3bc26a1b36a652a653f0365c20ee1acfff20e65ecd32782a7",
+      "bytes": 709835167,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "1bcf9b2d9d943a3db308b984e2391ae79086347b",
+    "source_asset_sha256": [
+      "eba34012f896feb671ef2488e8ed8c4c3c10efa0191f8e3320a81ee77bd68634"
+    ]
+  },
+  "bfcl-G2-r1": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G2",
+    "round": 1,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G2-r1/final.safetensors",
+    "checkpoint_sha256": "f677ac55899171c790af43a46725874cda621da6251b88462d04f234e70ba5ed",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 46,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.0002262003267607338,
+    "chosen_reward_dec": 0.04843484688096938,
+    "chosen_reward_net_gain": 0.04866104720773011,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "39417c6341beebfd4a89017a432a5258e97067637efe348337504c400aececa2",
+      "bytes": 33715835,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "1bcf9b2d9d943a3db308b984e2391ae79086347b",
+    "source_asset_sha256": [
+      "eba34012f896feb671ef2488e8ed8c4c3c10efa0191f8e3320a81ee77bd68634"
+    ]
+  },
+  "bfcl-G3-r1": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G3",
+    "round": 1,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G3-r1/final.safetensors",
+    "checkpoint_sha256": "e67d87e4415473f0fa5205a7ffe286ffb777dff2131fb29fcb1e8d60403644e6",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 46,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.0002262003267607338,
+    "chosen_reward_dec": 0.02470742905656225,
+    "chosen_reward_net_gain": 0.024933629383322983,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "7470c17da09cbec5d78a1adf3d4d07e49d642bc66aaab1d8fd6d5bd963beeb90",
+      "bytes": 19013950,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "cab37a868eb3d6ca3b501a61b56ef750e3077468",
+    "source_asset_sha256": [
+      "e64ed2a0d30d8b95f917af11bffd6f8c681c62c48a2300d4f302869a5391cd3c"
+    ]
+  },
+  "bfcl-G0-r1": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G0",
+    "round": 1,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G0-r1/final.safetensors",
+    "checkpoint_sha256": "845a32f88058dfdd3ab7568685e5796c4b90b16f47dade72b9b44217a963e321",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 46,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.0002262003267607338,
+    "chosen_reward_dec": 0.02571756191575333,
+    "chosen_reward_net_gain": 0.025943762242514063,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "ac5daf1e95d7fe7f2ec26becf2799c269723338dfa783e42b0a89221793c165b",
+      "bytes": 18999619,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "cab37a868eb3d6ca3b501a61b56ef750e3077468",
+    "source_asset_sha256": [
+      "e64ed2a0d30d8b95f917af11bffd6f8c681c62c48a2300d4f302869a5391cd3c"
+    ]
+  },
+  "bfcl-G4-r2": {
+    "passed": true,
+    "benchmark": "bfcl",
+    "group": "G4",
+    "round": 2,
+    "checkpoint": "/project-storage/bfcl-locality-v2/training/G4-r2/final.safetensors",
+    "checkpoint_sha256": "48f6d8d908961434f4fee7ffb0bab732d9e85d8b26f7396f1305673e231b9c25",
+    "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+    "updates": 25,
+    "epochs": 2,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": 0.011831739802392197,
+    "chosen_reward_dec": 0.012911125620355554,
+    "chosen_reward_net_gain": 0.0010793858179633572,
+    "chosen_reward_nonnegative": true,
+    "rollback": {
+      "exception_elements": 0,
+      "by_input": [
+        0,
+        0,
+        0
+      ],
+      "parent_sha256": "a144b6e3f7d84c41e5927572a920da036b105fcc69cb341aee232c77773b49a2",
+      "mechanism": "unload independent r2_patch; no floating point subtraction",
+      "slots": 32,
+      "frozen_parent_byte_exceptions": 0,
+      "frozen_parent_component_sha256": "571f7932cbbbd19a687deb89660c270e20e03533a73356e4c1ad81d56a6fb024"
+    },
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "716ab39c2c95f6e7fddc2d5a7a981e3654f9138649ca303f9d6f080d0dda5c71",
+      "bytes": 28916911,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "2f78317e6506e641c8d83eac90933b64474cbf21",
+    "source_asset_sha256": [
+      "ec4450aedeaad99ad07c482caa901e4b1c28e996218faea2a5dafe57fcef9d93"
+    ]
+  }
+}

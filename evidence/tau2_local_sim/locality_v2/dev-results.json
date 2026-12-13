@@ -1,0 +1,1540 @@
+{
+  "groups": {
+    "Bare": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 1.0,
+        "tool_executor_acceptance_rate": 0.9479166666666666,
+        "unclosed_thinking_rate": 0.08648648648648649,
+        "truncated_rate": 0.10270270270270271,
+        "mean_generation_tokens": 513.3351351351351,
+        "executor_acceptance_rate": 0.9479166666666666,
+        "unclosed_rate": 0.08648648648648649
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.14634146341463414,
+          "truncated_rate": 0.17073170731707318,
+          "mean_generation_tokens": 576.8048780487804,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.14634146341463414
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9358974358974359,
+          "unclosed_thinking_rate": 0.06944444444444445,
+          "truncated_rate": 0.08333333333333333,
+          "mean_generation_tokens": 495.2638888888889,
+          "executor_acceptance_rate": 0.9358974358974359,
+          "unclosed_rate": 0.06944444444444445
+        }
+      }
+    },
+    "Text Playbook": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.9805825242718447,
+        "tool_executor_acceptance_rate": 0.8910891089108911,
+        "unclosed_thinking_rate": 0.07653061224489796,
+        "truncated_rate": 0.08163265306122448,
+        "mean_generation_tokens": 522.7448979591836,
+        "executor_acceptance_rate": 0.8910891089108911,
+        "unclosed_rate": 0.07653061224489796
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.92,
+          "tool_executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_thinking_rate": 0.1276595744680851,
+          "truncated_rate": 0.14893617021276595,
+          "mean_generation_tokens": 603.4468085106383,
+          "executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_rate": 0.1276595744680851
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.8717948717948718,
+          "unclosed_thinking_rate": 0.06040268456375839,
+          "truncated_rate": 0.06040268456375839,
+          "mean_generation_tokens": 497.28859060402687,
+          "executor_acceptance_rate": 0.8717948717948718,
+          "unclosed_rate": 0.06040268456375839
+        }
+      }
+    },
+    "1.0 Unanchored KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.9831932773109243,
+        "tool_executor_acceptance_rate": 0.9401709401709402,
+        "unclosed_thinking_rate": 0.08823529411764706,
+        "truncated_rate": 0.11764705882352941,
+        "mean_generation_tokens": 561.2107843137255,
+        "executor_acceptance_rate": 0.9401709401709402,
+        "unclosed_rate": 0.08823529411764706
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.17391304347826086,
+          "truncated_rate": 0.1956521739130435,
+          "mean_generation_tokens": 603.195652173913,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.17391304347826086
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.978494623655914,
+          "tool_executor_acceptance_rate": 0.9230769230769231,
+          "unclosed_thinking_rate": 0.06329113924050633,
+          "truncated_rate": 0.0949367088607595,
+          "mean_generation_tokens": 548.9873417721519,
+          "executor_acceptance_rate": 0.9230769230769231,
+          "unclosed_rate": 0.06329113924050633
+        }
+      }
+    },
+    "1.0 DF-Dormant KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 3,
+        "success_rate": 0.1,
+        "tool_syntax_valid_rate": 0.9824561403508771,
+        "tool_executor_acceptance_rate": 0.9553571428571429,
+        "unclosed_thinking_rate": 0.06190476190476191,
+        "truncated_rate": 0.07142857142857142,
+        "mean_generation_tokens": 499.1095238095238,
+        "executor_acceptance_rate": 0.9553571428571429,
+        "unclosed_rate": 0.06190476190476191
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.1276595744680851,
+          "truncated_rate": 0.1276595744680851,
+          "mean_generation_tokens": 504.25531914893617,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.1276595744680851
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 1,
+          "success_rate": 0.05,
+          "tool_syntax_valid_rate": 0.9782608695652174,
+          "tool_executor_acceptance_rate": 0.9444444444444444,
+          "unclosed_thinking_rate": 0.04294478527607362,
+          "truncated_rate": 0.05521472392638037,
+          "mean_generation_tokens": 497.62576687116564,
+          "executor_acceptance_rate": 0.9444444444444444,
+          "unclosed_rate": 0.04294478527607362
+        }
+      }
+    },
+    "Offline SFT KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 6,
+        "success_rate": 0.2,
+        "tool_syntax_valid_rate": 0.9823008849557522,
+        "tool_executor_acceptance_rate": 0.9459459459459459,
+        "unclosed_thinking_rate": 0.07407407407407407,
+        "truncated_rate": 0.08796296296296297,
+        "mean_generation_tokens": 527.2037037037037,
+        "executor_acceptance_rate": 0.9459459459459459,
+        "unclosed_rate": 0.07407407407407407
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9411764705882353,
+          "tool_executor_acceptance_rate": 0.9375,
+          "unclosed_thinking_rate": 0.14893617021276595,
+          "truncated_rate": 0.14893617021276595,
+          "mean_generation_tokens": 544.7021276595744,
+          "executor_acceptance_rate": 0.9375,
+          "unclosed_rate": 0.14893617021276595
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9895833333333334,
+          "tool_executor_acceptance_rate": 0.9473684210526315,
+          "unclosed_thinking_rate": 0.05325443786982249,
+          "truncated_rate": 0.07100591715976332,
+          "mean_generation_tokens": 522.3372781065088,
+          "executor_acceptance_rate": 0.9473684210526315,
+          "unclosed_rate": 0.05325443786982249
+        }
+      }
+    },
+    "Offline SFT LoRA": {
+      "overall": {
+        "tasks": 30,
+        "successes": 7,
+        "success_rate": 0.23333333333333334,
+        "tool_syntax_valid_rate": 0.9682539682539683,
+        "tool_executor_acceptance_rate": 0.9672131147540983,
+        "unclosed_thinking_rate": 0.047619047619047616,
+        "truncated_rate": 0.06493506493506493,
+        "mean_generation_tokens": 498.8874458874459,
+        "executor_acceptance_rate": 0.9672131147540983,
+        "unclosed_rate": 0.047619047619047616
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 4,
+          "success_rate": 0.4,
+          "tool_syntax_valid_rate": 0.9642857142857143,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.07547169811320754,
+          "truncated_rate": 0.1320754716981132,
+          "mean_generation_tokens": 534.8301886792453,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.07547169811320754
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 0.9693877551020408,
+          "tool_executor_acceptance_rate": 0.9578947368421052,
+          "unclosed_thinking_rate": 0.03932584269662921,
+          "truncated_rate": 0.0449438202247191,
+          "mean_generation_tokens": 488.185393258427,
+          "executor_acceptance_rate": 0.9578947368421052,
+          "unclosed_rate": 0.03932584269662921
+        }
+      }
+    },
+    "G0": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.990909090909091,
+        "tool_executor_acceptance_rate": 0.9724770642201835,
+        "unclosed_thinking_rate": 0.08823529411764706,
+        "truncated_rate": 0.09313725490196079,
+        "mean_generation_tokens": 541.4607843137255,
+        "executor_acceptance_rate": 0.9724770642201835,
+        "unclosed_rate": 0.08823529411764706
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9722222222222222,
+          "unclosed_thinking_rate": 0.09836065573770492,
+          "truncated_rate": 0.09836065573770492,
+          "mean_generation_tokens": 553.9508196721312,
+          "executor_acceptance_rate": 0.9722222222222222,
+          "unclosed_rate": 0.09836065573770492
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 0.9864864864864865,
+          "tool_executor_acceptance_rate": 0.9726027397260274,
+          "unclosed_thinking_rate": 0.08391608391608392,
+          "truncated_rate": 0.09090909090909091,
+          "mean_generation_tokens": 536.1328671328671,
+          "executor_acceptance_rate": 0.9726027397260274,
+          "unclosed_rate": 0.08391608391608392
+        }
+      }
+    },
+    "G1": {
+      "overall": {
+        "tasks": 30,
+        "successes": 8,
+        "success_rate": 0.26666666666666666,
+        "tool_syntax_valid_rate": 0.9917355371900827,
+        "tool_executor_acceptance_rate": 0.9666666666666667,
+        "unclosed_thinking_rate": 0.048507462686567165,
+        "truncated_rate": 0.05970149253731343,
+        "mean_generation_tokens": 456.42910447761193,
+        "executor_acceptance_rate": 0.9666666666666667,
+        "unclosed_rate": 0.048507462686567165
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 3,
+          "success_rate": 0.3,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.967741935483871,
+          "unclosed_thinking_rate": 0.09230769230769231,
+          "truncated_rate": 0.1076923076923077,
+          "mean_generation_tokens": 515.8153846153846,
+          "executor_acceptance_rate": 0.967741935483871,
+          "unclosed_rate": 0.09230769230769231
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 5,
+          "success_rate": 0.25,
+          "tool_syntax_valid_rate": 0.9888888888888889,
+          "tool_executor_acceptance_rate": 0.9662921348314607,
+          "unclosed_thinking_rate": 0.034482758620689655,
+          "truncated_rate": 0.04433497536945813,
+          "mean_generation_tokens": 437.41379310344826,
+          "executor_acceptance_rate": 0.9662921348314607,
+          "unclosed_rate": 0.034482758620689655
+        }
+      }
+    },
+    "G2": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.98,
+        "tool_executor_acceptance_rate": 0.9591836734693877,
+        "unclosed_thinking_rate": 0.1092896174863388,
+        "truncated_rate": 0.12021857923497267,
+        "mean_generation_tokens": 527.5300546448087,
+        "executor_acceptance_rate": 0.9591836734693877,
+        "unclosed_rate": 0.1092896174863388
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9230769230769231,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.125,
+          "truncated_rate": 0.16666666666666666,
+          "mean_generation_tokens": 522.9375,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.125
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9459459459459459,
+          "unclosed_thinking_rate": 0.1037037037037037,
+          "truncated_rate": 0.1037037037037037,
+          "mean_generation_tokens": 529.162962962963,
+          "executor_acceptance_rate": 0.9459459459459459,
+          "unclosed_rate": 0.1037037037037037
+        }
+      }
+    },
+    "G3": {
+      "overall": {
+        "tasks": 30,
+        "successes": 3,
+        "success_rate": 0.1,
+        "tool_syntax_valid_rate": 0.9823008849557522,
+        "tool_executor_acceptance_rate": 0.918918918918919,
+        "unclosed_thinking_rate": 0.055793991416309016,
+        "truncated_rate": 0.06866952789699571,
+        "mean_generation_tokens": 482.2145922746781,
+        "executor_acceptance_rate": 0.918918918918919,
+        "unclosed_rate": 0.055793991416309016
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_thinking_rate": 0.10869565217391304,
+          "truncated_rate": 0.13043478260869565,
+          "mean_generation_tokens": 539.7826086956521,
+          "executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_rate": 0.10869565217391304
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 2,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 0.9777777777777777,
+          "tool_executor_acceptance_rate": 0.9090909090909091,
+          "unclosed_thinking_rate": 0.0427807486631016,
+          "truncated_rate": 0.053475935828877004,
+          "mean_generation_tokens": 468.0534759358289,
+          "executor_acceptance_rate": 0.9090909090909091,
+          "unclosed_rate": 0.0427807486631016
+        }
+      }
+    },
+    "G4-M1": {
+      "overall": {
+        "tasks": 30,
+        "successes": 2,
+        "success_rate": 0.06666666666666667,
+        "tool_syntax_valid_rate": 0.9912280701754386,
+        "tool_executor_acceptance_rate": 0.9469026548672567,
+        "unclosed_thinking_rate": 0.09268292682926829,
+        "truncated_rate": 0.1073170731707317,
+        "mean_generation_tokens": 555.1512195121951,
+        "executor_acceptance_rate": 0.9469026548672567,
+        "unclosed_rate": 0.09268292682926829
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 0.9565217391304348,
+          "tool_executor_acceptance_rate": 0.9545454545454546,
+          "unclosed_thinking_rate": 0.125,
+          "truncated_rate": 0.16666666666666666,
+          "mean_generation_tokens": 544.9583333333334,
+          "executor_acceptance_rate": 0.9545454545454546,
+          "unclosed_rate": 0.125
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 1,
+          "success_rate": 0.05,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.945054945054945,
+          "unclosed_thinking_rate": 0.08280254777070063,
+          "truncated_rate": 0.08917197452229299,
+          "mean_generation_tokens": 558.2675159235669,
+          "executor_acceptance_rate": 0.945054945054945,
+          "unclosed_rate": 0.08280254777070063
+        }
+      }
+    },
+    "G4-M2": {
+      "overall": {
+        "tasks": 30,
+        "successes": 6,
+        "success_rate": 0.2,
+        "tool_syntax_valid_rate": 0.9921875,
+        "tool_executor_acceptance_rate": 0.84251968503937,
+        "unclosed_thinking_rate": 0.0593607305936073,
+        "truncated_rate": 0.0593607305936073,
+        "mean_generation_tokens": 519.689497716895,
+        "executor_acceptance_rate": 0.84251968503937,
+        "unclosed_rate": 0.0593607305936073
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9333333333333333,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.16216216216216217,
+          "truncated_rate": 0.16216216216216217,
+          "mean_generation_tokens": 608.7027027027027,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.16216216216216217
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.8230088495575221,
+          "unclosed_thinking_rate": 0.038461538461538464,
+          "truncated_rate": 0.038461538461538464,
+          "mean_generation_tokens": 501.5934065934066,
+          "executor_acceptance_rate": 0.8230088495575221,
+          "unclosed_rate": 0.038461538461538464
+        }
+      }
+    }
+  },
+  "primary_Holm4": [
+    {
+      "hypothesis": "H1",
+      "control": "Bare",
+      "treatment": "G4-M1",
+      "wins": 1,
+      "losses": 4,
+      "ties": 25,
+      "difference_pp": -10.0,
+      "p": 0.375,
+      "ci95_pp": [
+        -23.333333333333332,
+        3.3333333333333335
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "hypothesis": "H2",
+      "control": "G0",
+      "treatment": "G4-M1",
+      "wins": 1,
+      "losses": 4,
+      "ties": 25,
+      "difference_pp": -10.0,
+      "p": 0.375,
+      "ci95_pp": [
+        -23.333333333333332,
+        3.3333333333333335
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "hypothesis": "H3",
+      "control": "Text Playbook",
+      "treatment": "G4-M1",
+      "wins": 0,
+      "losses": 3,
+      "ties": 27,
+      "difference_pp": -10.0,
+      "p": 0.25,
+      "ci95_pp": [
+        -20.0,
+        0.0
+      ],
+      "p_holm": 1.0
+    },
+    {
+      "hypothesis": "H4",
+      "control": "1.0 DF-Dormant KV",
+      "treatment": "G4-M1",
+      "wins": 1,
+      "losses": 2,
+      "ties": 27,
+      "difference_pp": -3.3333333333333335,
+      "p": 1.0,
+      "ci95_pp": [
+        -16.666666666666664,
+        6.666666666666667
+      ],
+      "p_holm": 1.0
+    }
+  ],
+  "ablations_without_hypothesis_p": [
+    {
+      "control": "G0",
+      "treatment": "G3",
+      "wins": 1,
+      "losses": 3,
+      "ties": 26,
+      "difference_pp": -6.666666666666667,
+      "ci95_pp": [
+        -20.0,
+        6.666666666666667
+      ]
+    },
+    {
+      "control": "G1",
+      "treatment": "G4-M1",
+      "wins": 1,
+      "losses": 7,
+      "ties": 22,
+      "difference_pp": -20.0,
+      "ci95_pp": [
+        -36.666666666666664,
+        -3.3333333333333335
+      ]
+    },
+    {
+      "control": "G2",
+      "treatment": "G3",
+      "wins": 0,
+      "losses": 2,
+      "ties": 28,
+      "difference_pp": -6.666666666666667,
+      "ci95_pp": [
+        -16.666666666666664,
+        0.0
+      ]
+    },
+    {
+      "control": "G3",
+      "treatment": "G4-M1",
+      "wins": 1,
+      "losses": 2,
+      "ties": 27,
+      "difference_pp": -3.3333333333333335,
+      "ci95_pp": [
+        -13.333333333333334,
+        6.666666666666667
+      ]
+    },
+    {
+      "control": "Offline SFT KV",
+      "treatment": "G4-M1",
+      "wins": 0,
+      "losses": 4,
+      "ties": 26,
+      "difference_pp": -13.333333333333334,
+      "ci95_pp": [
+        -26.666666666666668,
+        -3.3333333333333335
+      ]
+    },
+    {
+      "control": "Offline SFT LoRA",
+      "treatment": "G1",
+      "wins": 3,
+      "losses": 2,
+      "ties": 25,
+      "difference_pp": 3.3333333333333335,
+      "ci95_pp": [
+        -10.0,
+        16.666666666666664
+      ]
+    },
+    {
+      "control": "G4-M1",
+      "treatment": "G4-M2",
+      "wins": 5,
+      "losses": 1,
+      "ties": 24,
+      "difference_pp": 13.333333333333334,
+      "ci95_pp": [
+        0.0,
+        30.0
+      ]
+    }
+  ],
+  "versus_Bare": {
+    "Bare": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 30,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "bare_pass_regression_count": 0
+    },
+    "Text Playbook": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 26,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        -13.333333333333334,
+        13.333333333333334
+      ],
+      "bare_pass_regression_count": 2
+    },
+    "1.0 Unanchored KV": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 26,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        -13.333333333333334,
+        13.333333333333334
+      ],
+      "bare_pass_regression_count": 2
+    },
+    "1.0 DF-Dormant KV": {
+      "wins": 1,
+      "losses": 3,
+      "ties": 26,
+      "difference_pp": -6.666666666666667,
+      "ci95_pp": [
+        -20.0,
+        6.666666666666667
+      ],
+      "bare_pass_regression_count": 3
+    },
+    "Offline SFT KV": {
+      "wins": 4,
+      "losses": 3,
+      "ties": 23,
+      "difference_pp": 3.3333333333333335,
+      "ci95_pp": [
+        -13.333333333333334,
+        20.0
+      ],
+      "bare_pass_regression_count": 3
+    },
+    "Offline SFT LoRA": {
+      "wins": 5,
+      "losses": 3,
+      "ties": 22,
+      "difference_pp": 6.666666666666667,
+      "ci95_pp": [
+        -10.0,
+        26.666666666666668
+      ],
+      "bare_pass_regression_count": 3
+    },
+    "G0": {
+      "wins": 3,
+      "losses": 3,
+      "ties": 24,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        -16.666666666666664,
+        16.666666666666664
+      ],
+      "bare_pass_regression_count": 3
+    },
+    "G1": {
+      "wins": 4,
+      "losses": 1,
+      "ties": 25,
+      "difference_pp": 10.0,
+      "ci95_pp": [
+        -3.3333333333333335,
+        23.333333333333332
+      ],
+      "bare_pass_regression_count": 1
+    },
+    "G2": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 26,
+      "difference_pp": 0.0,
+      "ci95_pp": [
+        -13.333333333333334,
+        13.333333333333334
+      ],
+      "bare_pass_regression_count": 2
+    },
+    "G3": {
+      "wins": 1,
+      "losses": 3,
+      "ties": 26,
+      "difference_pp": -6.666666666666667,
+      "ci95_pp": [
+        -20.0,
+        6.666666666666667
+      ],
+      "bare_pass_regression_count": 3
+    },
+    "G4-M1": {
+      "wins": 1,
+      "losses": 4,
+      "ties": 25,
+      "difference_pp": -10.0,
+      "ci95_pp": [
+        -23.333333333333332,
+        3.3333333333333335
+      ],
+      "bare_pass_regression_count": 4
+    },
+    "G4-M2": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 27,
+      "difference_pp": 3.3333333333333335,
+      "ci95_pp": [
+        -6.666666666666667,
+        13.333333333333334
+      ],
+      "bare_pass_regression_count": 1
+    }
+  },
+  "M2_retention_of_M1_passes": {
+    "parent_passed": 2,
+    "retained": 1,
+    "rate": 0.5
+  },
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 17,
+  "bootstrap_unit": "independent paired task_id",
+  "primary_model_frozen_before_dev": "G4-M1",
+  "holm_family_size": 4,
+  "gate_diagnostics": {
+    "G4-M1": {
+      "high_need_flip_like": {
+        "generations": 121,
+        "mean": 0.5551778679051675,
+        "quantiles_0_25_50_75_100": [
+          0.32790979743003845,
+          0.5518366098403931,
+          0.5821569561958313,
+          0.5944337248802185,
+          0.6214616894721985
+        ]
+      },
+      "routine_continuation": {
+        "generations": 84,
+        "mean": 0.48212692567280363,
+        "quantiles_0_25_50_75_100": [
+          0.4011063277721405,
+          0.4624514579772949,
+          0.4850960671901703,
+          0.5081735104322433,
+          0.546402633190155
+        ]
+      },
+      "gate_mean_AUROC_for_train_centroid_proxy": 0.8917748917748918,
+      "proxy_is_dev_ground_truth": false,
+      "proxy_used_for_policy_routing": false
+    },
+    "G4-M2": {
+      "high_need_flip_like": {
+        "generations": 123,
+        "mean": 0.4943340721169138,
+        "quantiles_0_25_50_75_100": [
+          0.30520695447921753,
+          0.5026458501815796,
+          0.518494725227356,
+          0.524060845375061,
+          0.5407307744026184
+        ]
+      },
+      "routine_continuation": {
+        "generations": 96,
+        "mean": 0.49741562735289335,
+        "quantiles_0_25_50_75_100": [
+          0.43665748834609985,
+          0.49408092349767685,
+          0.4993676692247391,
+          0.5064895004034042,
+          0.5168492197990417
+        ]
+      },
+      "gate_mean_AUROC_for_train_centroid_proxy": 0.7679539295392954,
+      "proxy_is_dev_ground_truth": false,
+      "proxy_used_for_policy_routing": false
+    }
+  },
+  "reference_provenance": {
+    "Bare": {
+      "source_archives": [
+        {
+          "sha256": "7f2cebc6d2bc483cb47b45c62f236cc6c16f65d40f50722f87ca54a7d7a6275a",
+          "bytes": 217888,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "72712e59d2887cafccde91ce0d734adadcf8d76873aedbcb19af935ff5fa505f",
+          "bytes": 172782,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "fa142d85df6963cf2f227f0cb9f90b0b552f21475c559367a643737920210d3b",
+          "bytes": 332288,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "92c5e4797321750a4e1045455d6c45ee8e8a5753babf2b0774179b139b76339c",
+          "bytes": 255696,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a5179c10cbee502c66457e20ce66875aad73e04e40ee200f59f883d5f7340363",
+          "bytes": 195677,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4db6df7c40b27c8c9dbc81bd2a5040bd0a8e6f04f8a80fe2dd0113c0087b4ac4",
+          "bytes": 377810,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "8f8c37a379e740d0af3e5322a2d3d37bfa8f7e6d3b25f49746a5563c464d4544",
+          "bytes": 345702,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "d0048d0624ee8a15c0e8484db2c0728f9c02cbbd50f426f15eb5eedbb7d95659",
+          "bytes": 278581,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    },
+    "Text Playbook": {
+      "source_archives": [
+        {
+          "sha256": "0452b95f0670bed1649191bc2d682cbd6e64ff7d384b41074b8c912415262824",
+          "bytes": 1977278,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "452290a87ac486a7ee74e1d4300eadfbbb77d534e61ec7eb91d0acbbf136f92c",
+          "bytes": 1472890,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "076d15d9ff87b13683b4cfe0931260e6110f2f64e8064d82050ba41e232ed6de",
+          "bytes": 2226251,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e8da49856d69d9c64e3464aad70969cf651b3d11168202e1b9e7e4d53b85001b",
+          "bytes": 3947612,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a05cfca3b16adf049bf505745efc9ca088ce9b4be02b869c02e8a13184c9a7ec",
+          "bytes": 3362163,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "15a230803c89bc731a19ea43d36f98620de9b7f765eb7c249ee5172f77c09e30",
+          "bytes": 3645448,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4216da3c4f00b1d5e8041e5608b28abfa4ccd0461c69631650bf48aa5f0a778a",
+          "bytes": 1675513,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e26a633847d1cfbad980a0db0de2ae34a9027e27bf9bf100b9faa44099268c54",
+          "bytes": 2093412,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    },
+    "1.0 Unanchored KV": {
+      "source_archives": [
+        {
+          "sha256": "0452b95f0670bed1649191bc2d682cbd6e64ff7d384b41074b8c912415262824",
+          "bytes": 1977278,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "452290a87ac486a7ee74e1d4300eadfbbb77d534e61ec7eb91d0acbbf136f92c",
+          "bytes": 1472890,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "076d15d9ff87b13683b4cfe0931260e6110f2f64e8064d82050ba41e232ed6de",
+          "bytes": 2226251,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e8da49856d69d9c64e3464aad70969cf651b3d11168202e1b9e7e4d53b85001b",
+          "bytes": 3947612,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a05cfca3b16adf049bf505745efc9ca088ce9b4be02b869c02e8a13184c9a7ec",
+          "bytes": 3362163,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "15a230803c89bc731a19ea43d36f98620de9b7f765eb7c249ee5172f77c09e30",
+          "bytes": 3645448,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4216da3c4f00b1d5e8041e5608b28abfa4ccd0461c69631650bf48aa5f0a778a",
+          "bytes": 1675513,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e26a633847d1cfbad980a0db0de2ae34a9027e27bf9bf100b9faa44099268c54",
+          "bytes": 2093412,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    },
+    "1.0 DF-Dormant KV": {
+      "source_archives": [
+        {
+          "sha256": "0452b95f0670bed1649191bc2d682cbd6e64ff7d384b41074b8c912415262824",
+          "bytes": 1977278,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "452290a87ac486a7ee74e1d4300eadfbbb77d534e61ec7eb91d0acbbf136f92c",
+          "bytes": 1472890,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "076d15d9ff87b13683b4cfe0931260e6110f2f64e8064d82050ba41e232ed6de",
+          "bytes": 2226251,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e8da49856d69d9c64e3464aad70969cf651b3d11168202e1b9e7e4d53b85001b",
+          "bytes": 3947612,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a05cfca3b16adf049bf505745efc9ca088ce9b4be02b869c02e8a13184c9a7ec",
+          "bytes": 3362163,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "15a230803c89bc731a19ea43d36f98620de9b7f765eb7c249ee5172f77c09e30",
+          "bytes": 3645448,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4216da3c4f00b1d5e8041e5608b28abfa4ccd0461c69631650bf48aa5f0a778a",
+          "bytes": 1675513,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e26a633847d1cfbad980a0db0de2ae34a9027e27bf9bf100b9faa44099268c54",
+          "bytes": 2093412,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    },
+    "Offline SFT KV": {
+      "source_archives": [
+        {
+          "sha256": "0452b95f0670bed1649191bc2d682cbd6e64ff7d384b41074b8c912415262824",
+          "bytes": 1977278,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "452290a87ac486a7ee74e1d4300eadfbbb77d534e61ec7eb91d0acbbf136f92c",
+          "bytes": 1472890,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "076d15d9ff87b13683b4cfe0931260e6110f2f64e8064d82050ba41e232ed6de",
+          "bytes": 2226251,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e8da49856d69d9c64e3464aad70969cf651b3d11168202e1b9e7e4d53b85001b",
+          "bytes": 3947612,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a05cfca3b16adf049bf505745efc9ca088ce9b4be02b869c02e8a13184c9a7ec",
+          "bytes": 3362163,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "15a230803c89bc731a19ea43d36f98620de9b7f765eb7c249ee5172f77c09e30",
+          "bytes": 3645448,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4216da3c4f00b1d5e8041e5608b28abfa4ccd0461c69631650bf48aa5f0a778a",
+          "bytes": 1675513,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e26a633847d1cfbad980a0db0de2ae34a9027e27bf9bf100b9faa44099268c54",
+          "bytes": 2093412,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    },
+    "Offline SFT LoRA": {
+      "source_archives": [
+        {
+          "sha256": "0452b95f0670bed1649191bc2d682cbd6e64ff7d384b41074b8c912415262824",
+          "bytes": 1977278,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "452290a87ac486a7ee74e1d4300eadfbbb77d534e61ec7eb91d0acbbf136f92c",
+          "bytes": 1472890,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "076d15d9ff87b13683b4cfe0931260e6110f2f64e8064d82050ba41e232ed6de",
+          "bytes": 2226251,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e8da49856d69d9c64e3464aad70969cf651b3d11168202e1b9e7e4d53b85001b",
+          "bytes": 3947612,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "a05cfca3b16adf049bf505745efc9ca088ce9b4be02b869c02e8a13184c9a7ec",
+          "bytes": 3362163,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "15a230803c89bc731a19ea43d36f98620de9b7f765eb7c249ee5172f77c09e30",
+          "bytes": 3645448,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "4216da3c4f00b1d5e8041e5608b28abfa4ccd0461c69631650bf48aa5f0a778a",
+          "bytes": 1675513,
+          "full_oss_readback_verified": true
+        },
+        {
+          "sha256": "e26a633847d1cfbad980a0db0de2ae34a9027e27bf9bf100b9faa44099268c54",
+          "bytes": 2093412,
+          "full_oss_readback_verified": true
+        }
+      ],
+      "new_model_inference_requests": 0
+    }
+  },
+  "task_outcomes": {
+    "Bare": {
+      "airline/1": false,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": true,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": true
+    },
+    "Text Playbook": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": true,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": true
+    },
+    "1.0 Unanchored KV": {
+      "airline/1": false,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": true,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": false
+    },
+    "1.0 DF-Dormant KV": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": false,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": false
+    },
+    "Offline SFT KV": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": true,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": true,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": false
+    },
+    "Offline SFT LoRA": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": false,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": true,
+      "retail/0": true,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": true,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": false
+    },
+    "G0": {
+      "airline/1": false,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": true,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": true,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": false
+    },
+    "G1": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": true,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": true,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": true,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": true
+    },
+    "G2": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": true
+    },
+    "G3": {
+      "airline/1": false,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": false,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": true,
+      "retail/52": true
+    },
+    "G4-M1": {
+      "airline/1": false,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": false,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": true,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": false,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": false,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": false
+    },
+    "G4-M2": {
+      "airline/1": true,
+      "airline/46": true,
+      "retail/16": false,
+      "retail/80": true,
+      "airline/3": false,
+      "airline/49": false,
+      "retail/25": false,
+      "retail/98": false,
+      "airline/9": false,
+      "retail/0": false,
+      "retail/28": false,
+      "retail/99": false,
+      "airline/21": false,
+      "retail/1": false,
+      "retail/29": false,
+      "retail/103": false,
+      "airline/33": false,
+      "retail/2": true,
+      "retail/30": false,
+      "retail/104": false,
+      "airline/34": false,
+      "retail/3": false,
+      "retail/31": false,
+      "retail/105": false,
+      "airline/38": false,
+      "retail/4": false,
+      "retail/44": true,
+      "airline/41": false,
+      "retail/15": false,
+      "retail/52": true
+    }
+  },
+  "new_final_artifacts": {
+    "G0": {
+      "sha256": "4fb0877847728ab156b192045c6e82b579a7840802042ba6c939e5e3ccdf8e11",
+      "group": "G0",
+      "round": 1,
+      "final_checkpoint_only": true
+    },
+    "G1": {
+      "sha256": "f9290528d55f88a429aba76896351cf9d1c44d6d77914a716855fdee34b255b2",
+      "group": "G1",
+      "round": 1,
+      "final_checkpoint_only": true
+    },
+    "G2": {
+      "sha256": "04493a471a8b01e025b7774d9a831e24d6b505cf1a1e6e6218fb5d186f6b38f9",
+      "group": "G2",
+      "round": 1,
+      "final_checkpoint_only": true
+    },
+    "G3": {
+      "sha256": "3a57211faf967dfee8d6e93d4264937d476ed7cac82a199ccaab0d9807adf1c2",
+      "group": "G3",
+      "round": 1,
+      "final_checkpoint_only": true
+    },
+    "G4-M1": {
+      "sha256": "5d5b8d06c42253d05ae87cef501dca7eaaf109eea4c2485b11606f842e3a70c1",
+      "group": "G4",
+      "round": 1,
+      "final_checkpoint_only": true
+    },
+    "G4-M2": {
+      "sha256": "d1844e7ee5269f6a6b0c119e36e02b11c7fe3695c2f55467e673636717df2e0d",
+      "group": "G4",
+      "round": 2,
+      "final_checkpoint_only": true
+    }
+  },
+  "pairing_amendment": {
+    "authorization": "User explicit choice 2026-12-13",
+    "choice": "reuse_original_bare_slot_ids",
+    "bfcl_reference": "Reuse the original frozen Bare without resampling; use its task-to-slot mapping",
+    "limitation": "Historical BFCL GPU UUID was not archived; UUID-level identity with currently retained H20s is not asserted",
+    "tau2_pairing": "Reuse original retained eight-slot Bare pairing",
+    "extra_bare_rollouts": 0,
+    "hyperparameters_changed": false,
+    "test_release_requested": false
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

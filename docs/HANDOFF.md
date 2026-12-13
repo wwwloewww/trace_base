@@ -1,18 +1,12 @@
-## 当前激活阶段：行为局部性 2.0（Locality v2）Phase 1 零采集验证（2026-12-13）
+## Locality v2 Phase 1 完成并在 dev 暂停（2026-12-14）
 
-- **已核验进度**：CPU 契约 16 项通过；实际 H20/14B 的零初始化缓存/非缓存 logit 差均为 0，训练/Prefill 门控不一致元素 0，Decode 门控调用 0。τ² 冻结分叉池 R1 有效对比 11/24、R2 6/12；五组 R1 已派发至 slot02–06。BFCL 四池提取已完成并接入训练，八个保留槽位全部已纳入调度，v2 dev 尚未启动。当前流程见 `scripts/run_locality_v2_phase1.py` 与 [执行记录](../reports/locality_v2_phase1_dev_results.md)。
-- **用户确认的零初始化口径**：与同样挂载 32 槽中性缓存的冻结骨干逐比特等价；dev 仍复用原无前缀 Bare。训练记录 Step 0、最终步相对无前缀 Bare 的 chosen reward 及净增幅，不改超参。
-- **唯一技术与代码规格**：见 [行为局部性 2.0 重构设计文档](locality_v2_redesign_bfcl_tau2.md)。严禁修改既有 v1 科学脚本、v1 冻结池或覆盖 Jindo v1 结果目录。
-- **只读复用资产与 SHA-256 绑定（新增环境采集 = 0，付费 API = 0）**：
-  - **BFCL-V4 (`Qwen3-14B Thinking`)**：R1 `91W+91D` 池 manifest SHA `ac6b0fb3bb38881656fefcf9823da0caa4893bd41fa706de77fd98d8a32e2b8c`；R2 `25W+25D` 池 manifest SHA `42f295bea47f8daf4024fd9a14bcf673ec26cff79c4b9ef91ec4a6eb1198de38`；复用的 v1 `dev (120)` 参照包括 [DF 诊断报告](../reports/bfcl_v4_decision_focused_diagnostic.md) 与 [原九组 dev 报告](../reports/bfcl_v4_dev_results.md)。
-  - **τ²-Bench (`Retail + Airline`, `Qwen3-14B Thinking` + `Qwen3-32B review-audit-v3`)**：R1 `24W+24D` 池 manifest SHA `6d0d39753a9d90e40774a03e5c6294f83d6b3d42e20bfe0c07f39d7453e14124`；R2 `12W+12D` 池 manifest SHA `f12e4c24bf01ea0f5f05e65a3b76d8e02da60c0cc1a3432e7989fcee1d68e04f`；复用的 v1 `dev (30)` 参照见 [τ² dev 报告](../reports/tau2_local_sim_dev_results.md)。
-- **独立 2.0 命名空间与交付目标**：
-  - 新增模块：`src/dormant_kv/{divergence_pairs,verified_locality_loss,gated_residual_kv}.py`、`scripts/modern_extract_divergence_pairs.py`、`scripts/modern_train_v2.py`、`tests/test_locality_v2.py`；
-  - Jindo 输出目录：BFCL 写入 `/project-storage/bfcl-locality-v2/`，τ² 写入 `/project-storage/tau2-locality-v2/`（容器根盘 `/root` + `/tmp` 剩余仅约 `18.45 GiB`，严禁写入大文件）；
-  - 本地轻量证据与报告：`evidence/bfcl_v4_mt/locality_v2/`、`evidence/tau2_local_sim/locality_v2/` 与汇总报告 `reports/locality_v2_phase1_dev_results.md`；
-  - 评测矩阵：`G0 (v2-Unanchored-KV)`、`G1 (v2-Loss+LoRA)`、`G2 (v2-Loss+FullLayer-KV)`、`G3 (v2-Loss+TopLayer-KV)`、`G4 (v2-Loss+StateGated-KV M¹ & M²)`，统一按预注册 `Holm-4` 检验族汇报。
-- **硬性停点与平台要求**：继续占用 8 张保留 H20（KV 生成强制沿用 `main-v1-kv-mask-kernel-probe.json` 验证的 memory-efficient SDPA + 无引用泄漏 `repeat_kv` 路径，评测按任务 ID 绑定各自 Bare 物理槽位）；**`BFCL test-200`、`τ²-Bench` 60 题独立测试集与 `manifests/retail_independent_test_v1.json` 绝对封存，Phase 1 在 dev 汇总完成后立刻暂停汇报**。
-
+- **执行已完成**：12 个最终模型均训练、健康验收并归档；BFCL 六组×120 题、τ² 六组×30 题，共 900 条新增 dev 全部结束。另只读复用六组历史参照，共 900 条；未重新采集 train、未调用付费 API。训练与 dev 协调器均正常退出。
+- **主结果**：BFCL Bare 27/120，G4-M¹/M² 23/120、23/120；τ² Bare 5/30，G4-M¹/M² 2/30、6/30。两基准八项预注册 Holm-4 p 均为 1，完整门控方法未达到 Phase 2 放行门槛。BFCL G2=33/120、τ² G1=8/30 仅为消融点估计，其相对 Bare 的 95% CI 均跨 0，不更换预注册主模型。
+- **结构与行为分开解释**：两条 M² 逐比特回滚例外元素、冻结父体字节差异均为 0；BFCL M² 仅保留父体通过题 12/23，τ² 为 1/2。门控代理状态分离、正例 reward 非负均不等价于能力提升。
+- **固定口径**：零残差与相同 32 槽中性缓存的冻结骨干逐比特比较，dev 仍复用原无前缀 Bare；Step 0、末步及净增幅均在报告中。BFCL 历史 GPU UUID 未存，按用户授权复用原 task→slot，不声称物理 UUID 已核验；τ² 延续原八槽配对。H20 KV 继续使用显式 repeat_kv + memory-efficient SDPA；未改采样、任务或损失系数。
+- **证据入口**：[完整报告](../reports/locality_v2_phase1_dev_results.md)、[技术规格](locality_v2_redesign_bfcl_tau2.md)、`evidence/{bfcl_v4_mt,tau2_local_sim}/locality_v2/{training-finals,dev-results,archive-index,completion}.json`。58 份科学归档及 39 份控制归档完整回读；每个模型记录运行代码提交与源码包 SHA。权重、池、原始轨迹及日志只在独立 v2 Jindo/OSS；Mac/Git 只存代码和轻量证据。
+- **复算入口**：`scripts/modern_report_locality_v2.py` 只读轻量证据复算表格、配对胜负、精确 McNemar、每基准独立 Holm-4 和 20,000 次 task Bootstrap（seed=17）；不得重新采样历史参照。`scripts/run_locality_v2_phase1.py` 已完成，不重启采集或训练。
+- **停点与算力**：已经达到 `dev_complete_report_and_pause`；八张 H20 保留进程已逐槽核验。`BFCL test-200`、τ² test-60 与 Retail 独立测试清单继续封存。未经用户新的明确决定，不启动下一轮、调参或盲测。
 
 ---
 

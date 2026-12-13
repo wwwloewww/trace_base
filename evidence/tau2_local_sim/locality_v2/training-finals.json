@@ -1,0 +1,212 @@
+{
+  "tau2-G4-r1": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G4",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G4-r1/final.safetensors",
+    "checkpoint_sha256": "5d5b8d06c42253d05ae87cef501dca7eaaf109eea4c2485b11606f842e3a70c1",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.003249043133011831,
+    "chosen_reward_dec": 0.011662875776085047,
+    "chosen_reward_net_gain": 0.014911918909096877,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "b88d42539f792ca05d56da73d4fa34dd35e1ecb4b20f2833e2506f8eba72833e",
+      "bytes": 22750762,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "d9357df8bc0e1a96498488c3708ba2c167741772",
+    "source_asset_sha256": [
+      "57fb1934de5dae6b840bcd26490c63d08432baaf505389a05e1213097ef90f93"
+    ]
+  },
+  "tau2-G1-r1": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G1",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G1-r1/final.safetensors",
+    "checkpoint_sha256": "f9290528d55f88a429aba76896351cf9d1c44d6d77914a716855fdee34b255b2",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": 0.0,
+    "chosen_reward_dec": 0.07779268358671643,
+    "chosen_reward_net_gain": 0.07779268358671643,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "d76bcd7019edeaab72cdf62d529a683d5b567ea2008024e2050e56b6be185c7d",
+      "bytes": 710674427,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "d9357df8bc0e1a96498488c3708ba2c167741772",
+    "source_asset_sha256": [
+      "57fb1934de5dae6b840bcd26490c63d08432baaf505389a05e1213097ef90f93"
+    ]
+  },
+  "tau2-G2-r1": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G2",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G2-r1/final.safetensors",
+    "checkpoint_sha256": "04493a471a8b01e025b7774d9a831e24d6b505cf1a1e6e6218fb5d186f6b38f9",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.003249043133011831,
+    "chosen_reward_dec": 0.05220730571291523,
+    "chosen_reward_net_gain": 0.05545634884592706,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "7663737e3b4d897bff4823edeb020171c670b1306b160418b1516a711efb0a3a",
+      "bytes": 33601991,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "d9357df8bc0e1a96498488c3708ba2c167741772",
+    "source_asset_sha256": [
+      "57fb1934de5dae6b840bcd26490c63d08432baaf505389a05e1213097ef90f93"
+    ]
+  },
+  "tau2-G3-r1": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G3",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G3-r1/final.safetensors",
+    "checkpoint_sha256": "3a57211faf967dfee8d6e93d4264937d476ed7cac82a199ccaab0d9807adf1c2",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.003249043133011831,
+    "chosen_reward_dec": 0.019057039003237852,
+    "chosen_reward_net_gain": 0.022306082136249683,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "4058244bd1a437899462ef6052494cb0549e29b824d43b9b5a3e2edb5219f2fe",
+      "bytes": 18942340,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "d9357df8bc0e1a96498488c3708ba2c167741772",
+    "source_asset_sha256": [
+      "57fb1934de5dae6b840bcd26490c63d08432baaf505389a05e1213097ef90f93"
+    ]
+  },
+  "tau2-G0-r1": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G0",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G0-r1/final.safetensors",
+    "checkpoint_sha256": "4fb0877847728ab156b192045c6e82b579a7840802042ba6c939e5e3ccdf8e11",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": -0.003249043133011831,
+    "chosen_reward_dec": 0.01826609483984254,
+    "chosen_reward_net_gain": 0.02151513797285437,
+    "chosen_reward_nonnegative": true,
+    "rollback": null,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "f0c2d354cd6cdddab56faededd158dddfa24be78d653ab979f6f9317d1957050",
+      "bytes": 18938422,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 8,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "d9357df8bc0e1a96498488c3708ba2c167741772",
+    "source_asset_sha256": [
+      "57fb1934de5dae6b840bcd26490c63d08432baaf505389a05e1213097ef90f93"
+    ]
+  },
+  "tau2-G4-r2": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "G4",
+    "round": 2,
+    "checkpoint": "/project-storage/tau2-locality-v2/training/G4-r2/final.safetensors",
+    "checkpoint_sha256": "d1844e7ee5269f6a6b0c119e36e02b11c7fe3695c2f55467e673636717df2e0d",
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": 0.009808569045233712,
+    "chosen_reward_dec": 0.011989403845763339,
+    "chosen_reward_net_gain": 0.0021808348005296265,
+    "chosen_reward_nonnegative": true,
+    "rollback": {
+      "exception_elements": 0,
+      "by_input": [
+        0,
+        0,
+        0
+      ],
+      "parent_sha256": "5d5b8d06c42253d05ae87cef501dca7eaaf109eea4c2485b11606f842e3a70c1",
+      "mechanism": "unload independent r2_patch; no floating point subtraction",
+      "slots": 32,
+      "frozen_parent_byte_exceptions": 0,
+      "frozen_parent_component_sha256": "2cfdcf230159c8f4375ba1b2c725fe0f7ac967461a1327080343bac8301cc4ec"
+    },
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "paid_API_requests": 0,
+    "new_environment_rollouts": 0,
+    "archive": {
+      "sha256": "a13900450bb4960809a27a8cedd9f1ee67298db0941783b6ca5e2a783d518c6f",
+      "bytes": 28854508,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    },
+    "runtime_code_commit": "075807f03a0a9b13206e3aaf66919b39cf9549ca",
+    "source_asset_sha256": [
+      "241204229a77212760938c7fd35564e34c652c366992c6d90c7ab042f9fe1655"
+    ]
+  }
+}

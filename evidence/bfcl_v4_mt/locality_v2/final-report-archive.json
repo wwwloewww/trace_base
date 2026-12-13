@@ -1,0 +1,42 @@
+{
+  "sha256": "bdeafeb334345011a04ec9a8dfe5bada3604462765eb8cb1e3a403481c8abbfb",
+  "bytes": 112909,
+  "full_oss_readback_verified": true,
+  "records_code_commit": "778942b0bc5cc72dfe9adc985173a828ba1bc55c",
+  "file_count": 21,
+  "file_sha256": {
+    "README.md": "71685e89ae8ec8ea887efcd5e8164ef4ed4c2ece1bf630781c1afc5f0ee220bb",
+    "docs/HANDOFF.md": "609623f39f88fa3f327057ce669d65685e8ae62663f897a3ddb7758bb51b151c",
+    "docs/locality_v2_redesign_bfcl_tau2.md": "a469e392df76fcc864fdfca4daf809f9435d983ec6b9951e9d7045b18a9f7328",
+    "reports/locality_v2_phase1_dev_results.md": "780f4eb7665625bccd50a58b2de64864aac9d8c89155f0b063812451ab70c65e",
+    "evidence/bfcl_v4_mt/locality_v2/CPU-contract.json": "dfad451b79835da4743b5862966f0bdd9d4bd51ea4aea56e0e82d1c21e533501",
+    "evidence/bfcl_v4_mt/locality_v2/H20-numerical-contract.json": "aaeaafc976997b3b30749d20a471b6e2bd3557211df3d62ee6e56da60de41ca7",
+    "evidence/bfcl_v4_mt/locality_v2/archive-index.json": "2a3009a2094f4e97d3382ae95a38aeeca5a58bd15dc048b6d60b4ab0a2b92d1d",
+    "evidence/bfcl_v4_mt/locality_v2/completion.json": "e2671a4f3cd4d4368e413a90772769b519b55eb9101b757b9410107023e94e0a",
+    "evidence/bfcl_v4_mt/locality_v2/dev-results.json": "093b6d6e7855269fc0911d6fc2efcf7b4249a2ada3b0465499f13f2b2db30629",
+    "evidence/bfcl_v4_mt/locality_v2/neutral-cache-contract-amendment.json": "123064a234adcf8d4d088e30b09bfb69d972fb0ee3c572b64a79dfbe3ae62113",
+    "evidence/bfcl_v4_mt/locality_v2/pairing-amendment.json": "4db46159a3f756ae1f93c4ebd44f2066aed5452e8cccfa4bb3fb8213b080b0da",
+    "evidence/bfcl_v4_mt/locality_v2/pool-summary.json": "18f680db03ece99214465e2cc90cf9a14ee07ec83985445770016b1c4bebeea8",
+    "evidence/bfcl_v4_mt/locality_v2/training-finals.json": "095cd07d11501c0453c2f49db0d2d6c62292929d774cda37b49389eed19057b3",
+    "evidence/tau2_local_sim/locality_v2/CPU-contract.json": "dfad451b79835da4743b5862966f0bdd9d4bd51ea4aea56e0e82d1c21e533501",
+    "evidence/tau2_local_sim/locality_v2/H20-numerical-contract.json": "aaeaafc976997b3b30749d20a471b6e2bd3557211df3d62ee6e56da60de41ca7",
+    "evidence/tau2_local_sim/locality_v2/archive-index.json": "1e21a7c2d199c28282453b8eaaaf82d71295722c8c27b29374f7cf5a7a425c6d",
+    "evidence/tau2_local_sim/locality_v2/completion.json": "fd5da4c801c6a4e3263a4bb48bcc253803bb0007f850e31d59e6719283af1c4c",
+    "evidence/tau2_local_sim/locality_v2/dev-results.json": "6ea4433703d81dec4152c6e24f3cd70e54d61214c1b0dbb26e98be6378f8b787",
+    "evidence/tau2_local_sim/locality_v2/neutral-cache-contract-amendment.json": "123064a234adcf8d4d088e30b09bfb69d972fb0ee3c572b64a79dfbe3ae62113",
+    "evidence/tau2_local_sim/locality_v2/pool-summary.json": "40f945b92fe043e326875154a2424ce14753951cb6f8b3430a51fda5e99251be",
+    "evidence/tau2_local_sim/locality_v2/training-finals.json": "e21930b21841eab8f5c6a84a166bf85873d6e63832c5cd3c4be71a18fe1c22e9"
+  },
+  "independent_Mac_OSS_CLI_full_byte_verification": {
+    "sha256": "bdeafeb334345011a04ec9a8dfe5bada3604462765eb8cb1e3a403481c8abbfb",
+    "bytes": 112909,
+    "full_oss_readback_verified": true,
+    "bounded_stream_memory_mib": 8,
+    "raw_or_weight_files_written_locally": false
+  },
+  "credentials_or_raw_trajectories_or_weights_included": false,
+  "new_dev_trajectories": 900,
+  "scientific_archives_full_OSS_readback_verified": 58,
+  "control_archives_full_OSS_readback_verified": 39,
+  "test_release_requested": false
+}

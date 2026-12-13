@@ -1,8 +1,12 @@
 # TRACE Base
 
-**当前激活：Locality v2 Phase 1（2026-12-13）**
+**Locality v2 Phase 1 已完成，并在 dev 暂停（2026-12-14）**
 
-仅从冻结 BFCL/τ² train 资产提取分叉对；CPU 数值契约与真实 H20 门控等价探针已通过，τ² 五组 R1 已派发训练，BFCL 四池提取完成并接入训练。尚无 v2 dev 收益结论。零新增训练轨迹、零付费 API，独立 test 继续封存。[技术规格](docs/locality_v2_redesign_bfcl_tau2.md) · [执行与结果记录](reports/locality_v2_phase1_dev_results.md)。
+12 个最终模型、900 条新增 dev 轨迹与 900 条复用参照全部汇总。BFCL：Bare 27/120、G4-M¹ 23/120、M² 23/120；τ²：Bare 5/30、G4-M¹ 2/30、M² 6/30。主方法未通过跨基准收益门槛，八项预注册检验的 Holm-4 p 均为 1。两条 M² 结构回滚零差异，但行为保留率仅为 12/23、1/2；不将结构可逆性当作性能提升。
+
+58 份科学归档已完整 OSS 回读校验，原始轨迹、权重和日志留在独立 v2 Jindo/OSS；零新增 train rollout、零付费 API。独立 test 继续封存，八张 H20 保留，不启动下一轮。BFCL 复用原 Bare 槽位，历史 GPU UUID 无法核验的限制已披露。
+
+[完整结果](reports/locality_v2_phase1_dev_results.md) · [技术规格](docs/locality_v2_redesign_bfcl_tau2.md) · [接手说明](docs/HANDOFF.md) · [BFCL 完成证据](evidence/bfcl_v4_mt/locality_v2/completion.json) · [τ² 完成证据](evidence/tau2_local_sim/locality_v2/completion.json)。
 
 [τ²-Bench 本地模拟器主实验计划与进度](docs/tau2_local_main_v1.md)
 

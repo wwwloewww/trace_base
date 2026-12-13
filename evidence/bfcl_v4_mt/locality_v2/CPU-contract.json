@@ -7,5 +7,7 @@
   "transformers": "4.57.6",
   "current_passed_tests": 16,
   "current_failed_tests": 0,
-  "test_file_sha256": "568767026b3c7e932487a062cbabf7154aa491a1be37354f511cc2641af7e183"
+  "test_file_sha256": "4990ab6b8c2336b58643b157d2af983d34a39983ea9c3b5ac267ca8853071df4",
+  "reporting_tests_passed": 3,
+  "reporting_test_sha256": "4811874a182f606d207446e20e21b8c84e9bcfd2055a34c3d1aaa5e136a9d164"
 }

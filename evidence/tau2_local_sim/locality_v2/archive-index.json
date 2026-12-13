@@ -1,0 +1,270 @@
+{
+  "benchmark": "tau2",
+  "science_archives": [
+    {
+      "sha256": "b88d42539f792ca05d56da73d4fa34dd35e1ecb4b20f2833e2506f8eba72833e",
+      "bytes": 22750762,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "d76bcd7019edeaab72cdf62d529a683d5b567ea2008024e2050e56b6be185c7d",
+      "bytes": 710674427,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "7663737e3b4d897bff4823edeb020171c670b1306b160418b1516a711efb0a3a",
+      "bytes": 33601991,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "4058244bd1a437899462ef6052494cb0549e29b824d43b9b5a3e2edb5219f2fe",
+      "bytes": 18942340,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "f0c2d354cd6cdddab56faededd158dddfa24be78d653ab979f6f9317d1957050",
+      "bytes": 18938422,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "a13900450bb4960809a27a8cedd9f1ee67298db0941783b6ca5e2a783d518c6f",
+      "bytes": 28854508,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "9b48c19560e3d0d8158e40c6627b73e3d9fb3f9b8a2047ee8790651ee1418f18",
+      "bytes": 2313824,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "342c1bd7fbc66c76d1d93d95a8ab37f80c9a4073a7553f6d62dfce8794f38599",
+      "bytes": 1621195,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "8029083cacabfea741e47fa8e65a533488abb9633527248c11fa0d01711d4764",
+      "bytes": 3137484,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "6382370430ae48adaf3ed462c51e19830a74d32aca19c5de2512525b76ee24cf",
+      "bytes": 3383867,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "b2eb29f97eac54beb158defcbb0e37d0d9d9974c6517be4d43749dee504aa9c9",
+      "bytes": 4014084,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "4ced2b3598186da058657d70e24e163f15b0de21f5b74df3ee55489a662ea1a3",
+      "bytes": 2890189,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "d487f2faca545de37ff18fb285a55dc1b06420b4af71f37a6a243734a9ac72ca",
+      "bytes": 2310599,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "8a6675a742ace631d8b54d8f776338200397469fd695e5abeae40d01a386134e",
+      "bytes": 2334749,
+      "full_oss_readback_verified": true
+    },
+    {
+      "sha256": "c40d22f0cd7dae9d5308062c90931fcd2c473a8bd25ce828f28b96c710d6ce4b",
+      "bytes": 1230704,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "control_archives": [
+    {
+      "job": "cross-locality-v2-tau2-extract-v5",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "034fb1245093a030f962bb817ad429705cad18b43396f4d4cb7ece2dce84421c",
+      "bytes": 2185,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-extract-v2",
+      "slot": 2,
+      "exit_code": 1,
+      "sha256": "12771df053b45379e269124d8a3ab41a2e5c3dc0a35524bc3744a7e902028fe6",
+      "bytes": 415,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-extract-v3",
+      "slot": 2,
+      "exit_code": 1,
+      "sha256": "af4522a7a2000ec63e52d15cfdbea6a200ed18fb1710ed959edc9f8e4d7e3efc",
+      "bytes": 419,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-extract-v4",
+      "slot": 2,
+      "exit_code": 1,
+      "sha256": "319dc87e709c3416ef418ca859a56138e57172af80bab902b5309d4eb5c9616e",
+      "bytes": 873,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g1-r1",
+      "slot": 3,
+      "exit_code": 0,
+      "sha256": "d546b49ea622972e064e008b99df3ea34219358e76a9a22a321d961e2664344b",
+      "bytes": 15420,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-kernel-probe-v1",
+      "slot": 3,
+      "exit_code": 2,
+      "sha256": "ddb749f75e6707b343caadbb7b9c070d57e19a2ce04bf27a566ecf5f63032fa1",
+      "bytes": 13764,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g0-r1",
+      "slot": 6,
+      "exit_code": 0,
+      "sha256": "bcf2c2654c74f76fd28b1922022770ae236dbd63835063e4f76ab72fbc6bf702",
+      "bytes": 15033,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g2-r1",
+      "slot": 4,
+      "exit_code": 0,
+      "sha256": "106eae3bb25d17579ee2be56d3e701cd86dd7cd4e0cb40739c90018d0c011ead",
+      "bytes": 15313,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g4-r2",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "e5505b8f51c45ccd9290c60b3c4cb7e4eba304589496b99179a70114a5bd3ea9",
+      "bytes": 15437,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s2",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "eebbb8799588be8c71604dc2ebfd549eda445e2ed8f63054db76c797427d1261",
+      "bytes": 9512,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-extract-v1",
+      "slot": 2,
+      "exit_code": 1,
+      "sha256": "6d650f6238d6fa9a7fe50a0cc48dbe05b8893edce581aba92a469e4e80412bc6",
+      "bytes": 423,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s8",
+      "slot": 8,
+      "exit_code": 0,
+      "sha256": "4e8742a55a675acf4d20e3fd3e580f21fd5e2d774fbe03e6cb01f09e58ab93f3",
+      "bytes": 9975,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g3-r1",
+      "slot": 5,
+      "exit_code": 0,
+      "sha256": "80f6e36f93fb385260fb11c20b434851bf66fc8d3c03238a5608086465a4071f",
+      "bytes": 14180,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s5",
+      "slot": 5,
+      "exit_code": 0,
+      "sha256": "531dc4a9283725a19f5e64db44ca0acdce129a82e2fad01ddebd995460d3a566",
+      "bytes": 13993,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s6",
+      "slot": 6,
+      "exit_code": 0,
+      "sha256": "10618df313302ea37aa58828d137c074cc1c5751d2905510848e1799fe6894a7",
+      "bytes": 12171,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s3",
+      "slot": 3,
+      "exit_code": 0,
+      "sha256": "0c5cdc121569310f39edf15fbe1c7294f96d3d96f5440cfb5b754a5cadd150c8",
+      "bytes": 11056,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s9",
+      "slot": 9,
+      "exit_code": 0,
+      "sha256": "00ac25f34572f19d47570ff965738b3b906f74f7437d9530e0278fa35aefa9df",
+      "bytes": 9634,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-kernel-probe-v2",
+      "slot": 3,
+      "exit_code": 0,
+      "sha256": "2a015bb19942c382b972bde152e328d90b87562529d0665d73e47996f176468c",
+      "bytes": 13707,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-g4-r1",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "ca2276edbdadcbf5c0b958136c2c449cdb674a1ac432cb15355c9b34f7a60595",
+      "bytes": 15274,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s4",
+      "slot": 4,
+      "exit_code": 0,
+      "sha256": "8bafcd306c8151aa0506be02bd44f2a0297213818a09eb713dd21b30bab73d99",
+      "bytes": 12853,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-tau2-dev-s1",
+      "slot": 1,
+      "exit_code": 0,
+      "sha256": "a0e4feed668d78d864c6405166fbf1b9a0c5ddd2ecb76013f8311da01a7e4f26",
+      "bytes": 11299,
+      "full_oss_readback_verified": true
+    }
+  ],
+  "all_science_archives_verified_remotely_and_by_Mac_OSS_CLI": true,
+  "raw_or_weight_files_on_Mac": false,
+  "shared_control_archives": [
+    {
+      "job": "cross-locality-v2-slot2-asset-readonly-diag",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "66cc238536ecb6dd0cd5ecbd0ed5efd982efb5bb66fc0d15aa9302e9d4d6579a",
+      "bytes": 702,
+      "full_oss_readback_verified": true
+    },
+    {
+      "job": "cross-locality-v2-slot2-startup-readonly-diag",
+      "slot": 2,
+      "exit_code": 0,
+      "sha256": "a04a59d3afa68d981c784f48db4c7fb0d8228c96a662c7503d67f78b144de159",
+      "bytes": 919,
+      "full_oss_readback_verified": true
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "dev_complete_report_and_pause",
+  "completion_date": "2026-12-14",
+  "benchmark": "tau2",
+  "new_training_models": 6,
+  "new_dev_groups": 6,
+  "new_dev_tasks_per_group": 30,
+  "new_dev_trajectories": 180,
+  "reused_reference_groups": 6,
+  "new_train_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "test_tasks_read": 0,
+  "test_release_requested": false,
+  "all_final_chosen_rewards_nonnegative": true,
+  "M2_structural_rollback_exception_elements": 0,
+  "all_eight_H20_retained": true,
+  "keeper_telemetry": {
+    "1": {
+      "time": 1797190886.0458539,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "2": {
+      "time": 1797190887.0437412,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "3": {
+      "time": 1797190881.9677534,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "4": {
+      "time": 1797190890.9681365,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "5": {
+      "time": 1797190887.267201,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "6": {
+      "time": 1797190887.1605005,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "8": {
+      "time": 1797190881.911397,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "9": {
+      "time": 1797190880.7546325,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    }
+  },
+  "training_coordinator_exited_normally": true,
+  "dev_coordinator_exited_normally": true,
+  "next_stage_started": false,
+  "report": "reports/locality_v2_phase1_dev_results.md"
+}
