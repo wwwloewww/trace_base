@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "benchmark": "bfcl",
+  "group": "NARAP",
+  "round": 1,
+  "checkpoint": "/project-storage/bfcl-narap-probe/training/NARAP-r1/final.safetensors",
+  "checkpoint_sha256": "218c89c927aa879b4f3c936411eb4fad7e28b3c7d2172458c6b6a24e751ddd83",
+  "close_id": 151668,
+  "pool_manifest_sha256": "7d2d2b8b1caf3bb5d6e588c9b72633ec8fe1d3481e04bb93f2ef042ee2d14c09",
+  "updates": 46,
+  "epochs": 2,
+  "final_checkpoint_only": true,
+  "step0_chosen_reward_dec": 0.0,
+  "chosen_reward_dec": 0.03610638214877026,
+  "final_chosen_reward_positive": true,
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "archive": {
+    "sha256": "dd863eb023c517d1bd24e789b31e8d60b47c23ae39567084131b3aa8f08ac53b",
+    "bytes": 29301728,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 9,
+    "archive_work_disk": "project_tmpfs"
+  },
+  "runtime_provenance": {
+    "slot": 1,
+    "code_commit": "c50eab6f854cd19ff45fe77315b4ef3635d573ef",
+    "source_assets": [
+      {
+        "sha256": "5903cc7e568531a6d6f244c2f10bd5d5fc1ebf273dccdbdbdabd56dd87222e6b",
+        "size": 768000,
+        "full_readback_verified": true
+      }
+    ]
+  }
+}

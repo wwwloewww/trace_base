@@ -1,3 +1,17 @@
+## NARAP 探针完成，在 dev 停止（2026-12-14）
+
+- **已完成固定范围**：只训练 BFCL 46 步与 τ² 18 步两个 R1 最终模型；仅新增 BFCL dev-120、τ² dev-30，共 150 条。历史参照只读复用；唯一协调器正常退出，停在 `dev_complete_report_and_pause`。
+- **结果与判定**：BFCL 28/120，Bare 27/120，11 胜 10 负，回归 10 题；τ² 5/30，Bare 5/30，2 胜 2 负。两者相对 Bare 的精确 McNemar p 均为 1、95% CI 均跨 0。BFCL 低于 G2 的 33/120，τ² 低于 G1 的 8/30；预注册判定 **DIAGNOSTIC/FAIL**。
+- **工程契约与训练健康**：CPU 十项契约、两项报告测试及 H20/14B 五项实机预检通过。零补丁相对无包装、无前缀 Bare 的两路径 logit 最大差均 0，缓存字节差 0；全 40 层含 Layer 0 梯度有限非零，独立 M¹/r2_patch 卸载字节差 0。Step 0 chosen reward 均严格为 0，末步 +0.0361064 / +0.0471956，但没有证明任务成功率提升。
+- **诊断口径**：Prefill/Decode active mass 分别 BFCL 0.20834/0.29960、τ² 0.23386/0.32236，Δo 比率 0.01672/0.01095。完整 40 层表及代理分组见报告；wake_like/dorm_like 未显示清晰分离，标签仅来自冻结 train 决策 Query 代理，不是真实能力需求、不参与路由。额外诊断前向为 0。
+- **精度说明**：首次 H20 非零 BF16 预检容差 0.125 失败。原生 Bare 整段/增量自身最大差 0.328125，非零补丁 0.4375；后续明确 atol=0.5/rtol=0.02，另约束 RMS≤2×Bare RMS 及合成输入 argmax 一致后全部通过。真零点、数据、训练、解码和研究门槛未放宽；原失败与诊断独立归档。
+- **原生注意力与配对**：PyTorch SDPA 仅启用 FlashAttention-2，H20 profiler 已核验，未使用 Efficient/repeat_kv 回退、前缀缓存或 RoPE 偏移。BFCL 按授权复用原 task→slot，历史 GPU UUID 未存，不能声称已证明同一历史物理卡；τ² 延续原八槽配对。
+- **隔离与归档**：所有新输出只写独立 `bfcl-narap-probe` / `tau2-narap-probe` Jindo 与 NARAP OSS；18 份科学归档及 19 份控制归档全部完整回读（包含首次失败预检）。旧 v1/v2 资产不改动；Mac/Git 只存代码和轻量证据，权重、池、原始轨迹与日志留在 Jindo/OSS。
+- **接手入口**：[完整报告](../reports/narap_probe_dev_results.md)、[规格](narap_probe_design_bfcl_tau2.md)、`evidence/{bfcl_v4_mt,tau2_local_sim}/narap_probe/{CPU-contract,H20-contract,training-finals,dev-results,archive-index,completion}.json`。`scripts/modern_report_narap_probe.py` 可从本地轻量记录复算报告；`scripts/modern_finalize_narap_probe.py` 核验已有归档与八卡状态，不采样新轨迹。完整 dev 收齐耗时超过三小时预期，实际时长已记录。
+- **必须停止**：保持八张 H20 保留进程，不释放。零新增 train rollout、零付费 API、test_tasks_read=0；不得启动 R2、消融、调参、AppWorld 或任何独立 test。BFCL test-200、τ² test-60 与 Retail 独立测试清单继续封存，等待用户新的明确决定。
+
+---
+
 ## Locality v2 Phase 1 完成并在 dev 暂停（2026-12-14）
 
 - **执行已完成**：12 个最终模型均训练、健康验收并归档；BFCL 六组×120 题、τ² 六组×30 题，共 900 条新增 dev 全部结束。另只读复用六组历史参照，共 900 条；未重新采集 train、未调用付费 API。训练与 dev 协调器均正常退出。

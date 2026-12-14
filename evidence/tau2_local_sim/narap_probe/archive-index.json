@@ -1,0 +1,663 @@
+{
+  "scientific_archives": [
+    {
+      "sha256": "c3b377498ab87a3f0561f9dd7f366225c7b6d290e8452c8fe73e7db50f83ce14",
+      "bytes": 1621814,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 15,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "c3b377498ab87a3f0561f9dd7f366225c7b6d290e8452c8fe73e7db50f83ce14",
+        "bytes": 1621814,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "dd863eb023c517d1bd24e789b31e8d60b47c23ae39567084131b3aa8f08ac53b",
+      "bytes": 29301728,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "dd863eb023c517d1bd24e789b31e8d60b47c23ae39567084131b3aa8f08ac53b",
+        "bytes": 29301728,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "b9e24ab40dd8a8942c318ec47220befaf0e48773fb5a69b29c3711a00e8f5eee",
+      "bytes": 251981,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "b9e24ab40dd8a8942c318ec47220befaf0e48773fb5a69b29c3711a00e8f5eee",
+        "bytes": 251981,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "aa452aead647d81886cd9908d804b63794e53235149f1a3c8629d4dec3033efd",
+      "bytes": 3216627,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 30,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "aa452aead647d81886cd9908d804b63794e53235149f1a3c8629d4dec3033efd",
+        "bytes": 3216627,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "8e13cd843e88dd403039693b4e8dba4bc12e02150db5ec34e05f2b2f01fb4625",
+      "bytes": 178790,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "8e13cd843e88dd403039693b4e8dba4bc12e02150db5ec34e05f2b2f01fb4625",
+        "bytes": 178790,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "bc5e42440f7f21c09063e2bc7ec39ca22b69163cd339a7f74f455c3c3d90ff7a",
+      "bytes": 2419226,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 30,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "bc5e42440f7f21c09063e2bc7ec39ca22b69163cd339a7f74f455c3c3d90ff7a",
+        "bytes": 2419226,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "45d3755f2c4f2af511f105a6a2230b443b41903a3af53cd1dae057cee8608a01",
+      "bytes": 326661,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "45d3755f2c4f2af511f105a6a2230b443b41903a3af53cd1dae057cee8608a01",
+        "bytes": 326661,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "17118fca500d28d03de51d85cfa1dcd86202d8bac112ba427bca77c3ff05afed",
+      "bytes": 1292942,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 15,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "17118fca500d28d03de51d85cfa1dcd86202d8bac112ba427bca77c3ff05afed",
+        "bytes": 1292942,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "30b70d8a97c37227e8277bd1f78e9d9886f25eac724c710af2fc47ba1b9ba256",
+      "bytes": 851065,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "30b70d8a97c37227e8277bd1f78e9d9886f25eac724c710af2fc47ba1b9ba256",
+        "bytes": 851065,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "165e49c300af4a1c92c7b967d78e5282b9e3bd8afc4cc6c2ce2743acbc2f5cef",
+      "bytes": 2536,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 1,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "165e49c300af4a1c92c7b967d78e5282b9e3bd8afc4cc6c2ce2743acbc2f5cef",
+        "bytes": 2536,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "273e7b5f2f57d6c525dc23e841d3be8fdc9dc6c745ec45ad3d66df1571b2976d",
+      "bytes": 680,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 1,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "273e7b5f2f57d6c525dc23e841d3be8fdc9dc6c745ec45ad3d66df1571b2976d",
+        "bytes": 680,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "6d7d38d7065ce2c60b93cfd0dc6b770a4dbb125e7539b9a6e3ce3f2273dc1484",
+      "bytes": 349426,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "6d7d38d7065ce2c60b93cfd0dc6b770a4dbb125e7539b9a6e3ce3f2273dc1484",
+        "bytes": 349426,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "960b40204383cb87c4d6114e5c37916eba11f91c50d9c063faac0ecf8ade495b",
+      "bytes": 372225,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 7,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "960b40204383cb87c4d6114e5c37916eba11f91c50d9c063faac0ecf8ade495b",
+        "bytes": 372225,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "a3a35b83b298bfbdd19b5a0b6b41030be9eb31eb9eb9196135ec5b73ce4207d9",
+      "bytes": 29273977,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "a3a35b83b298bfbdd19b5a0b6b41030be9eb31eb9eb9196135ec5b73ce4207d9",
+        "bytes": 29273977,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "f5e6a607508e6a09baa7dbca52056597992730cdd35a082be5926200d39adc78",
+      "bytes": 1590264,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 15,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "f5e6a607508e6a09baa7dbca52056597992730cdd35a082be5926200d39adc78",
+        "bytes": 1590264,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "32338b30c105034c792044cef75ad4e0323c034ebcda5bcc7c22b65c218142ca",
+      "bytes": 442033,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "32338b30c105034c792044cef75ad4e0323c034ebcda5bcc7c22b65c218142ca",
+        "bytes": 442033,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "38ecdce143c7e14acfa15153a28dac340da89c5bae8c4d8d4f7691b0c7901a1d",
+      "bytes": 1286159,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 15,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "38ecdce143c7e14acfa15153a28dac340da89c5bae8c4d8d4f7691b0c7901a1d",
+        "bytes": 1286159,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    },
+    {
+      "sha256": "c78f5b16bd586e67ef9312ca5f401a57cb898f089ff9e4ba31b24d3496814ffe",
+      "bytes": 339826,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 6,
+      "archive_work_disk": "project_tmpfs",
+      "independent_Mac_OSS_CLI_verification": {
+        "sha256": "c78f5b16bd586e67ef9312ca5f401a57cb898f089ff9e4ba31b24d3496814ffe",
+        "bytes": 339826,
+        "full_oss_readback_verified": true,
+        "bounded_memory_mib": 8,
+        "raw_files_on_Mac": false
+      }
+    }
+  ],
+  "control_archives": [
+    {
+      "id": "cross-narap-probe-bfcl-dev-s1",
+      "slot": 1,
+      "sha256": "bda581f099de5a00fb9bbc9f585ca4b8f39e21ebcc4d0574827aa599d6f81f19",
+      "bytes": 87582,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-r1",
+      "slot": 1,
+      "sha256": "91ffe2d49d63ce5167ca9ad6aa0ffbbb6450a2e4599e73f2c51d4baa357670f1",
+      "bytes": 17964,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s1",
+      "slot": 1,
+      "sha256": "5126c41e5e34b106b22ab1f20eca629e705cb337612ba21d432904a1d98fcbe3",
+      "bytes": 13428,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-dev-s2",
+      "slot": 2,
+      "sha256": "d26fb72ffcc87eaea03f030c595c552d03d08bcd69294d5445b54c7339137ffc",
+      "bytes": 140212,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s2",
+      "slot": 2,
+      "sha256": "5ce1ee634a2c61de566c6bb714eccb59839329a4107e2f18238dfb566b8e4651",
+      "bytes": 8963,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-dev-s3",
+      "slot": 3,
+      "sha256": "e663438ee49ea9a80b05a9d8acfeab82d644fd0fba94c7e2d2d2be02801539f1",
+      "bytes": 103652,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s3",
+      "slot": 3,
+      "sha256": "92ee5d1d9ec89823341a1f08ca7b4a05f1e7d67e022c26ee1f25b853295e75e7",
+      "bytes": 13395,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-dev-s4",
+      "slot": 4,
+      "sha256": "8543944d06ebad353720f49828ff32d79e0f7564e557784227535c645876daf6",
+      "bytes": 68994,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s4",
+      "slot": 4,
+      "sha256": "b119478e2333b1c12f582f72c1d420829cc78ed0f482384a7866870d230094b2",
+      "bytes": 24790,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-native-h20-v1",
+      "slot": 5,
+      "sha256": "2ae0abe4947aca674f5732bb1b11c6f53dc3bd61d9cbce8affa9c9589b83cc2b",
+      "bytes": 8596,
+      "exit_code": 1,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-native-h20-v2",
+      "slot": 5,
+      "sha256": "4c37e625baf4fc239250637e61608d03436fef1d7190250316949fd08133dd3b",
+      "bytes": 16577,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-rounding-diagnosis-v1",
+      "slot": 5,
+      "sha256": "7cce6888c9a198f731498390560b90bd4192f5f47687cc609f94528b6b96045b",
+      "bytes": 14215,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s5",
+      "slot": 5,
+      "sha256": "43c2cd53276e59133d3ecb1fe762c7ac4cc6e98ef996a0b61cfe4a9e3017d8a0",
+      "bytes": 15574,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s6",
+      "slot": 6,
+      "sha256": "af60196fe815dc6f3a145fa8345ba3ad95871de9e8ca033be2ae2bd43142dce6",
+      "bytes": 17395,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-r1",
+      "slot": 6,
+      "sha256": "7d526872a10da68dce938eff31e6d7d7bb80e45a1fb9957c1c0fc2870111a4e5",
+      "bytes": 15544,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-dev-s8",
+      "slot": 8,
+      "sha256": "b88717ef29dbc915a9dd9854c0062c39aa83e6285bdeb4ed72f9bc0a4fd94c61",
+      "bytes": 71143,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s8",
+      "slot": 8,
+      "sha256": "6c76ebaebc8dc4db4117599c44c4c22fbfeefc60717fbdaf5ec1d9fdea46b451",
+      "bytes": 17686,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-bfcl-dev-s9",
+      "slot": 9,
+      "sha256": "cd207716dbd941ef4233d6cb427b2b24c20abd32ebbf82735c9a4ef486b58a14",
+      "bytes": 70301,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    },
+    {
+      "id": "cross-narap-probe-tau2-dev-s9",
+      "slot": 9,
+      "sha256": "5bf9402358b640ea05bd1aa69f072df8a185607ec82869ee541c70611a625259",
+      "bytes": 14343,
+      "exit_code": 0,
+      "full_oss_readback_verified": true,
+      "verified_in_RAM": true
+    }
+  ],
+  "scientific_archive_count": 18,
+  "control_archive_count": 19,
+  "all_full_OSS_readback_verified": true,
+  "raw_or_weight_files_on_Mac": false,
+  "failed_initial_preflight_preserved": true,
+  "runtime_provenance": {
+    "cross-narap-probe-bfcl-dev-s1": {
+      "slot": 1,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-r1": {
+      "slot": 1,
+      "code_commit": "c50eab6f854cd19ff45fe77315b4ef3635d573ef",
+      "source_assets": [
+        {
+          "sha256": "5903cc7e568531a6d6f244c2f10bd5d5fc1ebf273dccdbdbdabd56dd87222e6b",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s1": {
+      "slot": 1,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-dev-s2": {
+      "slot": 2,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s2": {
+      "slot": 2,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-dev-s3": {
+      "slot": 3,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s3": {
+      "slot": 3,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-dev-s4": {
+      "slot": 4,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s4": {
+      "slot": 4,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-native-h20-v1": {
+      "slot": 5,
+      "code_commit": "d50832c1c43bd27f89946e2f33da5808a1fa0763",
+      "source_assets": [
+        {
+          "sha256": "bbf4446d3d1f7da441f27bdf4dc059453f6099abce50c371b751f694d0ba3f9e",
+          "size": 757760,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-native-h20-v2": {
+      "slot": 5,
+      "code_commit": "c50eab6f854cd19ff45fe77315b4ef3635d573ef",
+      "source_assets": [
+        {
+          "sha256": "2e24c2c45674fcc729ea05493d4544adc9a2dc97dd2a21952a688266d5a13760",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-rounding-diagnosis-v1": {
+      "slot": 5,
+      "code_commit": "4f67616f5f102cac1dc619585ce43c9db88faac1",
+      "source_assets": [
+        {
+          "sha256": "fe5e4eea347292c769468bd98deb1aafac17c174097398e149bb618ad9acdfe3",
+          "size": 757760,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s5": {
+      "slot": 5,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s6": {
+      "slot": 6,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-r1": {
+      "slot": 6,
+      "code_commit": "c50eab6f854cd19ff45fe77315b4ef3635d573ef",
+      "source_assets": [
+        {
+          "sha256": "5903cc7e568531a6d6f244c2f10bd5d5fc1ebf273dccdbdbdabd56dd87222e6b",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-dev-s8": {
+      "slot": 8,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s8": {
+      "slot": 8,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-bfcl-dev-s9": {
+      "slot": 9,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "160a9208337d9b66329e4ac6aa4aa06d3e4bb99b7650eeb2c62bafc2e1edb3ab",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    },
+    "cross-narap-probe-tau2-dev-s9": {
+      "slot": 9,
+      "code_commit": "fe0be2d823debaf9b39ee2bb1e87c9e42b77712f",
+      "source_assets": [
+        {
+          "sha256": "c615a7a4b0f2b68e935d6cb9387237c347247eafe5c411b22eee355a04c187be",
+          "size": 768000,
+          "full_readback_verified": true
+        }
+      ]
+    }
+  }
+}

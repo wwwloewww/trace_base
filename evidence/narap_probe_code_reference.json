@@ -1,0 +1,17 @@
+{
+  "internal_code_commit": "840029304a747878daac8e6ce75504abd0a3daeb",
+  "records_archive_code_commit": "b3c5dc626710bb919242a12e97891066a4f82c4e",
+  "scope": "NARAP R1-only probe: two final models and BFCL dev-120 plus tau2 dev-30 complete",
+  "public_record_scope": "Design, final report, numerical contracts, aggregate metrics, task success booleans, and hash-only archive provenance; no private endpoints or object locators",
+  "new_dev_trajectories": 150,
+  "probe_verdict": "DIAGNOSTIC/FAIL",
+  "scientific_archives_verified": 18,
+  "control_archives_verified": 19,
+  "final_records_archive_sha256": "d761647ab8eb9d752abb1ef98b25459f8394ff6b6018cea6aec2ccd033f596df",
+  "raw_trajectories_or_weights_included": false,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "new_train_environment_rollouts": 0,
+  "R2_started": false,
+  "test_release_requested": false
+}

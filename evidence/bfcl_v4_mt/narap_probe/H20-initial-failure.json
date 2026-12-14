@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "failed_contract": "nonzero full-sequence versus incremental BF16 tolerance",
+  "initial_absolute_tolerance": 0.125,
+  "nonzero_max_abs_diff": 0.4375,
+  "native_Bare_max_abs_diff": 0.328125,
+  "zero_patch_vs_corresponding_Bare_diff": 0.0,
+  "formal_training_started": false,
+  "test_tasks_read": 0,
+  "preserved_control_archive_sha256": "2ae0abe4947aca674f5732bb1b11c6f53dc3bd61d9cbce8affa9c9589b83cc2b"
+}

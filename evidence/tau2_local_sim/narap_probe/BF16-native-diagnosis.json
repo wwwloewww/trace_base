@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "diagnosis_only": true,
+  "unwrapped_Bare_full_vs_decode": {
+    "max_abs": 0.328125,
+    "mean_abs": 0.01800820417702198,
+    "rms": 0.0381854847073555,
+    "fraction_over_0125": 0.006497802212834358,
+    "top1_mismatches": 0
+  },
+  "zero_patch_vs_corresponding_Bare": {
+    "full": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "rms": 0.0,
+      "fraction_over_0125": 0.0,
+      "top1_mismatches": 0
+    },
+    "cached": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "rms": 0.0,
+      "fraction_over_0125": 0.0,
+      "top1_mismatches": 0
+    }
+  },
+  "nonzero_patch_full_vs_decode": {
+    "max_abs": 0.4375,
+    "mean_abs": 0.021659867838025093,
+    "rms": 0.04791005700826645,
+    "fraction_over_0125": 0.027497325092554092,
+    "top1_mismatches": 0
+  },
+  "patch_effect_full": {
+    "max_abs": 0.625,
+    "mean_abs": 0.05346091091632843,
+    "rms": 0.07324690371751785,
+    "fraction_over_0125": 0.0621308796107769,
+    "top1_mismatches": 0
+  },
+  "patch_effect_cached": {
+    "max_abs": 0.5390625,
+    "mean_abs": 0.05580848455429077,
+    "rms": 0.07650598138570786,
+    "fraction_over_0125": 0.07314702868461609,
+    "top1_mismatches": 0
+  },
+  "rounding_error_of_patch_effect": {
+    "max_abs": 0.5625,
+    "mean_abs": 0.028672749176621437,
+    "rms": 0.059854697436094284,
+    "fraction_over_0125": 0.051224421709775925,
+    "top1_mismatches": 3
+  },
+  "test_tasks_read": 0,
+  "dev_tasks_read": 0,
+  "new_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "archive": {
+    "sha256": "273e7b5f2f57d6c525dc23e841d3be8fdc9dc6c745ec45ad3d66df1571b2976d",
+    "bytes": 680,
+    "full_oss_readback_verified": true,
+    "transfer_attempts": 1,
+    "cases": 1,
+    "archive_work_disk": "project_tmpfs"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "status": "dev_complete_report_and_pause",
+  "completion_date": "2026-12-14",
+  "benchmark": "tau2",
+  "new_training_models": 1,
+  "new_dev_groups": 1,
+  "new_dev_trajectories": 30,
+  "new_train_environment_rollouts": 0,
+  "paid_API_requests": 0,
+  "test_tasks_read": 0,
+  "R2_started": false,
+  "test_release_requested": false,
+  "all_eight_H20_retained": true,
+  "keeper_telemetry": {
+    "1": {
+      "time": 1797230415.9219813,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "2": {
+      "time": 1797230417.8539402,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "3": {
+      "time": 1797230425.530699,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "4": {
+      "time": 1797230423.624363,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "5": {
+      "time": 1797230418.081369,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "6": {
+      "time": 1797230416.5512438,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "8": {
+      "time": 1797230425.4268596,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    },
+    "9": {
+      "time": 1797230417.6546643,
+      "experiment_running": false,
+      "idle_worker_running": true,
+      "gpu_utilization_percent": 100,
+      "memory_used_mib": 523
+    }
+  },
+  "step0_chosen_reward_dec": 0.0,
+  "final_chosen_reward_dec": 0.04719560050771846,
+  "probe_admission": {
+    "verdict": "DIAGNOSTIC/FAIL",
+    "checks": {
+      "both_strictly_above_Bare": false,
+      "one_historical_best_and_other_robust": false,
+      "BFCL_regressions_at_most_8": false,
+      "tau2_regressions_at_most_2": true,
+      "true_zero_and_positive_final_both": true
+    },
+    "test_tasks_read": 0,
+    "R2_training_started": false,
+    "test_release_requested": false
+  },
+  "goal_created_at": 1797215737,
+  "dev_completion_timestamp": 1797230371.220254,
+  "elapsed_to_dev_completion_seconds": 14634.220253944397,
+  "three_hour_target_met": false,
+  "report": "reports/narap_probe_dev_results.md",
+  "next_stage_started": false
+}

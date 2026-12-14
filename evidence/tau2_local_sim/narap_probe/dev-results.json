@@ -1,0 +1,756 @@
+{
+  "overall": {
+    "tasks": 30,
+    "successes": 5,
+    "success_rate": 0.16666666666666666,
+    "tool_syntax_valid_rate": 0.963963963963964,
+    "tool_executor_acceptance_rate": 0.9626168224299065,
+    "unclosed_thinking_rate": 0.07317073170731707,
+    "truncated_rate": 0.08780487804878048,
+    "mean_generation_tokens": 508.7512195121951,
+    "unclosed_rate": 0.07317073170731707,
+    "executor_acceptance_rate": 0.9626168224299065
+  },
+  "categories": {
+    "airline": {
+      "tasks": 10,
+      "successes": 3,
+      "success_rate": 0.3,
+      "tool_syntax_valid_rate": 0.875,
+      "tool_executor_acceptance_rate": 1.0,
+      "unclosed_thinking_rate": 0.06382978723404255,
+      "truncated_rate": 0.10638297872340426,
+      "mean_generation_tokens": 542.5957446808511,
+      "unclosed_rate": 0.06382978723404255,
+      "executor_acceptance_rate": 1.0
+    },
+    "retail": {
+      "tasks": 20,
+      "successes": 2,
+      "success_rate": 0.1,
+      "tool_syntax_valid_rate": 0.9885057471264368,
+      "tool_executor_acceptance_rate": 0.9534883720930233,
+      "unclosed_thinking_rate": 0.0759493670886076,
+      "truncated_rate": 0.08227848101265822,
+      "mean_generation_tokens": 498.6835443037975,
+      "unclosed_rate": 0.0759493670886076,
+      "executor_acceptance_rate": 0.9534883720930233
+    }
+  },
+  "comparisons": {
+    "Bare": {
+      "wins": 2,
+      "losses": 2,
+      "ties": 26,
+      "difference_pp": 0.0,
+      "p": 1.0,
+      "ci95_pp": [
+        -13.333333333333334,
+        13.333333333333334
+      ]
+    },
+    "G2": {
+      "wins": 3,
+      "losses": 3,
+      "ties": 24,
+      "difference_pp": 0.0,
+      "p": 1.0,
+      "ci95_pp": [
+        -16.666666666666664,
+        16.666666666666664
+      ]
+    },
+    "G1": {
+      "wins": 2,
+      "losses": 5,
+      "ties": 23,
+      "difference_pp": -10.0,
+      "p": 0.453125,
+      "ci95_pp": [
+        -26.666666666666668,
+        6.666666666666667
+      ]
+    }
+  },
+  "Bare_pass_regression_count": 2,
+  "activity": {
+    "prefill_active_mass": 0.23386439579289134,
+    "decode_active_mass": 0.3223613788441914,
+    "mean_delta_o_ratio": 0.010946375395103198,
+    "layer_active_mass_40": [
+      0.3442820874656119,
+      0.31407230656321455,
+      0.2620468587410159,
+      0.2818916595563656,
+      0.2573481187587831,
+      0.2717503162418924,
+      0.25453342671801404,
+      0.2595359864758282,
+      0.2552473616309282,
+      0.2869212279959423,
+      0.2505149698112069,
+      0.25403493257557475,
+      0.217581819615713,
+      0.2677580871233126,
+      0.22782689507414655,
+      0.21679244731984487,
+      0.22618190021049686,
+      0.221474709161898,
+      0.18982617578855374,
+      0.20605824618804747,
+      0.20084095161135604,
+      0.17192449286216643,
+      0.20121086334309926,
+      0.18786913410919467,
+      0.18988774789542687,
+      0.22264661934317612,
+      0.21656432144525575,
+      0.2750647969362212,
+      0.21576155496806634,
+      0.2670461337740828,
+      0.26390199414113674,
+      0.25962184682125,
+      0.25964857216288406,
+      0.23248525370911854,
+      0.19118693572718923,
+      0.20332375219682366,
+      0.2549893635802153,
+      0.22671710979647752,
+      0.2575552142247921,
+      0.2744409798122034
+    ],
+    "generations": 205,
+    "diagnostic_extra_forwards": 0,
+    "aggregation": "equal mean over student generation calls; each call internally averages observed tokens/heads",
+    "proxy_is_ground_truth": false,
+    "proxy_used_for_policy_routing": false,
+    "proxy_groups": {
+      "wake_like": {
+        "generations": 74,
+        "prefill_active_mass": 0.23371016475799922,
+        "decode_active_mass": 0.3214254910881455,
+        "mean_delta_o_ratio": 0.010934822085137302
+      },
+      "dorm_like": {
+        "generations": 131,
+        "prefill_active_mass": 0.23395151866756322,
+        "decode_active_mass": 0.32289004826363715,
+        "mean_delta_o_ratio": 0.010952901692335842
+      }
+    },
+    "proxy_without_decision_queries": 15
+  },
+  "health": {
+    "passed": true,
+    "benchmark": "tau2",
+    "group": "NARAP",
+    "round": 1,
+    "checkpoint": "/project-storage/tau2-narap-probe/training/NARAP-r1/final.safetensors",
+    "checkpoint_sha256": "f9dcb43956ff2da3ab112a54566734bb6853a67abdca258a1ed03aaaf765a08c",
+    "close_id": 151668,
+    "pool_manifest_sha256": "6122c72f818a12b09c7a0930d60221b29c354a36fdd02cf8733035a9d522d7a9",
+    "updates": 18,
+    "epochs": 3,
+    "final_checkpoint_only": true,
+    "step0_chosen_reward_dec": 0.0,
+    "chosen_reward_dec": 0.04719560050771846,
+    "final_chosen_reward_positive": true,
+    "test_tasks_read": 0,
+    "dev_tasks_read": 0,
+    "new_environment_rollouts": 0,
+    "paid_API_requests": 0,
+    "archive": {
+      "sha256": "a3a35b83b298bfbdd19b5a0b6b41030be9eb31eb9eb9196135ec5b73ce4207d9",
+      "bytes": 29273977,
+      "full_oss_readback_verified": true,
+      "transfer_attempts": 1,
+      "cases": 9,
+      "archive_work_disk": "project_tmpfs"
+    }
+  },
+  "reused_reference_groups": {
+    "Bare": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 1.0,
+        "tool_executor_acceptance_rate": 0.9479166666666666,
+        "unclosed_thinking_rate": 0.08648648648648649,
+        "truncated_rate": 0.10270270270270271,
+        "mean_generation_tokens": 513.3351351351351,
+        "executor_acceptance_rate": 0.9479166666666666,
+        "unclosed_rate": 0.08648648648648649
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.14634146341463414,
+          "truncated_rate": 0.17073170731707318,
+          "mean_generation_tokens": 576.8048780487804,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.14634146341463414
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9358974358974359,
+          "unclosed_thinking_rate": 0.06944444444444445,
+          "truncated_rate": 0.08333333333333333,
+          "mean_generation_tokens": 495.2638888888889,
+          "executor_acceptance_rate": 0.9358974358974359,
+          "unclosed_rate": 0.06944444444444445
+        }
+      }
+    },
+    "Text Playbook": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.9805825242718447,
+        "tool_executor_acceptance_rate": 0.8910891089108911,
+        "unclosed_thinking_rate": 0.07653061224489796,
+        "truncated_rate": 0.08163265306122448,
+        "mean_generation_tokens": 522.7448979591836,
+        "executor_acceptance_rate": 0.8910891089108911,
+        "unclosed_rate": 0.07653061224489796
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.92,
+          "tool_executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_thinking_rate": 0.1276595744680851,
+          "truncated_rate": 0.14893617021276595,
+          "mean_generation_tokens": 603.4468085106383,
+          "executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_rate": 0.1276595744680851
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.8717948717948718,
+          "unclosed_thinking_rate": 0.06040268456375839,
+          "truncated_rate": 0.06040268456375839,
+          "mean_generation_tokens": 497.28859060402687,
+          "executor_acceptance_rate": 0.8717948717948718,
+          "unclosed_rate": 0.06040268456375839
+        }
+      }
+    },
+    "1.0 Unanchored KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.9831932773109243,
+        "tool_executor_acceptance_rate": 0.9401709401709402,
+        "unclosed_thinking_rate": 0.08823529411764706,
+        "truncated_rate": 0.11764705882352941,
+        "mean_generation_tokens": 561.2107843137255,
+        "executor_acceptance_rate": 0.9401709401709402,
+        "unclosed_rate": 0.08823529411764706
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.17391304347826086,
+          "truncated_rate": 0.1956521739130435,
+          "mean_generation_tokens": 603.195652173913,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.17391304347826086
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.978494623655914,
+          "tool_executor_acceptance_rate": 0.9230769230769231,
+          "unclosed_thinking_rate": 0.06329113924050633,
+          "truncated_rate": 0.0949367088607595,
+          "mean_generation_tokens": 548.9873417721519,
+          "executor_acceptance_rate": 0.9230769230769231,
+          "unclosed_rate": 0.06329113924050633
+        }
+      }
+    },
+    "1.0 DF-Dormant KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 3,
+        "success_rate": 0.1,
+        "tool_syntax_valid_rate": 0.9824561403508771,
+        "tool_executor_acceptance_rate": 0.9553571428571429,
+        "unclosed_thinking_rate": 0.06190476190476191,
+        "truncated_rate": 0.07142857142857142,
+        "mean_generation_tokens": 499.1095238095238,
+        "executor_acceptance_rate": 0.9553571428571429,
+        "unclosed_rate": 0.06190476190476191
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.1276595744680851,
+          "truncated_rate": 0.1276595744680851,
+          "mean_generation_tokens": 504.25531914893617,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.1276595744680851
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 1,
+          "success_rate": 0.05,
+          "tool_syntax_valid_rate": 0.9782608695652174,
+          "tool_executor_acceptance_rate": 0.9444444444444444,
+          "unclosed_thinking_rate": 0.04294478527607362,
+          "truncated_rate": 0.05521472392638037,
+          "mean_generation_tokens": 497.62576687116564,
+          "executor_acceptance_rate": 0.9444444444444444,
+          "unclosed_rate": 0.04294478527607362
+        }
+      }
+    },
+    "Offline SFT KV": {
+      "overall": {
+        "tasks": 30,
+        "successes": 6,
+        "success_rate": 0.2,
+        "tool_syntax_valid_rate": 0.9823008849557522,
+        "tool_executor_acceptance_rate": 0.9459459459459459,
+        "unclosed_thinking_rate": 0.07407407407407407,
+        "truncated_rate": 0.08796296296296297,
+        "mean_generation_tokens": 527.2037037037037,
+        "executor_acceptance_rate": 0.9459459459459459,
+        "unclosed_rate": 0.07407407407407407
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9411764705882353,
+          "tool_executor_acceptance_rate": 0.9375,
+          "unclosed_thinking_rate": 0.14893617021276595,
+          "truncated_rate": 0.14893617021276595,
+          "mean_generation_tokens": 544.7021276595744,
+          "executor_acceptance_rate": 0.9375,
+          "unclosed_rate": 0.14893617021276595
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9895833333333334,
+          "tool_executor_acceptance_rate": 0.9473684210526315,
+          "unclosed_thinking_rate": 0.05325443786982249,
+          "truncated_rate": 0.07100591715976332,
+          "mean_generation_tokens": 522.3372781065088,
+          "executor_acceptance_rate": 0.9473684210526315,
+          "unclosed_rate": 0.05325443786982249
+        }
+      }
+    },
+    "Offline SFT LoRA": {
+      "overall": {
+        "tasks": 30,
+        "successes": 7,
+        "success_rate": 0.23333333333333334,
+        "tool_syntax_valid_rate": 0.9682539682539683,
+        "tool_executor_acceptance_rate": 0.9672131147540983,
+        "unclosed_thinking_rate": 0.047619047619047616,
+        "truncated_rate": 0.06493506493506493,
+        "mean_generation_tokens": 498.8874458874459,
+        "executor_acceptance_rate": 0.9672131147540983,
+        "unclosed_rate": 0.047619047619047616
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 4,
+          "success_rate": 0.4,
+          "tool_syntax_valid_rate": 0.9642857142857143,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.07547169811320754,
+          "truncated_rate": 0.1320754716981132,
+          "mean_generation_tokens": 534.8301886792453,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.07547169811320754
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 0.9693877551020408,
+          "tool_executor_acceptance_rate": 0.9578947368421052,
+          "unclosed_thinking_rate": 0.03932584269662921,
+          "truncated_rate": 0.0449438202247191,
+          "mean_generation_tokens": 488.185393258427,
+          "executor_acceptance_rate": 0.9578947368421052,
+          "unclosed_rate": 0.03932584269662921
+        }
+      }
+    },
+    "G0": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.990909090909091,
+        "tool_executor_acceptance_rate": 0.9724770642201835,
+        "unclosed_thinking_rate": 0.08823529411764706,
+        "truncated_rate": 0.09313725490196079,
+        "mean_generation_tokens": 541.4607843137255,
+        "executor_acceptance_rate": 0.9724770642201835,
+        "unclosed_rate": 0.08823529411764706
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9722222222222222,
+          "unclosed_thinking_rate": 0.09836065573770492,
+          "truncated_rate": 0.09836065573770492,
+          "mean_generation_tokens": 553.9508196721312,
+          "executor_acceptance_rate": 0.9722222222222222,
+          "unclosed_rate": 0.09836065573770492
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 0.9864864864864865,
+          "tool_executor_acceptance_rate": 0.9726027397260274,
+          "unclosed_thinking_rate": 0.08391608391608392,
+          "truncated_rate": 0.09090909090909091,
+          "mean_generation_tokens": 536.1328671328671,
+          "executor_acceptance_rate": 0.9726027397260274,
+          "unclosed_rate": 0.08391608391608392
+        }
+      }
+    },
+    "G1": {
+      "overall": {
+        "tasks": 30,
+        "successes": 8,
+        "success_rate": 0.26666666666666666,
+        "tool_syntax_valid_rate": 0.9917355371900827,
+        "tool_executor_acceptance_rate": 0.9666666666666667,
+        "unclosed_thinking_rate": 0.048507462686567165,
+        "truncated_rate": 0.05970149253731343,
+        "mean_generation_tokens": 456.42910447761193,
+        "executor_acceptance_rate": 0.9666666666666667,
+        "unclosed_rate": 0.048507462686567165
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 3,
+          "success_rate": 0.3,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.967741935483871,
+          "unclosed_thinking_rate": 0.09230769230769231,
+          "truncated_rate": 0.1076923076923077,
+          "mean_generation_tokens": 515.8153846153846,
+          "executor_acceptance_rate": 0.967741935483871,
+          "unclosed_rate": 0.09230769230769231
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 5,
+          "success_rate": 0.25,
+          "tool_syntax_valid_rate": 0.9888888888888889,
+          "tool_executor_acceptance_rate": 0.9662921348314607,
+          "unclosed_thinking_rate": 0.034482758620689655,
+          "truncated_rate": 0.04433497536945813,
+          "mean_generation_tokens": 437.41379310344826,
+          "executor_acceptance_rate": 0.9662921348314607,
+          "unclosed_rate": 0.034482758620689655
+        }
+      }
+    },
+    "G2": {
+      "overall": {
+        "tasks": 30,
+        "successes": 5,
+        "success_rate": 0.16666666666666666,
+        "tool_syntax_valid_rate": 0.98,
+        "tool_executor_acceptance_rate": 0.9591836734693877,
+        "unclosed_thinking_rate": 0.1092896174863388,
+        "truncated_rate": 0.12021857923497267,
+        "mean_generation_tokens": 527.5300546448087,
+        "executor_acceptance_rate": 0.9591836734693877,
+        "unclosed_rate": 0.1092896174863388
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9230769230769231,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.125,
+          "truncated_rate": 0.16666666666666666,
+          "mean_generation_tokens": 522.9375,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.125
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 3,
+          "success_rate": 0.15,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9459459459459459,
+          "unclosed_thinking_rate": 0.1037037037037037,
+          "truncated_rate": 0.1037037037037037,
+          "mean_generation_tokens": 529.162962962963,
+          "executor_acceptance_rate": 0.9459459459459459,
+          "unclosed_rate": 0.1037037037037037
+        }
+      }
+    },
+    "G3": {
+      "overall": {
+        "tasks": 30,
+        "successes": 3,
+        "success_rate": 0.1,
+        "tool_syntax_valid_rate": 0.9823008849557522,
+        "tool_executor_acceptance_rate": 0.918918918918919,
+        "unclosed_thinking_rate": 0.055793991416309016,
+        "truncated_rate": 0.06866952789699571,
+        "mean_generation_tokens": 482.2145922746781,
+        "executor_acceptance_rate": 0.918918918918919,
+        "unclosed_rate": 0.055793991416309016
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_thinking_rate": 0.10869565217391304,
+          "truncated_rate": 0.13043478260869565,
+          "mean_generation_tokens": 539.7826086956521,
+          "executor_acceptance_rate": 0.9565217391304348,
+          "unclosed_rate": 0.10869565217391304
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 2,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 0.9777777777777777,
+          "tool_executor_acceptance_rate": 0.9090909090909091,
+          "unclosed_thinking_rate": 0.0427807486631016,
+          "truncated_rate": 0.053475935828877004,
+          "mean_generation_tokens": 468.0534759358289,
+          "executor_acceptance_rate": 0.9090909090909091,
+          "unclosed_rate": 0.0427807486631016
+        }
+      }
+    },
+    "G4-M1": {
+      "overall": {
+        "tasks": 30,
+        "successes": 2,
+        "success_rate": 0.06666666666666667,
+        "tool_syntax_valid_rate": 0.9912280701754386,
+        "tool_executor_acceptance_rate": 0.9469026548672567,
+        "unclosed_thinking_rate": 0.09268292682926829,
+        "truncated_rate": 0.1073170731707317,
+        "mean_generation_tokens": 555.1512195121951,
+        "executor_acceptance_rate": 0.9469026548672567,
+        "unclosed_rate": 0.09268292682926829
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 1,
+          "success_rate": 0.1,
+          "tool_syntax_valid_rate": 0.9565217391304348,
+          "tool_executor_acceptance_rate": 0.9545454545454546,
+          "unclosed_thinking_rate": 0.125,
+          "truncated_rate": 0.16666666666666666,
+          "mean_generation_tokens": 544.9583333333334,
+          "executor_acceptance_rate": 0.9545454545454546,
+          "unclosed_rate": 0.125
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 1,
+          "success_rate": 0.05,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.945054945054945,
+          "unclosed_thinking_rate": 0.08280254777070063,
+          "truncated_rate": 0.08917197452229299,
+          "mean_generation_tokens": 558.2675159235669,
+          "executor_acceptance_rate": 0.945054945054945,
+          "unclosed_rate": 0.08280254777070063
+        }
+      }
+    },
+    "G4-M2": {
+      "overall": {
+        "tasks": 30,
+        "successes": 6,
+        "success_rate": 0.2,
+        "tool_syntax_valid_rate": 0.9921875,
+        "tool_executor_acceptance_rate": 0.84251968503937,
+        "unclosed_thinking_rate": 0.0593607305936073,
+        "truncated_rate": 0.0593607305936073,
+        "mean_generation_tokens": 519.689497716895,
+        "executor_acceptance_rate": 0.84251968503937,
+        "unclosed_rate": 0.0593607305936073
+      },
+      "categories": {
+        "airline": {
+          "tasks": 10,
+          "successes": 2,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 0.9333333333333333,
+          "tool_executor_acceptance_rate": 1.0,
+          "unclosed_thinking_rate": 0.16216216216216217,
+          "truncated_rate": 0.16216216216216217,
+          "mean_generation_tokens": 608.7027027027027,
+          "executor_acceptance_rate": 1.0,
+          "unclosed_rate": 0.16216216216216217
+        },
+        "retail": {
+          "tasks": 20,
+          "successes": 4,
+          "success_rate": 0.2,
+          "tool_syntax_valid_rate": 1.0,
+          "tool_executor_acceptance_rate": 0.8230088495575221,
+          "unclosed_thinking_rate": 0.038461538461538464,
+          "truncated_rate": 0.038461538461538464,
+          "mean_generation_tokens": 501.5934065934066,
+          "executor_acceptance_rate": 0.8230088495575221,
+          "unclosed_rate": 0.038461538461538464
+        }
+      }
+    }
+  },
+  "reference_metrics_sha256": "6ea4433703d81dec4152c6e24f3cd70e54d61214c1b0dbb26e98be6378f8b787",
+  "task_outcomes": {
+    "airline/1": false,
+    "airline/46": true,
+    "retail/16": false,
+    "retail/80": false,
+    "airline/3": false,
+    "airline/49": true,
+    "retail/25": false,
+    "retail/98": false,
+    "airline/9": false,
+    "retail/0": true,
+    "retail/28": false,
+    "retail/99": false,
+    "airline/21": false,
+    "retail/1": false,
+    "retail/29": false,
+    "retail/103": false,
+    "airline/33": false,
+    "retail/2": false,
+    "retail/30": false,
+    "retail/104": false,
+    "airline/34": false,
+    "retail/3": false,
+    "retail/31": false,
+    "retail/105": false,
+    "airline/38": false,
+    "retail/4": false,
+    "retail/44": false,
+    "airline/41": true,
+    "retail/15": false,
+    "retail/52": true
+  },
+  "artifact": {
+    "path": "/project-storage/tau2-narap-probe/training/NARAP-r1/final.safetensors",
+    "sha256": "f9dcb43956ff2da3ab112a54566734bb6853a67abdca258a1ed03aaaf765a08c",
+    "final_checkpoint_only": true,
+    "close_id": 151668,
+    "group": "NARAP",
+    "round": 1
+  },
+  "sources": [
+    {
+      "slot": 1,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 2,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 3,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 4,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 5,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 6,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 8,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    },
+    {
+      "slot": 9,
+      "split_sha256": "b95e0e04ff366007446a919938cb05a530936e8bf067737477d82de847137939"
+    }
+  ],
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 17,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "new_train_environment_rollouts": 0,
+  "historical_pairing_limitation": {
+    "authorization": "User explicit choice 2026-12-13",
+    "choice": "reuse_original_bare_slot_ids",
+    "bfcl_reference": "Reuse the original frozen Bare without resampling; use its task-to-slot mapping",
+    "limitation": "Historical BFCL GPU UUID was not archived; UUID-level identity with currently retained H20s is not asserted",
+    "tau2_pairing": "Reuse original retained eight-slot Bare pairing",
+    "extra_bare_rollouts": 0,
+    "hyperparameters_changed": false,
+    "test_release_requested": false
+  },
+  "probe_admission": {
+    "verdict": "DIAGNOSTIC/FAIL",
+    "checks": {
+      "both_strictly_above_Bare": false,
+      "one_historical_best_and_other_robust": false,
+      "BFCL_regressions_at_most_8": false,
+      "tau2_regressions_at_most_2": true,
+      "true_zero_and_positive_final_both": true
+    },
+    "test_tasks_read": 0,
+    "R2_training_started": false,
+    "test_release_requested": false
+  }
+}

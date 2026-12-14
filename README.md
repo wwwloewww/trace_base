@@ -1,5 +1,15 @@
 # TRACE Base
 
+**NARAP 探针已完成，在 dev 停止（2026-12-14）**
+
+两个 R1 最终模型与 150 条新增 dev 全部完成。BFCL **28/120**（Bare 27/120，11 胜 10 负，回归 10 题）；τ² **5/30**（Bare 5/30，2 胜 2 负）。两者相对 Bare 的精确 McNemar p 均为 1，95% CI 均跨 0。**预注册判定 DIAGNOSTIC/FAIL**，不进入 R2 或盲测。
+
+CPU 十项契约、两项报告测试及 H20/14B 五项实机预检通过；Step 0 相对真 Bare 严格为 0，最终 chosen reward 为 +0.03611 / +0.04720。训练健康改善未转化为明确任务收益；wake/dorm Query 代理组未显示清晰活跃分离。BF16 初次预检失败与后续原生精度诊断完整披露，未放宽精确零点或研究门槛。
+
+18 份科学归档、19 份控制归档已完整 OSS 回读校验。零新增训练环境采样、零付费 API、test_tasks_read=0；独立 test 继续封存，八张 H20 保留，不启动下一轮。BFCL 沿用原 Bare 槽位，历史 GPU UUID 无法核验的限制继续披露。
+
+[完整报告](reports/narap_probe_dev_results.md) · [探针规格](docs/narap_probe_design_bfcl_tau2.md) · [接手说明](docs/HANDOFF.md) · [BFCL 完成证据](evidence/bfcl_v4_mt/narap_probe/completion.json) · [τ² 完成证据](evidence/tau2_local_sim/narap_probe/completion.json)。
+
 **Locality v2 Phase 1 已完成，并在 dev 暂停（2026-12-14）**
 
 12 个最终模型、900 条新增 dev 轨迹与 900 条复用参照全部汇总。BFCL：Bare 27/120、G4-M¹ 23/120、M² 23/120；τ²：Bare 5/30、G4-M¹ 2/30、M² 6/30。主方法未通过跨基准收益门槛，八项预注册检验的 Holm-4 p 均为 1。两条 M² 结构回滚零差异，但行为保留率仅为 12/23、1/2；不将结构可逆性当作性能提升。

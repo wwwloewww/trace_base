@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "passed_tests": 10,
+  "failed_tests": 0,
+  "test_file_sha256": "e686f06ed50990eeb95c5265005339c9f283b5f13bdef69e9b4149e2efdc2b4f",
+  "implementation_sha256": "a5181e20df13963a98723ed6b2ea85ddb052c9270bcd0f188c38c54c7027e48d",
+  "true_unwrapped_Bare_zero": true,
+  "nonreentrant_checkpoint_all_layers_including_0": true,
+  "null_capture_detach_before_index_select": true,
+  "r2_unload_bitwise": true,
+  "train_query_initialization_and_non_q_norm_fallback": true,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "reporting_tests_passed": 2,
+  "reporting_test_sha256": "405c2f888572192be4bc026d381a1054a1d35fcb9f695a930f1e77e82d91cfcc"
+}
