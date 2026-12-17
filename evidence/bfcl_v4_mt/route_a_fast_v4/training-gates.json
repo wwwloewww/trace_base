@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "cpu_passed": true,
+  "smoke_methods": [
+    "GRPO-DAPO",
+    "Dormant-GRPO"
+  ],
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

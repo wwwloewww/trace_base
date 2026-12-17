@@ -1,3 +1,9 @@
+## Fast-v4 第一阶段已暂停（2026-12-17）
+
+- 当前停点为 `stage1_diagnostics_complete_and_pause`。先读[阶段诊断](../reports/route_a_fast_stage1_diagnostics.md)及[规格 §4.4](route_a_fast_4group_bfcl_design.md)。等待用户决定 Dormant-GRPO 原版或 v2，禁止自动训练第三组、扩训到 60 轮或打开任何 test。
+- 三组各评测 2,043 题，Bare、GRPO-DAPO、EnvTuning-UniformKL 的 dev 成功数为 22、24、25。后两组各自早期 All-Pass 留存为 28/29、23/25。共同 20 题只出现一次分歧。D3 四层的漂移都随 UniformKL 减小，但尚无分叉步级归因。D4 汇总占比为 1.79% 和 1.68%。
+- 106 份实验及依赖归档与 83 份控制归档完成回读核验。Bare 复用第六分片的 254 题，训练后评测在该分片使用不同物理卡。八个执行器在收尾时均在线，slot05 的利用率取样超时。未释放保留卡。[完成回执](../evidence/bfcl_v4_mt/route_a_fast_v4/completion.json)
+
 ## NARAP 探针完成，在 dev 停止（2026-12-14）
 
 - **已完成固定范围**：只训练 BFCL 46 步与 τ² 18 步两个 R1 最终模型；仅新增 BFCL dev-120、τ² dev-30，共 150 条。历史参照只读复用；唯一协调器正常退出，停在 `dev_complete_report_and_pause`。

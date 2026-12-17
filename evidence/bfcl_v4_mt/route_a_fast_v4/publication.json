@@ -1,0 +1,19 @@
+{
+  "gitlab_source_commit": "1581433d37a0458ec2912e66c1d9be94ca608b03",
+  "archived_report_sha256": "dd0936ce9277030a54d4869e1985f5c49d6c682c4f4ea882db4d18351e254dbd",
+  "archive_readback_verified": true,
+  "files": [
+    "docs/route_a_fast_4group_bfcl_design.md",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/all-pass-retention.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/completion.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/cpu-gate.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/dev-ood-results.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/probe-d1.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/probe-d3.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/probe-d4.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/timing.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/tito-round-audits.json",
+    "evidence/bfcl_v4_mt/route_a_fast_v4/training-gates.json",
+    "reports/route_a_fast_stage1_diagnostics.md"
+  ]
+}

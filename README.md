@@ -1,5 +1,13 @@
 # TRACE Base
 
+**路线 A Fast-v4 第一阶段已完成并暂停（2026-12-17）**
+
+固定种子 17，Qwen3-8B Thinking。两组分别训练 30 轮。每组评测 2,043 题，Main-4 dev 通过数为 Bare **22/120**、GRPO-DAPO **24/120**、EnvTuning-UniformKL **25/120**。两组训练模型相对 Bare 的增益均未达到统计显著性。前半程共同掌握的 20 题重测分别通过 20 和 19 题。
+
+规格中的 10–20 倍为提速目标。按正式 GRPO-DAPO 每轮均值计算，实际从 79.7 分钟降至 16.45 分钟，约 **4.85 倍**。
+
+[阶段诊断报告](reports/route_a_fast_stage1_diagnostics.md) · [设计与两段式暂停规则](docs/route_a_fast_4group_bfcl_design.md) · [汇总证据](evidence/bfcl_v4_mt/route_a_fast_v4/completion.json) · [接手说明](docs/HANDOFF.md)
+
 **NARAP 探针已完成，在 dev 停止（2026-12-14）**
 
 两个 R1 最终模型与 150 条新增 dev 全部完成。BFCL **28/120**（Bare 27/120，11 胜 10 负，回归 10 题）；τ² **5/30**（Bare 5/30，2 胜 2 负）。两者相对 Bare 的精确 McNemar p 均为 1，95% CI 均跨 0。**预注册判定 DIAGNOSTIC/FAIL**，不进入 R2 或盲测。

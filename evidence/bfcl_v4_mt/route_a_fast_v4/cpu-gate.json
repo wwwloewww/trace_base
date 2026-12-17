@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "contracts": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

@@ -1,0 +1,13 @@
+{
+  "status": "stage1_diagnostics_complete_and_pause",
+  "final_iteration": 30,
+  "formal_rounds_per_method": 30,
+  "groups_evaluated": 3,
+  "independent_test_released": false,
+  "new_phase_started": false,
+  "science_archives": 106,
+  "control_archives": 83,
+  "final_report_archive_verified": true,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

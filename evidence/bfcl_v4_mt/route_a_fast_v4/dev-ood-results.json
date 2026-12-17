@@ -1,0 +1,278 @@
+{
+  "groups": {
+    "Bare": {
+      "dev": {
+        "successes": 22,
+        "count": 120,
+        "categories": {
+          "Base": {
+            "successes": 8,
+            "count": 30
+          },
+          "Long-Context": {
+            "successes": 5,
+            "count": 30
+          },
+          "Missing Functions": {
+            "successes": 5,
+            "count": 30
+          },
+          "Missing Parameters": {
+            "successes": 4,
+            "count": 30
+          }
+        }
+      },
+      "irrelevance": {
+        "successes": 206,
+        "count": 240,
+        "false_trigger_rate": 0.14583333333333334
+      },
+      "live_irrelevance": {
+        "successes": 740,
+        "count": 884,
+        "false_trigger_rate": 0.166289592760181
+      },
+      "live_simple": {
+        "successes": 208,
+        "count": 258
+      },
+      "ifeval": {
+        "successes": 443,
+        "count": 541,
+        "strict_prompt_rate": 0.8188539741219963,
+        "loose_prompt_rate": 0.8465804066543438,
+        "strict_instructions_rate": 0.8597122302158273,
+        "loose_instructions_rate": 0.8776978417266187,
+        "unfinished_think_rate": 0.05545286506469501,
+        "tool_tag_leakage_rate": 0.0
+      }
+    },
+    "GRPO-DAPO": {
+      "dev": {
+        "successes": 24,
+        "count": 120,
+        "forgetting_rate": 0.18181818181818182,
+        "categories": {
+          "Base": {
+            "successes": 8,
+            "count": 30
+          },
+          "Long-Context": {
+            "successes": 7,
+            "count": 30
+          },
+          "Missing Functions": {
+            "successes": 4,
+            "count": 30
+          },
+          "Missing Parameters": {
+            "successes": 5,
+            "count": 30
+          }
+        },
+        "vs_bare": {
+          "wins": 6,
+          "losses": 4,
+          "ties": 110,
+          "p": 0.75390625,
+          "difference_pp": 1.6666666666666667,
+          "ci95_pp": [
+            -3.3333333333333335,
+            6.666666666666667
+          ]
+        }
+      },
+      "irrelevance": {
+        "successes": 204,
+        "count": 240,
+        "forgetting_rate": 0.043689320388349516,
+        "false_trigger_rate": 0.15416666666666667,
+        "vs_bare": {
+          "wins": 7,
+          "losses": 9,
+          "ties": 224,
+          "p": 0.803619384765625,
+          "difference_pp": -0.8333333333333334,
+          "ci95_pp": [
+            -4.166666666666666,
+            2.5
+          ]
+        }
+      },
+      "live_irrelevance": {
+        "successes": 726,
+        "count": 884,
+        "forgetting_rate": 0.052702702702702706,
+        "false_trigger_rate": 0.18438914027149322,
+        "vs_bare": {
+          "wins": 25,
+          "losses": 39,
+          "ties": 820,
+          "p": 0.10342187831608089,
+          "difference_pp": -1.583710407239819,
+          "ci95_pp": [
+            -3.3936651583710407,
+            0.22624434389140274
+          ]
+        }
+      },
+      "live_simple": {
+        "successes": 209,
+        "count": 258,
+        "forgetting_rate": 0.04326923076923077,
+        "vs_bare": {
+          "wins": 10,
+          "losses": 9,
+          "ties": 239,
+          "p": 1.0,
+          "difference_pp": 0.3875968992248062,
+          "ci95_pp": [
+            -3.10077519379845,
+            3.875968992248062
+          ]
+        }
+      },
+      "ifeval": {
+        "successes": 445,
+        "count": 541,
+        "forgetting_rate": 0.056433408577878104,
+        "strict_prompt_rate": 0.822550831792976,
+        "loose_prompt_rate": 0.8502772643253235,
+        "strict_instructions_rate": 0.8585131894484412,
+        "loose_instructions_rate": 0.8764988009592326,
+        "unfinished_think_rate": 0.04436229205175601,
+        "tool_tag_leakage_rate": 0.0,
+        "vs_bare": {
+          "wins": 27,
+          "losses": 25,
+          "ties": 489,
+          "p": 0.8898839652765371,
+          "difference_pp": 0.36968576709796674,
+          "ci95_pp": [
+            -2.2181146025878005,
+            2.957486136783734
+          ]
+        }
+      }
+    },
+    "EnvTuning-UniformKL": {
+      "dev": {
+        "successes": 25,
+        "count": 120,
+        "forgetting_rate": 0.13636363636363635,
+        "categories": {
+          "Base": {
+            "successes": 10,
+            "count": 30
+          },
+          "Long-Context": {
+            "successes": 5,
+            "count": 30
+          },
+          "Missing Functions": {
+            "successes": 6,
+            "count": 30
+          },
+          "Missing Parameters": {
+            "successes": 4,
+            "count": 30
+          }
+        },
+        "vs_bare": {
+          "wins": 6,
+          "losses": 3,
+          "ties": 111,
+          "p": 0.5078125,
+          "difference_pp": 2.5,
+          "ci95_pp": [
+            -2.5,
+            7.5
+          ]
+        }
+      },
+      "irrelevance": {
+        "successes": 202,
+        "count": 240,
+        "forgetting_rate": 0.038834951456310676,
+        "false_trigger_rate": 0.15833333333333333,
+        "vs_bare": {
+          "wins": 4,
+          "losses": 8,
+          "ties": 228,
+          "p": 0.3876953125,
+          "difference_pp": -1.6666666666666667,
+          "ci95_pp": [
+            -4.583333333333333,
+            1.25
+          ]
+        }
+      },
+      "live_irrelevance": {
+        "successes": 731,
+        "count": 884,
+        "forgetting_rate": 0.04054054054054054,
+        "false_trigger_rate": 0.17647058823529413,
+        "vs_bare": {
+          "wins": 21,
+          "losses": 30,
+          "ties": 833,
+          "p": 0.2624375357110438,
+          "difference_pp": -1.0180995475113122,
+          "ci95_pp": [
+            -2.6018099547511313,
+            0.5656108597285068
+          ]
+        }
+      },
+      "live_simple": {
+        "successes": 206,
+        "count": 258,
+        "forgetting_rate": 0.038461538461538464,
+        "vs_bare": {
+          "wins": 6,
+          "losses": 8,
+          "ties": 244,
+          "p": 0.79052734375,
+          "difference_pp": -0.7751937984496124,
+          "ci95_pp": [
+            -3.488372093023256,
+            1.937984496124031
+          ]
+        }
+      },
+      "ifeval": {
+        "successes": 444,
+        "count": 541,
+        "forgetting_rate": 0.06772009029345373,
+        "strict_prompt_rate": 0.8207024029574861,
+        "loose_prompt_rate": 0.8502772643253235,
+        "strict_instructions_rate": 0.8633093525179856,
+        "loose_instructions_rate": 0.882494004796163,
+        "unfinished_think_rate": 0.04805914972273567,
+        "tool_tag_leakage_rate": 0.0,
+        "vs_bare": {
+          "wins": 31,
+          "losses": 30,
+          "ties": 480,
+          "p": 1.0,
+          "difference_pp": 0.18484288354898337,
+          "ci95_pp": [
+            -2.5878003696857674,
+            2.957486136783734
+          ]
+        }
+      }
+    }
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "gpu_uuid_mismatched_slots": {
+    "GRPO-DAPO": [
+      6
+    ],
+    "EnvTuning-UniformKL": [
+      6
+    ]
+  }
+}

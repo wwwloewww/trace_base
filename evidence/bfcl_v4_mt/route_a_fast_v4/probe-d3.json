@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "statistics": {
+    "GRPO-DAPO": {
+      "a_dev_bare_pass": {
+        "tasks": 22,
+        "assistant_tokens": 81716,
+        "exact_reverse_KL_sum": 837.4431217088975,
+        "bare_sample_k3_sum": 1083.1381313494828
+      },
+      "b_dev_bare_fail": {
+        "tasks": 98,
+        "assistant_tokens": 240910,
+        "exact_reverse_KL_sum": 2190.8996173987607,
+        "bare_sample_k3_sum": 2393.8247331736734
+      },
+      "d_ifeval_bare_pass": {
+        "tasks": 443,
+        "assistant_tokens": 361027,
+        "exact_reverse_KL_sum": 537.3532789570161,
+        "bare_sample_k3_sum": 324.6747267200217
+      },
+      "c_bfcl_ood_bare_pass": {
+        "tasks": 400,
+        "assistant_tokens": 144743,
+        "exact_reverse_KL_sum": 790.3965440531235,
+        "bare_sample_k3_sum": 744.330581293347
+      }
+    },
+    "EnvTuning-UniformKL": {
+      "a_dev_bare_pass": {
+        "tasks": 22,
+        "assistant_tokens": 81716,
+        "exact_reverse_KL_sum": 225.29743551841,
+        "bare_sample_k3_sum": 158.85954498166794
+      },
+      "b_dev_bare_fail": {
+        "tasks": 98,
+        "assistant_tokens": 240910,
+        "exact_reverse_KL_sum": 577.1322509689087,
+        "bare_sample_k3_sum": 543.0375549904426
+      },
+      "d_ifeval_bare_pass": {
+        "tasks": 443,
+        "assistant_tokens": 361027,
+        "exact_reverse_KL_sum": 210.5948693808886,
+        "bare_sample_k3_sum": 125.14700341310771
+      },
+      "c_bfcl_ood_bare_pass": {
+        "tasks": 400,
+        "assistant_tokens": 144743,
+        "exact_reverse_KL_sum": 203.17172445664437,
+        "bare_sample_k3_sum": 125.07703238248072
+      }
+    }
+  },
+  "diversity": {
+    "Bare": {
+      "tasks_with_4grams": 99,
+      "paired_tasks": 4851,
+      "distinct_4gram_ratio": 0.5133721123799649,
+      "cross_task_jaccard": 0.022601226373586195,
+      "total_4grams": 210251
+    },
+    "GRPO-DAPO": {
+      "tasks_with_4grams": 105,
+      "paired_tasks": 5460,
+      "distinct_4gram_ratio": 0.48696420505424315,
+      "cross_task_jaccard": 0.02499852562122021,
+      "total_4grams": 252382
+    },
+    "EnvTuning-UniformKL": {
+      "tasks_with_4grams": 101,
+      "paired_tasks": 5050,
+      "distinct_4gram_ratio": 0.5006008890663141,
+      "cross_task_jaccard": 0.024515798864882206,
+      "total_4grams": 240477
+    }
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

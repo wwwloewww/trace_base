@@ -1,0 +1,890 @@
+{
+  "training": {
+    "GRPO-DAPO": {
+      "smoke": [
+        {
+          "round": 1,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 130182,
+            "mean_abs": 0.009027726302505756,
+            "p99_abs": 0.16996854424476637,
+            "max_abs": 1.9670783281326294,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": [
+            "5"
+          ]
+        },
+        {
+          "round": 2,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 145685,
+            "mean_abs": 0.009906076509730839,
+            "p99_abs": 0.18067356109619157,
+            "max_abs": 1.4525004625320435,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        }
+      ],
+      "formal": [
+        {
+          "round": 1,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 130182,
+            "mean_abs": 0.009027726302505756,
+            "p99_abs": 0.16996854424476637,
+            "max_abs": 1.9670783281326294,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": [
+            "5"
+          ]
+        },
+        {
+          "round": 2,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 149074,
+            "mean_abs": 0.010205303212163671,
+            "p99_abs": 0.18428086280822742,
+            "max_abs": 2.649055242538452,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 3,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 95654,
+            "mean_abs": 0.010396329377821305,
+            "p99_abs": 0.19072965309023857,
+            "max_abs": 1.3636198043823242,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 4,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 95882,
+            "mean_abs": 0.010386423135072561,
+            "p99_abs": 0.18841374635696484,
+            "max_abs": 1.0577764511108398,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 5,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 103213,
+            "mean_abs": 0.010898391525501438,
+            "p99_abs": 0.19584740638732986,
+            "max_abs": 1.2797372341156006,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 6,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 178262,
+            "mean_abs": 0.010537754128360107,
+            "p99_abs": 0.18693872451782134,
+            "max_abs": 2.1877076625823975,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 7,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 179136,
+            "mean_abs": 0.01048850469248962,
+            "p99_abs": 0.1867462933063496,
+            "max_abs": 1.7993167638778687,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 8,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 115526,
+            "mean_abs": 0.010147727568927203,
+            "p99_abs": 0.18358097970485687,
+            "max_abs": 2.074550151824951,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 9,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 128229,
+            "mean_abs": 0.010386518830061642,
+            "p99_abs": 0.18968617260456086,
+            "max_abs": 1.7363066673278809,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 10,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 143386,
+            "mean_abs": 0.010153221906978264,
+            "p99_abs": 0.18065877109765954,
+            "max_abs": 1.5565080642700195,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 11,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 191373,
+            "mean_abs": 0.0102335711337669,
+            "p99_abs": 0.1839087009429931,
+            "max_abs": 1.482783555984497,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 12,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 179080,
+            "mean_abs": 0.010314841484379219,
+            "p99_abs": 0.18717481017112694,
+            "max_abs": 1.767861008644104,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 13,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 146675,
+            "mean_abs": 0.009964362387708234,
+            "p99_abs": 0.17997764825820997,
+            "max_abs": 1.1398072242736816,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 14,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 107468,
+            "mean_abs": 0.010240250628242421,
+            "p99_abs": 0.1810795933008195,
+            "max_abs": 0.9032074213027954,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 15,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 155707,
+            "mean_abs": 0.010342100734061783,
+            "p99_abs": 0.18200353741645825,
+            "max_abs": 1.2767271995544434,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 16,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 112040,
+            "mean_abs": 0.010092944936210596,
+            "p99_abs": 0.173216998577118,
+            "max_abs": 1.7850062847137451,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 17,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 159336,
+            "mean_abs": 0.010406908408264621,
+            "p99_abs": 0.19035833477973724,
+            "max_abs": 2.284466028213501,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 18,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 163130,
+            "mean_abs": 0.010555809145028176,
+            "p99_abs": 0.1877187085151668,
+            "max_abs": 1.7327094078063965,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 19,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 177652,
+            "mean_abs": 0.01043805035876146,
+            "p99_abs": 0.18900246322154957,
+            "max_abs": 1.6050856113433838,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 20,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 166325,
+            "mean_abs": 0.010442104319163687,
+            "p99_abs": 0.18809926986694445,
+            "max_abs": 1.557816505432129,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 21,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 122598,
+            "mean_abs": 0.010368659763615715,
+            "p99_abs": 0.18635028362274147,
+            "max_abs": 1.3727684020996094,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 22,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 108473,
+            "mean_abs": 0.009978224610215308,
+            "p99_abs": 0.18088675498962392,
+            "max_abs": 1.4220367670059204,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 23,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 135357,
+            "mean_abs": 0.009795056032077202,
+            "p99_abs": 0.17192503929138186,
+            "max_abs": 2.508944272994995,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 24,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 121739,
+            "mean_abs": 0.010457943181841435,
+            "p99_abs": 0.1872177422046653,
+            "max_abs": 1.4566084146499634,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 25,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 154880,
+            "mean_abs": 0.009985440954483267,
+            "p99_abs": 0.1834849417209624,
+            "max_abs": 1.4299734830856323,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 26,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 109845,
+            "mean_abs": 0.010267908006808052,
+            "p99_abs": 0.1757802498340605,
+            "max_abs": 1.5302586555480957,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 27,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 136404,
+            "mean_abs": 0.010516794736594077,
+            "p99_abs": 0.18921479880809794,
+            "max_abs": 1.9130005836486816,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 28,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 192805,
+            "mean_abs": 0.01055162185454416,
+            "p99_abs": 0.193195486068725,
+            "max_abs": 1.3885502815246582,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 29,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 86785,
+            "mean_abs": 0.010207700907061372,
+            "p99_abs": 0.18608503341674829,
+            "max_abs": 1.6451480388641357,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 30,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 152080,
+            "mean_abs": 0.01038358228314232,
+            "p99_abs": 0.19201209545135486,
+            "max_abs": 1.5452320575714111,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        }
+      ]
+    },
+    "EnvTuning-UniformKL": {
+      "formal": [
+        {
+          "round": 1,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 171591,
+            "mean_abs": 0.009107150634879978,
+            "p99_abs": 0.16609449386596734,
+            "max_abs": 1.9670783281326294,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": [
+            "1"
+          ]
+        },
+        {
+          "round": 2,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 199316,
+            "mean_abs": 0.010011017805792622,
+            "p99_abs": 0.18106601238250744,
+            "max_abs": 1.4397428035736084,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 3,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 181337,
+            "mean_abs": 0.01030343346762991,
+            "p99_abs": 0.18348694801330548,
+            "max_abs": 2.2899601459503174,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 4,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 178693,
+            "mean_abs": 0.009947536159436204,
+            "p99_abs": 0.18312279939651452,
+            "max_abs": 1.293317437171936,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 5,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 183280,
+            "mean_abs": 0.010203643746216986,
+            "p99_abs": 0.1941801518201823,
+            "max_abs": 1.7590091228485107,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 6,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 175979,
+            "mean_abs": 0.010347327655842894,
+            "p99_abs": 0.18812309741973882,
+            "max_abs": 1.3120964765548706,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 7,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 188928,
+            "mean_abs": 0.010539605777160297,
+            "p99_abs": 0.19058357357978858,
+            "max_abs": 1.4537076950073242,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 8,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 195797,
+            "mean_abs": 0.010499003428402544,
+            "p99_abs": 0.18607137680053715,
+            "max_abs": 1.923365592956543,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 9,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 181899,
+            "mean_abs": 0.009981977010739326,
+            "p99_abs": 0.18071043014526336,
+            "max_abs": 1.4613161087036133,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 10,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 170747,
+            "mean_abs": 0.010287679456965444,
+            "p99_abs": 0.18352617263793947,
+            "max_abs": 1.344735860824585,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 11,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 205862,
+            "mean_abs": 0.010337253283070823,
+            "p99_abs": 0.1865823665261253,
+            "max_abs": 1.4661476612091064,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 12,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 189348,
+            "mean_abs": 0.010518545381389377,
+            "p99_abs": 0.18873199641704552,
+            "max_abs": 1.8180818557739258,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 13,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 200217,
+            "mean_abs": 0.010110721264018825,
+            "p99_abs": 0.1820934128761289,
+            "max_abs": 1.388702630996704,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 14,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 181229,
+            "mean_abs": 0.01005785855069446,
+            "p99_abs": 0.18372966051101686,
+            "max_abs": 1.347855806350708,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 15,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 182744,
+            "mean_abs": 0.010350148320499613,
+            "p99_abs": 0.18043657839298294,
+            "max_abs": 1.6180977821350098,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 16,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 160139,
+            "mean_abs": 0.010265500549956726,
+            "p99_abs": 0.17920101642608607,
+            "max_abs": 1.4217350482940674,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 17,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 230890,
+            "mean_abs": 0.010335511043056748,
+            "p99_abs": 0.1873645567893981,
+            "max_abs": 1.4606261253356934,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 18,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 207582,
+            "mean_abs": 0.010636109515560887,
+            "p99_abs": 0.18407630383968357,
+            "max_abs": 1.7365230321884155,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 19,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 213542,
+            "mean_abs": 0.010243284500054446,
+            "p99_abs": 0.18788625299930573,
+            "max_abs": 1.3183298110961914,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 20,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 211577,
+            "mean_abs": 0.01034064581739408,
+            "p99_abs": 0.179828386306762,
+            "max_abs": 1.7312374114990234,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 21,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 165686,
+            "mean_abs": 0.010419959602681855,
+            "p99_abs": 0.18318507969379424,
+            "max_abs": 1.628108024597168,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 22,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 179277,
+            "mean_abs": 0.010123595443838266,
+            "p99_abs": 0.18362043380737164,
+            "max_abs": 1.0884761810302734,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 23,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 177752,
+            "mean_abs": 0.010228634290772209,
+            "p99_abs": 0.1840012168884272,
+            "max_abs": 1.4257041215896606,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 24,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 201543,
+            "mean_abs": 0.010201338555706544,
+            "p99_abs": 0.18518570065498288,
+            "max_abs": 1.4459702968597412,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 25,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 190951,
+            "mean_abs": 0.009795552784920137,
+            "p99_abs": 0.18173792958259583,
+            "max_abs": 1.513247013092041,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 26,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 145488,
+            "mean_abs": 0.010018425305639003,
+            "p99_abs": 0.1798322498798376,
+            "max_abs": 1.6610734462738037,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 27,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 159302,
+            "mean_abs": 0.010228920215971061,
+            "p99_abs": 0.18345640540122973,
+            "max_abs": 1.9353837966918945,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 28,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 200402,
+            "mean_abs": 0.010155105749791678,
+            "p99_abs": 0.18645950794219945,
+            "max_abs": 1.3088791370391846,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 29,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 188313,
+            "mean_abs": 0.009846046076077112,
+            "p99_abs": 0.17823482036590582,
+            "max_abs": 1.6188275814056396,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        },
+        {
+          "round": 30,
+          "pre_update_max_abs_log_prob_diff": 0.0,
+          "pre_update_max_abs_ratio_minus_one": 0.0,
+          "old_log_prob_source": "frozen_old_policy_full_forward_completion_lm_head",
+          "rollout_vs_train_old_lp": {
+            "tokens": 205279,
+            "mean_abs": 0.010249221679886945,
+            "p99_abs": 0.18582883358001712,
+            "max_abs": 1.4659404754638672,
+            "definition": "Absolute per-token difference between cached generation log probabilities and frozen old-policy full-forward log probabilities on unchanged TITO token IDs. P99 uses linear interpolation over pooled tokens. Generation probabilities are audit-only."
+          },
+          "tito_independent_slots": []
+        }
+      ]
+    }
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}

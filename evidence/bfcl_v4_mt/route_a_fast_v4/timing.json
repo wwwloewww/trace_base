@@ -1,0 +1,42 @@
+{
+  "v3_grpo_mean_seconds": 4783.5991825690635,
+  "v4_grpo_speedup": 4.847818434843371,
+  "methods": {
+    "GRPO-DAPO": {
+      "smoke": {
+        "rounds": 2,
+        "mean_round_seconds": 957.5,
+        "median_round_seconds": 957.5,
+        "max_round_seconds": 1167.9909227527678,
+        "rollout_s": 523.8117143623531,
+        "backward_s": 225.59543032199144,
+        "sync_s": 33.482252418994904,
+        "step_s": 24.338678983971477
+      },
+      "formal": {
+        "rounds": 30,
+        "mean_round_seconds": 986.7529584415257,
+        "median_round_seconds": 915.2541310973465,
+        "max_round_seconds": 1995.9119449704885,
+        "rollout_s": 578.1681980133056,
+        "backward_s": 209.5380657888949,
+        "sync_s": 147.4562338143587,
+        "step_s": 26.836734776447216
+      }
+    },
+    "EnvTuning-UniformKL": {
+      "formal": {
+        "rounds": 30,
+        "mean_round_seconds": 1005.1353501730908,
+        "median_round_seconds": 984.3063104227185,
+        "max_round_seconds": 1429.1656212359667,
+        "rollout_s": 573.4428999140858,
+        "backward_s": 362.47442973901826,
+        "sync_s": 29.525924368326862,
+        "step_s": 17.021068894863127
+      }
+    }
+  },
+  "test_tasks_read": 0,
+  "paid_API_requests": 0
+}
