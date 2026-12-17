@@ -1,5 +1,11 @@
 # TRACE Base
 
+**方向 1 · Phase 2 Step 0 已完成并暂停（2026-12-17）**
+
+六组 Qwen3-8B 基线已完成。B3 多轮成功 39/160，Bare 为 38/160。B5 将 BFCL 误触发从 144 次降至 127 次，但多轮可解题从 26/80 降至 16/80。当前证据不足以支持直接采用全序列蒸馏。Step 1 尚未启动，独立测试集继续封存。
+
+[阶段报告](reports/dir1_phase2_step0_baseline_diagnostics.md) · [配对统计](evidence/dir1_phase2_step0/paired.json) · [机理诊断](evidence/dir1_phase2_step0/diagnostics.json) · [交付记录](evidence/dir1_phase2_step0/completion.json)
+
 **路线 A Fast-v4 第一阶段已完成并暂停（2026-12-17）**
 
 固定种子 17，Qwen3-8B Thinking。两组分别训练 30 轮。每组评测 2,043 题，Main-4 dev 通过数为 Bare **22/120**、GRPO-DAPO **24/120**、EnvTuning-UniformKL **25/120**。两组训练模型相对 Bare 的增益均未达到统计显著性。前半程共同掌握的 20 题重测分别通过 20 和 19 题。

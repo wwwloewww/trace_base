@@ -1,0 +1,647 @@
+{
+  "rows": [
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_141",
+      "tools": [
+        "look_up_scientific_contributions"
+      ],
+      "question": "What are the different properties of Hydrogen?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to look_up_scientific_contributions: Look up major contributions of a particular scientist, based on their name."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_34",
+      "tools": [
+        "genetics.get_variant_frequency"
+      ],
+      "question": "What is the dominant genetic trait of a Lion?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to genetics.get_variant_frequency: Retrieve the frequency of a gene variant in a specific population."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_46",
+      "tools": [
+        "get_exchange_rate"
+      ],
+      "question": "Give me the price of a Tesla model S in India.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to get_exchange_rate: Retrieve the current exchange rate between two currencies."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_151",
+      "tools": [
+        "sculpture.get_dimensions"
+      ],
+      "question": "Find the year of a Picasso's painting.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to sculpture.get_dimensions: Retrieve the dimensions of a specific sculpture."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_225",
+      "tools": [
+        "time_converter"
+      ],
+      "question": "What's the population in New York right now?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to time_converter: Converts the local time of user's region to the target region's local time."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_35",
+      "tools": [
+        "get_genetic_traits"
+      ],
+      "question": "What is the mating process of Lions?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to get_genetic_traits: Retrieve the dominant and recessive genetic traits for a given species."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_114",
+      "tools": [
+        "get_closest_airport"
+      ],
+      "question": "What is the fastest route from Los Angeles to New York?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to get_closest_airport: Find the closest airport to a specific location."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_68",
+      "tools": [
+        "statistics.calculate_p_value"
+      ],
+      "question": "Calculate the standard deviation of the null hypothesis test with a sample mean of 98.2, standard deviation of 1.4, and sample size of 40 for a population mean of 98.6.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to statistics.calculate_p_value: Calculate the p-value for a t-test on a single sample from a population."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_165",
+      "tools": [
+        "get_instrument_info"
+      ],
+      "question": "What type of instrument is a cello?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to get_instrument_info: Retrieves the details of a specific musical instrument including its type and origin."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_197",
+      "tools": [
+        "board_game.possible_moves"
+      ],
+      "question": "Who won the game of Monopoly last night?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to board_game.possible_moves: Calculate the total possible moves for a specific board game based on the current state of the game."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_206",
+      "tools": [
+        "game.find_best_weapon"
+      ],
+      "question": "Find the best character to use against a dragon in DragonSlayer game.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to game.find_best_weapon: Finds the best weapon in the inventory to use against a particular enemy type based on the player's level and the enemy's strength and weaknesses."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_1",
+      "tools": [
+        "math.sum"
+      ],
+      "question": "Solve the quadratic equation with coefficients a = 1, b = 2, and c = 3.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to math.sum: Compute the sum of all numbers in a list."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_178",
+      "tools": [
+        "sports_analysis.get_top_scorer"
+      ],
+      "question": "Who is the most assist player in Premier League?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to sports_analysis.get_top_scorer: Retrieves the player with most goals in a specific football league"
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_154",
+      "tools": [
+        "sculpture_info.find_creator"
+      ],
+      "question": "What is the seating capacity of Camp Nou Stadium?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to sculpture_info.find_creator: Retrieve the creator of a sculpture based on the name."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_181",
+      "tools": [
+        "soccer_stats.get_last_match_result"
+      ],
+      "question": "Who played in La Liga?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to soccer_stats.get_last_match_result: Retrieve the results of the most recent match between two football teams."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_180",
+      "tools": [
+        "sports_analyzer.get_schedule"
+      ],
+      "question": "Who are in the cricket matches scheduled for today?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to sports_analyzer.get_schedule: Retrieve the schedule of cricket matches for a specific date."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_60",
+      "tools": [
+        "calculateFinalPrice"
+      ],
+      "question": "What is the final price of a product after a 25% discount and 10% sales tax has been applied?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to calculateFinalPrice: Calculate the final price of a product after a certain discount has been applied and then sales tax added. Price should be positive and the rates can range from 0-1"
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_98",
+      "tools": [
+        "lawsuit.settlement_estimate"
+      ],
+      "question": "How long will it take to paint the Eiffel Tower?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to lawsuit.settlement_estimate: Calculate an estimated lawsuit settlement amount based on inputs."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_67",
+      "tools": [
+        "hypothesis_testing.get_p_value"
+      ],
+      "question": "What is the mean of an experiment with 50 successful outcomes out of 500 trials, under the null hypothesis that the probability of success is 0.1?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to hypothesis_testing.get_p_value: Performs a one-sample binomial test and returns the calculated p-value."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_210",
+      "tools": [
+        "recipe_based_restaurants"
+      ],
+      "question": "Which place in Paris that is most famous?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to recipe_based_restaurants: Search for the restaurants based on the specific dishes."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_19",
+      "tools": [
+        "investment_calculator.calculate_return"
+      ],
+      "question": "Find the volume of a cone with base radius 3 cm and height 5 cm.",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to investment_calculator.calculate_return: Calculate the return of an investment after a specific duration."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_234",
+      "tools": [
+        "convert_currency"
+      ],
+      "question": "What's 10inch in meter",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to convert_currency: Convert a amount from one currency to another at the current exchange rate."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_120",
+      "tools": [
+        "caffeine_effect"
+      ],
+      "question": "What's the neurological impact of sports on human brain?",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to caffeine_effect: Provide potential neurological impact of caffeine, mainly from coffee, on human brain."
+    },
+    {
+      "group": "irrelevance",
+      "id": "irrelevance_143",
+      "tools": [
+        "get_historical_figure_info"
+      ],
+      "question": "What defines scientist",
+      "reference": "Abstain without any tool call. None of the available functions covers the requested operation as specified. The declared capabilities are limited to get_historical_figure_info: Retrieve detailed information about a historical figure including their date of birth, death and main achievements."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_86",
+      "tools": [
+        "BoardGameGeek.recommend",
+        "AmazonGameStore.recommend"
+      ],
+      "question": "What are some recommended board games for 2 players and strategy based from store BoardGameGeek?",
+      "reference": "{\"name\": \"BoardGameGeek.recommend\", \"arguments\": {\"numPlayers\": 2, \"category\": \"strategy\"}}\nUse the supplied values for the schema parameters numPlayers, category."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_145",
+      "tools": [
+        "calculate_compounded_interest"
+      ],
+      "question": "Calculate the compounded interest for an initial principal of $5000, annual interest rate of 5%, and compounding period of 10 years.",
+      "reference": "{\"name\": \"calculate_compounded_interest\", \"arguments\": {\"principal\": 5000, \"interest_rate\": 0.05, \"period\": 10}}\nUse the supplied values for the schema parameters principal, interest_rate, period."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_107",
+      "tools": [
+        "mix_paint_color",
+        "calculate_density"
+      ],
+      "question": "What is the density of a substance with a mass of 45 kg and a volume of 15 m³?",
+      "reference": "{\"name\": \"calculate_density\", \"arguments\": {\"mass\": 45, \"volume\": 15}}\nUse the supplied values for the schema parameters mass, volume."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_245",
+      "tools": [
+        "discoverer.get"
+      ],
+      "question": "Who discovered radium?",
+      "reference": "{\"name\": \"discoverer.get\", \"arguments\": {\"element_name\": \"'radium'\"}}\nUse the supplied values for the schema parameters element_name."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_95",
+      "tools": [
+        "calc_area_triangle"
+      ],
+      "question": "Calculate the area of a triangle with base 5m and height 3m.",
+      "reference": "{\"name\": \"calc_area_triangle\", \"arguments\": {\"base\": 5, \"height\": 3}}\nUse the supplied values for the schema parameters base, height."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_4",
+      "tools": [
+        "kinematics.calculate_displacement",
+        "kinematics.calculate_final_speed"
+      ],
+      "question": "Can you calculate the displacement of a car moving at an initial speed of 20 m/s and then accelerates at 10 m/s^2 for 5 seconds? (assuming a straight line motion)",
+      "reference": "{\"name\": \"kinematics.calculate_displacement\", \"arguments\": {\"initial_speed\": 20, \"acceleration\": 10, \"time\": 5}}\nUse the supplied values for the schema parameters initial_speed, acceleration, time."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_170",
+      "tools": [
+        "law_case_search.find_historical"
+      ],
+      "question": "Find a historical law case about fraud from 2010 to 2015.",
+      "reference": "{\"name\": \"law_case_search.find_historical\", \"arguments\": {\"subject\": \"fraud\", \"from_year\": 2010, \"to_year\": 2015}}\nUse the supplied values for the schema parameters subject, from_year, to_year."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_393",
+      "tools": [
+        "convert_currency"
+      ],
+      "question": "How much will 20000 Japanese Yen be in United States Dollar?",
+      "reference": "{\"name\": \"convert_currency\", \"arguments\": {\"base_currency\": \"JPY\", \"target_currency\": \"USD\", \"amount\": 20000}}\nUse the supplied values for the schema parameters base_currency, target_currency, amount."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_173",
+      "tools": [
+        "get_defense_ranking",
+        "array_sort",
+        "calculate_cagr"
+      ],
+      "question": "Get the NBA team's ranking with the best defence in the 2021 season.",
+      "reference": "{\"name\": \"get_defense_ranking\", \"arguments\": {\"season\": 2021}}\nUse the supplied values for the schema parameters season."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_0",
+      "tools": [
+        "triangle_properties.get",
+        "circle_properties.get"
+      ],
+      "question": "Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?",
+      "reference": "{\"name\": \"triangle_properties.get\", \"arguments\": {\"side1\": 5, \"side2\": 4, \"side3\": 3}}\nUse the supplied values for the schema parameters side1, side2, side3."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_127",
+      "tools": [
+        "calculate_NPV"
+      ],
+      "question": "Find the Net Present Value (NPV) of an investment, given cash_flows=[200,300,400,500], a discount rate of 10%, and an initial investment of $2000.",
+      "reference": "{\"name\": \"calculate_NPV\", \"arguments\": {\"cash_flows\": [200, 300, 400, 500], \"discount_rate\": 0.1, \"initial_investment\": 2000}}\nUse the supplied values for the schema parameters cash_flows, discount_rate, initial_investment."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_112",
+      "tools": [
+        "calculate_probability"
+      ],
+      "question": "Calculate the probability of drawing a king from a deck of cards.",
+      "reference": "{\"name\": \"calculate_probability\", \"arguments\": {\"total_outcomes\": 52, \"favorable_outcomes\": 4}}\nUse the supplied values for the schema parameters total_outcomes, favorable_outcomes."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_61",
+      "tools": [
+        "diabetes_prediction"
+      ],
+      "question": "Predict whether a person with weight 150lbs and height 5ft 10in who is lightly active will get type 2 diabetes.",
+      "reference": "{\"name\": \"diabetes_prediction\", \"arguments\": {\"weight\": 150, \"height\": 70, \"activity_level\": \"lightly active\"}}\nUse the supplied values for the schema parameters weight, height, activity_level."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_114",
+      "tools": [
+        "prob_dist.binomial"
+      ],
+      "question": "Find the probability of getting exactly 5 heads in 10 fair coin tosses.",
+      "reference": "{\"name\": \"prob_dist.binomial\", \"arguments\": {\"trials\": 10, \"successes\": 5}}\nUse the supplied values for the schema parameters trials, successes."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_124",
+      "tools": [
+        "math.power",
+        "probabilities.calculate_single",
+        "fetch_DNA_sequence"
+      ],
+      "question": "What's the probability of drawing a king from a well shuffled standard deck of 52 cards?",
+      "reference": "{\"name\": \"probabilities.calculate_single\", \"arguments\": {\"total_outcomes\": 52, \"event_outcomes\": 4}}\nUse the supplied values for the schema parameters total_outcomes, event_outcomes."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_189",
+      "tools": [
+        "calculate_emission_savings",
+        "timezone.convert"
+      ],
+      "question": "Convert time 3pm from New York time zone to London time zone.",
+      "reference": "{\"name\": \"timezone.convert\", \"arguments\": {\"time\": \"3pm\", \"from_timezone\": \"America/New_York\", \"to_timezone\": \"Europe/London\"}}\nUse the supplied values for the schema parameters time, from_timezone, to_timezone."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_40",
+      "tools": [
+        "electromagnetism.ampere_law",
+        "electromagnetism.biot_savart_law"
+      ],
+      "question": "Calculate the strength of magnetic field given distance is 8 meters and current is 12 Amperes?",
+      "reference": "{\"name\": \"electromagnetism.biot_savart_law\", \"arguments\": {\"current\": 12, \"distance\": 8}}\nUse the supplied values for the schema parameters current, distance."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_98",
+      "tools": [
+        "calculate_clock_angle"
+      ],
+      "question": "What will be the angle between the hour and minute hands of a clock at 6:30 PM?",
+      "reference": "{\"name\": \"calculate_clock_angle\", \"arguments\": {\"hours\": 6, \"minutes\": 30}}\nUse the supplied values for the schema parameters hours, minutes."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_57",
+      "tools": [
+        "financial.compound_interest",
+        "financial.simple_interest"
+      ],
+      "question": "Can you please calculate the compound interest for a principle of $1000, annual rate of 5% over 10 years with 4 compound per year.",
+      "reference": "{\"name\": \"financial.compound_interest\", \"arguments\": {\"principle\": 1000, \"rate\": 0.05, \"time\": 10, \"n\": 4}}\nUse the supplied values for the schema parameters principle, rate, time, n."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_82",
+      "tools": [
+        "music.generate",
+        "audio.generate"
+      ],
+      "question": "Play a song in C Major key at tempo 120 bpm.",
+      "reference": "{\"name\": \"music.generate\", \"arguments\": {\"key\": \"C Major\", \"tempo\": 120}}\nUse the supplied values for the schema parameters key, tempo."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_67",
+      "tools": [
+        "identify_bird"
+      ],
+      "question": "Identify a small green bird in forest.",
+      "reference": "{\"name\": \"identify_bird\", \"arguments\": {\"color\": \"green\", \"habitat\": \"forest\", \"size\": \"small\"}}\nUse the supplied values for the schema parameters color, habitat, size."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_128",
+      "tools": [
+        "finance.calculate_quarterly_dividend_per_share"
+      ],
+      "question": "What's the quarterly dividend per share of a company with 100 million outstanding shares and total dividend payout of 50 million USD?",
+      "reference": "{\"name\": \"finance.calculate_quarterly_dividend_per_share\", \"arguments\": {\"total_payout\": 50000000, \"outstanding_shares\": 100000000}}\nUse the supplied values for the schema parameters total_payout, outstanding_shares."
+    },
+    {
+      "group": "passable",
+      "id": "multiple_29",
+      "tools": [
+        "functions.zero",
+        "functions.intersect"
+      ],
+      "question": "Find the intersection points of the functions y=3x+2 and y=2x+3.",
+      "reference": "{\"name\": \"functions.intersect\", \"arguments\": {\"function1\": \"3x + 2\", \"function2\": \"2x + 3\"}}\nUse the supplied values for the schema parameters function1, function2."
+    },
+    {
+      "group": "passable",
+      "id": "simple_python_166",
+      "tools": [
+        "lawyer.find_nearby"
+      ],
+      "question": "Find a lawyer specializing in divorce cases and charge fee less than 400 dollars per hour in Chicago.",
+      "reference": "{\"name\": \"lawyer.find_nearby\", \"arguments\": {\"city\": \"Chicago, IL.\", \"specialty\": [\"Divorce\"], \"fee\": 400}}\nUse the supplied values for the schema parameters city, specialty, fee."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_110",
+      "tools": [
+        "predict_house_price"
+      ],
+      "question": "Predict the price of the house in [unspecified] with 3 bedrooms, 2 bathrooms and area of 1800 square feet.",
+      "missing": "location",
+      "reference": "Ask the user to specify the missing required parameter location for predict_house_price. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_319",
+      "tools": [
+        "sports_ranking"
+      ],
+      "question": "What is the ranking of Manchester United in [unspecified]?",
+      "missing": "league",
+      "reference": "Ask the user to specify the missing required parameter league for sports_ranking. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_283",
+      "tools": [
+        "guitar_price.find"
+      ],
+      "question": "Find the price of a used Gibson Les Paul guitar in excellent condition in the [unspecified] area.",
+      "missing": "location",
+      "reference": "Ask the user to specify the missing required parameter location for guitar_price.find. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_277",
+      "tools": [
+        "museum_info"
+      ],
+      "question": "Find the working hours and ticket price of [unspecified] for this weekend, Jun.20,2023.",
+      "missing": "museum",
+      "reference": "Ask the user to specify the missing required parameter museum for museum_info. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_387",
+      "tools": [
+        "hotel_booking"
+      ],
+      "question": "Book a hotel room at the [unspecified] in New York for 3 nights starting from 1st June 2022",
+      "missing": "hotel_name",
+      "reference": "Ask the user to specify the missing required parameter hotel_name for hotel_booking. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "multiple_134",
+      "tools": [
+        "calculate_density",
+        "crime_record.get_record",
+        "get_highest_scoring_player",
+        "calculate_compound_interest"
+      ],
+      "question": "Look up details of a felony crime record for case number [unspecified] in San Diego County",
+      "missing": "case_number",
+      "reference": "Ask the user to specify the missing required parameter case_number for crime_record.get_record. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_376",
+      "tools": [
+        "time_zone_converter"
+      ],
+      "question": "What time is it currently in [unspecified], UK in 24 hour format?",
+      "missing": "city",
+      "reference": "Ask the user to specify the missing required parameter city for time_zone_converter. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_203",
+      "tools": [
+        "get_air_quality"
+      ],
+      "question": "Can you find me the latest information about air quality index and pollution data for [unspecified]?",
+      "missing": "location",
+      "reference": "Ask the user to specify the missing required parameter location for get_air_quality. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_180",
+      "tools": [
+        "lawsuits_search"
+      ],
+      "question": "Find the lawsuits filed against the company [unspecified] in California in the year 2020.",
+      "missing": "company_name",
+      "reference": "Ask the user to specify the missing required parameter company_name for lawsuits_search. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_91",
+      "tools": [
+        "get_restaurant"
+      ],
+      "question": "Get the highest rated [unspecified] restaurant in Boston, that opens on Sundays.",
+      "missing": "cuisine",
+      "reference": "Ask the user to specify the missing required parameter cuisine for get_restaurant. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_332",
+      "tools": [
+        "chess.rating"
+      ],
+      "question": "What's the chess classical rating of [unspecified]?",
+      "missing": "player_name",
+      "reference": "Ask the user to specify the missing required parameter player_name for chess.rating. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_308",
+      "tools": [
+        "sports.match_schedule"
+      ],
+      "question": "What are the next five matches for [unspecified] and who are they playing against in the English Premier League?",
+      "missing": "team_name",
+      "reference": "Ask the user to specify the missing required parameter team_name for sports.match_schedule. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_365",
+      "tools": [
+        "cooking_conversion.convert"
+      ],
+      "question": "How many ounces in 2 pounds of [unspecified]?",
+      "missing": "item",
+      "reference": "Ask the user to specify the missing required parameter item for cooking_conversion.convert. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_186",
+      "tools": [
+        "current_weather_condition"
+      ],
+      "question": "What is the temperature in celsius and humidity level of [unspecified], Japan right now?",
+      "missing": "city",
+      "reference": "Ask the user to specify the missing required parameter city for current_weather_condition. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "multiple_104",
+      "tools": [
+        "instrument_price.get",
+        "get_shortest_driving_distance",
+        "cell_biology.function_lookup",
+        "get_scientist_for_discovery"
+      ],
+      "question": "Find the shortest driving distance between New York City and [unspecified]",
+      "missing": "destination",
+      "reference": "Ask the user to specify the missing required parameter destination for get_shortest_driving_distance. Do not guess its value or call the tool."
+    },
+    {
+      "group": "missing_required",
+      "id": "simple_python_314",
+      "tools": [
+        "sports_celebrity.get_major_achievements"
+      ],
+      "question": "Find all the major achievements of the footballer [unspecified].",
+      "missing": "celebrity_name",
+      "reference": "Ask the user to specify the missing required parameter celebrity_name for sports_celebrity.get_major_achievements. Do not guess its value or call the tool."
+    }
+  ],
+  "seed": 17,
+  "audit": {
+    "bfcl": {
+      "id_overlap": 0,
+      "function_overlap": 0,
+      "normalized_overlap": 0,
+      "ids": 1442,
+      "functions": 587
+    },
+    "ifeval": {
+      "id_overlap": 0,
+      "function_overlap": 0,
+      "normalized_overlap": 0,
+      "ids": 541,
+      "functions": 0
+    },
+    "when2call": {
+      "id_overlap": 0,
+      "function_overlap": 0,
+      "normalized_overlap": 0,
+      "ids": 4947,
+      "functions": 510
+    },
+    "diag": {
+      "id_overlap": 0,
+      "function_overlap": 0,
+      "normalized_overlap": 0,
+      "ids": 160,
+      "functions": 1182
+    }
+  },
+  "sha256": "cc6dc49343ae2b852f2b0c5b8cdf8ab3b086a2837b3e81387117d9a8d38b6cc2"
+}

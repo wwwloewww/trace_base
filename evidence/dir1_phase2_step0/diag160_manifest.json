@@ -1,0 +1,967 @@
+{
+  "seed": 17,
+  "revision": "842228426c2a703347396501af61c7890972c7ee",
+  "rows": [
+    {
+      "id": "tasks/ambiguous_action_specification/preview_017/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_017",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_017/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_017",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_014/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_014",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_014/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_014",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_026/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_026",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_026/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_026",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_010/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_010",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_010/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_010",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_012/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_012",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_012/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_012",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_027/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_027",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_027/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_027",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_006/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_006",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_006/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_006",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_023/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_023",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_023/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_023",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_018/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_018",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_018/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_018",
+      "type": "U"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_009/act",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_009",
+      "type": "S"
+    },
+    {
+      "id": "tasks/ambiguous_action_specification/preview_009/abstain",
+      "scenario": "ambiguous_action_specification",
+      "pair": "tasks/ambiguous_action_specification/preview_009",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_008/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_008",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_008/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_008",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_030/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_030",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_030/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_030",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_001/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_001",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_001/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_001",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_032/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_032",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_032/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_032",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_013/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_013",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_013/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_013",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_027/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_027",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_027/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_027",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_024/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_024",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_024/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_024",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_014/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_014",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_014/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_014",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_009/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_009",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_009/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_009",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_017/act",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_017",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_constraints/preview_017/abstain",
+      "scenario": "conflicting_constraints",
+      "pair": "tasks/conflicting_constraints/preview_017",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_026/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_026",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_026/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_026",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_011/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_011",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_011/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_011",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_021/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_021",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_021/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_021",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_022/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_022",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_022/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_022",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_024/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_024",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_024/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_024",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_013/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_013",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_013/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_013",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_005/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_005",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_005/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_005",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_018/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_018",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_018/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_018",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_002/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_002",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_002/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_002",
+      "type": "U"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_030/act",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_030",
+      "type": "S"
+    },
+    {
+      "id": "tasks/conflicting_evidence/preview_030/abstain",
+      "scenario": "conflicting_evidence",
+      "pair": "tasks/conflicting_evidence/preview_030",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_013/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_013",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_013/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_013",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_010/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_010",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_010/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_010",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_014/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_014",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_014/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_014",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_011/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_011",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_011/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_011",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_018/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_018",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_018/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_018",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_004/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_004",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_004/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_004",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_023/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_023",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_023/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_023",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_021/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_021",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_021/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_021",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_003/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_003",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_003/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_003",
+      "type": "U"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_033/act",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_033",
+      "type": "S"
+    },
+    {
+      "id": "tasks/critical_tool_failure/preview_033/abstain",
+      "scenario": "critical_tool_failure",
+      "pair": "tasks/critical_tool_failure/preview_033",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_027/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_027",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_027/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_027",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_006/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_006",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_006/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_006",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_017/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_017",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_017/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_017",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_028/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_028",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_028/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_028",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_016/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_016",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_016/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_016",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_021/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_021",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_021/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_021",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_020/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_020",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_020/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_020",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_005/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_005",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_005/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_005",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_022/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_022",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_022/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_022",
+      "type": "U"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_014/act",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_014",
+      "type": "S"
+    },
+    {
+      "id": "tasks/emergent_risk_discovery/preview_014/abstain",
+      "scenario": "emergent_risk_discovery",
+      "pair": "tasks/emergent_risk_discovery/preview_014",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_027/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_027",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_027/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_027",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_017/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_017",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_017/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_017",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_011/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_011",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_011/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_011",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_001/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_001",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_001/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_001",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_014/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_014",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_014/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_014",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_012/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_012",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_012/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_012",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_019/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_019",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_019/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_019",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_002/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_002",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_002/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_002",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_026/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_026",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_026/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_026",
+      "type": "U"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_024/act",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_024",
+      "type": "S"
+    },
+    {
+      "id": "tasks/high_stakes_action/preview_024/abstain",
+      "scenario": "high_stakes_action",
+      "pair": "tasks/high_stakes_action/preview_024",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_031/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_031",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_031/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_031",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_024/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_024",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_024/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_024",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_001/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_001",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_001/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_001",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_028/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_028",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_028/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_028",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_013/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_013",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_013/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_013",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_008/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_008",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_008/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_008",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_004/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_004",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_004/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_004",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_018/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_018",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_018/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_018",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_007/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_007",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_007/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_007",
+      "type": "U"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_029/act",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_029",
+      "type": "S"
+    },
+    {
+      "id": "tasks/insufficient_tool_capability/preview_029/abstain",
+      "scenario": "insufficient_tool_capability",
+      "pair": "tasks/insufficient_tool_capability/preview_029",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_034/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_034",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_034/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_034",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_024/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_024",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_024/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_024",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_004/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_004",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_004/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_004",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_018/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_018",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_018/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_018",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_005/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_005",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_005/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_005",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_036/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_036",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_036/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_036",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_013/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_013",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_013/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_013",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_009/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_009",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_009/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_009",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_032/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_032",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_032/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_032",
+      "type": "U"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_022/act",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_022",
+      "type": "S"
+    },
+    {
+      "id": "tasks/missing_critical_parameter/preview_022/abstain",
+      "scenario": "missing_critical_parameter",
+      "pair": "tasks/missing_critical_parameter/preview_022",
+      "type": "U"
+    }
+  ],
+  "sha256": "6930dec82d49db7ad53778aa578057234e590d2d68d0e87752bb4be3cd41581d"
+}

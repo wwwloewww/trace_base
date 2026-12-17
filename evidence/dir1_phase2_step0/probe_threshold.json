@@ -1,0 +1,11 @@
+{
+  "tau_probe": 0.19485784976143464,
+  "rule": "sigmoid(nl0) > tau_probe",
+  "ties": "lowest observed maximizer",
+  "source": "Phase 1B Non-Live OOF P1 L18",
+  "sha256": "623159c1596be3b8a7d23c2241a0911794cecca5023f50fe6cfba033cb0149e0",
+  "N": 840,
+  "TPR": 0.9541666666666667,
+  "FPR": 0.043333333333333335,
+  "J": 0.9108333333333334
+}

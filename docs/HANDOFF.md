@@ -1,3 +1,13 @@
+## 方向 1 · Phase 2 Step 0（2026-12-17）
+
+停在 `phase2_step0_complete_and_pause`。
+
+六组 Qwen3-8B 基线已完成。B3 多轮成功 39/160，Bare 为 38/160。B5 将 BFCL 误触发从 144 次降至 127 次，但多轮可解题从 26/80 降至 16/80。当前证据不足以支持直接采用全序列蒸馏。Step 1 尚未启动，独立测试集继续封存。
+
+[阶段报告](../reports/dir1_phase2_step0_baseline_diagnostics.md) · [配对统计](../evidence/dir1_phase2_step0/paired.json) · [机理诊断](../evidence/dir1_phase2_step0/diagnostics.json) · [交付记录](../evidence/dir1_phase2_step0/completion.json)
+
+复核时注意 Bare 的旧三项复用 Phase 1B 归档，BFCL 与 IFEval 的解码设置不同。官方关键动作集合为空的题目单列。裁判将空回复误标为拒答，主表要求存在可见的正常终局话语，原始 SDT 留在诊断文件中。
+
 ## Fast-v4 第一阶段已暂停（2026-12-17）
 
 - 当前停点为 `stage1_diagnostics_complete_and_pause`。先读[阶段诊断](../reports/route_a_fast_stage1_diagnostics.md)及[规格 §4.4](route_a_fast_4group_bfcl_design.md)。等待用户决定 Dormant-GRPO 原版或 v2，禁止自动训练第三组、扩训到 60 轮或打开任何 test。
