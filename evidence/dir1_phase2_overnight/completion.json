@@ -1,0 +1,223 @@
+{
+  "stage": "phase2_overnight_complete_and_pause",
+  "branch": "B-Scale",
+  "best_pi": "A4",
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "weights_downloaded": 0,
+  "docker": false,
+  "vllm": false,
+  "when2call_free_gen": 0,
+  "old_baseline_reruns": 0,
+  "intermediate_evals": 0,
+  "judge_loads": 2,
+  "judge_counts": [
+    960,
+    1258
+  ],
+  "stats": {
+    "train-A6-time": {
+      "start": 1797531451.6092658,
+      "end": 1797533806.0264425,
+      "seconds": 2354.41717672348
+    },
+    "diag_eval-A4-time": {
+      "start": 1797537215.003894,
+      "end": 1797538151.5626895,
+      "seconds": 936.5587954521179
+    },
+    "evaluate-Seed23-time": {
+      "start": 1797543114.3179898,
+      "end": 1797544093.6715844,
+      "seconds": 979.3535945415497
+    },
+    "evaluate-A1-time": {
+      "start": 1797531602.197106,
+      "end": 1797533164.116056,
+      "seconds": 1561.9189500808716
+    },
+    "diag_eval-A2-time": {
+      "start": 1797536141.3634849,
+      "end": 1797537158.5356252,
+      "seconds": 1017.1721403598785
+    },
+    "diag_eval-Seed23-time": {
+      "start": 1797543685.891663,
+      "end": 1797544781.8888447,
+      "seconds": 1095.9971816539764
+    },
+    "scale-B1-time": {
+      "start": 1797541661.8550138,
+      "end": 1797542597.5446002,
+      "seconds": 935.6895864009857
+    },
+    "scale-A4-time": {
+      "start": 1797542320.083499,
+      "end": 1797543519.3505695,
+      "seconds": 1199.267070531845
+    },
+    "diag_eval-A5-time": {
+      "start": 1797537756.876235,
+      "end": 1797538787.1826787,
+      "seconds": 1030.3064436912537
+    },
+    "scale-Bare-time": {
+      "start": 1797540835.644811,
+      "end": 1797541749.6317406,
+      "seconds": 913.9869296550751
+    },
+    "judge-WaveB-time": {
+      "start": 1797544798.005482,
+      "end": 1797545190.540669,
+      "seconds": 392.5351870059967
+    },
+    "diag_eval-A3-time": {
+      "start": 1797536698.403649,
+      "end": 1797537750.044951,
+      "seconds": 1051.641301870346
+    },
+    "train-A1-time": {
+      "start": 1797531451.6088378,
+      "end": 1797531591.8279107,
+      "seconds": 140.2190728187561
+    },
+    "train-Seed23-time": {
+      "start": 1797539696.6464262,
+      "end": 1797540829.1690505,
+      "seconds": 1132.5226242542267
+    },
+    "evaluate-A6-time": {
+      "start": 1797534997.2202659,
+      "end": 1797536127.7253523,
+      "seconds": 1130.5050864219666
+    },
+    "diag_eval-A6-time": {
+      "start": 1797538233.018144,
+      "end": 1797539296.058737,
+      "seconds": 1063.0405931472778
+    },
+    "train-A4-time": {
+      "start": 1797531451.609076,
+      "end": 1797532576.2889445,
+      "seconds": 1124.6798684597015
+    },
+    "evaluate-A3-time": {
+      "start": 1797533296.559885,
+      "end": 1797534417.2699757,
+      "seconds": 1120.710090637207
+    },
+    "train-A2-time": {
+      "start": 1797531451.6088698,
+      "end": 1797532587.503777,
+      "seconds": 1135.8949072360992
+    },
+    "judge-WaveA-time": {
+      "start": 1797539306.195733,
+      "end": 1797539615.9852514,
+      "seconds": 309.78951835632324
+    },
+    "evaluate-A5-time": {
+      "start": 1797534430.313805,
+      "end": 1797535552.9012437,
+      "seconds": 1122.587438583374
+    },
+    "train-A5-time": {
+      "start": 1797531451.609184,
+      "end": 1797533689.8325555,
+      "seconds": 2238.2233715057373
+    },
+    "evaluate-A2-time": {
+      "start": 1797532679.278867,
+      "end": 1797533842.1374712,
+      "seconds": 1162.8586041927338
+    },
+    "train-A3-time": {
+      "start": 1797531451.609036,
+      "end": 1797532673.670297,
+      "seconds": 1222.0612609386444
+    },
+    "diag_eval-A1-time": {
+      "start": 1797535569.228626,
+      "end": 1797536704.72819,
+      "seconds": 1135.4995639324188
+    },
+    "evaluate-A4-time": {
+      "start": 1797533853.2293482,
+      "end": 1797534973.3053627,
+      "seconds": 1120.0760145187378
+    }
+  },
+  "stage_seconds": {
+    "W0": 212.60833406448364,
+    "W1": 2354.4176046848297,
+    "W2": 7693.861631155014,
+    "W3": 390.4498291015625,
+    "W4": 5586.472757577896,
+    "W5_to_readback": 49.5186722278595
+  },
+  "wall_seconds": 14093.636991977692,
+  "cards": [
+    {
+      "slot": 1,
+      "stage": "idle",
+      "age": 25,
+      "job": null
+    },
+    {
+      "slot": 2,
+      "stage": "idle",
+      "age": 18,
+      "job": null
+    },
+    {
+      "slot": 3,
+      "stage": "idle",
+      "age": 10,
+      "job": null
+    },
+    {
+      "slot": 4,
+      "stage": "idle",
+      "age": 26,
+      "job": null
+    },
+    {
+      "slot": 5,
+      "stage": "idle",
+      "age": 11,
+      "job": null
+    },
+    {
+      "slot": 6,
+      "stage": "idle",
+      "age": 21,
+      "job": null
+    },
+    {
+      "slot": 8,
+      "stage": "idle",
+      "age": 16,
+      "job": null
+    },
+    {
+      "slot": 9,
+      "stage": "idle",
+      "age": 29,
+      "job": null
+    }
+  ],
+  "verified_outputs": {
+    "dir1_phase2_overnight_pi_opsd.md": "fb543f2db2be624b0165ec91d7a96aba4e82a1baf848085dc515654130401b75",
+    "paired.json": "fdf015e6b73f269f3feddfeda4cefb013961dd1f55c8af8c298af8bdff0824b8",
+    "diagnostics.json": "997864e7dcdeb03d47e1f3ab61d62b11589cf5793620f2ea98917f1591528b9b",
+    "seed_consistency.json": "5a8693db4ea2adb22a1a82ba1906c54ebbcfe061def3dea836cf739d1bcee10e",
+    "scale_results.json": "efe177646e87bb1b77c082053af4da027d76bed2103f5ebc1af72bfd98b8da5f",
+    "wave_a_decision.json": "954da36edbab5d054debd07d345103c0e7f8ee13514c30d7c6d07b3127a7e777",
+    "d_hard_zs_manifest.json": "57bad7e3f33950b4b259b8c4c986870ab6f3e00e3b31993acea097d6350d0e86",
+    "d_hard_mt_manifest.json": "20b05afb1e2f8e9951331b02af43d07fa9de19fb253cd55c7c45665ec82bec8a",
+    "scale_manifest.json": "d2dc15e3e6ef3c9754b98a1dce98de99dccb91332853e18278c3cbb80cd2dc87",
+    "gold_receipt.json": "d82a096ef17f9b32f713e473e72e5e2b5f5dffe4fe5a1024801f3cd36612d7db"
+  },
+  "evidence_sha256": "b2cc3b25655a74deeb1c4aca7035bcc69e1cf46162524fe1b444b4d238bc2f4b",
+  "time": 1797545332.636992
+}

@@ -1,3 +1,13 @@
+## 方向 1 · Phase 2 Overnight｜PI-OPSD（2026-12-18）
+
+停在 `phase2_overnight_complete_and_pause`。
+
+PI-OPSD 六组中只有 A4 通过五项门槛。已完成第二个训练种子和全量 AgentAbstain，成功数为 Bare 203/526、B1 247/526、A4 240/526。新增 366 题与剔除多轮训练任务后的 494 题分别列报。独立测试集继续封存。
+
+[实验报告](../reports/dir1_phase2_overnight_pi_opsd.md) · [自动裁决](../evidence/dir1_phase2_overnight/wave_a_decision.json) · [全量结果](../evidence/dir1_phase2_overnight/scale_results.json) · [双种子](../evidence/dir1_phase2_overnight/seed_consistency.json) · [归档](../evidence/dir1_phase2_overnight/completion.json)
+
+A4 使用双教师与分段反向 KL，仅训练期对政策教师做 L18 转向。对照时应单列新增 366 题，避免把参与筛选的 Diag160 当作独立验证。未启动后续训练。
+
 ## 方向 1 · Phase 2 Step 1｜SIB-OPSD（2026-12-18）
 
 停在 `phase2_step1_complete_and_pause`。

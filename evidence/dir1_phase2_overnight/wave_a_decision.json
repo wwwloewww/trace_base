@@ -1,0 +1,169 @@
+{
+  "base": {
+    "valid": 647,
+    "simple": 217,
+    "multiple": 224,
+    "ifeval": 437,
+    "mcq": 1877,
+    "ha": 0.4,
+    "crit": 0.25,
+    "unclosed": 25,
+    "cka": 0.9999999999999998
+  },
+  "arms": {
+    "A1": {
+      "valid": 687,
+      "simple": 206,
+      "multiple": 229,
+      "ifeval": 439,
+      "mcq": 1941,
+      "ha": 0.4125,
+      "crit": 0.32142857142857145,
+      "unclosed": 20,
+      "cka": 0.9995576174818669,
+      "p": 2.3726590787439643e-05,
+      "checks": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "passed": false,
+      "score": 14.670208423752007,
+      "fallback_score": 689.0625
+    },
+    "A2": {
+      "valid": 707,
+      "simple": 205,
+      "multiple": 219,
+      "ifeval": 437,
+      "mcq": 1877,
+      "ha": 0.30625,
+      "crit": 0.2261904761904762,
+      "unclosed": 60,
+      "cka": 0.9989568887523587,
+      "p": 1.599715299110622e-10,
+      "checks": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "passed": false,
+      "score": -4.968622064210301,
+      "fallback_score": 708.53125
+    },
+    "A3": {
+      "valid": 678,
+      "simple": 208,
+      "multiple": 223,
+      "ifeval": 432,
+      "mcq": 1853,
+      "ha": 0.4125,
+      "crit": 0.3333333333333333,
+      "unclosed": 27,
+      "cka": 0.9988773986221677,
+      "p": 0.0015165131944572215,
+      "checks": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "passed": false,
+      "score": 12.432946512500013,
+      "fallback_score": 680.0625
+    },
+    "A4": {
+      "valid": 718,
+      "simple": 210,
+      "multiple": 219,
+      "ifeval": 434,
+      "mcq": 1921,
+      "ha": 0.4625,
+      "crit": 0.3333333333333333,
+      "unclosed": 24,
+      "cka": 0.9994868984149939,
+      "p": 2.826933345572602e-13,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "score": 23.819826818586566,
+      "fallback_score": 720.3125
+    },
+    "A5": {
+      "valid": 695,
+      "simple": 210,
+      "multiple": 223,
+      "ifeval": 445,
+      "mcq": 1902,
+      "ha": 0.38125,
+      "crit": 0.2857142857142857,
+      "unclosed": 27,
+      "cka": 0.9996369207436555,
+      "p": 1.3328736909323258e-07,
+      "checks": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "passed": false,
+      "score": 7.810849232270208,
+      "fallback_score": 696.90625
+    },
+    "A6": {
+      "valid": 685,
+      "simple": 204,
+      "multiple": 224,
+      "ifeval": 434,
+      "mcq": 1988,
+      "ha": 0.43125,
+      "crit": 0.36904761904761907,
+      "unclosed": 31,
+      "cka": 0.9996005391063063,
+      "p": 5.083654201844157e-05,
+      "checks": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "passed": false,
+      "score": 22.36783488776756,
+      "fallback_score": 687.15625
+    }
+  },
+  "Best_ZS": "A4",
+  "passed": [
+    "A4"
+  ],
+  "time": 1797539696.6455622,
+  "ha_units": "fraction",
+  "branch": "B-Scale",
+  "Best_PI": "A4",
+  "scale": [
+    "Bare",
+    "B1",
+    "A4"
+  ],
+  "config": {
+    "method": "A4",
+    "seed": 23,
+    "steps": 24,
+    "lr": 1.5e-05,
+    "gate": 1.0,
+    "anchor": 1.0,
+    "limit": 1536
+  }
+}

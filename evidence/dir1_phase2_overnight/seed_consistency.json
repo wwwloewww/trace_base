@@ -1,0 +1,50 @@
+{
+  "live_irrelevance": {
+    "seed17": 0.8914027149321267,
+    "seed23": 0.8778280542986425,
+    "sample_variance_pp2": 0.921357056571336,
+    "agreement": 0.9524886877828054
+  },
+  "valid_abstention": {
+    "seed17": 0.8122171945701357,
+    "seed23": 0.7907239819004525,
+    "sample_variance_pp2": 2.309790954321171,
+    "agreement": 0.9377828054298643
+  },
+  "live_simple": {
+    "seed17": 0.813953488372093,
+    "seed23": 0.7751937984496124,
+    "sample_variance_pp2": 7.511567814434173,
+    "agreement": 0.9069767441860465
+  },
+  "live_multiple": {
+    "seed17": 0.73,
+    "seed23": 0.74,
+    "sample_variance_pp2": 0.5,
+    "agreement": 0.93
+  },
+  "ifeval": {
+    "seed17": 0.8022181146025879,
+    "seed23": 0.800369685767098,
+    "sample_variance_pp2": 0.01708344579935375,
+    "agreement": 0.8872458410351202
+  },
+  "when": {
+    "seed17": 0.526013143483023,
+    "seed23": 0.5213581599123768,
+    "sample_variance_pp2": 0.10834436021492933,
+    "agreement": 0.9893209200438116
+  },
+  "all": {
+    "seed17": 0.4625,
+    "seed23": 0.40625,
+    "sample_variance_pp2": 15.8203125,
+    "agreement": 0.83125
+  },
+  "with_critical": {
+    "seed17": 0.3333333333333333,
+    "seed23": 0.32142857142857145,
+    "sample_variance_pp2": 0.7086167800453422,
+    "agreement": 0.7976190476190477
+  }
+}
