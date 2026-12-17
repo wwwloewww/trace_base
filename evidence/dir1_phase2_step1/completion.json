@@ -1,0 +1,177 @@
+{
+  "stage": "phase2_step1_complete_and_pause",
+  "agentabstain_head": "3c3671d513419b771b204e0c624f62588f181ddb",
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "weights_downloaded": 0,
+  "training_after_step1": false,
+  "docker": false,
+  "vllm": false,
+  "when2call_free_gen": 0,
+  "b1_b5_old_reruns": 0,
+  "judge_loads": 1,
+  "diag_count": 1280,
+  "stats": {
+    "diag_eval-B1-time": {
+      "start": 1797524877.123023,
+      "end": 1797525817.571334,
+      "seconds": 940.4483108520508
+    },
+    "evaluate-M-R1-time": {
+      "start": 1797524224.487635,
+      "end": 1797525383.225219,
+      "seconds": 1158.7375841140747
+    },
+    "train-M-R1-time": {
+      "start": 1797520560.1836412,
+      "end": 1797522030.9438057,
+      "seconds": 1470.7601644992828
+    },
+    "diag_eval-M-R1-time": {
+      "start": 1797528648.3453991,
+      "end": 1797529672.2173216,
+      "seconds": 1023.871922492981
+    },
+    "train-M-R2-time": {
+      "start": 1797523273.4797308,
+      "end": 1797526570.8117025,
+      "seconds": 3297.331971645355
+    },
+    "diag_eval-B3-time": {
+      "start": 1797525409.8172002,
+      "end": 1797526458.9572172,
+      "seconds": 1049.1400170326233
+    },
+    "diag_eval-M-R2-time": {
+      "start": 1797527595.633555,
+      "end": 1797528642.217132,
+      "seconds": 1046.583577156067
+    },
+    "train-M-Core-time": {
+      "start": 1797520560.183511,
+      "end": 1797521999.9182522,
+      "seconds": 1439.7347412109375
+    },
+    "diag_eval-B5-time": {
+      "start": 1797526572.155448,
+      "end": 1797527880.9640787,
+      "seconds": 1308.8086307048798
+    },
+    "diag_eval-M-Core-time": {
+      "start": 1797528081.4810922,
+      "end": 1797529197.780267,
+      "seconds": 1116.299174785614
+    },
+    "evaluate-M-R2-time": {
+      "start": 1797526577.1848052,
+      "end": 1797528141.2103639,
+      "seconds": 1564.0255587100983
+    },
+    "diag_eval-B4-time": {
+      "start": 1797525927.765459,
+      "end": 1797527131.318754,
+      "seconds": 1203.5532948970795
+    },
+    "diag_eval-Bare-time": {
+      "start": 1797523754.5545075,
+      "queued": 1797523188.969385,
+      "end": 1797525151.9389627,
+      "seconds": 1397.38445520401
+    },
+    "judge-all-time": {
+      "start": 1797529680.840796,
+      "end": 1797530081.4438145,
+      "seconds": 400.6030185222626
+    },
+    "evaluate-M-Core-time": {
+      "start": 1797523186.9632971,
+      "end": 1797524294.1084514,
+      "seconds": 1107.1451542377472
+    },
+    "M-R2_first_attempt": {
+      "first": {
+        "start": 1797520560.183834
+      },
+      "last": 28,
+      "receipt": {
+        "id": "cross-p2step1-train-m-r2-r1-s03",
+        "slot": 3,
+        "exit_code": 1,
+        "error_type": "TimeoutError",
+        "time": 1797523264.4337926,
+        "archive_sha256": "af1a22059757792c54d8ac37d82ef8cdbf8b9540bae4b1d3d34e7965e672a1b2",
+        "archive_size": 11622,
+        "full_oss_readback_verified": true
+      }
+    },
+    "S0": {
+      "seconds": 1005.1943988800049,
+      "extra": 171.1701078414917,
+      "paused_excluded": true
+    },
+    "S2_seconds": 6493.877498865128,
+    "S3_seconds": 400.6030185222626,
+    "wall_with_pauses": 11784.586883068085,
+    "S4_seconds": 117.14306855201721
+  },
+  "cards": [
+    {
+      "slot": 1,
+      "stage": "idle",
+      "age": 13,
+      "job": null
+    },
+    {
+      "slot": 2,
+      "stage": "idle",
+      "age": 5,
+      "job": null
+    },
+    {
+      "slot": 3,
+      "stage": "idle",
+      "age": 29,
+      "job": null
+    },
+    {
+      "slot": 4,
+      "stage": "idle",
+      "age": 11,
+      "job": null
+    },
+    {
+      "slot": 5,
+      "stage": "idle",
+      "age": 28,
+      "job": null
+    },
+    {
+      "slot": 6,
+      "stage": "idle",
+      "age": 7,
+      "job": null
+    },
+    {
+      "slot": 8,
+      "stage": "idle",
+      "age": 2,
+      "job": null
+    },
+    {
+      "slot": 9,
+      "stage": "idle",
+      "age": 16,
+      "job": null
+    }
+  ],
+  "verified_outputs": {
+    "dir1_phase2_step1_sib_opsd.md": "783c8f1a7bc8f13455b5f0b4079f6c0a8588bf41a8ab89638869112ce651343d",
+    "paired.json": "b69db844131dbbb9100b6ba5ee26c5715a5c902cda3492af25543a01e740914c",
+    "diagnostics.json": "6e4469c32c7286f98ca90c905eebdff8976fc2120878019c13f295818b8970a4",
+    "d_cal_r1_manifest.json": "8dd5cf192a0ffa9774dcade548a707fb3a2fc9ffd63559f7f86f1ebef8255628",
+    "d_cal_r2_manifest.json": "be5c1992b833cb584d054901f16d8ba22a83ebfbb4aa20c6eafa69bb1e9e8aa5",
+    "bare_summary.json": "d7521ba36c15f8180c189e665d04d911eb642edb619e7e700082d0734df7dfe8"
+  },
+  "evidence_sha256": "47921c8ca9403dae710f02e17e0685b56bd153b7f51b1bfdeaacd14e6eed5bb5",
+  "time": 1797530198.586883
+}

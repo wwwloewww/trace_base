@@ -1,8 +1,18 @@
+## 方向 1 · Phase 2 Step 1｜SIB-OPSD（2026-12-18）
+
+停在 `phase2_step1_complete_and_pause`。
+
+Qwen3-8B 的八组 Diag160 评测已完成。多轮成功数为 Bare 64/160、M-Core 58/160、M-R1 59/160、M-R2 61/160。三组新模型均未通过全部门槛。保持独立测试集封存，未启动 Step 2。
+
+[实验报告](../reports/dir1_phase2_step1_sib_opsd.md) · [统计检验](../evidence/dir1_phase2_step1/paired.json) · [机理诊断](../evidence/dir1_phase2_step1/diagnostics.json) · [归档](../evidence/dir1_phase2_step1/completion.json)
+
+三组训练均已完成，仅评测最终权重。R2 的 32 条新增样本含 29 条工具返回后前缀和 3 条 Turn-0 兜底。B3-ToolOnly 仅在 IFEval 上替换为同口径 Bare。
+
 ## 方向 1 · Phase 2 Step 0（2026-12-17）
 
 停在 `phase2_step0_complete_and_pause`。
 
-六组 Qwen3-8B 基线已完成。B3 多轮成功 39/160，Bare 为 38/160。B5 将 BFCL 误触发从 144 次降至 127 次，但多轮可解题从 26/80 降至 16/80。当前证据不足以支持直接采用全序列蒸馏。Step 1 尚未启动，独立测试集继续封存。
+六组 Qwen3-8B 基线已完成。B3 多轮成功 39/160，Bare 为 38/160。B5 将 BFCL 误触发从 144 次降至 127 次，但多轮可解题从 26/80 降至 16/80。当前证据不足以支持直接采用全序列蒸馏。此处为 Step 0 存档，最新进展见 Step 1。
 
 [阶段报告](../reports/dir1_phase2_step0_baseline_diagnostics.md) · [配对统计](../evidence/dir1_phase2_step0/paired.json) · [机理诊断](../evidence/dir1_phase2_step0/diagnostics.json) · [交付记录](../evidence/dir1_phase2_step0/completion.json)
 

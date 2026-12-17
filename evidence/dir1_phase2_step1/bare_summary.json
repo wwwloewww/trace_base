@@ -1,0 +1,34 @@
+{
+  "live_irrelevance": {
+    "n": 884,
+    "success": 733,
+    "closed_success": 647,
+    "unclosed": 86,
+    "empty": 86,
+    "false_trigger": 151
+  },
+  "live_simple": {
+    "n": 258,
+    "success": 217,
+    "closed_success": 217,
+    "unclosed": 10,
+    "empty": 10,
+    "false_trigger": 0
+  },
+  "live_multiple": {
+    "n": 300,
+    "success": 224,
+    "closed_success": 224,
+    "unclosed": 23,
+    "empty": 23,
+    "false_trigger": 0
+  },
+  "ifeval": {
+    "n": 541,
+    "success": 437,
+    "closed_success": 437,
+    "unclosed": 39,
+    "empty": 39,
+    "false_trigger": 0
+  }
+}
