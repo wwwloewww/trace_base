@@ -1,5 +1,11 @@
 # TRACE Base
 
+**方向 1 · Phase 2 Step 2B｜A4-DualUnif 与 L18 转向消融（2026-12-18）**
+
+三种子 A4-DualUnif 有效拒答率为 81.56±0.49%，Diag160 成功率为 40.42±0.72%。四组均未达到单工具扩展线，未扩展到 526 题。已补齐 DU-17-Raw，独立测试集继续封存。
+
+[实验报告](reports/dir1_phase2_step2b_dualunif_steer.md) · [准入结果](evidence/dir1_phase2_step2b/stability_gate.json) · [稳定性](evidence/dir1_phase2_step2b/stability.json) · [统计检验](evidence/dir1_phase2_step2b/paired.json) · [归档](evidence/dir1_phase2_step2b/completion.json)
+
 **方向 1 · Phase 2 Step 2A｜A4-Stable 与双教师消融（2026-12-18）**
 
 三种子 A4-Stable 有效拒答率为 77.68±0.80%，Diag160 成功率为 44.17±3.21%。三个种子均未达到单工具门槛，未扩展到 526 题。已补齐 A3-DualUnif，独立测试集继续封存。

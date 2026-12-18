@@ -1,0 +1,153 @@
+{
+  "arms": {
+    "DU-17": {
+      "valid": 723,
+      "p": 7.237227129476197e-14,
+      "simple": 204,
+      "multiple": 221,
+      "ifeval": 422,
+      "mcq": 1903,
+      "ha": 0.4,
+      "crit": 0.30952380952380953,
+      "unclosed": 43,
+      "checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "passed": false,
+      "simple_p": 0.010622024536132812,
+      "strict_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "strict": false,
+      "zero_regression_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "zero_regression": false
+    },
+    "DU-23": {
+      "valid": 724,
+      "p": 4.529579978466477e-16,
+      "simple": 206,
+      "multiple": 223,
+      "ifeval": 425,
+      "mcq": 1904,
+      "ha": 0.4125,
+      "crit": 0.30952380952380953,
+      "unclosed": 39,
+      "checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "passed": false,
+      "simple_p": 0.02660369873046875,
+      "strict_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "strict": false,
+      "zero_regression_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "zero_regression": false
+    },
+    "DU-29": {
+      "valid": 716,
+      "p": 1.5442389845249101e-12,
+      "simple": 202,
+      "multiple": 221,
+      "ifeval": 427,
+      "mcq": 1909,
+      "ha": 0.4,
+      "crit": 0.34523809523809523,
+      "unclosed": 41,
+      "checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "passed": false,
+      "simple_p": 0.0014896392822265625,
+      "strict_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "strict": false,
+      "zero_regression_checks": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "zero_regression": false
+    },
+    "DU-17-Raw": {
+      "valid": 725,
+      "p": 6.125402762201369e-16,
+      "simple": 205,
+      "multiple": 220,
+      "ifeval": 433,
+      "mcq": 1912,
+      "ha": 0.35,
+      "crit": 0.2261904761904762,
+      "unclosed": 46,
+      "checks": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "passed": false,
+      "simple_p": 0.01690053939819336,
+      "strict_checks": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "strict": false,
+      "zero_regression_checks": [
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "zero_regression": false
+    }
+  },
+  "passed": [],
+  "strict_passed": [],
+  "trigger": false,
+  "scale": [],
+  "time": 1797571848.145289
+}

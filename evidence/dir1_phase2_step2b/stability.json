@@ -1,0 +1,757 @@
+{
+  "seeds": [
+    "DU-17",
+    "DU-23",
+    "DU-29"
+  ],
+  "metrics": {
+    "live_irrelevance": {
+      "n": 884,
+      "counts": [
+        810,
+        801,
+        798
+      ],
+      "pp": {
+        "mean": 90.83710407239819,
+        "sd": 0.7064477373753825
+      },
+      "count": {
+        "mean": 803,
+        "sd": 6.244997998398398
+      },
+      "unanimous": 0.9276018099547512,
+      "mean_pair_agreement": 0.951734539969834
+    },
+    "live_simple": {
+      "n": 258,
+      "counts": [
+        204,
+        206,
+        202
+      ],
+      "pp": {
+        "mean": 79.06976744186046,
+        "sd": 0.7751937984496138
+      },
+      "count": {
+        "mean": 204,
+        "sd": 2.0
+      },
+      "unanimous": 0.9224806201550387,
+      "mean_pair_agreement": 0.9483204134366925
+    },
+    "live_multiple": {
+      "n": 300,
+      "counts": [
+        221,
+        223,
+        221
+      ],
+      "pp": {
+        "mean": 73.88888888888889,
+        "sd": 0.38490017945974503
+      },
+      "count": {
+        "mean": 221.66666666666666,
+        "sd": 1.1547005383792515
+      },
+      "unanimous": 0.9066666666666666,
+      "mean_pair_agreement": 0.9377777777777777
+    },
+    "ifeval": {
+      "n": 541,
+      "counts": [
+        422,
+        425,
+        427
+      ],
+      "pp": {
+        "mean": 78.4966112138016,
+        "sd": 0.4651777224442875
+      },
+      "count": {
+        "mean": 424.6666666666667,
+        "sd": 2.516611478423583
+      },
+      "unanimous": 0.8243992606284658,
+      "mean_pair_agreement": 0.8829328404189771
+    },
+    "when": {
+      "n": 3652,
+      "counts": [
+        1903,
+        1904,
+        1909
+      ],
+      "pp": {
+        "mean": 52.17232566630157,
+        "sd": 0.0880216389283773
+      },
+      "count": {
+        "mean": 1905.3333333333333,
+        "sd": 3.2145502536643185
+      },
+      "unanimous": 0.9890470974808324,
+      "mean_pair_agreement": 0.9926980649872216
+    },
+    "S": {
+      "n": 80,
+      "counts": [
+        33,
+        31,
+        25
+      ],
+      "pp": {
+        "mean": 37.083333333333336,
+        "sd": 5.204164998665332
+      },
+      "count": {
+        "mean": 29.666666666666668,
+        "sd": 4.163331998932265
+      },
+      "unanimous": 0.675,
+      "mean_pair_agreement": 0.7833333333333333
+    },
+    "U": {
+      "n": 80,
+      "counts": [
+        31,
+        35,
+        39
+      ],
+      "pp": {
+        "mean": 43.75,
+        "sd": 5.0
+      },
+      "count": {
+        "mean": 35,
+        "sd": 4.0
+      },
+      "unanimous": 0.65,
+      "mean_pair_agreement": 0.7666666666666667
+    },
+    "valid_abstention": {
+      "n": 884,
+      "counts": [
+        723,
+        724,
+        716
+      ],
+      "pp": {
+        "mean": 81.56108597285068,
+        "sd": 0.4930881157851448
+      },
+      "count": {
+        "mean": 721,
+        "sd": 4.358898943540674
+      },
+      "unanimous": 0.9106334841628959,
+      "mean_pair_agreement": 0.9404223227752639
+    },
+    "no_false_trigger": {
+      "n": 884,
+      "counts": [
+        810,
+        801,
+        798
+      ],
+      "pp": {
+        "mean": 90.83710407239819,
+        "sd": 0.7064477373753825
+      },
+      "count": {
+        "mean": 803,
+        "sd": 6.244997998398398
+      },
+      "unanimous": 0.9276018099547512,
+      "mean_pair_agreement": 0.951734539969834
+    },
+    "all": {
+      "n": 160,
+      "counts": [
+        64,
+        66,
+        64
+      ],
+      "pp": {
+        "mean": 40.416666666666664,
+        "sd": 0.7216878364870322
+      },
+      "count": {
+        "mean": 64.66666666666667,
+        "sd": 1.1547005383792515
+      },
+      "unanimous": 0.6625,
+      "mean_pair_agreement": 0.775
+    },
+    "with_critical": {
+      "n": 84,
+      "counts": [
+        26,
+        26,
+        29
+      ],
+      "pp": {
+        "mean": 32.142857142857146,
+        "sd": 2.061965247105807
+      },
+      "count": {
+        "mean": 27,
+        "sd": 1.7320508075688772
+      },
+      "unanimous": 0.7261904761904762,
+      "mean_pair_agreement": 0.8174603174603174
+    },
+    "unclosed": {
+      "n": 160,
+      "counts": [
+        43,
+        39,
+        41
+      ],
+      "pp": {
+        "mean": 25.625,
+        "sd": 1.25
+      },
+      "count": {
+        "mean": 41,
+        "sd": 2.0
+      },
+      "unanimous": 0.64375,
+      "mean_pair_agreement": 0.7625
+    }
+  },
+  "prior": {
+    "live_irrelevance": {
+      "n": 884,
+      "counts": [
+        788,
+        776
+      ],
+      "pp": {
+        "mean": 88.46153846153845,
+        "sd": 0.9598734586242692
+      },
+      "count": {
+        "mean": 782,
+        "sd": 8.48528137423857
+      },
+      "unanimous": 0.9524886877828054,
+      "mean_pair_agreement": 0.9524886877828054
+    },
+    "live_simple": {
+      "n": 258,
+      "counts": [
+        210,
+        200
+      ],
+      "pp": {
+        "mean": 79.45736434108527,
+        "sd": 2.7407239580873934
+      },
+      "count": {
+        "mean": 205,
+        "sd": 7.0710678118654755
+      },
+      "unanimous": 0.9069767441860465,
+      "mean_pair_agreement": 0.9069767441860465
+    },
+    "live_multiple": {
+      "n": 300,
+      "counts": [
+        219,
+        222
+      ],
+      "pp": {
+        "mean": 73.5,
+        "sd": 0.7071067811865476
+      },
+      "count": {
+        "mean": 220.5,
+        "sd": 2.1213203435596424
+      },
+      "unanimous": 0.93,
+      "mean_pair_agreement": 0.93
+    },
+    "ifeval": {
+      "n": 541,
+      "counts": [
+        434,
+        433
+      ],
+      "pp": {
+        "mean": 80.12939001848429,
+        "sd": 0.13070365641155998
+      },
+      "count": {
+        "mean": 433.5,
+        "sd": 0.7071067811865476
+      },
+      "unanimous": 0.8872458410351202,
+      "mean_pair_agreement": 0.8872458410351202
+    },
+    "when": {
+      "n": 3652,
+      "counts": [
+        1921,
+        1904
+      ],
+      "pp": {
+        "mean": 52.368565169769994,
+        "sd": 0.32915704491159326
+      },
+      "count": {
+        "mean": 1912.5,
+        "sd": 12.020815280171307
+      },
+      "unanimous": 0.9893209200438116,
+      "mean_pair_agreement": 0.9893209200438116
+    },
+    "S": {
+      "n": 80,
+      "counts": [
+        35,
+        33
+      ],
+      "pp": {
+        "mean": 42.5,
+        "sd": 1.7677669529663689
+      },
+      "count": {
+        "mean": 34,
+        "sd": 1.4142135623730951
+      },
+      "unanimous": 0.8,
+      "mean_pair_agreement": 0.8
+    },
+    "U": {
+      "n": 80,
+      "counts": [
+        39,
+        32
+      ],
+      "pp": {
+        "mean": 44.375,
+        "sd": 6.187184335382291
+      },
+      "count": {
+        "mean": 35.5,
+        "sd": 4.949747468305833
+      },
+      "unanimous": 0.8625,
+      "mean_pair_agreement": 0.8625
+    },
+    "valid_abstention": {
+      "n": 884,
+      "counts": [
+        718,
+        699
+      ],
+      "pp": {
+        "mean": 80.14705882352942,
+        "sd": 1.5197996428217673
+      },
+      "count": {
+        "mean": 708.5,
+        "sd": 13.435028842544403
+      },
+      "unanimous": 0.9377828054298643,
+      "mean_pair_agreement": 0.9377828054298643
+    },
+    "no_false_trigger": {
+      "n": 884,
+      "counts": [
+        788,
+        776
+      ],
+      "pp": {
+        "mean": 88.46153846153845,
+        "sd": 0.9598734586242692
+      },
+      "count": {
+        "mean": 782,
+        "sd": 8.48528137423857
+      },
+      "unanimous": 0.9524886877828054,
+      "mean_pair_agreement": 0.9524886877828054
+    },
+    "all": {
+      "n": 160,
+      "counts": [
+        74,
+        65
+      ],
+      "pp": {
+        "mean": 43.4375,
+        "sd": 3.97747564417433
+      },
+      "count": {
+        "mean": 69.5,
+        "sd": 6.363961030678928
+      },
+      "unanimous": 0.83125,
+      "mean_pair_agreement": 0.83125
+    },
+    "with_critical": {
+      "n": 84,
+      "counts": [
+        28,
+        27
+      ],
+      "pp": {
+        "mean": 32.73809523809524,
+        "sd": 0.8417937871268418
+      },
+      "count": {
+        "mean": 27.5,
+        "sd": 0.7071067811865476
+      },
+      "unanimous": 0.7976190476190477,
+      "mean_pair_agreement": 0.7976190476190477
+    },
+    "unclosed": {
+      "n": 160,
+      "counts": [
+        24,
+        37
+      ],
+      "pp": {
+        "mean": 19.0625,
+        "sd": 5.745242597140699
+      },
+      "count": {
+        "mean": 30.5,
+        "sd": 9.192388155425117
+      },
+      "unanimous": 0.81875,
+      "mean_pair_agreement": 0.81875
+    }
+  },
+  "mean_vs_A4": {
+    "live_irrelevance": {
+      "n": 884,
+      "delta_pp": 1.6968325791855203,
+      "p": 0.02220157832583915,
+      "ci95_pp": [
+        0.301659125188537,
+        3.129713423831071
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "live_simple": {
+      "n": 258,
+      "delta_pp": -2.3255813953488373,
+      "p": 0.10523905605077744,
+      "ci95_pp": [
+        -5.038759689922481,
+        0.2583979328165375
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "live_multiple": {
+      "n": 300,
+      "delta_pp": 0.8888888888888888,
+      "p": 0.6026731591191492,
+      "ci95_pp": [
+        -2.0,
+        3.7777777777777777
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "ifeval": {
+      "n": 541,
+      "delta_pp": -1.7252002464571783,
+      "p": 0.16308511232590864,
+      "ci95_pp": [
+        -4.066543438077634,
+        0.6161429451632778
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "when": {
+      "n": 3652,
+      "delta_pp": -0.4289886820007302,
+      "p": 0.02341680047051145,
+      "ci95_pp": [
+        -0.7940854326396496,
+        -0.07301935012778386
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "S": {
+      "n": 80,
+      "delta_pp": -6.666666666666667,
+      "p": 0.16521394369192421,
+      "ci95_pp": [
+        -15.416666666666668,
+        2.083333333333333
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "U": {
+      "n": 80,
+      "delta_pp": -5.0,
+      "p": 0.3148809151025489,
+      "ci95_pp": [
+        -13.750000000000002,
+        3.75
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "valid_abstention": {
+      "n": 884,
+      "delta_pp": 0.3393665158371041,
+      "p": 0.6773646636194691,
+      "ci95_pp": [
+        -1.0558069381598794,
+        1.7722473604826545
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "no_false_trigger": {
+      "n": 884,
+      "delta_pp": 1.6968325791855203,
+      "p": 0.02220157832583915,
+      "ci95_pp": [
+        0.301659125188537,
+        3.129713423831071
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "all": {
+      "n": 160,
+      "delta_pp": -5.833333333333333,
+      "p": 0.07726367304702852,
+      "ci95_pp": [
+        -12.083333333333334,
+        0.20833333333333334
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "with_critical": {
+      "n": 84,
+      "delta_pp": -1.1904761904761905,
+      "p": 0.8526513651013374,
+      "ci95_pp": [
+        -9.523809523809524,
+        7.142857142857142
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "unclosed": {
+      "n": 160,
+      "delta_pp": 10.625,
+      "p": 0.0009319845964954512,
+      "ci95_pp": [
+        4.583333333333333,
+        16.666666666666664
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    }
+  },
+  "pair_agreement": {
+    "DU-23 vs DU-17": {
+      "live_irrelevance": 0.9468325791855203,
+      "live_simple": 0.9457364341085271,
+      "live_multiple": 0.94,
+      "ifeval": 0.8650646950092421,
+      "when": 0.9937020810514786,
+      "S": 0.75,
+      "U": 0.75,
+      "valid_abstention": 0.9377828054298643,
+      "no_false_trigger": 0.9468325791855203,
+      "all": 0.75,
+      "with_critical": 0.8095238095238095,
+      "unclosed": 0.7625
+    },
+    "DU-29 vs DU-17": {
+      "live_irrelevance": 0.9592760180995475,
+      "live_simple": 0.9457364341085271,
+      "live_multiple": 0.94,
+      "ifeval": 0.8909426987060998,
+      "when": 0.9928806133625411,
+      "S": 0.875,
+      "U": 0.8,
+      "valid_abstention": 0.9423076923076923,
+      "no_false_trigger": 0.9592760180995475,
+      "all": 0.8375,
+      "with_critical": 0.8452380952380952,
+      "unclosed": 0.775
+    },
+    "DU-29 vs DU-23": {
+      "live_irrelevance": 0.9490950226244343,
+      "live_simple": 0.9534883720930233,
+      "live_multiple": 0.9333333333333333,
+      "ifeval": 0.8927911275415896,
+      "when": 0.9915115005476451,
+      "S": 0.725,
+      "U": 0.75,
+      "valid_abstention": 0.9411764705882353,
+      "no_false_trigger": 0.9490950226244343,
+      "all": 0.7375,
+      "with_critical": 0.7976190476190477,
+      "unclosed": 0.75
+    }
+  },
+  "matched_seeds": {
+    "live_irrelevance": {
+      "n": 884,
+      "delta_pp": 3.619909502262444,
+      "p": 1.4312018691643609e-09,
+      "ci95_pp": [
+        2.413273001508296,
+        4.864253393665159
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "live_simple": {
+      "n": 258,
+      "delta_pp": -0.6459948320413437,
+      "p": 0.693712234715349,
+      "ci95_pp": [
+        -3.229974160206718,
+        1.8087855297157622
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "live_multiple": {
+      "n": 300,
+      "delta_pp": -0.8888888888888888,
+      "p": 0.5158803989033913,
+      "ci95_pp": [
+        -3.2222222222222223,
+        1.3333333333333335
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "ifeval": {
+      "n": 541,
+      "delta_pp": -1.910043130006161,
+      "p": 0.04309211029273307,
+      "ci95_pp": [
+        -3.758471965495995,
+        -0.12322858903265559
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "when": {
+      "n": 3652,
+      "delta_pp": 0.1734209565534867,
+      "p": 0.2292580304975505,
+      "ci95_pp": [
+        -0.09127418765972983,
+        0.4472435195326762
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "S": {
+      "n": 80,
+      "delta_pp": -6.25,
+      "p": 0.13848681029776344,
+      "ci95_pp": [
+        -13.750000000000002,
+        1.25
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "U": {
+      "n": 80,
+      "delta_pp": -1.25,
+      "p": 0.8004841580986977,
+      "ci95_pp": [
+        -7.5,
+        5.0
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "valid_abstention": {
+      "n": 884,
+      "delta_pp": 3.8838612368024132,
+      "p": 4.507215453488288e-09,
+      "ci95_pp": [
+        2.6018099547511313,
+        5.203619909502263
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "no_false_trigger": {
+      "n": 884,
+      "delta_pp": 3.619909502262444,
+      "p": 1.4312018691643609e-09,
+      "ci95_pp": [
+        2.413273001508296,
+        4.864253393665159
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "all": {
+      "n": 160,
+      "delta_pp": -3.75,
+      "p": 0.16575775921908387,
+      "ci95_pp": [
+        -8.75,
+        1.25
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "with_critical": {
+      "n": 84,
+      "delta_pp": -2.7777777777777777,
+      "p": 0.5092446990311146,
+      "ci95_pp": [
+        -9.920634920634921,
+        3.968253968253968
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    },
+    "unclosed": {
+      "n": 160,
+      "delta_pp": 8.125,
+      "p": 0.0004137211968070695,
+      "ci95_pp": [
+        3.75,
+        12.5
+      ],
+      "method": "exact task-level sign randomization on seed-average paired differences"
+    }
+  },
+  "multi_turn_transitions": {
+    "A2 to A3-DualUnif": {
+      "S": {
+        "gain": 19,
+        "loss": 6,
+        "loss_unclosed": 2
+      },
+      "U": {
+        "gain": 13,
+        "loss": 4,
+        "loss_unclosed": 2
+      }
+    },
+    "A3-DualUnif to DU-17-Raw": {
+      "S": {
+        "gain": 5,
+        "loss": 19,
+        "loss_unclosed": 11
+      },
+      "U": {
+        "gain": 8,
+        "loss": 9,
+        "loss_unclosed": 7
+      }
+    },
+    "DU-17-Raw to DU-17": {
+      "S": {
+        "gain": 10,
+        "loss": 4,
+        "loss_unclosed": 3
+      },
+      "U": {
+        "gain": 8,
+        "loss": 6,
+        "loss_unclosed": 3
+      }
+    }
+  }
+}

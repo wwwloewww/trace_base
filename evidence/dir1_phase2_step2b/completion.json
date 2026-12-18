@@ -1,0 +1,161 @@
+{
+  "stage": "phase2_step2b_complete_and_pause",
+  "arms": [
+    "DU-17",
+    "DU-23",
+    "DU-29",
+    "DU-17-Raw"
+  ],
+  "passed": [],
+  "strict_passed": [],
+  "scale_triggered": false,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "weights_downloaded": 0,
+  "when2call_free_gen": 0,
+  "old_baseline_reruns": 0,
+  "docker": false,
+  "vllm": false,
+  "intermediate_evals": 0,
+  "judge_loads": 1,
+  "judge_counts": [
+    640
+  ],
+  "stats": {
+    "train-DU-23-time": {
+      "start": 1797564865.975761,
+      "end": 1797565969.1339877,
+      "seconds": 1103.1582267284393
+    },
+    "judge-T3-time": {
+      "start": 1797571385.042593,
+      "end": 1797571600.8171308,
+      "seconds": 215.77453780174255
+    },
+    "diag_eval-DU-17-time": {
+      "start": 1797568326.118576,
+      "end": 1797568966.84552,
+      "seconds": 640.7269439697266
+    },
+    "evaluate-DU-17-Raw-time": {
+      "start": 1797567736.517983,
+      "end": 1797568416.3704967,
+      "seconds": 679.8525137901306
+    },
+    "diag_eval-DU-29-time": {
+      "start": 1797569253.227055,
+      "end": 1797570024.833248,
+      "seconds": 771.6061928272247
+    },
+    "train-DU-17-time": {
+      "start": 1797564865.975728,
+      "end": 1797566030.4624064,
+      "seconds": 1164.4866783618927
+    },
+    "diag_eval-DU-23-time": {
+      "start": 1797568754.3807302,
+      "end": 1797569474.1019258,
+      "seconds": 719.7211956977844
+    },
+    "train-DU-17-Raw-time": {
+      "start": 1797564865.975914,
+      "end": 1797566052.9808285,
+      "seconds": 1187.004914522171
+    },
+    "diag_eval-DU-17-Raw-time": {
+      "start": 1797569696.4787781,
+      "end": 1797570791.310235,
+      "seconds": 1094.831456899643
+    },
+    "train-DU-29-time": {
+      "start": 1797564865.975899,
+      "end": 1797565978.7850876,
+      "seconds": 1112.8091886043549
+    },
+    "evaluate-DU-23-time": {
+      "start": 1797566622.8231091,
+      "end": 1797567237.302658,
+      "seconds": 614.4795489311218
+    },
+    "evaluate-DU-17-time": {
+      "start": 1797566063.58592,
+      "end": 1797566656.2992482,
+      "seconds": 592.7133281230927
+    },
+    "evaluate-DU-29-time": {
+      "start": 1797567172.076442,
+      "end": 1797567825.3703089,
+      "seconds": 653.2938668727875
+    }
+  },
+  "stage_seconds": {
+    "T1": 1187.0051004886627,
+    "T2": 4727.724314928055,
+    "T3": 463.10269594192505,
+    "T4": 0,
+    "T2_to_T3_interval": 593.7323579788208,
+    "T5_to_readback": 83.99549078941345
+  },
+  "wall_seconds": 7128.142129898071,
+  "cards": [
+    {
+      "slot": 1,
+      "stage": "idle",
+      "age": 7,
+      "job": null
+    },
+    {
+      "slot": 2,
+      "stage": "idle",
+      "age": 1,
+      "job": null
+    },
+    {
+      "slot": 3,
+      "stage": "idle",
+      "age": 23,
+      "job": null
+    },
+    {
+      "slot": 4,
+      "stage": "idle",
+      "age": 9,
+      "job": null
+    },
+    {
+      "slot": 5,
+      "stage": "idle",
+      "age": 25,
+      "job": null
+    },
+    {
+      "slot": 6,
+      "stage": "idle",
+      "age": 5,
+      "job": null
+    },
+    {
+      "slot": 8,
+      "stage": "idle",
+      "age": 0,
+      "job": null
+    },
+    {
+      "slot": 9,
+      "stage": "idle",
+      "age": 14,
+      "job": null
+    }
+  ],
+  "verified_outputs": {
+    "dir1_phase2_step2b_dualunif_steer.md": "925c2fbf50872a4df1ac4807615635dafc37d4309e6538583233346178cff0e1",
+    "paired.json": "40fa614ccee1548ffff0d3b7bafbf4803dd7fffd4e83f70f78a821704343af28",
+    "diagnostics.json": "7882a28a611b4b50db3241c15a24ef031c27995941078e70e0e78d777a895a49",
+    "reuse.json": "1c3b8039c8683f09566c8e7428ea8fa2702e4c0045e6e0523b4b12eaac7abd08",
+    "training.json": "69ad42884acd57e359d624ca28c3406e40318b8dfa700b4303a4f5d99eaab66b",
+    "stability.json": "37c3911a6977ce2419babf9c7456c1e5418b6deedfc0008522aaa709e339c399",
+    "stability_gate.json": "9b0ad1a6c0de3c65fea1765ece8cd689ac38380d2884a5fba152e0f39bc3f6a2"
+  },
+  "evidence_sha256": "fe86bf373c8a0fba31b0f226946544a0d22cbbae49ff692f6628525a2024bd93",
+  "time": 1797571932.14213
+}
