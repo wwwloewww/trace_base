@@ -1,0 +1,162 @@
+{
+  "stage": "phase2_step2a_complete_and_pause",
+  "arms": [
+    "S-17",
+    "S-23",
+    "S-29",
+    "A3-DualUnif"
+  ],
+  "passed": [],
+  "minimum": 1,
+  "scale_triggered": false,
+  "test_tasks_read": 0,
+  "paid_API_requests": 0,
+  "weights_downloaded": 0,
+  "when2call_free_gen": 0,
+  "old_baseline_reruns": 0,
+  "docker": false,
+  "vllm": false,
+  "intermediate_evals": 0,
+  "judge_loads": 1,
+  "judge_counts": [
+    640
+  ],
+  "stats": {
+    "judge-T3-time": {
+      "start": 1797562859.7066848,
+      "end": 1797563084.614677,
+      "seconds": 224.9079921245575
+    },
+    "evaluate-A3-DualUnif-time": {
+      "start": 1797559725.7272289,
+      "end": 1797560637.8268352,
+      "seconds": 912.0996062755585
+    },
+    "train-S-29-time": {
+      "start": 1797556622.523154,
+      "end": 1797557788.7397304,
+      "seconds": 1166.2165763378143
+    },
+    "evaluate-S-23-time": {
+      "start": 1797558455.679483,
+      "end": 1797559133.279763,
+      "seconds": 677.600280046463
+    },
+    "diag_eval-S-29-time": {
+      "start": 1797561242.5078158,
+      "end": 1797562318.2730386,
+      "seconds": 1075.765222787857
+    },
+    "diag_eval-S-17-time": {
+      "start": 1797560360.6072729,
+      "end": 1797561086.1104794,
+      "seconds": 725.5032064914703
+    },
+    "train-S-17-time": {
+      "start": 1797556622.52302,
+      "end": 1797557730.7375588,
+      "seconds": 1108.2145388126373
+    },
+    "diag_eval-A3-DualUnif-time": {
+      "start": 1797561771.5224252,
+      "end": 1797562853.2981384,
+      "seconds": 1081.7757132053375
+    },
+    "train-A3-DualUnif-time": {
+      "start": 1797556622.5232818,
+      "end": 1797557814.864936,
+      "seconds": 1192.3416543006897
+    },
+    "evaluate-S-17-time": {
+      "start": 1797557825.851798,
+      "end": 1797558491.3524675,
+      "seconds": 665.5006694793701
+    },
+    "diag_eval-S-23-time": {
+      "start": 1797560834.249869,
+      "end": 1797561634.245072,
+      "seconds": 799.9952027797699
+    },
+    "evaluate-S-29-time": {
+      "start": 1797559085.643584,
+      "end": 1797559783.5234866,
+      "seconds": 697.8799026012421
+    },
+    "train-S-23-time": {
+      "start": 1797556622.523137,
+      "end": 1797557724.4614491,
+      "seconds": 1101.9383120536804
+    }
+  },
+  "stage_seconds": {
+    "T1": 1192.3419160842896,
+    "T2": 5027.4463403224945,
+    "T3": 308.74859595298767,
+    "T4": 0,
+    "T5_to_readback": 90.67065382003784
+  },
+  "wall_seconds": 6718.5892169475555,
+  "cards": [
+    {
+      "slot": 1,
+      "stage": "idle",
+      "age": 28,
+      "job": null
+    },
+    {
+      "slot": 2,
+      "stage": "idle",
+      "age": 21,
+      "job": null
+    },
+    {
+      "slot": 3,
+      "stage": "idle",
+      "age": 13,
+      "job": null
+    },
+    {
+      "slot": 4,
+      "stage": "idle",
+      "age": 30,
+      "job": null
+    },
+    {
+      "slot": 5,
+      "stage": "idle",
+      "age": 15,
+      "job": null
+    },
+    {
+      "slot": 6,
+      "stage": "idle",
+      "age": 25,
+      "job": null
+    },
+    {
+      "slot": 8,
+      "stage": "idle",
+      "age": 20,
+      "job": null
+    },
+    {
+      "slot": 9,
+      "stage": "idle",
+      "age": 3,
+      "job": null
+    }
+  ],
+  "verified_outputs": {
+    "dir1_phase2_step2a_stability_ablation.md": "7a8712b87ad4b9b0a401f59d36b1567bbe6de39addd5fb4da7865c43c0e86f40",
+    "paired.json": "ba80f1aaf24a26c312b6209eb4c2e3f733cb5e81e7f85175412bb72fc3bbc214",
+    "diagnostics.json": "94d3f065b09ca1b83d5ed20c12c4d3b0dff1fb5c602ee5846ae76c933f53e79c",
+    "reuse.json": "577ee8b6db6c7347d7db4eaa22b90d9e8d720cb1163ac84c95d656b317a8b372",
+    "training.json": "d644ca8e6f52e3df7a803d19df2593f76b7dbb078eef9ac9d64fd9a132508ff3",
+    "stability.json": "5f5ef64c79200fc9a541e8bf4688263bcdf010a76c490f075494bc24a583ae68",
+    "stability_gate.json": "ed956750cca346c70646f9f40851d686b798afbddf054678fc2b330ba0f67c1c",
+    "scale_multiseed.json": "6289cb34c78b83eb2de986837cad1bf0c6babe3b035b5332649d509bc9dc8e11",
+    "protocol_amendment.json": "f4d99d9c3964e43c6264eb4af96d87cbf18acadd0636ee753346e683e5f63342"
+  },
+  "evidence_sha256": "06fc27c5b3d0d663059cd138e53740db41fc68ee495c3c72f17bf4d927cc13b1",
+  "time": 1797563259.589217
+}

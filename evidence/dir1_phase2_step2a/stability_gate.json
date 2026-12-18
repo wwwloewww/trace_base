@@ -1,0 +1,94 @@
+{
+  "arms": {
+    "S-17": {
+      "valid": 688,
+      "p": 7.50533232462072e-06,
+      "simple": 207,
+      "multiple": 223,
+      "ifeval": 438,
+      "mcq": 1898,
+      "ha": 0.45,
+      "crit": 0.34523809523809523,
+      "unclosed": 31,
+      "checks": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "passed": false,
+      "mcq_open_thinking": 1770,
+      "checks_open_thinking": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "passed_open_thinking": false
+    },
+    "S-23": {
+      "valid": 679,
+      "p": 0.0006279472715818218,
+      "simple": 204,
+      "multiple": 226,
+      "ifeval": 440,
+      "mcq": 1909,
+      "ha": 0.40625,
+      "crit": 0.3333333333333333,
+      "unclosed": 25,
+      "checks": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "passed": false,
+      "mcq_open_thinking": 1772,
+      "checks_open_thinking": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "passed_open_thinking": false
+    },
+    "S-29": {
+      "valid": 693,
+      "p": 1.67043679502491e-06,
+      "simple": 206,
+      "multiple": 224,
+      "ifeval": 427,
+      "mcq": 1890,
+      "ha": 0.46875,
+      "crit": 0.36904761904761907,
+      "unclosed": 28,
+      "checks": [
+        true,
+        false,
+        false,
+        true,
+        true
+      ],
+      "passed": false,
+      "mcq_open_thinking": 1773,
+      "checks_open_thinking": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "passed_open_thinking": false
+    }
+  },
+  "passed": [],
+  "original_trigger": false,
+  "minimum": 1,
+  "trigger": false,
+  "scale": [],
+  "time": 1797563168.916814
+}

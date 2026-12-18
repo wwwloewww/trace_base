@@ -1,0 +1,14 @@
+{
+  "time": 1797559587.248985,
+  "source": "user",
+  "change": "有一个种子过关就可以了",
+  "previous_minimum": 2,
+  "minimum": 1,
+  "individual_thresholds_changed": false,
+  "known_single_turn_results": [
+    "S-17",
+    "S-23"
+  ],
+  "T3_results_known": false,
+  "S29_single_turn_complete": false
+}

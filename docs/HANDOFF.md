@@ -1,3 +1,13 @@
+## 方向 1 · Phase 2 Step 2A｜A4-Stable 与双教师消融（2026-12-18）
+
+停在 `phase2_step2a_complete_and_pause`。
+
+三种子 A4-Stable 有效拒答率为 77.68±0.80%，Diag160 成功率为 44.17±3.21%。三个种子均未达到单工具门槛，未扩展到 526 题。已补齐 A3-DualUnif，独立测试集继续封存。
+
+[实验报告](../reports/dir1_phase2_step2a_stability_ablation.md) · [准入结果](../evidence/dir1_phase2_step2a/stability_gate.json) · [稳定性](../evidence/dir1_phase2_step2a/stability.json) · [统计检验](../evidence/dir1_phase2_step2a/paired.json) · [归档](../evidence/dir1_phase2_step2a/completion.json)
+
+T4 扩展条件经授权改为至少一个种子通过，各项门槛保持不变。三种子未闭合分别为 31、25、28 条。只评测了第 24 步权重，未启动跨骨干训练。
+
 ## 方向 1 · Phase 2 Overnight｜PI-OPSD（2026-12-18）
 
 停在 `phase2_overnight_complete_and_pause`。

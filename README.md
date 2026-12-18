@@ -1,5 +1,11 @@
 # TRACE Base
 
+**方向 1 · Phase 2 Step 2A｜A4-Stable 与双教师消融（2026-12-18）**
+
+三种子 A4-Stable 有效拒答率为 77.68±0.80%，Diag160 成功率为 44.17±3.21%。三个种子均未达到单工具门槛，未扩展到 526 题。已补齐 A3-DualUnif，独立测试集继续封存。
+
+[实验报告](reports/dir1_phase2_step2a_stability_ablation.md) · [准入结果](evidence/dir1_phase2_step2a/stability_gate.json) · [稳定性](evidence/dir1_phase2_step2a/stability.json) · [统计检验](evidence/dir1_phase2_step2a/paired.json) · [归档](evidence/dir1_phase2_step2a/completion.json)
+
 **方向 1 · Phase 2 Overnight｜PI-OPSD（2026-12-18）**
 
 PI-OPSD 六组中只有 A4 通过五项门槛。已完成第二个训练种子和全量 AgentAbstain，成功数为 Bare 203/526、B1 247/526、A4 240/526。新增 366 题与剔除多轮训练任务后的 494 题分别列报。独立测试集继续封存。
